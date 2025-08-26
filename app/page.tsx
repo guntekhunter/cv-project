@@ -213,6 +213,161 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* section 3 */}
+      <section className="w-full py-[3rem] relative text-accent ">
+        <div className="space-y-[1rem] flex justify-center">
+          <div className="space-y-[.7rem]">
+            <div className="w-full justify-center flex">
+              <div className="w-[50%] bg-white text-[.8rem] border-[1px] rounded-full py-[.5rem] px-[1rem] text-accent text-center">
+                Fitur
+              </div>
+            </div>
+            <h2 className="md:text-[1.8rem] text-[1.3rem]  text-accent tracking-tighter font-medium ">
+              Manfaat Aplikasi Ini
+            </h2>
+          </div>
+        </div>
+        <div className="w-full justify-center flex md:py-[3.5rem] py-[1rem]">
+          <div className="w-[80%]">
+            <div className="grid md:grid-cols-2 text-[.8rem] gap-[2rem]">
+              <Image
+                src="/landing-page/4.png"
+                alt=""
+                width={1000}
+                height={1000}
+                className="flex md:hidden"
+              />
+              <div className="space-y-[2.5rem]">
+                <div className="flex space-x-[1rem]">
+                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
+                    ✓
+                  </div>
+                  <p>Buat Banyak CV Dengan Mudah dan Cepat</p>
+                </div>
+                <div className="flex space-x-[1rem]">
+                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
+                    ✓
+                  </div>
+                  <p>Pilih Template Yang ATS Friendly</p>
+                </div>
+                <div className="flex space-x-[1rem]">
+                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
+                    ✓
+                  </div>
+                  <p>Simpan DAN Edit CV Kapan Saja</p>
+                </div>
+                <div className="flex space-x-[1rem]">
+                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
+                    ✓
+                  </div>
+                  <p>Diberi Masukan Oleh AI</p>
+                </div>
+                <div className="flex space-x-[1rem]">
+                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
+                    ✓
+                  </div>
+                  <p>Upload CV Lama Langsung Edit</p>
+                </div>
+              </div>
+              <Image
+                src="/landing-page/4.png"
+                alt=""
+                width={1000}
+                height={1000}
+                className="md:flex hidden"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* section 3 */}
+      <section className="w-full py-[3rem] relative text-accent ">
+        <div className="space-y-[1rem] flex justify-center">
+          <div className="space-y-[.7rem]">
+            <div className="w-full md:justify-left flex justify-center">
+              <div className="w-[50%] bg-white text-[.8rem] border-[1px] rounded-full py-[.5rem] px-[1rem] text-accent text-center">
+                Founder
+              </div>
+            </div>
+            <h2 className="md:text-[1.8rem] text-[1.3rem]  text-accent tracking-tighter font-medium ">
+              👋 Kenalan dengan Foundernya
+            </h2>
+          </div>
+        </div>
+        <div className="w-full justify-center flex">
+          <div className="w-[80%]">
+            <div className="md:flex space-x-[2rem] text-[.8rem]">
+              {/* Wrapper image */}
+              <div className="md:w-[30%] w-full">
+                <Image
+                  src="/founder.png"
+                  alt="Founder"
+                  width={1000}
+                  height={1000}
+                  className="w-full h-auto object-cover rounded-2xl"
+                />
+              </div>
+
+              {/* Text content */}
+              <div className="flex-1 max-w-2xl py-[1rem] space-y-[2.5rem] pl-[1rem]">
+                <div>
+                  <span>Muh. Agung Haeruddin</span>
+                </div>
+
+                <div>
+                  <p className="text-gray-700 leading-relaxed">
+                    <span>
+                      Berawal dari pengalaman pribadi sering ditolak interview
+                      karena CV yang kurang menarik, saya sadar banyak pencari
+                      kerja di Indonesia mengalami hal yang sama. Dari situlah
+                      lahir buatcv.id — sebuah platform yang membantu siapa saja
+                      membuat CV profesional dengan cara yang lebih mudah.
+                    </span>
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-lg font-semibold">
+                    <span>Visi &amp; Misi</span>
+                  </p>
+                  <p className="text-gray-700 leading-relaxed">
+                    <span>
+                      Visi saya sederhana: membantu jutaan jobseeker di
+                      Indonesia meningkatkan peluang karier lewat CV yang kuat
+                      dan relevan di mata HRD.
+                    </span>
+                  </p>
+                  <p className="text-gray-700 mb-6 leading-relaxed">
+                    <span>
+                      Misi kami adalah menjadikan proses membuat CV lebih cepat,
+                      praktis, dan terbuka untuk semua orang tanpa perlu skill
+                      desain atau pengalaman panjang.
+                    </span>
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-lg font-semibold">
+                    <span>Portfolioku ada dibawah yaah</span>
+                  </p>
+                  <p className="text-blue-600 underline hover:text-blue-800">
+                    <span>
+                      <a
+                        href="https://portfolio-git-main-guntekhunters-projects.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Kunjungi Web Personalku
+                      </a>
+                    </span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* section 2 */}
       <section className="w-full py-[3rem] relative text-accent ">
@@ -314,73 +469,6 @@ export default function Home() {
                   className="w-full h-auto rounded-[20px] object-cover md:block transform transition-transform duration-300 ease-in-out group-hover:scale-110"
                 />
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* section 3 */}
-      <section className="w-full py-[3rem] relative text-accent ">
-        <div className="space-y-[1rem] flex justify-center">
-          <div className="space-y-[.7rem]">
-            <div className="w-full justify-center flex">
-              <div className="w-[50%] bg-white text-[.8rem] border-[1px] rounded-full py-[.5rem] px-[1rem] text-accent text-center">
-                Fitur
-              </div>
-            </div>
-            <h2 className="md:text-[1.8rem] text-[1.3rem]  text-accent tracking-tighter font-medium ">
-              Berikut Fitur-fitur Kami
-            </h2>
-          </div>
-        </div>
-        <div className="w-full justify-center flex md:py-[3.5rem] py-[1rem]">
-          <div className="w-[80%]">
-            <div className="grid md:grid-cols-2 text-[.8rem] gap-[2rem]">
-              <Image
-                src="/landing-page/4.png"
-                alt=""
-                width={1000}
-                height={1000}
-                className="flex md:hidden"
-              />
-              <div className="space-y-[2.5rem]">
-                <div className="flex space-x-[1rem]">
-                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
-                    ✓
-                  </div>
-                  <p>Buat Banyak CV Dengan Mudah dan Cepat</p>
-                </div>
-                <div className="flex space-x-[1rem]">
-                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
-                    ✓
-                  </div>
-                  <p>Pilih Template Yang ATS Friendly</p>
-                </div>
-                <div className="flex space-x-[1rem]">
-                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
-                    ✓
-                  </div>
-                  <p>Simpan DAN Edit CV Kapan Saja</p>
-                </div>
-                <div className="flex space-x-[1rem]">
-                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
-                    ✓
-                  </div>
-                  <p>Diberi Masukan Oleh AI</p>
-                </div>
-                <div className="flex space-x-[1rem]">
-                  <div className="w-4 h-4 border border-[#E9E9E9] flex items-center justify-center rounded-sm text-xs text-green-600">
-                    ✓
-                  </div>
-                  <p>Upload CV Lama Langsung Edit</p>
-                </div>
-              </div>
-              <Image
-                src="/landing-page/4.png"
-                alt=""
-                width={1000}
-                height={1000}
-                className="md:flex hidden"
-              />
             </div>
           </div>
         </div>
