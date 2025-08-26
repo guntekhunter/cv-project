@@ -130,7 +130,7 @@ export default function Navbar() {
   return shouldHideNavbar ? null : (
     <>
       <div
-        className={`w-full justify-center flex ${
+        className={`w-full md:justify-center justify-between flex ${
           isSticky
             ? `fixed top-0 z-50 px-[1rem] py-[1rem]`
             : `absolute z-[100] px-[2rem] ${token && tokeni ? "bg-white py-[1rem] border-b border-b-[#d4d4d4]" : "py-[1.9rem]"}`
@@ -154,7 +154,7 @@ export default function Navbar() {
             <p>BuatCv.Id</p>
           </div>
 
-          <div className="ml-[15rem] flex space-x-[1.5rem]">
+          <div className="ml-[15rem] space-x-[1.5rem] text-black hidden md:flex">
             <div
               className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
                 pathname === "/blog"
@@ -179,7 +179,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-[1rem]">
+          <div className="hidden md:flex items-center space-x-[1rem] text-black">
             {!token && !tokeni ? (
               <>
                 <Button
