@@ -283,21 +283,21 @@ export default function Home() {
 
       {/* section 3 */}
       <section className="w-full py-[3rem] relative text-accent ">
-        <div className="space-y-[1rem] flex justify-center">
+        <div className="space-y-[1rem] flex justify-center w-full ">
           <div className="space-y-[.7rem]">
             <div className="w-full md:justify-left flex justify-center">
               <div className="w-[50%] bg-white text-[.8rem] border-[1px] rounded-full py-[.5rem] px-[1rem] text-accent text-center">
                 Founder
               </div>
             </div>
-            <h2 className="md:text-[1.8rem] text-[1.3rem]  text-accent tracking-tighter font-medium pb-[2rem]">
-              Kenalan dengan Foundernya
+            <h2 className="md:text-[1.8rem] text-[1.3rem] text-accent tracking-tighter font-medium pb-[2rem] md:pb-0">
+              Muh. Agung Haeruddin
             </h2>
           </div>
         </div>
         <div className="w-full justify-center flex">
           <div className="w-[80%]">
-            <div className="md:flex space-x-[2rem] text-[.8rem]">
+            <div className="md:flex space-x-[2rem] text-[.8rem] ">
               {/* Wrapper image */}
               <div className="md:w-[30%] w-full">
                 <Image
@@ -310,11 +310,7 @@ export default function Home() {
               </div>
 
               {/* Text content */}
-              <div className="flex-1 max-w-2xl md:py-[1rem] space-y-[2.5rem] md:pl-[1rem] md:text-[.8rem] text-[.6rem]">
-                <div>
-                  <span>Muh. Agung Haeruddin</span>
-                </div>
-
+              <div className="flex-1 max-w-2xl md:py-[1rem] space-y-[2.5rem] md:pl-[1.7rem] md:text-[.8rem] text-[.6rem]">
                 <div>
                   <p className="text-gray-700 leading-relaxed">
                     <span>
@@ -347,7 +343,7 @@ export default function Home() {
                   </p>
                 </div>
 
-                <div>
+                {/* <div>
                   <p className="text-lg font-semibold">
                     <span>Portfolioku ada dibawah yaah</span>
                   </p>
@@ -362,7 +358,7 @@ export default function Home() {
                       </a>
                     </span>
                   </p>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -481,7 +477,7 @@ export default function Home() {
               <div className="space-y-[2rem]">
                 <div className="w-full md:justify-left justify-center flex md:justify-start">
                   <div className="w-[50%] bg-white text-[.8rem] border-[1px] rounded-full py-[.5rem] px-[1rem] text-accent text-center">
-                    Pertanyaan
+                    FAQ
                   </div>
                 </div>
                 <div>
