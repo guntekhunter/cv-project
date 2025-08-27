@@ -290,8 +290,8 @@ export default function Home() {
                 Founder
               </div>
             </div>
-            <h2 className="md:text-[1.8rem] text-[1.3rem]  text-accent tracking-tighter font-medium ">
-              👋 Kenalan dengan Foundernya
+            <h2 className="md:text-[1.8rem] text-[1.3rem]  text-accent tracking-tighter font-medium pb-[2rem]">
+              Kenalan dengan Foundernya
             </h2>
           </div>
         </div>
@@ -310,7 +310,7 @@ export default function Home() {
               </div>
 
               {/* Text content */}
-              <div className="flex-1 max-w-2xl py-[1rem] space-y-[2.5rem] pl-[1rem]">
+              <div className="flex-1 max-w-2xl md:py-[1rem] space-y-[2.5rem] md:pl-[1rem] md:text-[.8rem] text-[.6rem]">
                 <div>
                   <span>Muh. Agung Haeruddin</span>
                 </div>
