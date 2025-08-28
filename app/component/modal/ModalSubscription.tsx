@@ -29,7 +29,7 @@ export default function ModalSubscription() {
   }, []);
   const subscribe = async (type: string, price: number) => {
     const payload = {
-      id: 3,
+      id: userId,
       subscriptionType: type,
       price: price,
     };
