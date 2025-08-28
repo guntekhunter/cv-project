@@ -3,12 +3,15 @@ import Image from "next/image";
 import Button from "../buttons/Button";
 import { useEffect, useState } from "react";
 import { getToken } from "@/app/fetch/payment/fetch";
+import { useRouter } from "next/navigation";
 
 export default function ModalSubscription() {
   const [userId, setUserId] = useState<number | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
+
+  const route = useRouter();
 
   useEffect(() => {
     const storedToken = localStorage.getItem("token");
@@ -28,14 +31,18 @@ export default function ModalSubscription() {
     }
   }, []);
   const subscribe = async (type: string, price: number) => {
-    const payload = {
-      id: userId,
-      subscriptionType: type,
-      price: price,
-    };
+    if (type === "free") {
+      route.push("dashboard");
+    } else {
+      const payload = {
+        id: userId,
+        subscriptionType: type,
+        price: price,
+      };
 
-    const res = await getToken(payload);
-    window.snap.pay(res?.data.token);
+      const res = await getToken(payload);
+      window.snap.pay(res?.data.token);
+    }
   };
 
   useEffect(() => {
