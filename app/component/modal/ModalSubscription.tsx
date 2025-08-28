@@ -1,7 +1,58 @@
+"use client";
 import Image from "next/image";
 import Button from "../buttons/Button";
+import { useEffect, useState } from "react";
+import { getToken } from "@/app/fetch/payment/fetch";
 
 export default function ModalSubscription() {
+  const [userId, setUserId] = useState<number | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [midtransToken, setMidtransToken] = useState("");
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+
+    if (storedToken) setToken(storedToken);
+
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+        setUserEmail(userObj?.email || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
+      }
+    }
+  }, []);
+  const subscribe = async (type: string, price: number) => {
+    const payload = {
+      id: 3,
+      subscriptionType: type,
+      price: price,
+    };
+
+    const res = await getToken(payload);
+    window.snap.pay(res?.data.token);
+  };
+
+  useEffect(() => {
+    const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
+    const clientKey = process.env.NEXT_PUBLIC_CLIENT ?? "";
+
+    const script = document.createElement("script");
+    script.src = snapScript;
+    script.setAttribute("data-client-key", clientKey);
+    script.async = true;
+
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
   return (
     <section className="w-full flex justify-center space-y-[5rem] py-[2rem] relative">
       <div className="w-[80%] relative flex space-x-[2rem]">
@@ -25,7 +76,7 @@ export default function ModalSubscription() {
                     </h3>
                   </div>
                 </div>
-                <Button>Coba</Button>
+                <Button onClick={() => subscribe("free", 0)}>Coba</Button>
                 <div className="text-[.8rem] space-y-[1rem] text-gray-500">
                   <div className="flex space-x-[1rem] items-start">
                     <span>
@@ -68,7 +119,12 @@ export default function ModalSubscription() {
                   </h3>
                 </div>
               </div>
-              <Button className="bg-white">Coba</Button>
+              <Button
+                className="bg-white"
+                onClick={() => subscribe("basic", 10000)}
+              >
+                Coba
+              </Button>
               <div className="text-[.8rem] space-y-[1rem] text-white">
                 <div className="flex space-x-[1rem] items-start">
                   <span className="flex-shrink-0">
@@ -139,7 +195,7 @@ export default function ModalSubscription() {
                     </h3>
                   </div>
                 </div>
-                <Button>Coba</Button>
+                <Button onClick={() => subscribe("pro", 25000)}>Coba</Button>
                 <div className="text-[.8rem] space-y-[1rem] text-gray-500">
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">
