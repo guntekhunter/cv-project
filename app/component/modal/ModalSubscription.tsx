@@ -36,12 +36,31 @@ export default function ModalSubscription() {
     } else {
       const payload = {
         id: userId,
-        subscriptionType: type,
+        subscriptionType: type, // "basic" atau "pro"
         price: price,
       };
 
-      const res = await getToken(payload);
-      window.snap.pay(res?.data.token);
+      const res = await getToken(payload); // Call backend → Midtrans API
+      window.snap.pay(res?.data.token, {
+        onSuccess: async function (result: any) {
+          // call backend API untuk update DB setelah payment sukses
+          await fetch("/api/payment/activate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId,
+              plan: type,
+            }),
+          });
+          route.push("/dashboard");
+        },
+        onPending: function (result: any) {
+          console.log("waiting for payment", result);
+        },
+        onError: function (error: any) {
+          console.error("payment failed", error);
+        },
+      });
     }
   };
 
