@@ -4,8 +4,7 @@ import { supabase } from "@/lib/supabase"; // adjust path if needed
 export async function POST(req: NextRequest) {
   try {
     const reqBody = await req.json();
-    const userId = parseInt(reqBody.userId); // assuming INT user_id
-    const plan = reqBody.plan; // "basic" or "pro"
+    const { userId, plan } = reqBody; // userId = INT, plan = "basic" | "pro" | "premium"
 
     if (!userId || !plan) {
       return NextResponse.json({
@@ -14,56 +13,35 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // map plan name -> plan_id
-    const planId = plan === "basic" ? 2 : 3;
-    const startDate = new Date();
-    const endDate = new Date(startDate.getTime() + 30 * 24 * 60 * 60 * 1000);
+    // Map plan slug -> plan_id
+    let planId: number | null = null;
+    if (plan === "basic") planId = 1;
+    else if (plan === "pro") planId = 2;
+    else if (plan === "premium") planId = 3;
 
-    // Upsert subscription
-    const { error: subError } = await supabase.from("user_subscription").upsert(
-      {
-        user_id: userId,
-        plan_id: planId,
-        start_date: startDate.toISOString(),
-        end_date: endDate.toISOString(),
-        is_active: true,
-      },
-      { onConflict: "user_id" }
-    );
-
-    if (subError) throw subError;
-
-    // Reset usage tracking
-    const month = new Date().toISOString().slice(0, 7); // "YYYY-MM"
-    const features =
-      planId === 2
-        ? ["cv_score_check", "cv_update"] // basic
-        : ["cv_score_check", "cv_update"]; // pro (unlimited → handle in logic)
-
-    for (const feature of features) {
-      const { error: usageError } = await supabase
-        .from("usage_tracking")
-        .upsert(
-          {
-            user_id: userId,
-            feature,
-            used_count: 0,
-            month,
-          },
-          { onConflict: "user_id,feature,month" } // multiple columns, comma-separated string
-        );
-      if (usageError) throw usageError;
+    if (!planId) {
+      return NextResponse.json({
+        status: false,
+        error: "Invalid plan selected",
+      });
     }
+
+    // Update user table with chosen plan_id
+    const { error: updateError } = await supabase
+      .from("users")
+      .update({ plan: planId }) // 👈 "plan" should be a FK field in users table
+      .eq("id", userId);
+
+    if (updateError) throw updateError;
 
     return NextResponse.json({
       status: true,
-      message: "Subscription activated successfully",
+      message: "Subscription updated successfully",
+      userId,
       plan: planId,
-      startDate,
-      endDate,
     });
   } catch (err: any) {
-    console.error("Failed to activate subscription:", err?.message || err);
+    console.error("Failed to update subscription:", err?.message || err);
     return NextResponse.json({
       status: false,
       error: err?.message || "Something went wrong",
