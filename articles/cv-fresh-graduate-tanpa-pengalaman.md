@@ -3,7 +3,7 @@ title: Contoh CV Fresh Graduate Tanpa Pengalaman Kerja
 date: 31-08-2025
 category: tips
 id: cv-fresh-graduate-tanpa-pengalaman
-image: https://res.cloudinary.com/unm/image/upload/v1756647340/artikel-buat-cv/Mask_group_7_rlvcrm.png
+image: https://res.cloudinary.com/unm/image/upload/v1756651615/artikel-buat-cv/Mask_group_10_nzkuvo.png
 metadata: Bingung bikin CV fresh graduate tanpa pengalaman kerja? Simak contoh, tips, dan cara membuat CV menarik agar HR tertarik membaca.
 ---
 
