@@ -155,6 +155,18 @@ export default function Navbar() {
           </div>
 
           <div className="ml-[15rem] space-x-[1.5rem] text-black hidden md:flex">
+            {token && tokeni && (
+              <div
+                className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
+                  pathname === "/dashboard"
+                    ? "underline decoration-secondary decoration-2 underline-offset-4"
+                    : ""
+                }`}
+                onClick={() => route.push("/dashboard")}
+              >
+                Dashboard
+              </div>
+            )}
             <div
               className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
                 pathname === "/blog"
@@ -182,6 +194,18 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-[1rem] text-black">
             {!token && !tokeni ? (
               <>
+                {token && tokeni && (
+                  <div
+                    className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
+                      pathname === "/dashboard"
+                        ? "underline decoration-secondary decoration-2 underline-offset-4"
+                        : ""
+                    }`}
+                    onClick={() => route.push("/dashboard")}
+                  >
+                    Dashboard
+                  </div>
+                )}
                 <Button
                   className="bg-secondary md:w-[10rem] text-[.7rem] font-normal text-gray-600 rounded-[5px] bg-white border-[1.4px] border-gray-400 py-0 px-0 md:py-[.6rem]"
                   onClick={() => register("register")}
@@ -241,28 +265,51 @@ export default function Navbar() {
           {isOpen && (
             <div className="absolute top-[3.5rem] right-0 bg-white p-4 rounded shadow border z-50 md:hidden space-y-[1rem]">
               <>
+                {token && tokeni && (
+                  <div
+                    className={`text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                      pathname === "/dashboard"
+                        ? "underline decoration-secondary decoration-2 underline-offset-4"
+                        : ""
+                    }`}
+                    onClick={() => {
+                      setIsOpen(false);
+                      route.push("/dashboard");
+                    }}
+                  >
+                    Dashboard
+                  </div>
+                )}
+
                 <div
-                  className={`md:hidden pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                  className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
                     pathname === "/blog"
                       ? "underline decoration-secondary decoration-2 underline-offset-4"
                       : ""
                   }`}
-                  onClick={() => route.push("/blog")}
+                  onClick={() => {
+                    setIsOpen(false);
+                    route.push("/blog");
+                  }}
                 >
                   Blog
                 </div>
 
                 <div
-                  className={`md:hidden pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                  className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
                     pathname === "/skor-cv"
                       ? "underline decoration-secondary decoration-2 underline-offset-4"
                       : ""
                   }`}
-                  onClick={() => route.push("/skor-cv")}
+                  onClick={() => {
+                    setIsOpen(false);
+                    route.push("/skor-cv");
+                  }}
                 >
                   Skor CV
                 </div>
               </>
+
               {token && tokeni ? (
                 <div className="">
                   <p className="text-[.7rem] text-gray-500 mb-2">{userEmail}</p>

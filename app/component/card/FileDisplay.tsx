@@ -15,6 +15,7 @@ import Two from "@/app/component/cv-template/Two";
 import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
+import Loading from "../loading/Loading";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -191,11 +192,6 @@ export default function Page(props: any) {
       return;
     }
 
-    if (!token) {
-      setOpenModal(true);
-      return;
-    }
-
     const getBase64FromUrl = async (url: string): Promise<string> => {
       const res = await fetch(url);
       const blob = await res.blob();
@@ -233,8 +229,10 @@ export default function Page(props: any) {
         });
       }
     }
-    setLoading(false);
+
+    localStorage.setItem("create_cv", "true");
     localStorage.setItem("id_cv", `${cvId}`);
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -302,7 +300,7 @@ export default function Page(props: any) {
             organisations={organisations}
           />
         ) : (
-          <>"error</>
+          <Loading />
         )}
       </div>
     </div>

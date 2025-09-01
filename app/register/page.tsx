@@ -156,7 +156,9 @@ export default function Page() {
     Cookies.set("token", token, { path: "/", expires: 1 }); // Optional cookie set
 
     // 5. Redirect to dashboard
-    route.push("/dashboard");
+    // route.push("/dashboard");
+    // redirect to preview
+    route.push(`/preview/${cvId}`);
   };
 
   const signUp = async () => {
