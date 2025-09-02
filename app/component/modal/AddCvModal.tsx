@@ -53,14 +53,14 @@ export default function AddCv(props: any) {
       SocialMedia: cleanedSocialMedia,
     });
 
-    setLoadingCv(true);
+    // setLoadingCv(true);
     try {
       localStorage.setItem("step", "1");
       localStorage.removeItem("is_new");
       const res = await addNewCv(selectedCv);
       const id = String(res?.data.cv_id);
       localStorage.setItem("cv_new_id", id);
-      route.push("/pilih-template");
+      // route.push("/pilih-template");
     } catch (error) {
       console.log(error);
     }
