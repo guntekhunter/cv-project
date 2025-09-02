@@ -55,11 +55,30 @@ export default function AuthCallbackPage() {
         userId = existingUser.id;
       }
 
-      const { data: newUser, error: insertErr } = await supabase
-        .from("SubscriptionData")
-        .insert([{ user_id: user.id }])
-        .select("id")
-        .single();
+      // Get subscriptionId from localStorage
+      let subscriptionId: number | null = null;
+      const getId = localStorage.getItem("subscription_id");
+      if (getId) {
+        subscriptionId = parseInt(getId, 10);
+      }
+
+      // Update SubscriptionData if subscriptionId exists
+      if (subscriptionId) {
+        const { data: updatedSub, error: subErr } = await supabase
+          .from("SubscriptionData")
+          .update({ user_id: userId }) // ✅ use userId from "user" table
+          .eq("id", subscriptionId)
+          .select("id")
+          .single();
+
+        if (subErr) {
+          console.error("Failed to update SubscriptionData:", subErr);
+        } else {
+          console.log("SubscriptionData updated:", updatedSub);
+        }
+      } else {
+        console.warn("No subscription_id found in localStorage");
+      }
 
       // Store token and user ID
       localStorage.setItem("token", token);

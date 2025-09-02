@@ -10,6 +10,7 @@ export async function POST(req: NextRequest) {
 
   try {
     let newCv;
+    let subscriptionId;
     if (!reqBody.user_id) {
       // Guest CV
       const { data, error } = await supabase
@@ -18,6 +19,26 @@ export async function POST(req: NextRequest) {
         .select()
         .single();
 
+      //add new subscribtion if the id is not existing yet
+      const { data: newSubscription, error: insertErr } = await supabase
+        .from("SubscriptionData")
+        .insert([
+          {
+            created_at: new Date().toISOString(), // current timestamp
+            cv_limit: 1, // integer limit
+          },
+        ])
+        .select("id")
+        .single();
+
+      if (insertErr) {
+        console.error("Insert failed:", insertErr);
+      } else {
+        console.log("New subscription:", newSubscription);
+        subscriptionId = newSubscription;
+      }
+
+      console.log("ini id subscriptionnya", subscriptionId);
       if (error) throw error;
       newCv = data;
     } else {
@@ -28,11 +49,17 @@ export async function POST(req: NextRequest) {
         .select()
         .single();
 
+      //letter add or multiply the subscriptionData plan +1
+
       if (error) throw error;
       newCv = data;
     }
 
-    return NextResponse.json({ status: true, data: newCv });
+    return NextResponse.json({
+      status: true,
+      data: newCv,
+      subscription_id: subscriptionId,
+    });
   } catch (err: any) {
     console.error("Failed to create CV:", err.message);
     return NextResponse.json(

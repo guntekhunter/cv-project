@@ -63,6 +63,8 @@ export default function Page() {
 
         const res = await addCv(data);
         localStorage.setItem("cv_id", res?.data.data.id);
+        //set Subscription ID
+        localStorage.setItem("subscription_id", res?.data.subscription_id.id);
         if (res?.data.data.cv_id !== null) {
           router.push("/buat-cv");
         } else {
