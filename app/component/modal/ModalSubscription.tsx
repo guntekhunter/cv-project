@@ -22,7 +22,6 @@ export default function ModalSubscription() {
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        console.log("objnya", userObj);
         setUserId(userObj || null);
         setUserEmail(userObj?.email || null);
       } catch (e) {

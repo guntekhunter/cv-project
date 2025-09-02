@@ -55,6 +55,12 @@ export default function AuthCallbackPage() {
         userId = existingUser.id;
       }
 
+      const { data: newUser, error: insertErr } = await supabase
+        .from("SubscriptionData")
+        .insert([{ user_id: user.id }])
+        .select("id")
+        .single();
+
       // Store token and user ID
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(userId));
