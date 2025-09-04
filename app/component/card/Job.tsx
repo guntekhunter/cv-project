@@ -155,7 +155,11 @@ export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
     setLoading(!loading);
     const filteredJob = Object.fromEntries(
       Object.entries(job).filter(
-        ([key, value]) => key !== "portfolio" && key !== "link" && value === ""
+        ([key, value]) =>
+          key !== "portfolio" &&
+          key !== "link" &&
+          key !== "company_address" &&
+          value === ""
       )
     );
 
@@ -332,7 +336,7 @@ export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
               onChange={handleChange}
             />
             <Required
-              required="masukkan alamat kampusmu"
+              required="masukkan nama perusahaamu"
               className={`${
                 filteredJob.company_name === undefined ? "hidden" : ""
               }`}
@@ -347,14 +351,14 @@ export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
               onChange={handleChange}
             />
             <Required
-              required="masukkan alamat kampusmu"
+              required="masukkan Deskripsi Perusahaanmu"
               className={`${
                 filteredJob.company_description === undefined ? "hidden" : ""
               }`}
             />
           </div>
           <div className="space-y-[.5rem]">
-            <Label name="Alamat Perusahaan" />
+            <Label name="Alamat Perusahaan" optional />
             <InputField
               placeHolder="Jl. Kemerdekaan No 2 ..."
               name="company_address"

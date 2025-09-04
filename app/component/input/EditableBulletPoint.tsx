@@ -107,7 +107,7 @@ const EditableBulletList: React.FC<EditableBulletListProps> = ({
       </ul>
       <button
         onClick={handleAddItem}
-        className="text-sm text-green-600 hover:underline"
+        className="md:text-sm text-[.4rem] text-green-600 hover:underline"
       >
         + Tambah Tanggung Jawab
       </button>

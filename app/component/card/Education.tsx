@@ -151,23 +151,32 @@ export default function Education({
     ) {
       filteredEducation = Object.fromEntries(
         Object.entries(education).filter(
-          ([key, value]) => key !== "major" && key !== "ipk" && value === ""
+          ([key, value]) =>
+            key !== "major" &&
+            key !== "ipk" &&
+            key !== "school_address" &&
+            value === ""
         )
       );
     } else if (education?.education_type === "sma") {
       filteredEducation = Object.fromEntries(
         Object.entries(education).filter(
-          ([key, value]) => key !== "ipk" && value === ""
+          ([key, value]) =>
+            key !== "ipk" && key !== "school_address" && value === ""
         )
       );
       console.log(filteredEducation);
     } else {
       filteredEducation = Object.fromEntries(
-        Object.entries(education).filter(([_, value]) => value === "")
+        Object.entries(education).filter(
+          ([key, value]) => value === "" && key !== "school_address"
+        )
       );
     }
 
     setFilteredEducation(filteredEducation);
+
+    console.log("ini dari education", filteredEducation);
 
     const hasMissingFields = Object.keys(filteredEducation).length > 0;
     try {
@@ -328,7 +337,7 @@ export default function Education({
             </div>
           )}
           <div className="space-y-[.5rem]">
-            <Label name="Alamat Sekolah/Universitas" />
+            <Label name="Alamat Sekolah/Universitas" optional />
             <InputField
               placeHolder="Jl. Pendidikan No. 1..."
               name="school_address"

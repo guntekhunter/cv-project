@@ -166,11 +166,17 @@ export default function Organisation({
     setLoading(!loading);
     const filteredOrganisation = Object.fromEntries(
       Object.entries(organisation).filter(
-        ([key, value]) => key !== "portfolio" && key !== "link" && value === ""
+        ([key, value]) =>
+          key !== "portfolio" &&
+          key !== "link" &&
+          key !== "address" &&
+          value === ""
       )
     );
 
     setFilteredOrganisation(filteredOrganisation);
+
+    console.log(filteredOrganisation, "iini terfilternya");
 
     const hasMissingFields = Object.keys(filteredOrganisation).length > 0;
     try {
@@ -339,7 +345,7 @@ export default function Organisation({
             />
           </div>
           <div className="space-y-[.5rem]">
-            <Label name="Alamat Organisasi" />
+            <Label name="Alamat Organisasi" optional />
             <InputField
               placeHolder="Jl. Sungai Kelara"
               name="address"
