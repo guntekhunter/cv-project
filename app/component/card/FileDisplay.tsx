@@ -193,18 +193,21 @@ export default function Page(props: any) {
     }
 
     const getBase64FromUrl = async (url: string): Promise<string> => {
-      const res = await fetch(url);
-      const blob = await res.blob();
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch image: ${res.status} ${res.statusText}`);
+  }
 
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(blob);
-        reader.onloadend = () => {
-          resolve(reader.result as string);
-        };
-        reader.onerror = reject;
-      });
-    };
+  const blob = await res.blob();
+  const reader = new FileReader();
+
+  return new Promise((resolve, reject) => {
+    reader.onloadend = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+};
+
 
     if (image) {
       const base64Image = await getBase64FromUrl(image); // ✅ image is guaranteed string here
