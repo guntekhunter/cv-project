@@ -28,22 +28,14 @@ export default function AddCv(props: any) {
     const selected = props.cv.find((cvItem: any) => cvItem.id === e);
     if (!selected || !selected.PersonalData) return;
 
-    // Set the state with the correct shape
-
     const social = selected.PersonalData?.SocialMedia ?? [];
     const cleanedSocialMedia = social.map(
-      ({
-        personal_data_id,
-        ...rest
-      }: {
-        personal_data_id?: number;
-        [key: string]: any;
-      }) => rest
+      ({ personal_data_id, ...rest }: any) => rest
     );
 
     const { SocialMedia, cv_id, id, ...personal } = selected.PersonalData ?? {};
-    // console.log(selected.PersonalData.SocialMedia, "social media");
-    setSelectedCv({
+
+    const cvPayload = {
       user_id: selected.user_id,
       PersonalData: personal,
       Education: selected.Education,
@@ -51,13 +43,15 @@ export default function AddCv(props: any) {
       Other: selected.Other,
       WorkExperience: selected.WorkExperience,
       SocialMedia: cleanedSocialMedia,
-    });
+    };
 
-    // setLoadingCv(true);
+    setSelectedCv(cvPayload); // still update state, so UI stays in sync
+
     try {
       localStorage.setItem("step", "1");
       localStorage.removeItem("is_new");
-      const res = await addNewCv(selectedCv);
+
+      const res = await addNewCv(cvPayload); // ✅ use cvPayload, not stale state
       const id = String(res?.data.cv_id);
       localStorage.setItem("cv_new_id", id);
       // route.push("/pilih-template");
@@ -65,18 +59,18 @@ export default function AddCv(props: any) {
       console.log(error);
     }
 
-    setCvId(e); // optional: if you want to store selected id
+    setCvId(e);
   };
 
   const goToTemplate = () => {
-    localStorage.setItem("clicked", "baru");
+    localStorage.setItem("clicked", "ai");
     setLoading(true);
     localStorage.setItem("is_new", "false");
     localStorage.setItem("step", "1");
     route.push("/pilih-template");
   };
   const updateCv = () => {
-    localStorage.setItem("clicked", "ai");
+    localStorage.setItem("clicked", "baru");
     setLoadingUpdate(true);
     localStorage.setItem("is_new", "false");
     localStorage.setItem("step", "1");
@@ -118,25 +112,6 @@ export default function AddCv(props: any) {
             );
           })}
         </div>
-        {/* <div className="mt-6 flex items-center space-x-2">
-          <button
-            className="px-4 py-2 border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-50"
-            onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-            disabled={page === 1}
-          >
-            {"<"}
-          </button>
-          <span className="text-sm text-gray-700">
-            Page {page} of {totalPages}
-          </span>
-          <button
-            className="px-4 py-2 border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-50"
-            onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-            disabled={page === totalPages}
-          >
-            {">"}
-          </button>
-        </div> */}
         <div className="flex space-x-[1rem]">
           <Button
             loading={loadingCv}

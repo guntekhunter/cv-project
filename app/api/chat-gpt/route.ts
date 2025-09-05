@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
         const completion = await openai.chat.completions.create({
           model: "gpt-4o",
           stream: true,
+          response_format: { type: "json_object" },
           temperature: 0.2,
           messages: [
             {

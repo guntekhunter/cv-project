@@ -168,7 +168,9 @@ export default function One(props: any) {
                   <div>
                     <p className="">
                       <span className="font-bold">{item.company_name}</span>
-                      <span className="font-bold"> - </span>
+                      {item.company_address && (
+                        <span className="font-bold"> - </span>
+                      )}
                       <span className="text-gray-500">
                         {" "}
                         {item.company_address}
@@ -219,7 +221,9 @@ export default function One(props: any) {
                 <div className="w-[60%] space-y-0">
                   <p className="">
                     <span className="font-bold">{item.school_name}</span>
-                    <span className="font-bold"> - </span>
+                    {item.school_address && (
+                      <span className="font-bold"> - </span>
+                    )}
                     <span className="text-gray-500">
                       {" "}
                       {item.school_address}
@@ -262,7 +266,7 @@ export default function One(props: any) {
                 <div className="w-[60%]">
                   <p>
                     <span className="font-bold">{item.organisation_name}</span>
-                    <span className="font-bold"> - </span>
+                    {item.address && <span className="font-bold"> - </span>}
                     <span className="text-gray-500"> {item.address}</span>
                   </p>
                 </div>

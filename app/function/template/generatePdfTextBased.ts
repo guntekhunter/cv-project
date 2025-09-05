@@ -156,18 +156,17 @@ export const generatePdfTextBased = (data: {
     });
 
     jobs.forEach((job) => {
-      const [namePart, ...addressParts] =
-        `${job.company_name} - ${job.company_address}`.split("-");
-      const address = addressParts.join("-").trim();
+      const companyName = job.company_name?.trim() || "";
+      const companyAddress = job.company_address?.trim() || "";
 
       docDefinition.content.push({
         columns: [
           {
             width: "70%",
             text: [
-              { text: namePart.trim(), bold: true },
-              ...(address
-                ? [{ text: " - " + address, style: "textMuted" }]
+              { text: companyName, bold: true },
+              ...(companyAddress
+                ? [{ text: " - " + companyAddress, style: "textMuted" }]
                 : []),
             ],
           },
@@ -175,7 +174,7 @@ export const generatePdfTextBased = (data: {
             text: `${DateFormater(job.start_date)} - ${DateFormater(job.end_date)}`,
             style: "textMuted",
             alignment: "right",
-            margin: [12, 0, 0, 0], // This should now work
+            margin: [12, 0, 0, 0],
           },
         ],
         columnGap: 20,
@@ -199,16 +198,16 @@ export const generatePdfTextBased = (data: {
 
       if (job.responsibility) {
         const items = job.responsibility
-          .split("•") // split by bullet point
-          .map((t: string) => t.trim()) // remove extra spaces
-          .filter((t: string) => t); // remove empty strings
+          .split("•")
+          .map((t: string) => t.trim())
+          .filter((t: string) => t);
 
         if (items.length) {
           items.forEach((i: string) => {
             docDefinition.content.push({
-              text: `• ${i}`, // add bullet point back
+              text: `• ${i}`,
               style: "medium",
-              margin: [12, 0, 0, 0], // optional: small spacing between lines
+              margin: [12, 0, 0, 0],
             });
           });
         }
@@ -239,20 +238,19 @@ export const generatePdfTextBased = (data: {
     });
 
     educations.forEach((edu) => {
-      const [namePart, ...addressParts] =
-        `${edu.school_name} - ${edu.school_address}`.split("-");
-      const address = addressParts.join("-").trim();
+      const schoolName = edu.school_name?.trim() || "";
+      const schoolAddress = edu.school_address?.trim() || "";
+
       docDefinition.content.push({
         columns: [
           {
             width: "70%",
             text: [
-              { text: namePart.trim(), bold: true },
-              ...(address
-                ? [{ text: " - " + address, style: "textMuted" }]
+              { text: schoolName, bold: true },
+              ...(schoolAddress
+                ? [{ text: " - " + schoolAddress, style: "textMuted" }]
                 : []),
             ],
-            // style: "medium",
           },
           {
             width: "30%",
@@ -261,7 +259,7 @@ export const generatePdfTextBased = (data: {
             alignment: "right",
           },
         ],
-        columnGap: 10, // 👈 Add this to create space between columns
+        columnGap: 10,
         style: "medium",
         margin: [0, 6, 0, 2],
       });
@@ -294,21 +292,21 @@ export const generatePdfTextBased = (data: {
           lineColor: "#000000", // optional: Tailwind gray-300
         },
       ],
-      margin: [0, 0, 0, 10], // space above and below line
+      margin: [0, 0, 0, 10],
     });
 
     organisations.forEach((org) => {
-      const [namePart, ...addressParts] =
-        `${org.organisation_name} - ${org.address}`.split("-");
-      const address = addressParts.join("-").trim();
+      const orgName = org.organisation_name?.trim() || "";
+      const orgAddress = org.address?.trim() || "";
+
       docDefinition.content.push({
         columns: [
           {
             width: "70%",
             text: [
-              { text: namePart.trim(), bold: true },
-              ...(address
-                ? [{ text: " - " + address, style: "textMuted" }]
+              { text: orgName, bold: true },
+              ...(orgAddress
+                ? [{ text: " - " + orgAddress, style: "textMuted" }]
                 : []),
             ],
             style: "medium",
@@ -334,14 +332,16 @@ export const generatePdfTextBased = (data: {
         const items = org.responsibility
           .split("\n")
           .filter((t: string) => t.trim());
-        if (items.length)
-          items.forEach((i: any) => {
+
+        if (items.length) {
+          items.forEach((i: string) => {
             docDefinition.content.push({
               text: i,
               style: "medium",
-              margin: [12, 0, 0, 0], // optional: small spacing between lines
+              margin: [12, 0, 0, 0],
             });
           });
+        }
       }
     });
   }
