@@ -45,7 +45,7 @@ export default function AddCv(props: any) {
       SocialMedia: cleanedSocialMedia,
     };
 
-    setSelectedCv(cvPayload); // still update state, so UI stays in sync
+    setSelectedCv(cvPayload);
 
     try {
       localStorage.setItem("step", "1");
