@@ -20,7 +20,7 @@ export default function TikTokPixel() {
               ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,n=n||{};var o=d.createElement("script");
               o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t; 
               var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)}; 
-            ttq.load('D2U3D5BC77U89D72LERG'); // replace with your Pixel ID
+            ttq.load('D2U5CJBC77U7TGIR8CVG'); // replace with your Pixel ID
             ttq.page();
           }(window, document, 'ttq');
         `}
