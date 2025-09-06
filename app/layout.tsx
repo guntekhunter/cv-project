@@ -8,6 +8,7 @@ import { GeistMono } from "geist/font/mono";
 import Footer from "./component/global/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
+import TikTokPixel from "./component/global/TiktokPixel";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -67,6 +68,8 @@ export default function RootLayout({
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-[#FBFBFB] font-sans relative text-black`}
       >
+        {/* tiktok pixels */}
+        <TikTokPixel />
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
