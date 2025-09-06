@@ -173,7 +173,8 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
     Cookies.set("token", token, { path: "/", expires: 1 }); // Optional cookie set
 
     // 5. Redirect to dashboard
-    route.push("/pembayaran");
+    // route.push("/pembayaran");
+    route.push(`/preview/${cvId}`);
   };
 
   const signUp = async () => {
