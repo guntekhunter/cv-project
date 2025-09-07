@@ -62,6 +62,7 @@ export default function AuthCallbackPage() {
         subscriptionId = parseInt(getId, 10);
       }
 
+      console.log(subscriptionId, "ini idnya");
       // Update SubscriptionData if subscriptionId exists
       if (subscriptionId) {
         const { data: updatedSub, error: subErr } = await supabase
@@ -69,7 +70,7 @@ export default function AuthCallbackPage() {
           .update({ user_id: userId }) // ✅ use userId from "user" table
           .eq("id", subscriptionId)
           .select("id")
-          .single();
+          .maybeSingle();
 
         if (subErr) {
           console.error("Failed to update SubscriptionData:", subErr);

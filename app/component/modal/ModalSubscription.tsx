@@ -4,12 +4,21 @@ import Button from "../buttons/Button";
 import { useEffect, useState } from "react";
 import { getToken } from "@/app/fetch/payment/fetch";
 import { useRouter } from "next/navigation";
+import { supabase as supabaseClient } from "@/lib/supabase-client";
 
 export default function ModalSubscription() {
   const [userId, setUserId] = useState<number | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [cvId, setCvId] = useState<number | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
+
+  useEffect(() => {
+    const storedCvId = localStorage.getItem("cv_id");
+    if (storedCvId) {
+      setCvId(parseInt(storedCvId, 10));
+    }
+  }, []);
 
   const route = useRouter();
 
@@ -29,9 +38,27 @@ export default function ModalSubscription() {
       }
     }
   }, []);
-  const subscribe = async (type: string, price: number) => {
-    if (type === "free") {
+  const subscribe = async (type: number, price: number) => {
+    let subscriptionId: number | undefined;
+    const idSubscription = localStorage.getItem("subscription_id");
+    if (idSubscription) {
+      subscriptionId = parseInt(idSubscription);
+    }
+
+    //  if (subscriptionId !== undefined) {
+    //   const { error: errorSubscription } = await supabaseClient
+    //     .from("SubscriptionData")
+    //     .update({ user_id: userId })
+    //     .eq("id", subscriptionId);
+
+    //   if (errorSubscription) {
+    //     console.log("subscription", errorSubscription);
+    //   }
+    // }
+
+    if (type === 1) {
       route.push("dashboard");
+      route.push(`/preview/${cvId}`);
     } else {
       const payload = {
         id: userId,
@@ -48,10 +75,11 @@ export default function ModalSubscription() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               userId,
-              plan: type,
+              plan_id: type,
+              subscriptionId,
             }),
           });
-          route.push("/dashboard");
+          route.push(`/preview/${cvId}`);
         },
         onPending: function (result: any) {
           console.log("waiting for payment", result);
@@ -101,7 +129,7 @@ export default function ModalSubscription() {
                     </h3>
                   </div>
                 </div>
-                <Button onClick={() => subscribe("free", 0)}>Coba</Button>
+                <Button onClick={() => subscribe(1, 0)}>Coba</Button>
                 <div className="text-[.8rem] space-y-[1rem] text-gray-500">
                   <div className="flex space-x-[1rem] items-start">
                     <span>
@@ -144,10 +172,7 @@ export default function ModalSubscription() {
                   </h3>
                 </div>
               </div>
-              <Button
-                className="bg-white"
-                onClick={() => subscribe("basic", 10000)}
-              >
+              <Button className="bg-white" onClick={() => subscribe(2, 10000)}>
                 Coba
               </Button>
               <div className="text-[.8rem] space-y-[1rem] text-white">
@@ -220,7 +245,7 @@ export default function ModalSubscription() {
                     </h3>
                   </div>
                 </div>
-                <Button onClick={() => subscribe("pro", 25000)}>Coba</Button>
+                <Button onClick={() => subscribe(3, 25000)}>Coba</Button>
                 <div className="text-[.8rem] space-y-[1rem] text-gray-500">
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">

@@ -9,9 +9,14 @@ interface GetInsightProps {
   step?: number;
   isOpen: boolean;
   setOpenModal: (open: boolean) => void;
+  onTriggerParent: () => void;
 }
 
-export default function GetInsight({ isOpen, setOpenModal }: GetInsightProps) {
+export default function GetInsight({
+  isOpen,
+  setOpenModal,
+  onTriggerParent,
+}: GetInsightProps) {
   const [insight, setInsight] = useState("");
   const [userId, setUserId] = useState<number | null>(null);
   const [error, setError] = useState(false);
@@ -50,6 +55,7 @@ export default function GetInsight({ isOpen, setOpenModal }: GetInsightProps) {
         user_id: userId,
       };
       await editInsight(payload);
+      onTriggerParent();
       setOpenModal(false);
     } catch (error) {
       console.log(error);

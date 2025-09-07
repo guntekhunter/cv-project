@@ -4,9 +4,9 @@ import { supabase } from "@/lib/supabase"; // adjust path if needed
 export async function POST(req: NextRequest) {
   try {
     const reqBody = await req.json();
-    const { userId, plan } = reqBody; // userId = INT, plan = "basic" | "pro" | "premium"
+    const { userId, plan_id, subscriptionId } = reqBody; // userId = INT, plan = "basic" | "pro" | "premium"
 
-    if (!userId || !plan) {
+    if (!userId || !plan_id) {
       return NextResponse.json({
         status: false,
         error: "Missing required fields (userId, plan)",
@@ -14,12 +14,12 @@ export async function POST(req: NextRequest) {
     }
 
     // Map plan slug -> plan_id
-    let planId: number | null = null;
-    if (plan === "basic") planId = 1;
-    else if (plan === "pro") planId = 2;
-    else if (plan === "premium") planId = 3;
+    // let planId: number | null = null;
+    // if (plan === "basic") planId = 1;
+    // else if (plan === "pro") planId = 2;
+    // else if (plan === "premium") planId = 3;
 
-    if (!planId) {
+    if (!plan_id) {
       return NextResponse.json({
         status: false,
         error: "Invalid plan selected",
@@ -29,8 +29,17 @@ export async function POST(req: NextRequest) {
     // Update user table with chosen plan_id
     const { error: updateError } = await supabase
       .from("users")
-      .update({ plan: planId }) // 👈 "plan" should be a FK field in users table
+      .update({ plan: plan_id }) // 👈 "plan" should be a FK field in users table
       .eq("id", userId);
+
+    const { error: errorSubscription } = await supabase
+      .from("SubscriptionData")
+      .update({ plan_id: plan_id })
+      .eq("id", subscriptionId);
+
+    if (errorSubscription) {
+      console.log("subscription", errorSubscription);
+    }
 
     if (updateError) throw updateError;
 
@@ -38,7 +47,7 @@ export async function POST(req: NextRequest) {
       status: true,
       message: "Subscription updated successfully",
       userId,
-      plan: planId,
+      plan: plan_id,
     });
   } catch (err: any) {
     console.error("Failed to update subscription:", err?.message || err);
