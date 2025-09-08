@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { getToken } from "@/app/fetch/payment/fetch";
 import { useRouter } from "next/navigation";
 import { supabase as supabaseClient } from "@/lib/supabase-client";
+import { editSubscription } from "@/app/fetch/edit/fetch";
 
 export default function ModalSubscription() {
   const [userId, setUserId] = useState<number | null>(null);
@@ -38,6 +39,7 @@ export default function ModalSubscription() {
       }
     }
   }, []);
+
   const subscribe = async (type: number, price: number) => {
     let subscriptionId: number | undefined;
     const idSubscription = localStorage.getItem("subscription_id");
@@ -45,16 +47,20 @@ export default function ModalSubscription() {
       subscriptionId = parseInt(idSubscription);
     }
 
-    //  if (subscriptionId !== undefined) {
-    //   const { error: errorSubscription } = await supabaseClient
-    //     .from("SubscriptionData")
-    //     .update({ user_id: userId })
-    //     .eq("id", subscriptionId);
+    if (subscriptionId) {
+      try {
+        const updated = await editSubscription({
+          id: subscriptionId,
+          plan_id: type, // ✅ only updating user_id
+        });
 
-    //   if (errorSubscription) {
-    //     console.log("subscription", errorSubscription);
-    //   }
-    // }
+        console.log("SubscriptionData updated:", updated);
+      } catch (err) {
+        console.error("Failed to update SubscriptionData:", err);
+      }
+    } else {
+      console.warn("No subscription_id found in localStorage");
+    }
 
     if (type === 1) {
       route.push("dashboard");

@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase-client";
 import Cookies from "js-cookie";
 import Loading from "@/app/component/loading/Loading";
 import { addUserEmail } from "@/app/fetch/add/fetch";
+import { editSubscription } from "@/app/fetch/edit/fetch";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -29,14 +30,14 @@ export default function AuthCallbackPage() {
         await addUserEmail({ email });
       }
 
-      // Check if user exists
+      // ✅ Ensure user exists in "user" table
       const { data: existingUser } = await supabase
         .from("user")
         .select("id")
         .eq("email", email)
         .maybeSingle();
 
-      let userId = null;
+      let userId: number | null = null;
 
       if (!existingUser) {
         const { data: newUser, error: insertErr } = await supabase
@@ -55,43 +56,55 @@ export default function AuthCallbackPage() {
         userId = existingUser.id;
       }
 
-      // Get subscriptionId from localStorage
-      let subscriptionId: number | null = null;
-      const getId = localStorage.getItem("subscription_id");
-      if (getId) {
-        subscriptionId = parseInt(getId, 10);
-      }
+      // ✅ Update SubscriptionData if subscriptionId exists
+      const getSubscriptionId = localStorage.getItem("subscription_id");
+      if (getSubscriptionId && userId) {
+        const subscriptionId = parseInt(getSubscriptionId, 10);
 
-      console.log(subscriptionId, "ini idnya");
-      // Update SubscriptionData if subscriptionId exists
-      if (subscriptionId) {
-        const { data: updatedSub, error: subErr } = await supabase
-          .from("SubscriptionData")
-          .update({ user_id: userId }) // ✅ use userId from "user" table
-          .eq("id", subscriptionId)
-          .select("id")
-          .maybeSingle();
+        try {
+          const updated = await editSubscription({
+            id: subscriptionId,
+            user_id: userId,
+          });
 
-        if (subErr) {
-          console.error("Failed to update SubscriptionData:", subErr);
-        } else {
-          console.log("SubscriptionData updated:", updatedSub);
+          console.log("SubscriptionData updated:", updated);
+        } catch (err) {
+          console.error("Failed to update SubscriptionData:", err);
         }
       } else {
         console.warn("No subscription_id found in localStorage");
       }
 
-      // Store token and user ID
+      // ✅ Update Cv table if cvId exists
+      const getCvId = localStorage.getItem("cv_id"); // store cvId in localStorage earlier
+      if (getCvId && userId) {
+        const cvId = parseInt(getCvId, 10);
+
+        const { error: updateCvError } = await supabase
+          .from("Cv")
+          .update({ user_id: userId })
+          .eq("id", cvId);
+
+        if (updateCvError) {
+          console.error("CV Update error:", updateCvError);
+        } else {
+          console.log(`Cv ${cvId} linked to user ${userId}`);
+        }
+      } else {
+        console.warn("No cv_id found in localStorage");
+      }
+
+      // ✅ Store token and user ID
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(userId));
       Cookies.set("token", token, { path: "/", expires: 1 });
 
-      // Redirect to dashboard
+      // ✅ Redirect
       router.push("/pembayaran");
     };
 
     handleOAuthCallback();
-  }, []);
+  }, [router]);
 
   return <Loading />;
 }
