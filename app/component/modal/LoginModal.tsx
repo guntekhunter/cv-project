@@ -174,7 +174,11 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
 
     // 5. Redirect to dashboard
     // route.push("/pembayaran");
-    route.push(`/preview/${cvId}`);
+    if (cvId) {
+      route.push(`/preview/${cvId}`);
+    } else {
+      route.push("/buat-cv"); // or /buat-cv
+    }
   };
 
   const signUp = async () => {

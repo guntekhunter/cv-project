@@ -194,6 +194,7 @@ export default function Page(props: any) {
 
     const getBase64FromUrl = async (url: string): Promise<string> => {
   const res = await fetch(url);
+  
   if (!res.ok) {
     throw new Error(`Failed to fetch image: ${res.status} ${res.statusText}`);
   }
