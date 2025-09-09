@@ -162,7 +162,10 @@ export default function Navbar() {
                     ? "underline decoration-secondary decoration-2 underline-offset-4"
                     : ""
                 }`}
-                onClick={() => route.push("/dashboard")}
+                onClick={() => {
+                  localStorage.removeItem("step");
+                  route.push("/dashboard");
+                }}
               >
                 Dashboard
               </div>
