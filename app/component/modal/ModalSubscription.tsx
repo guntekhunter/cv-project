@@ -3,7 +3,7 @@ import Image from "next/image";
 import Button from "../buttons/Button";
 import { useEffect, useState } from "react";
 import { getToken } from "@/app/fetch/payment/fetch";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { supabase as supabaseClient } from "@/lib/supabase-client";
 import { editSubscription } from "@/app/fetch/edit/fetch";
 
@@ -13,6 +13,7 @@ export default function ModalSubscription() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [cvId, setCvId] = useState<number | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
+  const searchParams = useSearchParams();
 
   useEffect(() => {
     const storedCvId = localStorage.getItem("cv_id");
@@ -40,6 +41,8 @@ export default function ModalSubscription() {
     }
   }, []);
 
+  console.log(cvId, "ini id cvnya");
+
   const subscribe = async (type: number, price: number) => {
     let subscriptionId: number | undefined;
     const idSubscription = localStorage.getItem("subscription_id");
@@ -49,9 +52,14 @@ export default function ModalSubscription() {
 
     if (subscriptionId) {
       try {
+        // calculate 30 days from today
+        const expiredDate = new Date();
+        expiredDate.setDate(expiredDate.getDate() + 30);
+
         const updated = await editSubscription({
           id: subscriptionId,
-          plan_id: type, // ✅ only updating user_id
+          plan_id: type,
+          expired_date: expiredDate.toISOString(), // ✅ timestamp-compatible
         });
 
         console.log("SubscriptionData updated:", updated);
@@ -63,34 +71,30 @@ export default function ModalSubscription() {
     }
 
     if (type === 1) {
-      route.push("dashboard");
+      // route.push("dashboard");
       route.push(`/preview/${cvId}`);
     } else {
       const payload = {
         id: userId,
         subscriptionType: type, // "basic" atau "pro"
         price: price,
+        cv_id: cvId,
       };
 
       const res = await getToken(payload); // Call backend → Midtrans API
       window.snap.pay(res?.data.token, {
-        onSuccess: async function (result: any) {
-          // call backend API untuk update DB setelah payment sukses
+        onSuccess: async (result: any) => {
           await fetch("/api/payment/activate", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              userId,
-              plan_id: type,
-              subscriptionId,
-            }),
+            body: JSON.stringify({ userId, plan_id: type, subscriptionId }),
           });
           route.push(`/preview/${cvId}`);
         },
-        onPending: function (result: any) {
+        onPending: (result: any) => {
           console.log("waiting for payment", result);
         },
-        onError: function (error: any) {
+        onError: (error: any) => {
           console.error("payment failed", error);
         },
       });
@@ -112,6 +116,18 @@ export default function ModalSubscription() {
       document.body.removeChild(script);
     };
   }, []);
+
+  useEffect(() => {
+    const orderId = searchParams.get("order_id");
+    const status = searchParams.get("transaction_status");
+    const cvId = localStorage.getItem("cv_id"); // ✅ grab your cvId
+
+    if (orderId && status === "settlement" && cvId) {
+      // redirect straight away
+      route.replace(`/preview/${cvId}`);
+    }
+  }, [route, searchParams]);
+
   return (
     <section className="w-full flex justify-center space-y-[5rem] py-[2rem] relative">
       <div className="w-[80%] relative flex space-x-[2rem]">

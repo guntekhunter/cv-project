@@ -121,7 +121,7 @@ export default function Page() {
     setModalIsOpen(false);
   };
 
-  console.log(localStorage.getItem(""))
+  console.log(localStorage.getItem(""));
 
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50 py-[6rem]">
@@ -153,7 +153,7 @@ export default function Page() {
             ))
           ) : (
             <div className="text-center col-span-full text-gray-500 text-sm">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-green-500" />
+              <p>Belum Ada CV</p>
             </div>
           )}
         </div>

@@ -9,7 +9,7 @@ let snap = new Midtrans.Snap({
 
 export async function POST(req: NextRequest) {
   try {
-    const { id, subscriptionType, price } = await req.json();
+    const { id, subscriptionType, price, cv_id } = await req.json();
 
     console.log(id, subscriptionType, price);
 
@@ -32,6 +32,9 @@ export async function POST(req: NextRequest) {
         last_name: "Name",
         email: "customer@example.com",
         phone: "08123456789",
+      },
+      credit_card: {
+        secure: true,
       },
     };
 
