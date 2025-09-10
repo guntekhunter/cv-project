@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoadingSingle from "../component/loading/LoadingSingle";
 import Button from "../component/buttons/Button";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { streamGenerateScore } from "../fetch/get/fetch";
+import Cookies from "js-cookie";
 
 import { PieChart, Pie, Cell } from "recharts";
+import LoginModal from "../component/modal/LoginModal";
 
 // ✅ Full Circle Gauge Component
 const Gauge = ({ score }: { score: number }) => {
@@ -38,7 +40,6 @@ const Gauge = ({ score }: { score: number }) => {
             <Cell key={`cell-${index}`} fill={COLORS[index]} />
           ))}
         </Pie>
-        {/* ✅ Score in center */}
         <text
           x="50%"
           y="50%"
@@ -61,6 +62,8 @@ export default function Page() {
   const [fileName, setFileName] = useState<string>("");
   const [pdfString, setPdfString] = useState<string>("");
   const [activeButton, setActiveButton] = useState<string | null>(null);
+  const [openModal, setOpenModal] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
 
   const [chunkProgress, setChunkProgress] = useState(0);
   const [loadingStep, setLoadingStep] = useState<string | null>(null);
@@ -68,6 +71,12 @@ export default function Page() {
   const [results, setResults] = useState<any[]>([]);
 
   const router = useRouter();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    if (storedToken) setToken(storedToken);
+  }, [pathname]);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setIsUpload(true);
@@ -91,6 +100,17 @@ export default function Page() {
   };
 
   const handleSkor = async () => {
+    if (!token) {
+      // not logged in: show modal and mark flag
+      setOpenModal(true);
+      localStorage.setItem("came_from_scor", "true");
+
+      // OPTIONAL: send straight to pembayaran page
+      // router.push("/pembayaran");
+      return;
+    }
+
+    // logged in and clicked "ai"
     if (clicked === "ai") {
       try {
         setLoadingStep("Menganalisis CV...");
@@ -138,7 +158,7 @@ export default function Page() {
       page_path: window.location.pathname,
     });
     localStorage.setItem("is_new", "false");
-    setActiveButton(buttonId); // Mark which button was clicked
+    setActiveButton(buttonId);
     router.push("/pilih-template");
   };
 
@@ -154,6 +174,7 @@ export default function Page() {
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50 py-[6rem]">
       <div className="w-[90%] rounded-lg p-6">
+        <LoginModal isOpen={openModal} setOpenModal={setOpenModal} />
         <h1 className="text-xl font-bold mb-4">Skor CV</h1>
         <div className="space-y-6">
           {/* Upload box */}

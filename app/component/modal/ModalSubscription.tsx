@@ -13,6 +13,8 @@ export default function ModalSubscription() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [cvId, setCvId] = useState<number | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
+
+  const route = useRouter();
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -21,8 +23,6 @@ export default function ModalSubscription() {
       setCvId(parseInt(storedCvId, 10));
     }
   }, []);
-
-  const route = useRouter();
 
   useEffect(() => {
     const storedToken = localStorage.getItem("token");
@@ -120,11 +120,15 @@ export default function ModalSubscription() {
   useEffect(() => {
     const orderId = searchParams.get("order_id");
     const status = searchParams.get("transaction_status");
-    const cvId = localStorage.getItem("cv_id"); // ✅ grab your cvId
+    const cvId = localStorage.getItem("cv_id"); // ✅
+    const fromCv = localStorage.getItem("came_from_scor"); // ✅
 
-    if (orderId && status === "settlement" && cvId) {
-      // redirect straight away
-      route.replace(`/preview/${cvId}`);
+    if (fromCv && orderId && status === "settlement") {
+      route.replace(`/dashboard`);
+    } else {
+      if (orderId && status === "settlement" && cvId) {
+        route.replace(`/preview/${cvId}`);
+      }
     }
   }, [route, searchParams]);
 

@@ -191,11 +191,6 @@ export default function Page(props: any) {
       return;
     }
 
-    if (!token) {
-      setOpenModal(true);
-      return;
-    }
-
     const getBase64FromUrl = async (url: string): Promise<string> => {
       const res = await fetch(url);
       const blob = await res.blob();
