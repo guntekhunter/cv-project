@@ -176,45 +176,58 @@ export default function Page(props: any) {
       return;
     }
 
+    // ✅ guaranteed to return a data URL string: data:image/jpeg;base64,....
     const getBase64FromUrl = async (url: string): Promise<string> => {
       const res = await fetch(url);
       const blob = await res.blob();
 
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.readAsDataURL(blob);
+        reader.readAsDataURL(blob); // includes data:image/... prefix
         reader.onloadend = () => {
-          resolve(reader.result as string);
+          const result = reader.result as string;
+
+          // double-check the prefix — some browsers may strip it if blob.type = ''
+          if (result.startsWith("data:")) {
+            resolve(result);
+          } else {
+            // fallback: prepend mime type manually
+            const mime = blob.type || "image/jpeg";
+            resolve(`data:${mime};base64,${result}`);
+          }
         };
         reader.onerror = reject;
       });
     };
 
-    if (image) {
-      const base64Image = await getBase64FromUrl(image); // ✅ image is guaranteed string here
-
-      if (type === 0) {
-        generatePdfTextBased({
-          biodata: { ...biodata, photo: base64Image },
-          socialMedia,
-          groupedSkills,
-          jobs,
-          educations,
-          organisations,
-        });
-      } else if (type === 1) {
-        generatePdfTextBased2({
-          biodata: { ...biodata, photo: base64Image },
-          socialMedia,
-          groupedSkills,
-          jobs,
-          educations,
-          organisations,
-        });
-      }
-    }
-
     try {
+      if (image) {
+        const base64Image = await getBase64FromUrl(image);
+
+        // see if it looks right
+        console.log("base64Image:", base64Image.slice(0, 50));
+
+        if (type === 0) {
+          await generatePdfTextBased({
+            biodata: { ...biodata, photo: base64Image },
+            socialMedia,
+            groupedSkills,
+            jobs,
+            educations,
+            organisations,
+          });
+        } else if (type === 1) {
+          await generatePdfTextBased2({
+            biodata: { ...biodata, photo: base64Image },
+            socialMedia,
+            groupedSkills,
+            jobs,
+            educations,
+            organisations,
+          });
+        }
+      }
+
       const personalIdString = localStorage.getItem("user");
       const personalId =
         personalIdString !== null ? parseInt(personalIdString) : 0;
@@ -226,9 +239,10 @@ export default function Page(props: any) {
         setModalInsight(true);
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
