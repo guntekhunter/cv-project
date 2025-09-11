@@ -101,11 +101,8 @@ export default function Page() {
 
   const handleSkor = async () => {
     if (!token) {
-      // not logged in: show modal and mark flag
       setOpenModal(true);
-      localStorage.setItem("came_from_scor", "true");
-
-      // OPTIONAL: send straight to pembayaran page
+      localStorage.setItem("is_scor", "true");
       // router.push("/pembayaran");
       return;
     }

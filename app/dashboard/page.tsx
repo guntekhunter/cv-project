@@ -121,8 +121,6 @@ export default function Page() {
     setModalIsOpen(false);
   };
 
-  console.log(localStorage.getItem(""));
-
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50 py-[6rem]">
       {/* Modal */}

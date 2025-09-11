@@ -13,6 +13,7 @@ export default function ModalSubscription() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [cvId, setCvId] = useState<number | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
+  const [isScor, setIsScore] = useState(false);
 
   const route = useRouter();
   const searchParams = useSearchParams();
@@ -21,6 +22,13 @@ export default function ModalSubscription() {
     const storedCvId = localStorage.getItem("cv_id");
     if (storedCvId) {
       setCvId(parseInt(storedCvId, 10));
+    }
+  }, []);
+
+  useEffect(() => {
+    const storedScore = localStorage.getItem("is_score");
+    if (storedScore) {
+      setIsScore(true);
     }
   }, []);
 
@@ -40,8 +48,6 @@ export default function ModalSubscription() {
       }
     }
   }, []);
-
-  console.log(cvId, "ini id cvnya");
 
   const subscribe = async (type: number, price: number) => {
     let subscriptionId: number | undefined;
@@ -71,8 +77,11 @@ export default function ModalSubscription() {
     }
 
     if (type === 1) {
-      // route.push("dashboard");
-      route.push(`/preview/${cvId}`);
+      if (isScor) {
+        route.push(`/skor-cv`);
+      } else {x``
+        route.push(`/preview/${cvId}`);
+      }
     } else {
       const payload = {
         id: userId,
@@ -89,7 +98,11 @@ export default function ModalSubscription() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ userId, plan_id: type, subscriptionId }),
           });
-          route.push(`/preview/${cvId}`);
+          if (isScor) {
+            route.push(`/skor-cv`);
+          } else {
+            route.push(`/preview/${cvId}`);
+          }
         },
         onPending: (result: any) => {
           console.log("waiting for payment", result);
