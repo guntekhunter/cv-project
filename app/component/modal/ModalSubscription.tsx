@@ -79,7 +79,7 @@ export default function ModalSubscription() {
     if (type === 1) {
       if (isScor) {
         route.push(`/skor-cv`);
-      } else {x``
+      } else {
         route.push(`/preview/${cvId}`);
       }
     } else {
