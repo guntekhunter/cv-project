@@ -134,10 +134,10 @@ export default function ModalSubscription() {
     const orderId = searchParams.get("order_id");
     const status = searchParams.get("transaction_status");
     const cvId = localStorage.getItem("cv_id"); // ✅
-    const fromCv = localStorage.getItem("came_from_scor"); // ✅
+    const fromCv = localStorage.getItem("is_scor"); // ✅
 
     if (fromCv && orderId && status === "settlement") {
-      route.replace(`/dashboard`);
+      route.replace(`/skor-cv`);
     } else {
       if (orderId && status === "settlement" && cvId) {
         route.replace(`/preview/${cvId}`);

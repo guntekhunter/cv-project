@@ -14,7 +14,12 @@ import { register } from "@/app/fetch/auth/fetch";
 import Label from "../input/Label";
 import InputField from "../input/InputField";
 
-export default function LoginModal({ step, isOpen, setOpenModal }: any) {
+export default function LoginModal({
+  step,
+  isOpen,
+  setOpenModal,
+  redirectTo,
+}: any) {
   const [data, setData] = useState({
     email: "",
     password: "",
@@ -25,13 +30,19 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
   const [error, setError] = useState(""); // for password mismatch
   const [errorEmail, setErrorEmail] = useState("");
   const [session, setSession] = useState<Session | null>(null);
+  const [shouldRedirect, setShouldRedirect] = useState(false);
   const route = useRouter();
 
   useEffect(() => {
-    const storedCvId = localStorage.getItem("cv_id");
-    if (storedCvId) {
-      setCvId(parseInt(storedCvId, 10));
-    }
+    const {
+      data: { subscription },
+    } = supabaseClient.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_IN" && session) {
+        setShouldRedirect(true); // mark that this was a new login
+        await handleUser(session);
+      }
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   const handleChange = (field: string, value: string) => {
@@ -180,7 +191,9 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
     Cookies.set("token", token, { path: "/", expires: 1 }); // Optional cookie set
 
     // 5. Redirect to dashboard
-    route.push("/pembayaran");
+    if (shouldRedirect) {
+      route.push("/pembayaran");
+    }
     // route.push(`/preview/${cvId}`);
   };
 

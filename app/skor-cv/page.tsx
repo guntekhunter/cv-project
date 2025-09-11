@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoadingSingle from "../component/loading/LoadingSingle";
 import Button from "../component/buttons/Button";
 import { useRouter } from "next/navigation";
 import { streamGenerateScore } from "../fetch/get/fetch";
 
 import { PieChart, Pie, Cell } from "recharts";
+import LoginModal from "../component/modal/LoginModal";
 
 // ✅ Full Circle Gauge Component
 const Gauge = ({ score }: { score: number }) => {
@@ -64,10 +65,21 @@ export default function Page() {
 
   const [chunkProgress, setChunkProgress] = useState(0);
   const [loadingStep, setLoadingStep] = useState<string | null>(null);
+  const [token, setToken] = useState("");
+  const [openModal, setOpenModal] = useState(false);
+  const [redirect, setRedirect] = useState("");
 
   const [results, setResults] = useState<any[]>([]);
 
   const router = useRouter();
+
+  useEffect(() => {
+    const isToken = localStorage.getItem("token");
+    if (isToken) {
+      setToken(isToken);
+      setRedirect("/scor-cv");
+    }
+  }, []);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setIsUpload(true);
@@ -91,6 +103,11 @@ export default function Page() {
   };
 
   const handleSkor = async () => {
+    console.log(token, "ini webnya");
+    if (!token) {
+      localStorage.setItem("is_scor", "true");
+      setOpenModal(true);
+    }
     if (clicked === "ai") {
       try {
         setLoadingStep("Menganalisis CV...");
@@ -154,6 +171,11 @@ export default function Page() {
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50 py-[6rem]">
       <div className="w-[90%] rounded-lg p-6">
+        <LoginModal
+          isOpen={openModal}
+          setOpenModal={setOpenModal}
+          redirectTo={redirect}
+        />
         <h1 className="text-xl font-bold mb-4">Skor CV</h1>
         <div className="space-y-6">
           {/* Upload box */}
