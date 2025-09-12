@@ -10,6 +10,13 @@ export default function AuthCallbackPage() {
   const router = useRouter();
 
   useEffect(() => {
+    if (typeof window !== "undefined" && window.ttq) {
+      window.ttq.track("Regisatrasi");
+    }
+    window.dataLayer?.push({ event: "register_using_google_complete" });
+  }, []);
+
+  useEffect(() => {
     const { data: listener } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (event === "SIGNED_IN" && session?.user?.email) {

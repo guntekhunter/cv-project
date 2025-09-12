@@ -39,6 +39,9 @@ export default function Page() {
   };
 
   const handleRegister = async () => {
+    if (typeof window !== "undefined" && window.ttq) {
+      window.ttq.track("CompleteRegistration");
+    }
     // Check if password and confirm password match
     if (data.password !== data.confirmPassword) {
       setError("Password dan konfirmasi password tidak sama.");

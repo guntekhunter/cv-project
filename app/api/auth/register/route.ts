@@ -8,27 +8,19 @@ function isValidEmail(email: string) {
 }
 
 export async function POST(req: NextRequest) {
-  const reqBody = await req.json();
-  const { email, password, cv_id } = reqBody;
+  const { email, password, cv_id } = await req.json();
+
+  if (!isValidEmail(email)) {
+    return NextResponse.json({ error: "Email kurang tepat" }, { status: 400 });
+  }
 
   try {
-    if (!isValidEmail(email)) {
-      return NextResponse.json(
-        { error: "Email kurang tepat" },
-        { status: 400 }
-      );
-    }
-
-    // 1. Check if user already exists in your custom user table
+    // 1. Check if user already exists
     const { data: existingUser, error: checkError } = await supabase
       .from("user")
       .select("id")
       .eq("email", email)
       .maybeSingle();
-
-    console.log(email, "ini email didalamnya");
-
-    await addUserEmail({ email });
 
     if (checkError) throw checkError;
 
@@ -39,12 +31,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Create user in Supabase Auth
+    // 2. Call your helper
+    const addEmailRes = await addUserEmail({ email });
+    // assuming addUserEmail returns an AxiosResponse
+    if (!addEmailRes || addEmailRes.status >= 400) {
+      return NextResponse.json(
+        { error: "Failed to add email" },
+        { status: 500 }
+      );
+    }
+
+    // 3. Create auth user
     const { data: authUser, error: authError } =
       await supabase.auth.admin.createUser({
         email,
         password,
-        email_confirm: true, // auto-confirm user
+        email_confirm: true,
       });
 
     if (authError) throw authError;
@@ -57,24 +59,32 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Insert into your custom user table
-    const { data: createdUser, error: dbInsertError } = await supabase
-      .from("user")
-      .insert([{ email, auth_id: auth_uid }])
-      .select()
-      .single();
+    // 4. Insert into your custom user table
+    try {
+      const { data: createdUser, error: dbInsertError } = await supabase
+        .from("user")
+        .insert([{ email, auth_id: auth_uid }])
+        .select()
+        .single();
 
-    if (dbInsertError) throw dbInsertError;
+      if (dbInsertError) throw dbInsertError;
 
-    // 4. Update the related CV to link with the new user
-    const { error: updateCvError } = await supabase
-      .from("Cv")
-      .update({ user_id: createdUser.id })
-      .eq("id", cv_id);
+      // 5. Update CV
+      const { error: updateCvError } = await supabase
+        .from("Cv")
+        .update({ user_id: createdUser.id })
+        .eq("id", cv_id);
 
-    if (updateCvError) throw updateCvError;
+      if (updateCvError) throw updateCvError;
 
-    return NextResponse.json({ data: createdUser });
+      return NextResponse.json({ data: createdUser });
+    } catch (err) {
+      // cleanup Auth user if DB fails
+      if (auth_uid) {
+        await supabase.auth.admin.deleteUser(auth_uid);
+      }
+      throw err;
+    }
   } catch (err: any) {
     console.error("Registration error:", err);
     return NextResponse.json(
