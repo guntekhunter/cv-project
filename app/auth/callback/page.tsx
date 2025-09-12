@@ -11,7 +11,7 @@ export default function AuthCallbackPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.ttq) {
-      window.ttq.track("Regisatrasi");
+      window.ttq.track("CompleteRegistration");
     }
     window.dataLayer?.push({ event: "register_using_google_complete" });
   }, []);
