@@ -8,6 +8,7 @@ import { streamGenerateScore } from "../fetch/get/fetch";
 
 import { PieChart, Pie, Cell } from "recharts";
 import LoginModal from "../component/modal/LoginModal";
+import { addSubscription } from "../fetch/add/fetch";
 
 // ✅ Full Circle Gauge Component
 const Gauge = ({ score }: { score: number }) => {
@@ -106,6 +107,10 @@ export default function Page() {
     console.log(token, "ini webnya");
     if (!token) {
       localStorage.setItem("is_scor", "true");
+
+      const res = await addSubscription();
+      console.log(res?.data.subscription_id, "ini resnya");
+      localStorage.setItem("subscription_id", res?.data?.subscription_id || "");
       setOpenModal(true);
     }
     if (clicked === "ai") {
