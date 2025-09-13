@@ -78,8 +78,9 @@ export default function ModalSubscription() {
     }
 
     if (type === 1) {
-      if (isScor) {
-        route.push(`/skor-cv`);
+      console.log(isScor, cvId, "inimia");
+      if (!cvId) {
+        route.push(`/dashboard`);
       } else {
         route.push(`/preview/${cvId}`);
       }
