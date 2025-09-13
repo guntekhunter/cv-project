@@ -6,8 +6,6 @@ export async function POST(req: NextRequest) {
   const reqBody = await req.json();
   const sessionId = randomUUID();
 
-  console.log("ini datanya", reqBody.user_id);
-
   try {
     let newCv;
     let subscriptionId;
@@ -62,7 +60,7 @@ export async function POST(req: NextRequest) {
           .from("SubscriptionData")
           .update({
             cv_limit: existingSub.cv_limit + 1, // increment
-            updated_at: new Date().toISOString(),
+            // updated_at: new Date().toISOString(),
           })
           .eq("id", existingSub.id)
           .select("id")
