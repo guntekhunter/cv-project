@@ -46,6 +46,7 @@ ${beforeGenerate ? `${beforeGenerate} → perbaiki ini agar lebih relevan dengan
           model: "gpt-4o-mini",
           stream: true,
           temperature: 0.3,
+          response_format: { type: "json_object" },
           messages: [
             {
               role: "system",

@@ -47,6 +47,7 @@ ${beforeGenerate ? `${beforeGenerate} perbaiki ini agar lebih cocok dengan job d
           model: "gpt-4o",
           stream: true,
           temperature: 0.3,
+          response_format: { type: "json_object" },
           messages: [
             {
               role: "system",
