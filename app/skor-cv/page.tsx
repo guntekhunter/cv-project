@@ -9,6 +9,7 @@ import { streamGenerateScore } from "../fetch/get/fetch";
 import { PieChart, Pie, Cell } from "recharts";
 import LoginModal from "../component/modal/LoginModal";
 import { addSubscription } from "../fetch/add/fetch";
+import { editSubscription } from "../fetch/edit/fetch";
 
 // ✅ Full Circle Gauge Component
 const Gauge = ({ score }: { score: number }) => {
@@ -106,13 +107,22 @@ export default function Page() {
   const handleSkor = async () => {
     console.log(token, "ini webnya");
     if (!token) {
+      // store a flag
       localStorage.setItem("is_scor", "true");
 
+      // call your API to create subscription
       const res = await addSubscription();
       console.log(res?.data.subscription_id, "ini resnya");
-      localStorage.setItem("subscription_id", res?.data?.subscription_id || "");
+
+      // store the subscription_id in localStorage
+      const subscriptionId = res?.data?.subscription_id || "";
+      localStorage.setItem("subscription_id", subscriptionId);
+
+      // open modal
       setOpenModal(true);
     }
+
+    // later, when you need to update the subscription:
     if (clicked === "ai") {
       try {
         setLoadingStep("Menganalisis CV...");
@@ -141,6 +151,18 @@ export default function Page() {
           score: cur.score ?? 0,
           suggestion: cur.suggestion || "No suggestion provided",
         }));
+
+        // get the subscription id from localStorage
+        const subscriptionId = localStorage.getItem("subscription_id");
+
+        if (subscriptionId) {
+          const data = {
+            id: subscriptionId, // id must be the actual id from supabase
+            score_limit: 1,
+          };
+
+          await editSubscription(data);
+        }
 
         setResults(parsedResult);
       } catch (err) {

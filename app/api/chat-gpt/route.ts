@@ -1,5 +1,6 @@
 import openai from "@/app/utils/openai";
 import { NextRequest } from "next/server";
+import { json } from "stream/consumers";
 
 export const runtime = "edge"; // Required for streaming on Vercel Edge
 
@@ -21,6 +22,7 @@ export async function POST(req: NextRequest) {
           model: "gpt-4o",
           stream: true,
           temperature: 0.2,
+          response_format: { type: "json_object" },
           messages: [
             {
               role: "system",
