@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import LoadingSingle from "../component/loading/LoadingSingle";
 import Button from "../component/buttons/Button";
 import { useRouter } from "next/navigation";
-import { streamGenerateScore } from "../fetch/get/fetch";
+import { getSubscription, streamGenerateScore } from "../fetch/get/fetch";
 
 import { PieChart, Pie, Cell } from "recharts";
 import LoginModal from "../component/modal/LoginModal";
 import { addSubscription } from "../fetch/add/fetch";
 import { editSubscription } from "../fetch/edit/fetch";
+import { supabase } from "@/lib/supabase-client";
 
 // ✅ Full Circle Gauge Component
 const Gauge = ({ score }: { score: number }) => {
@@ -105,14 +106,12 @@ export default function Page() {
   };
 
   const handleSkor = async () => {
-    console.log(token, "ini webnya");
     if (!token) {
       // store a flag
       localStorage.setItem("is_scor", "true");
 
       // call your API to create subscription
       const res = await addSubscription();
-      console.log(res?.data.subscription_id, "ini resnya");
 
       // store the subscription_id in localStorage
       const subscriptionId = res?.data?.subscription_id || "";
@@ -153,18 +152,27 @@ export default function Page() {
         }));
 
         // get the subscription id from localStorage
+        let subscription: number | undefined;
         const subscriptionId = localStorage.getItem("subscription_id");
+        if (subscriptionId) {
+          const IntSubscription = parseInt(subscriptionId);
+          subscription = IntSubscription;
+        }
+
+        const res = await getSubscription({ subscription_id: subscription });
+
+        const subscriptionScor = res?.data.data.score_limit;
 
         if (subscriptionId) {
           const data = {
-            id: subscriptionId, // id must be the actual id from supabase
-            score_limit: 1,
+            id: subscription, // id must be the actual id from supabase
+            score_limit: subscriptionScor + 1,
           };
 
           await editSubscription(data);
         }
 
-        setResults(parsedResult);
+        // setResults(parsedResult);
       } catch (err) {
         console.error("Error scoring CV:", err);
       } finally {
