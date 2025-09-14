@@ -44,7 +44,7 @@ export default function EditableCvId({
 
   return isEditing ? (
     <input
-      className="border px-1 py-[2px] text-sm w-[80px]"
+      className="border px-1 py-[2px] w-[80px]"
       value={cvName}
       onChange={(e) => setCvName(e.target.value)}
       onKeyDown={handleKeyDown}
@@ -55,7 +55,7 @@ export default function EditableCvId({
   ) : (
     <span
       onClick={() => setIsEditing(true)}
-      className="cursor-pointer hover:underline text-sm font-semibold text-gray-800"
+      className="cursor-pointer hover:underline text-gray-800"
     >
       {cvName.charAt(0).toUpperCase() + cvName.slice(1)}
     </span>

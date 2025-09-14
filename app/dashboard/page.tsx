@@ -11,6 +11,9 @@ import dynamic from "next/dynamic";
 const AddCv = dynamic(() => import("../component/modal/AddCvModal"), {
   ssr: false,
 });
+const CreateCv = dynamic(() => import("../component/modal/CreateCv"), {
+  ssr: false,
+});
 type PaginationType = {
   page: number;
   limit: number;
@@ -26,9 +29,13 @@ export default function Page() {
   const [loadingIdDelete, setLoadingIdDelete] = useState<number | null>(null);
   const [loadingId, setLoadingId] = useState<number | null>(null);
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [modalIsOpenNew, setModalIsOpenNew] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [pagination, setPagination] = useState<PaginationType | null>(null);
+  const [open, setOpen] = useState(false);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const route = useRouter();
 
@@ -49,8 +56,16 @@ export default function Page() {
       }
     }
   }, []);
+
+  const EditableCvId = dynamic(
+    () => import("../component/input/EditableCvId"),
+    {
+      ssr: false,
+      loading: () => <p className="text-xs text-gray-300">Loading...</p>,
+    }
+  );
+
   const { cvs, paginations, isLoading, mutate } = useCvs(userId, page);
-  console.log(paginations, "paginasinya");
 
   useEffect(() => {
     if (Array.isArray(cvs) && !isEqual(cvs, cv)) {
@@ -66,6 +81,10 @@ export default function Page() {
       setTotalPages(paginations.totalPages);
     }
   }, [cvs, paginations]);
+
+  const handleOpen = (e: any) => {
+    console.log(e);
+  };
 
   const handleDetail = async (id: number) => {
     setLoadingId(id);
@@ -117,65 +136,229 @@ export default function Page() {
     setModalIsOpen(true);
   };
 
+  const CreateNew = () => {
+    setModalIsOpenNew(true);
+  };
+
+  //edit
+
   const closeModal = () => {
     setModalIsOpen(false);
   };
 
+  const closeModalNew = () => {
+    setModalIsOpenNew(false);
+  };
+
   return (
-    <div className="w-full flex flex-col items-center min-h-screen bg-gray-50 py-[6rem]">
+    <div className="w-full flex flex-col items-center min-h-screen bg-gray-50">
       {/* Modal */}
       {modalIsOpen && <AddCv onClose={closeModal} cv={cv} />}
+      {modalIsOpenNew && <CreateCv onClose={closeModalNew} cv={cv} />}
 
       {/* CV Cards Grid */}
-      <div className="w-full max-w-[80%] bg-white rounded-lg shadow-sm p-6">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-          {/* Add CV Button */}
-          <div
-            className="cursor-pointer border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center p-4 hover:bg-red-50 transition-all"
-            onClick={addCv}
-          >
-            <img src="/plus.png" alt="Add CV" className="w-6 h-6" />
+      <div className="flex h-screen w-full">
+        {/* Sidebar */}
+        <div className="w-[20%] bg-[#1FC578] px-[.8rem] bg-opacity-20 h-full py-[6rem]">
+          <div className="h-[1.5px] w-full bg-black mb-[1.1rem]"></div>
+          <div className="space-y-[.8rem]">
+            <div className="text-[.8rem] font-medium text-accent w-full bg-white rounded-md py-[.3rem] px-[1rem] shadow-sm">
+              Dashboard
+            </div>
+            <div className="text-[.8rem] font-medium text-accent">Skor CV</div>
+            <div className="text-[.8rem] font-medium text-accent">
+              Buat CV Baru
+            </div>
+            <div className="text-[.8rem] font-medium text-accent">
+              Monitor Loker
+            </div>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="flex-1 bg-white rounded-lg shadow-sm p-6 overflow-y-auto py-[5.5rem]">
+          <div className="p-[1.5rem] border-[1px] border-gray-300 rounded-[.8rem]">
+            <div className="flex justify-between">
+              <h2 className="font-medium text-[.9rem]">Monitoring Lamaran</h2>
+              <div className="text-[.6rem] flex space-x-[1rem]">
+                <button
+                  onClick={CreateNew}
+                  className="px-2 py-1 ring-1 ring-accent rounded bg-secondary text-accent space-x-[.5rem]"
+                >
+                  <img
+                    src="/icons/plus.png"
+                    alt=""
+                    className="w-[.4rem] h-[.4rem]"
+                  />
+                  <span>Duplikat CV</span>
+                </button>
+                <button
+                  onClick={addCv}
+                  className="px-2 py-1 ring-1 ring-accent rounded bg-secondary text-accent space-x-[.5rem]"
+                >
+                  <img
+                    src="/icons/plus.png"
+                    alt=""
+                    className="w-[.4rem] h-[.4rem]"
+                  />
+                  <span>CV Baru</span>
+                </button>
+              </div>
+            </div>
+            <div className="py-[1.7rem] text-[.7rem]">
+              <div className="">
+                <table className="min-w-full divide-y">
+                  <thead className="">
+                    <tr>
+                      <th className="px-3 py-2 text-left font-medium">
+                        Nama CV
+                      </th>
+                      <th className="px-3 py-2 text-left font-medium">
+                        Tanggal Buat
+                      </th>
+                      <th className="px-3 py-2 text-left font-medium">
+                        Tanggal Buat
+                      </th>
+                      <th className="px-3 py-2 text-left font-medium">
+                        Tindakan
+                      </th>
+                    </tr>
+                  </thead>
+
+                  <tbody className="bg-white divide-y divide-gray-100 text-[.6rem]">
+                    {cv?.length > 0 ? (
+                      cv.map((item: any, index: number) => (
+                        <tr key={item.id} className="hover:bg-gray-50">
+                          <td className="px-3 py-2">
+                            <EditableCvId
+                              initialId={item.cv_name}
+                              cvRowId={item.id}
+                              idCv={item.id}
+                              onSuccess={(newId) => {
+                                // update the state like in CvCards
+                                setCv((prev: any) =>
+                                  prev.map((cvItem: any) =>
+                                    cvItem.id === item.id
+                                      ? { ...cvItem, cv_name: newId }
+                                      : cvItem
+                                  )
+                                );
+                              }}
+                            />
+                          </td>
+
+                          <td className="px-3 py-2">
+                            {new Date(item.createdAt).toLocaleDateString(
+                              "id-ID"
+                            )}
+                          </td>
+                          <td className="px-3 py-2">
+                            {item.personalData?.name || "-"}
+                          </td>
+                          <td className="px-3 py-2 relative">
+                            <button
+                              onClick={() =>
+                                setOpenIndex(openIndex === index ? null : index)
+                              }
+                              className="px-2 py-1 ring-1 ring-accent rounded bg-secondary text-accent w-[10rem]"
+                            >
+                              Pilih Tindakan
+                            </button>
+
+                            {openIndex === index && (
+                              <div className="absolute w-[10rem] top-[2.5rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
+                                <div className="py-1">
+                                  <button
+                                    onClick={() => {
+                                      handleDetail(item.id);
+                                      setOpenIndex(null);
+                                    }}
+                                    className="flex items-center gap-2 w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+                                  >
+                                    <img
+                                      src="/icons/copy.png"
+                                      alt=""
+                                      className="w-4 h-4"
+                                    />
+                                    Duplikat
+                                  </button>
+
+                                  <button
+                                    onClick={() => {
+                                      handleDetail(item.id);
+                                      setOpenIndex(null);
+                                    }}
+                                    className="flex items-center gap-2 w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+                                  >
+                                    <img
+                                      src="/icons/edit.png"
+                                      alt=""
+                                      className="w-4 h-4"
+                                    />
+                                    Edit
+                                  </button>
+
+                                  <button
+                                    onClick={() => {
+                                      handleDelete(item.id);
+                                      setOpenIndex(null);
+                                    }}
+                                    className="flex items-center gap-2 w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
+                                  >
+                                    <img
+                                      src="/icons/delete.png"
+                                      alt=""
+                                      className="w-4 h-4"
+                                    />
+                                    Hapus
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td
+                          colSpan={4}
+                          className="px-3 py-2 text-center text-gray-500 text-sm"
+                        >
+                          Belum Ada CV
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
-          {/* CV Items */}
-          {cv?.length > 0 ? (
-            cv.map((item: any) => (
-              <CvCards
-                key={item.id}
-                item={item}
-                loadingId={loadingId}
-                setCv={setCv}
-                handleDetail={handleDetail}
-                handleDelete={handleDelete}
-              />
-            ))
-          ) : (
-            <div className="text-center col-span-full text-gray-500 text-sm">
-              <p>Belum Ada CV</p>
+          {/* Pagination */}
+          <div className="w-full justify-center flex">
+            <div className="mt-6 flex items-center space-x-2 w-[20%]">
+              <button
+                className="px-4 py-2 border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-50"
+                onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                disabled={page === 1}
+              >
+                {"<"}
+              </button>
+              <span className="text-sm text-gray-700">
+                Page {page} of {totalPages}
+              </span>
+              <button
+                className="px-4 py-2 border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-50"
+                onClick={() =>
+                  setPage((prev) => Math.min(prev + 1, totalPages))
+                }
+                disabled={page === totalPages}
+              >
+                {">"}
+              </button>
             </div>
-          )}
+          </div>
         </div>
-      </div>
-
-      {/* Pagination */}
-      <div className="mt-6 flex items-center space-x-2">
-        <button
-          className="px-4 py-2 border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-50"
-          onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-          disabled={page === 1}
-        >
-          {"<"}
-        </button>
-        <span className="text-sm text-gray-700">
-          Page {page} of {totalPages}
-        </span>
-        <button
-          className="px-4 py-2 border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-50"
-          onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-          disabled={page === totalPages}
-        >
-          {">"}
-        </button>
       </div>
     </div>
   );
