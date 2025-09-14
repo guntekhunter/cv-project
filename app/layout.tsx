@@ -8,6 +8,7 @@ import { GeistMono } from "geist/font/mono";
 import Footer from "./component/global/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
+import SideBar from "./component/global/SideBar";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -79,7 +80,10 @@ export default function RootLayout({
 
         <Analytics />
         <Navbar />
-        {children}
+        <div className="flex">
+          <SideBar />
+          {children}
+        </div>
         <Footer />
 
         {/* Google Analytics */}
