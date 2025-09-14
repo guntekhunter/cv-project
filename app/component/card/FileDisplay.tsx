@@ -15,6 +15,7 @@ import Two from "@/app/component/cv-template/Two";
 import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
+import ResumeSkeleton from "../loading/ResumeSkeleton";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -297,7 +298,7 @@ export default function Page(props: any) {
             organisations={organisations}
           />
         ) : (
-          <>"error</>
+          <ResumeSkeleton />
         )}
       </div>
     </div>
