@@ -29,7 +29,11 @@ export default function SideBar() {
     if (storedToken && tokenCookes) setToken(storedToken);
   });
 
-  console.log(token, tokeni, "inimi");
+  const isBlog = pathname.startsWith("/blog");
+  const isBuatCv = pathname.startsWith("/buat-cv");
+
+  if (isBlog) return null;
+  if (isBuatCv) return null;
 
   return (
     <aside

@@ -4,13 +4,13 @@ import { supabase } from "@/lib/supabase"; // Make sure the path is correct
 export async function POST(req: NextRequest) {
   try {
     const reqBody = await req.json();
-    const { subscription_id } = reqBody;
+    const { user_id } = reqBody;
 
     // fetch the subscription row by id
     const { data, error } = await supabase
       .from("SubscriptionData")
       .select("*")
-      .eq("id", subscription_id)
+      .eq("user_id", user_id)
       .single(); // ensures only one row is returned
 
     if (error) {

@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
           model: "gpt-4o",
           stream: true,
           temperature: 0.3,
-          response_format: { type: "json_object" },
+          // response_format: { type: "json_object" },
           messages: [
             {
               role: "system",

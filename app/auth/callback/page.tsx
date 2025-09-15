@@ -6,6 +6,7 @@ import Cookies from "js-cookie";
 import Loading from "@/app/component/loading/Loading";
 import { addUserEmail } from "@/app/fetch/add/fetch";
 import { editSubscription } from "@/app/fetch/edit/fetch";
+import { getSubscription } from "@/app/fetch/get/fetch";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -57,19 +58,30 @@ export default function AuthCallbackPage() {
       }
 
       // ✅ Update SubscriptionData if subscriptionId exists
-      const getSubscriptionId = localStorage.getItem("subscription_id");
-      if (getSubscriptionId && userId) {
-        const subscriptionId = parseInt(getSubscriptionId, 10);
-
+      if (userId) {
         try {
-          const updated = await editSubscription({
-            id: subscriptionId,
-            user_id: userId,
-          });
+          // get subscription info directly from Supabase/API
+          const res = await getSubscription({ user_id: userId });
 
-          console.log("SubscriptionData updated:", updated);
-        } catch (err) {
-          console.error("Failed to update SubscriptionData:", err);
+          const subscriptionData = res?.data?.data;
+          const subscriptionScor = Number(subscriptionData?.score_limit ?? 0);
+          const subscriptionId = subscriptionData?.id;
+
+          if (subscriptionId) {
+            const data = {
+              id: subscriptionId, // id from Supabase
+              score_limit: subscriptionScor + 1, // increment safely
+              // add user_id here only if editSubscription expects it:
+              // user_id: userId
+            };
+
+            await editSubscription(data);
+            console.log("Subscription updated");
+          } else {
+            console.warn("No subscription found for this user.");
+          }
+        } catch (error) {
+          console.error("Failed to update subscription", error);
         }
       } else {
         console.warn("No subscription_id found in localStorage");

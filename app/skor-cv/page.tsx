@@ -71,10 +71,28 @@ export default function Page() {
   const [token, setToken] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [redirect, setRedirect] = useState("");
+  const [userId, setUserId] = useState<number | null>(null);
 
   const [results, setResults] = useState<any[]>([]);
 
   const router = useRouter();
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+
+    if (storedToken) setToken(storedToken);
+
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const isToken = localStorage.getItem("token");
@@ -107,17 +125,6 @@ export default function Page() {
 
   const handleSkor = async () => {
     if (!token) {
-      // store a flag
-      localStorage.setItem("is_scor", "true");
-
-      // call your API to create subscription
-      const res = await addSubscription();
-
-      // store the subscription_id in localStorage
-      const subscriptionId = res?.data?.subscription_id || "";
-      localStorage.setItem("subscription_id", subscriptionId);
-
-      // open modal
       setOpenModal(true);
     }
 
@@ -151,22 +158,20 @@ export default function Page() {
           suggestion: cur.suggestion || "No suggestion provided",
         }));
 
+        setResults(parsedResult);
+
         // get the subscription id from localStorage
-        let subscription: number | undefined;
-        const subscriptionId = localStorage.getItem("subscription_id");
-        if (subscriptionId) {
-          const IntSubscription = parseInt(subscriptionId);
-          subscription = IntSubscription;
-        }
 
-        const res = await getSubscription({ subscription_id: subscription });
+        const res = await getSubscription({ user_id: userId });
 
-        const subscriptionScor = res?.data.data.score_limit;
+        const subscriptionData = res?.data?.data;
+        const subscriptionScor = Number(subscriptionData?.score_limit ?? 0);
+        const subscriptionId = subscriptionData?.id;
 
         if (subscriptionId) {
           const data = {
-            id: subscription, // id must be the actual id from supabase
-            score_limit: subscriptionScor + 1,
+            id: subscriptionId, // id from Supabase
+            score_limit: subscriptionScor + 1, // increment safely
           };
 
           await editSubscription(data);

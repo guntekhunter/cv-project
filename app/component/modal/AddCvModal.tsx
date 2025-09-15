@@ -69,6 +69,9 @@ export default function AddCv(props: any) {
   };
 
   const goToTemplate = () => {
+    // find the subscription data, and check if the plan is not over the limit
+    
+
     localStorage.setItem("clicked", "ai");
     setLoading(true);
     localStorage.setItem("is_new", "false");

@@ -78,7 +78,18 @@ export default function ModalSubscription() {
     }
 
     if (type === 1) {
-      console.log(isScor, cvId, "inimia");
+      const expiredDate = new Date();
+      expiredDate.setDate(expiredDate.getDate() + 30); // add 30 days
+
+      const data = {
+        user_id: userId,
+        plan_id: 1,
+        expired_date: expiredDate.toISOString(), // 30 days from now
+      };
+
+      const res = await editSubscription(data);
+      console.log(res, "ini responsnya");
+
       if (!cvId) {
         route.push(`/dashboard`);
       } else {

@@ -4,7 +4,7 @@ import ContainerInput from "../component/card/ContainerInput";
 
 export default function Page() {
   return (
-    <div>
+    <div className="w-full flex flex-col items-center">
       <ContainerInput />
     </div>
   );
