@@ -45,50 +45,42 @@ export default function Page() {
   };
 
   const selectTemplate = async () => {
+    // analytics event
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: "template_selected",
       button_name: "selected the cv button",
       page_path: window.location.pathname,
     });
+
     localStorage.removeItem("is_new");
     setLoading(true);
-    const idCv = localStorage.getItem("cv_new_id");
+
     try {
-      if (!idCv) {
-        const data = {
-          type: cv.type,
-          user_id: userId,
-        };
+      // always call addCv — it already handles add/update + subscription increment
+      const data = {
+        type: cv.type,
+        user_id: userId, // pass null/undefined for guest
+      };
 
-        const res = await addCv(data);
-        console.log(res, "ini resnya");
-        localStorage.setItem("cv_id", res?.data.data.id);
-        //set Subscription ID
-        localStorage.setItem(
-          "subscription_id",
-          res?.data?.subscription_id || ""
-        );
-        if (res?.data.data.cv_id !== null) {
-          router.push("/buat-cv");
-        } else {
-          console.log("loading");
-        }
+      const res = await addCv(data);
+      console.log(res, "ini resnya");
+
+      // store CV id
+      localStorage.setItem("cv_id", res?.data?.data?.id || "");
+
+      // store subscription id
+      localStorage.setItem("subscription_id", res?.data?.subscription_id || "");
+
+      // navigate
+      if (res?.data?.data?.id) {
+        router.push("/buat-cv");
       } else {
-        const intId = parseInt(idCv);
-        const data = {
-          cv_id: intId,
-          type: cv.type,
-        };
-
-        const res = await editCv(data);
-        localStorage.setItem("cv_id", res?.data.data.id);
-        if (res?.data.data.cv_id !== null) {
-          router.push("/buat-cv");
-        } else {
-        }
-        localStorage.removeItem("cv_new_id");
+        console.log("loading");
       }
+
+      // clear any temp cv id
+      localStorage.removeItem("cv_new_id");
     } catch (err) {
       console.error("SelectTemplate error:", err);
     } finally {

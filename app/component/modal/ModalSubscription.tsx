@@ -51,78 +51,80 @@ export default function ModalSubscription() {
   }, []);
 
   const subscribe = async (type: number, price: number) => {
-    let subscriptionId: number | undefined;
-    const idSubscription = localStorage.getItem("subscription_id");
-    if (idSubscription) {
-      subscriptionId = parseInt(idSubscription);
-    }
+    let subscriptionId = Number(localStorage.getItem("subscription_id") || 0);
 
-    if (subscriptionId) {
-      try {
-        // calculate 30 days from today
-        const expiredDate = new Date();
-        expiredDate.setDate(expiredDate.getDate() + 30);
-
-        const updated = await editSubscription({
-          id: subscriptionId,
-          plan_id: type,
-          expired_date: expiredDate.toISOString(), // ✅ timestamp-compatible
-        });
-
-        console.log("SubscriptionData updated:", updated);
-      } catch (err) {
-        console.error("Failed to update SubscriptionData:", err);
-      }
-    } else {
-      console.warn("No subscription_id found in localStorage");
-    }
+    // 30 days from now
+    const expiredDate = new Date();
+    expiredDate.setDate(expiredDate.getDate() + 30);
 
     if (type === 1) {
-      const expiredDate = new Date();
-      expiredDate.setDate(expiredDate.getDate() + 30); // add 30 days
-
-      const data = {
+      // PLAN 1 → immediate update/activate
+      const data: any = {
         user_id: userId,
         plan_id: 1,
-        expired_date: expiredDate.toISOString(), // 30 days from now
+        expired_date: expiredDate.toISOString(),
+        ...(subscriptionId && { id: subscriptionId }),
       };
 
       const res = await editSubscription(data);
       console.log(res, "ini responsnya");
 
-      if (!cvId) {
-        route.push(`/dashboard`);
-      } else {
-        route.push(`/preview/${cvId}`);
+      if (res?.data?.data?.id) {
+        localStorage.setItem("subscription_id", res.data.data.id);
       }
+
+      route.push(cvId ? `/preview/${cvId}` : `/dashboard`);
     } else {
+      // PLAN > 1 → handle payment
       const payload = {
         id: userId,
-        subscriptionType: type, // "basic" atau "pro"
-        price: price,
+        subscriptionType: type,
+        price,
         cv_id: cvId,
       };
 
+      if (userId) {
+        try {
+          const data: any = {
+            user_id: userId,
+            plan_id: type,
+            expired_date: expiredDate.toISOString(),
+            ...(subscriptionId && { id: subscriptionId }),
+          };
+
+          const res = await editSubscription(data);
+          console.log(res, "ini responsnya");
+          if (res?.data?.data?.id) {
+            localStorage.setItem("subscription_id", res.data.data.id);
+          }
+        } catch (err) {
+          console.error("Failed to update SubscriptionData:", err);
+        }
+      } else {
+        console.warn("No subscription_id found in localStorage");
+      }
+
+      // Start payment flow
       const res = await getToken(payload); // Call backend → Midtrans API
       window.snap.pay(res?.data.token, {
-        onSuccess: async (result: any) => {
-          await fetch("/api/payment/activate", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId, plan_id: type, subscriptionId }),
-          });
-          if (isScor) {
-            route.push(`/skor-cv`);
-          } else {
-            route.push(`/preview/${cvId}`);
+        onSuccess: async () => {
+          try {
+            await fetch("/api/payment/activate", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ userId, plan_id: type, subscriptionId }),
+            });
+          } catch (error) {
+            console.log(error);
+          } finally {
+            const cvId = localStorage.getItem("cv_id");
+            const fromCv = localStorage.getItem("is_scor");
+            const goTo = fromCv ? "/skor-cv" : `/preview/${cvId}`;
+            route.replace(goTo);
           }
         },
-        onPending: (result: any) => {
-          console.log("waiting for payment", result);
-        },
-        onError: (error: any) => {
-          console.error("payment failed", error);
-        },
+        onPending: (result: any) => console.log("waiting for payment", result),
+        onError: (error: any) => console.error("payment failed", error),
       });
     }
   };

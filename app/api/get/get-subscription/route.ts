@@ -3,28 +3,32 @@ import { supabase } from "@/lib/supabase"; // Make sure the path is correct
 
 export async function POST(req: NextRequest) {
   try {
-    const reqBody = await req.json();
-    const { user_id } = reqBody;
+    const { user_id } = await req.json();
 
-    // fetch the subscription row by id
     const { data, error } = await supabase
       .from("SubscriptionData")
       .select("*")
       .eq("user_id", user_id)
-      .single(); // ensures only one row is returned
+      .maybeSingle(); // safer than .single()
 
     if (error) {
       console.error("Supabase fetch error:", error);
       return NextResponse.json({ status: false, error: error.message });
     }
 
-    // now `data` is an object like { score_limit: 1 }
-    return NextResponse.json({
-      status: true,
-      data, // return it in the response
-    });
-  } catch (err) {
+    if (!data) {
+      return NextResponse.json({
+        status: false,
+        error: "Subscription not found",
+      });
+    }
+
+    return NextResponse.json({ status: true, data });
+  } catch (err: any) {
     console.error("Failed to fetch SubscriptionData:", err);
-    return NextResponse.json({ status: false, error: "Something went wrong" });
+    return NextResponse.json({
+      status: false,
+      error: err.message || "Something went wrong",
+    });
   }
 }

@@ -56,37 +56,6 @@ export default function AuthCallbackPage() {
       } else {
         userId = existingUser.id;
       }
-
-      // ✅ Update SubscriptionData if subscriptionId exists
-      if (userId) {
-        try {
-          // get subscription info directly from Supabase/API
-          const res = await getSubscription({ user_id: userId });
-
-          const subscriptionData = res?.data?.data;
-          const subscriptionScor = Number(subscriptionData?.score_limit ?? 0);
-          const subscriptionId = subscriptionData?.id;
-
-          if (subscriptionId) {
-            const data = {
-              id: subscriptionId, // id from Supabase
-              score_limit: subscriptionScor + 1, // increment safely
-              // add user_id here only if editSubscription expects it:
-              // user_id: userId
-            };
-
-            await editSubscription(data);
-            console.log("Subscription updated");
-          } else {
-            console.warn("No subscription found for this user.");
-          }
-        } catch (error) {
-          console.error("Failed to update subscription", error);
-        }
-      } else {
-        console.warn("No subscription_id found in localStorage");
-      }
-
       // ✅ Update Cv table if cvId exists
       const getCvId = localStorage.getItem("cv_id"); // store cvId in localStorage earlier
       if (getCvId && userId) {

@@ -29,11 +29,9 @@ export default function SideBar() {
     if (storedToken && tokenCookes) setToken(storedToken);
   });
 
-  const isBlog = pathname.startsWith("/blog");
-  const isBuatCv = pathname.startsWith("/buat-cv");
+  const isDashboard = pathname.startsWith("/dashboard");
 
-  if (isBlog) return null;
-  if (isBuatCv) return null;
+  if (!isDashboard) return null;
 
   return (
     <aside

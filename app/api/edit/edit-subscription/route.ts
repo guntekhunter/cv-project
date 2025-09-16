@@ -6,49 +6,85 @@ export async function POST(req: NextRequest) {
   const { id, ...fields } = body;
 
   try {
-    if (!id) {
-      // no id at all → insert new row
-      const { data: inserted, error: insertError } = await supabase
+    // CASE 1: id provided
+    if (id) {
+      const { data: updated, error: updateError } = await supabase
         .from("SubscriptionData")
-        .insert(fields)
+        .update(fields)
+        .eq("id", id)
         .select();
 
-      if (insertError)
+      if (updateError) {
         return NextResponse.json(
-          { error: insertError.message },
+          { error: updateError.message },
           { status: 500 }
         );
+      }
 
-      return NextResponse.json({ data: inserted });
+      // If nothing updated, insert new with id
+      if (!updated || updated.length === 0) {
+        const { data: inserted, error: insertError } = await supabase
+          .from("SubscriptionData")
+          .insert({ id, ...fields })
+          .select();
+
+        if (insertError)
+          return NextResponse.json(
+            { error: insertError.message },
+            { status: 500 }
+          );
+
+        return NextResponse.json({ data: inserted });
+      }
+
+      return NextResponse.json({ data: updated });
     }
 
-    // id provided → try to update
-    const { data: updated, error: updateError } = await supabase
+    // CASE 2: no id, but user_id present
+    if (fields.user_id) {
+      // try update by user_id
+      const { data: updatedByUser, error: updateUserError } = await supabase
+        .from("SubscriptionData")
+        .update(fields)
+        .eq("user_id", fields.user_id)
+        .select();
+
+      if (updateUserError) {
+        return NextResponse.json(
+          { error: updateUserError.message },
+          { status: 500 }
+        );
+      }
+
+      // If nothing updated, insert new with user_id
+      if (!updatedByUser || updatedByUser.length === 0) {
+        const { data: insertedUser, error: insertUserError } = await supabase
+          .from("SubscriptionData")
+          .insert(fields)
+          .select();
+
+        if (insertUserError)
+          return NextResponse.json(
+            { error: insertUserError.message },
+            { status: 500 }
+          );
+
+        return NextResponse.json({ data: insertedUser });
+      }
+
+      return NextResponse.json({ data: updatedByUser });
+    }
+
+    // CASE 3: no id and no user_id at all → insert
+    const { data: inserted, error: insertError } = await supabase
       .from("SubscriptionData")
-      .update(fields)
-      .eq("id", id)
+      .insert(fields)
       .select();
 
-    if (updateError)
-      return NextResponse.json({ error: updateError.message }, { status: 500 });
+    if (insertError)
+      return NextResponse.json({ error: insertError.message }, { status: 500 });
 
-    // if nothing updated (id didn’t exist) → insert
-    if (!updated || updated.length === 0) {
-      const { data: inserted, error: insertError } = await supabase
-        .from("SubscriptionData")
-        .insert({ id, ...fields }) // keep id if you want
-        .select();
-
-      if (insertError)
-        return NextResponse.json(
-          { error: insertError.message },
-          { status: 500 }
-        );
-
-      return NextResponse.json({ data: inserted });
-    }
-
-    return NextResponse.json({ data: updated });
+    return NextResponse.json({ data: inserted });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || err }, { status: 500 });
   }
