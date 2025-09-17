@@ -8,6 +8,7 @@ import isEqual from "lodash.isequal";
 import CvCards from "../component/card/cardsComponent/CvCards";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import ModalSubscriptionUpgrade from "../component/modal/ModalSubscriptionUpgrade";
 
 const AddCv = dynamic(() => import("../component/modal/AddCvModal"), {
   ssr: false,
@@ -30,6 +31,9 @@ export default function Page() {
   const [loadingIdAction, setLoadingIdAction] = useState<number | null>(null);
   const [loadingId, setLoadingId] = useState<number | null>(null);
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [modalSubscription, setModalSubscription] = useState(false);
+  const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] =
+    useState(false);
   const [modalIsOpenNew, setModalIsOpenNew] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -154,11 +158,22 @@ export default function Page() {
     setModalIsOpenNew(false);
   };
 
+  const closeModalSubscription = () => {
+    setModalSubscription(false);
+    console.log("ihhiy");
+  };
+
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50">
       {/* Modal */}
       {modalIsOpen && <AddCv onClose={closeModal} cv={cv} />}
       {modalIsOpenNew && <CreateCv onClose={closeModalNew} cv={cv} />}
+      {/* {modalSubscription && (
+        <ModalSubscriptionUpgrade onClose={closeModalSubscription} />
+      )} */}
+      {!modalSubscriptionUpgrade && (
+        <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
+      )}
 
       {/* mobile card */}
       <div className="md:hidden min-h-screen w-full flex">
