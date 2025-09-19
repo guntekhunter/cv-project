@@ -1,22 +1,35 @@
-// app/[slug]/page.tsx
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import { ArrowLeftIcon } from "@heroicons/react/24/solid";
+import { getArticles } from "../fetch/get/fetch";
 import Image from "next/image";
-import { getArticleData } from "@/lib/article"; // direct import
 
-type ArticleData = Awaited<ReturnType<typeof getArticleData>>;
+type ArticleData = {
+  title: string;
+  date: string;
+  image: string;
+  constHtml: string;
+};
 
-export default async function ArticlePage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const articleData: ArticleData | null = await getArticleData(params.slug);
+export default function Article() {
+  const { slug } = useParams();
+  const [articleData, setArticleData] = useState<ArticleData | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  if (!articleData) {
-    // You can also throw a 404 with notFound() from next/navigation
-    return <div className="p-10">Article not found</div>;
-  }
+  useEffect(() => {
+    if (!slug) return;
+    const fetchData = async () => {
+      const res = await getArticles(slug);
+      setArticleData(res?.data.data);
+      setLoading(false);
+    };
+    fetchData();
+  }, [slug]);
+
+  if (loading || !articleData) return <div className="p-10">Loading...</div>;
 
   return (
     <section className="w-full flex justify-center md:py-[7rem] py-[5rem] bg-white">
@@ -35,7 +48,7 @@ export default async function ArticlePage({
         </h1>
         <Image
           className="w-full"
-          src={articleData.image}
+          src={`${articleData.image}`}
           alt=""
           width={500}
           height={500}
