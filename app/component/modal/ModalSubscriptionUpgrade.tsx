@@ -197,7 +197,7 @@ export default function ModalSubscriptionUpgrade({
           </div>
 
           <button
-            onClick={setOpenModal}
+            onClick={() => setOpenModal(false)}
             className="absolute text-sm text-gray-600 hover:text-black top-[10rem] right-1 z-10"
           >
             <Image

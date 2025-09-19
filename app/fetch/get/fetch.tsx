@@ -135,6 +135,15 @@ export const getSubscription = async (subscription_id: any) => {
   }
 };
 
+export const getSubscriptionLimit = async (user_id: any) => {
+  try {
+    const res = await axios.post("/api/get/get-subscription-limit", user_id);
+    return res;
+  } catch (error) {
+    console.log("Failed to fetch organisations", error);
+  }
+};
+
 //AI Streaming
 export const getAiStreaming = async (
   pdfString: string,

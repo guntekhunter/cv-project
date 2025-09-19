@@ -1,9 +1,10 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../buttons/Button";
 import { addNewCv } from "@/app/fetch/add/fetch";
 import { useRouter } from "next/navigation";
+import { getSubscription, getSubscriptionLimit } from "@/app/fetch/get/fetch";
 
 export default function AddCv(props: any) {
   const [cvId, setCvId] = useState<number | undefined>();
@@ -68,22 +69,33 @@ export default function AddCv(props: any) {
     setCvId(e); // optional: if you want to store selected id
   };
 
-  const goToTemplate = () => {
+  const goToTemplate = async () => {
     // find the subscription data, and check if the plan is not over the limit
-    
+    const res = await getSubscriptionLimit({ user_id: props.userId });
 
-    localStorage.setItem("clicked", "ai");
-    setLoading(true);
-    localStorage.setItem("is_new", "false");
-    localStorage.setItem("step", "1");
-    route.push("/pilih-template");
+    if (res?.data.limits.cv_limit.needUpgrade) {
+      props.setOpenModalSubsription(true);
+    } else {
+      localStorage.setItem("clicked", "ai");
+      setLoading(true);
+      localStorage.setItem("is_new", "false");
+      localStorage.setItem("step", "1");
+      route.push("/pilih-template");
+    }
   };
-  const updateCv = () => {
-    localStorage.setItem("clicked", "baru");
-    setLoadingUpdate(true);
-    localStorage.setItem("is_new", "false");
-    localStorage.setItem("step", "1");
-    route.push("/pilih-template");
+
+  const updateCv = async () => {
+    // find out the plan is reach the plan or not
+    const res = await getSubscriptionLimit({ user_id: props.userId });
+    if (res?.data.limits.cv_limit.needUpgrade) {
+      props.setOpenModalSubsription(true);
+    } else {
+      localStorage.setItem("clicked", "baru");
+      setLoadingUpdate(true);
+      localStorage.setItem("is_new", "false");
+      localStorage.setItem("step", "1");
+      route.push("/pilih-template");
+    }
   };
 
   return (

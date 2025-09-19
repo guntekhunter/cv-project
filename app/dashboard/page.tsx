@@ -158,20 +158,22 @@ export default function Page() {
     setModalIsOpenNew(false);
   };
 
-  const closeModalSubscription = () => {
-    setModalSubscription(false);
-    console.log("ihhiy");
-  };
+  console.log(modalSubscriptionUpgrade, "inimi");
 
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50">
       {/* Modal */}
-      {modalIsOpen && <AddCv onClose={closeModal} cv={cv} />}
+      {modalIsOpen && (
+        <AddCv
+          onClose={closeModal}
+          cv={cv}
+          setOpenModalSubsription={setModalSubscriptionUpgrade}
+          userId={userId}
+        />
+      )}
       {modalIsOpenNew && <CreateCv onClose={closeModalNew} cv={cv} />}
-      {/* {modalSubscription && (
-        <ModalSubscriptionUpgrade onClose={closeModalSubscription} />
-      )} */}
-      {!modalSubscriptionUpgrade && (
+
+      {modalSubscriptionUpgrade && (
         <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
       )}
 

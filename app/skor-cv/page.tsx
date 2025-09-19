@@ -124,6 +124,7 @@ export default function Page() {
   };
 
   const handleSkor = async () => {
+    console.log(token);
     if (!token) {
       setOpenModal(true);
     }
