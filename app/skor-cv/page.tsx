@@ -4,13 +4,18 @@ import { useEffect, useState } from "react";
 import LoadingSingle from "../component/loading/LoadingSingle";
 import Button from "../component/buttons/Button";
 import { useRouter } from "next/navigation";
-import { getSubscription, streamGenerateScore } from "../fetch/get/fetch";
+import {
+  getSubscription,
+  getSubscriptionLimit,
+  streamGenerateScore,
+} from "../fetch/get/fetch";
 
 import { PieChart, Pie, Cell } from "recharts";
 import LoginModal from "../component/modal/LoginModal";
 import { addSubscription } from "../fetch/add/fetch";
 import { editSubscription } from "../fetch/edit/fetch";
 import { supabase } from "@/lib/supabase-client";
+import ModalSubscriptionUpgrade from "../component/modal/ModalSubscriptionUpgrade";
 
 // ✅ Full Circle Gauge Component
 const Gauge = ({ score }: { score: number }) => {
@@ -73,6 +78,9 @@ export default function Page() {
   const [redirect, setRedirect] = useState("");
   const [userId, setUserId] = useState<number | null>(null);
 
+  const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] =
+    useState(false);
+
   const [results, setResults] = useState<any[]>([]);
 
   const router = useRouter();
@@ -124,9 +132,16 @@ export default function Page() {
   };
 
   const handleSkor = async () => {
-    console.log(token);
+    const res = await getSubscriptionLimit({ user_id: userId });
+
     if (!token) {
       setOpenModal(true);
+      return;
+    }
+
+    if (res?.data.limits.score_limit.needUpgrade) {
+      setModalSubscriptionUpgrade(true);
+      return;
     }
 
     // later, when you need to update the subscription:
@@ -177,8 +192,6 @@ export default function Page() {
 
           await editSubscription(data);
         }
-
-        // setResults(parsedResult);
       } catch (err) {
         console.error("Error scoring CV:", err);
       } finally {
@@ -211,6 +224,9 @@ export default function Page() {
 
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50 py-[6rem]">
+      {modalSubscriptionUpgrade && (
+        <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
+      )}
       <div className="w-[90%] rounded-lg p-6">
         <LoginModal
           isOpen={openModal}

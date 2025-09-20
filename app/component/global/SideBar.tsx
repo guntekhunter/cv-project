@@ -29,7 +29,9 @@ export default function SideBar() {
     if (storedToken && tokenCookes) setToken(storedToken);
   });
 
-  const isDashboard = pathname.startsWith("/dashboard");
+  const showOnPages = ["/dashboard", "/skor-cv", "/another-page"];
+
+  const isDashboard = showOnPages.includes(pathname);
 
   if (!isDashboard) return null;
 
