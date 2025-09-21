@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
     if (!currentSubscription) {
       const { data: newSub, error: insertError } = await supabase
         .from("SubscriptionData")
-        .insert([{ user_id: user_id, plan_id: 1 }]) // adjust column name if needed
+        .insert([{ user_id: user_id, plan_id: 1 }])
         .select()
         .single();
 
@@ -39,11 +39,11 @@ export async function POST(req: NextRequest) {
       currentSubscription = newSub;
     }
 
-    // 2. Get plan info (assuming SubscriptionData has column `plan` or `plan_id`)
+    // 2. Get plan info
     const { data: plan, error: planError } = await supabase
-      .from("plans") // your plans table
+      .from("plans")
       .select("*")
-      .eq("id", currentSubscription.plan ?? currentSubscription.plan_id) // adjust based on your column name
+      .eq("id", currentSubscription.plan ?? currentSubscription.plan_id)
       .maybeSingle();
 
     if (planError) {
@@ -58,8 +58,8 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 3. Check limits
-    const limits = {
+    // 3. Build limits
+    let limits = {
       cv_limit: {
         used: currentSubscription.cv_limit,
         max: plan.cv_limit,
@@ -80,7 +80,31 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    // 4. Check expiration (if you store start_date / end_date in subscription)
+    // If plan is 3 (unlimited), override limits + needUpgrade
+    if (currentSubscription.plan_id === 3 || plan.id === 3) {
+      limits = {
+        cv_limit: {
+          used: currentSubscription.cv_limit,
+          max: Infinity,
+          exceeded: false,
+          needUpgrade: false,
+        },
+        score_limit: {
+          used: currentSubscription.score_limit,
+          max: Infinity,
+          exceeded: false,
+          needUpgrade: false,
+        },
+        update_limit: {
+          used: currentSubscription.update_limit,
+          max: Infinity,
+          exceeded: false,
+          needUpgrade: false,
+        },
+      };
+    }
+
+    // 4. Check expiration
     let expired = false;
     if (currentSubscription.start_date && plan.duration_days) {
       const start = new Date(currentSubscription.start_date);
@@ -89,14 +113,20 @@ export async function POST(req: NextRequest) {
       expired = Date.now() > end.getTime();
     }
 
+    // needUpgrade false if plan 3
+    const needUpgrade =
+      currentSubscription.plan_id === 3 || plan.id === 3
+        ? false
+        : expired ||
+          Object.values(limits).some((l: any) => l.exceeded === true);
+
     return NextResponse.json({
       status: true,
       subscription: currentSubscription,
       plan,
       limits,
       expired,
-      needUpgrade:
-        expired || Object.values(limits).some((l: any) => l.exceeded === true),
+      needUpgrade,
     });
   } catch (err: any) {
     console.error("Failed to fetch subscription status:", err);
