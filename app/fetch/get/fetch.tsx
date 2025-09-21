@@ -148,11 +148,12 @@ export const getSubscriptionLimit = async (user_id: any) => {
 export const getAiStreaming = async (
   pdfString: string,
   required: string,
+  languange: string,
   onChunk: (chunk: string) => void
 ) => {
   const res = await fetch("/api/chat-gpt", {
     method: "POST",
-    body: JSON.stringify({ data: { pdfs: pdfString, required } }),
+    body: JSON.stringify({ data: { pdfs: pdfString, required, languange } }),
   });
 
   const reader = res.body!.getReader();
@@ -175,6 +176,7 @@ export const getAiStreaming = async (
 export const generateSummary = async (
   personal: string,
   requirenment?: string, // <-- jadikan optional
+  languange?: string,
   onChunk?: (chunk: string) => void // <-- juga optional biar fleksibel
 ) => {
   const res = await fetch("/api/chat-gpt/generate-summary", {
