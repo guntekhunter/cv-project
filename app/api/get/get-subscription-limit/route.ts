@@ -18,18 +18,32 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ status: false, error: subError.message });
     }
 
-    if (!subscription) {
-      return NextResponse.json({
-        status: false,
-        error: "Subscription not found",
-      });
+    let currentSubscription = subscription;
+
+    // If no subscription found → create one with plan = 1
+    if (!currentSubscription) {
+      const { data: newSub, error: insertError } = await supabase
+        .from("SubscriptionData")
+        .insert([{ user_id: user_id, plan_id: 1 }]) // adjust column name if needed
+        .select()
+        .single();
+
+      if (insertError) {
+        console.error("Error creating subscription:", insertError);
+        return NextResponse.json({
+          status: false,
+          error: insertError.message,
+        });
+      }
+
+      currentSubscription = newSub;
     }
 
-    // 2. Get plan info
+    // 2. Get plan info (assuming SubscriptionData has column `plan` or `plan_id`)
     const { data: plan, error: planError } = await supabase
-      .from("plans") // your table name might be different
+      .from("plans") // your plans table
       .select("*")
-      .eq("id", subscription.plan_id) // plan column in SubscriptionData = plan.id
+      .eq("id", currentSubscription.plan ?? currentSubscription.plan_id) // adjust based on your column name
       .maybeSingle();
 
     if (planError) {
@@ -47,29 +61,29 @@ export async function POST(req: NextRequest) {
     // 3. Check limits
     const limits = {
       cv_limit: {
-        used: subscription.cv_limit,
+        used: currentSubscription.cv_limit,
         max: plan.cv_limit,
-        exceeded: subscription.cv_limit >= plan.cv_limit,
-        needUpgrade: subscription.cv_limit >= plan.cv_limit, // alias for exceeded
+        exceeded: currentSubscription.cv_limit >= plan.cv_limit,
+        needUpgrade: currentSubscription.cv_limit >= plan.cv_limit,
       },
       score_limit: {
-        used: subscription.score_limit,
+        used: currentSubscription.score_limit,
         max: plan.score_limit,
-        exceeded: subscription.score_limit >= plan.score_limit,
-        needUpgrade: subscription.score_limit >= plan.score_limit,
+        exceeded: currentSubscription.score_limit >= plan.score_limit,
+        needUpgrade: currentSubscription.score_limit >= plan.score_limit,
       },
       update_limit: {
-        used: subscription.update_limit,
+        used: currentSubscription.update_limit,
         max: plan.update_limit,
-        exceeded: subscription.update_limit >= plan.update_limit,
-        needUpgrade: subscription.update_limit >= plan.update_limit,
+        exceeded: currentSubscription.update_limit >= plan.update_limit,
+        needUpgrade: currentSubscription.update_limit >= plan.update_limit,
       },
     };
 
     // 4. Check expiration (if you store start_date / end_date in subscription)
     let expired = false;
-    if (subscription.start_date && plan.duration_days) {
-      const start = new Date(subscription.start_date);
+    if (currentSubscription.start_date && plan.duration_days) {
+      const start = new Date(currentSubscription.start_date);
       const end = new Date(start);
       end.setDate(end.getDate() + plan.duration_days);
       expired = Date.now() > end.getTime();
@@ -77,7 +91,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       status: true,
-      subscription,
+      subscription: currentSubscription,
       plan,
       limits,
       expired,
