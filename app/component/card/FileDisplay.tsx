@@ -139,10 +139,13 @@ export default function Page(props: any) {
           );
 
           const typeLabels: Record<string, string> = {
-            hard_skils: "Keahlian Teknis",
-            soft_skils: "Keahlian Nonteknis",
-            certificate: "Sertifikat",
-            hoby: "Hobi",
+            hard_skils:
+              languange === "indonesia" ? "Keahlian Teknis" : "Hard Skills",
+            soft_skils:
+              languange === "indonesia" ? "Keahlian Nonteknis" : "Soft Skills",
+            certificate:
+              languange === "indonesia" ? "Sertifikat" : "Certificate",
+            hoby: languange === "indonesia" ? "Hobi" : "Hobby",
           };
 
           // Generate summary string output
@@ -158,7 +161,9 @@ export default function Page(props: any) {
                 Object.entries(types).forEach(([type, names]) => {
                   const label = typeLabels[type.toLowerCase()] || type;
 
-                  const profiderLabel = profider ? ` dari ${profider}` : "";
+                  const profiderLabel = profider
+                    ? ` ${languange === "indonesia" ? "dari" : "from"} ${profider}`
+                    : "";
                   const profiderYear = year ? `(${year})` : "";
 
                   output.push(

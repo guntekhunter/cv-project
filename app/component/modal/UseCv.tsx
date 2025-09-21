@@ -306,27 +306,29 @@ export default function UseCv(props: any) {
             )}
           </div>
         )}
-        <div className="space-y-[.5rem] w-full flex justify-left">
-          <div className="space-y-[.5rem]">
-            <div className="flex w-full justify-center">
-              <button
-                onClick={handleLanguange}
-                className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${
-                  enabled ? "bg-green-500" : "bg-gray-300"
-                }`}
-              >
-                <div
-                  className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${
-                    enabled ? "translate-x-6" : "translate-x-0"
+        {(!clicked || clicked === "ai") && (
+          <div className="space-y-[.5rem] w-full flex justify-left">
+            <div className="space-y-[.5rem]">
+              <div className="flex w-full justify-center">
+                <button
+                  onClick={handleLanguange}
+                  className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${
+                    enabled ? "bg-green-500" : "bg-gray-300"
                   }`}
-                />
-              </button>
+                >
+                  <div
+                    className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${
+                      enabled ? "translate-x-6" : "translate-x-0"
+                    }`}
+                  />
+                </button>
+              </div>
+              <p className="text-[.8rem] text-[#43214E] opacity-60 w-full text-center">
+                {languange}
+              </p>
             </div>
-            <p className="text-[.8rem] text-[#43214E] opacity-60 w-full text-center">
-              {languange}
-            </p>
           </div>
-        </div>
+        )}
         <Button
           className="bg-secondary w-full mt-[1rem]"
           loading={activeButton === "ai"}
