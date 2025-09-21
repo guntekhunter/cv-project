@@ -59,6 +59,7 @@ export default function Page() {
         const data = {
           type: cv.type,
           user_id: userId,
+          languange,
         };
 
         const res = await addCv(data);
@@ -120,7 +121,11 @@ export default function Page() {
       {/* Gradient background */}
       {/* <div className="absolute top-0 left-0 z-[-2] h-full w-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div> */}
       <div className={`${isNew ? "hidden" : ""}`}>
-        <UseCv isOpen={isSelect} setIsOpen={setIsSelect} />
+        <UseCv
+          isOpen={isSelect}
+          setIsOpen={setIsSelect}
+          languange={languange}
+        />
       </div>
       {/* Blur layer */}
       <div className="absolute top-0 left-0 z-[-1] h-full w-full backdrop-blur-xl"></div>
@@ -139,7 +144,7 @@ export default function Page() {
               </p>
             </div>
           </div>
-          {/* <div className="space-y-[.5rem] w-full flex justify-center">
+          <div className="space-y-[.5rem] w-full flex justify-center">
             <div className="space-y-[.5rem]">
               <div className="flex w-full justify-center">
                 <button
@@ -159,7 +164,7 @@ export default function Page() {
                 {languange}
               </p>
             </div>
-          </div> */}
+          </div>
 
           <div className="grid md:grid-cols-2 gap-[2rem]">
             {[1, 2].map((_, i) => (

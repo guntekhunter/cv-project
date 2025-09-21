@@ -15,7 +15,13 @@ export async function POST(req: NextRequest) {
       // Insert CV with temp token
       const { data: cvData, error: cvError } = await supabase
         .from("Cv")
-        .insert([{ type: reqBody.type, temp_token: sessionId }])
+        .insert([
+          {
+            type: reqBody.type,
+            temp_token: sessionId,
+            languange: reqBody.languange,
+          },
+        ])
         .select()
         .single();
       if (cvError) throw cvError;
@@ -40,7 +46,13 @@ export async function POST(req: NextRequest) {
       // logged-in user
       const { data: cvData, error: cvError } = await supabase
         .from("Cv")
-        .insert([{ type: reqBody.type, user_id: reqBody.user_id }])
+        .insert([
+          {
+            type: reqBody.type,
+            user_id: reqBody.user_id,
+            languange: reqBody.languange,
+          },
+        ])
         .select()
         .single();
       if (cvError) throw cvError;

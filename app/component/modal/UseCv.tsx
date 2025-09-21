@@ -98,7 +98,11 @@ export default function UseCv(props: any) {
         try {
           setLoadingStep("Menyiapkan CV...");
           parsed = JSON.parse(fullResponse);
-          const merged = { ...parsed, user_id: userId };
+          const merged = {
+            ...parsed,
+            user_id: userId,
+            languange: props.languange,
+          };
 
           try {
             setLoadingStep("Menyimpan data ke database...");

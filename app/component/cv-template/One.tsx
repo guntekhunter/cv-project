@@ -117,7 +117,9 @@ export default function One(props: any) {
                 : "md:text-[.8rem] text-[.5rem]"
             }`}
           >
-            Keterampilan dan Pencapaian
+            {props.languange === "indonesia"
+              ? "Keterampilan dan Pencapaian"
+              : "Skills and Achievements"}
           </h2>
           <div className="border md:border-b-[1.2px] border-b-[.5px] border-gray-950 md:my-[.5rem] my-[.2rem]" />
           <ul
@@ -151,7 +153,9 @@ export default function One(props: any) {
                 : "md:text-[.8rem] text-[.5rem]"
             }`}
           >
-            Pengalaman Kerja
+            {props.languange === "indonesia"
+              ? "Pengalaman Kerja"
+              : "Work Experience"}
           </h2>
           <div className="border md:border-b-[1.2px] border-b-[.5px] border-gray-950 md:my-[.5rem] my-[.2rem]" />
           <div className="md:space-y-[1rem] space-y-[.5rem]">
@@ -202,7 +206,7 @@ export default function One(props: any) {
               : "md:text-[.8rem] text-[.4rem]"
           }`}
         >
-          Riwayat Pendidikan
+          {props.languange === "indonesia" ? "Riwayat Pendidikan" : "Education"}
         </h2>
         <div className="border md:border-b-[1.2px] border-b-[.5px] border-gray-950 md:my-[.5rem] my-[.2rem]" />
         <div className="md:space-y-[1rem] space-y-[.2rem]">
@@ -232,7 +236,9 @@ export default function One(props: any) {
                 </div>
               </div>
               {item.education_type === "universitas" && (
-                <p className="italic">{`${item?.major}, IPK ${item.ipk}`}</p>
+                <p className="italic">{`${item?.major}, ${
+                  props.languange === "indonesia" ? "IPK" : "GPA"
+                } ${item.ipk}`}</p>
               )}
             </div>
           ))}
@@ -249,7 +255,7 @@ export default function One(props: any) {
               : "md:text-[.8rem] text-[.5rem]"
           }`}
         >
-          Pengalaman Berorganisasi
+          {props.languange === "indonesia" ? "Organisasi" : "Organisation"}
         </h2>
         <div className="border md:border-b-[1.2px] border-b-[.5px] border-gray-950 md:my-[.5rem] my-[.2rem]" />
         <div className="space-y-[1rem]">

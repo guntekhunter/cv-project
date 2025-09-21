@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase"; // adjust path if needed
+import { language } from "gray-matter";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -12,6 +13,7 @@ export async function POST(req: NextRequest) {
 
   const {
     user_id,
+    languange,
     PersonalData,
     Education,
     Organisation,
@@ -30,6 +32,7 @@ export async function POST(req: NextRequest) {
         user_id,
         type: 0, // or any fallback
         temp_token: null,
+        languange,
       },
     ])
     .select()

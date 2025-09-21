@@ -38,6 +38,7 @@ export default function Page(props: any) {
   const [openModal, setOpenModal] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [type, setType] = useState(0 || null);
+  const [languange, setLanguange] = useState("");
   const params = useParams(); // from `next/navigation`
   const userId = params.id;
 
@@ -75,6 +76,7 @@ export default function Page(props: any) {
       try {
         const res = await getCv(cvId);
         setType(res?.data.cv.type);
+        setLanguange(res?.data.cv.languange);
       } catch (error) {
         console.log(error);
       }
@@ -217,6 +219,7 @@ export default function Page(props: any) {
           jobs,
           educations,
           organisations,
+          languange: props.languange,
         });
       } else if (type === 1) {
         generatePdfTextBased2({
@@ -226,6 +229,7 @@ export default function Page(props: any) {
           jobs,
           educations,
           organisations,
+          languange: props.languange,
         });
       }
     }
@@ -285,6 +289,7 @@ export default function Page(props: any) {
             jobs={jobs}
             educations={educations}
             organisations={organisations}
+            languange={languange}
           />
         ) : type === 1 ? (
           <Two
@@ -296,6 +301,7 @@ export default function Page(props: any) {
             jobs={jobs}
             educations={educations}
             organisations={organisations}
+            languange={languange}
           />
         ) : (
           <ResumeSkeleton />
