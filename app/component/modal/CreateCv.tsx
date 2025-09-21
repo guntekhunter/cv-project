@@ -28,6 +28,7 @@ export default function CreateCv(props: any) {
     const selected = props.cv.find((cvItem: any) => cvItem.id === e);
     if (!selected || !selected.PersonalData) return;
 
+    console.log(selected, selected.selectedPersonalData, "ini cvnya");
     // Set the state with the correct shape
 
     const social = selected.PersonalData?.SocialMedia ?? [];
@@ -43,7 +44,7 @@ export default function CreateCv(props: any) {
 
     const { SocialMedia, cv_id, id, ...personal } = selected.PersonalData ?? {};
     // console.log(selected.PersonalData.SocialMedia, "social media");
-    setSelectedCv({
+    const payload = {
       user_id: selected.user_id,
       PersonalData: personal,
       Education: selected.Education,
@@ -51,18 +52,21 @@ export default function CreateCv(props: any) {
       Other: selected.Other,
       WorkExperience: selected.WorkExperience,
       SocialMedia: cleanedSocialMedia,
-    });
+    };
 
+    setSelectedCv(payload); // kalau memang mau simpan di state
     setLoadingCv(true);
+
     try {
       localStorage.setItem("step", "1");
       localStorage.removeItem("is_new");
-      const res = await addNewCv(selectedCv);
+      const res = await addNewCv(payload); // ← kirim langsung
       const id = String(res?.data.cv_id);
       localStorage.setItem("cv_new_id", id);
-      route.push("/pilih-template");
     } catch (error) {
       console.log(error);
+    } finally {
+      route.push("/pilih-template");
     }
 
     setCvId(e); // optional: if you want to store selected id

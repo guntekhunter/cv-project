@@ -187,10 +187,11 @@ export default function ModalSubscriptionUpgrade({
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-80"
       ref={cardRef}
     >
-      <div className="w-[60%] relative flex space-x-[2rem]">
-        <div className="w-full space-y-[2rem] py-[5rem] relative">
+      {/* scrollable inner container */}
+      <div className="w-full max-w-[80%] max-h-screen overflow-y-auto md:overflow-hidden relative p-4 md:p-8">
+        <div className="w-full space-y-[2rem] py-[2rem] relative">
           <div>
-            <h2 className="md:text-[2rem] text-[1rem] leading-[1.2sssss] w-full font-medium text-white text-center">
+            <h2 className="md:text-[2rem] text-[1.2rem] leading-tight w-full font-medium text-white text-center">
               Limit Habis
             </h2>
             <p className="text-white w-full text-center">Tingkatkan Sekarang</p>
@@ -198,7 +199,7 @@ export default function ModalSubscriptionUpgrade({
 
           <button
             onClick={() => setOpenModal(false)}
-            className="absolute text-sm text-gray-600 hover:text-black top-[10rem] right-1 z-10"
+            className="absolute text-sm text-gray-600 hover:text-black top-4 right-4 z-10"
           >
             <Image
               src="/red-close.png"
@@ -208,7 +209,10 @@ export default function ModalSubscriptionUpgrade({
               className="w-[2rem]"
             />
           </button>
+
+          {/* plans grid */}
           <div className="w-full grid md:grid-cols-2 gap-[1rem] items-stretch">
+            {/* plan 1 */}
             <div
               className="space-y-[2rem] px-[2rem] rounded-md bg-secondary z-[2] shadow-md py-[3rem] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
               style={{ boxShadow: "1px 1px 15px 1px rgba(0, 0, 0, 0.06)" }}
@@ -239,48 +243,46 @@ export default function ModalSubscriptionUpgrade({
                   </span>
                   <p>Bikin CV sepuasnya (manual input)</p>
                 </div>
-                <div className="text-[.8rem] space-y-[1rem] text-white">
-                  <div className="flex space-x-[1rem] items-start">
-                    <span className="flex-shrink-0">
-                      <Image
-                        src="/check-white.png"
-                        alt=""
-                        width={500}
-                        height={500}
-                        className="w-[1rem] flex-shrink-0"
-                      />
-                    </span>
-                    <p>Unlimited generate konten otomatis (2 CV aktif)</p>
-                  </div>
-
-                  <div className="flex space-x-[1rem] items-start">
-                    <span className="flex-shrink-0">
-                      <Image
-                        src="/check-white.png"
-                        alt=""
-                        width={500}
-                        height={500}
-                        className="w-[1rem] flex-shrink-0"
-                      />
-                    </span>
-                    <p>15x cek skor CV per bulan</p>
-                  </div>
-
-                  <div className="flex space-x-[1rem] items-start">
-                    <span className="flex-shrink-0">
-                      <Image
-                        src="/check-white.png"
-                        alt=""
-                        width={500}
-                        height={500}
-                        className="w-[1rem] flex-shrink-0"
-                      />
-                    </span>
-                    <p>Update CV lama max 2x per bulan</p>
-                  </div>
+                <div className="flex space-x-[1rem] items-start">
+                  <span className="flex-shrink-0">
+                    <Image
+                      src="/check-white.png"
+                      alt=""
+                      width={500}
+                      height={500}
+                      className="w-[1rem] flex-shrink-0"
+                    />
+                  </span>
+                  <p>Unlimited generate konten otomatis (2 CV aktif)</p>
+                </div>
+                <div className="flex space-x-[1rem] items-start">
+                  <span className="flex-shrink-0">
+                    <Image
+                      src="/check-white.png"
+                      alt=""
+                      width={500}
+                      height={500}
+                      className="w-[1rem] flex-shrink-0"
+                    />
+                  </span>
+                  <p>15x cek skor CV per bulan</p>
+                </div>
+                <div className="flex space-x-[1rem] items-start">
+                  <span className="flex-shrink-0">
+                    <Image
+                      src="/check-white.png"
+                      alt=""
+                      width={500}
+                      height={500}
+                      className="w-[1rem] flex-shrink-0"
+                    />
+                  </span>
+                  <p>Update CV lama max 2x per bulan</p>
                 </div>
               </div>
             </div>
+
+            {/* plan 2 */}
             <div
               className="flex flex-col justify-between h-full space-y-[2rem] px-[2rem] rounded-md bg-white z-[2] shadow-md py-[3rem] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
               style={{ boxShadow: "1px 1px 15px 1px rgba(0, 0, 0, 0.06)" }}
@@ -312,7 +314,6 @@ export default function ModalSubscriptionUpgrade({
                       Bikin & upload CV sepuasnya (manual + upload PDF/Word)
                     </p>
                   </div>
-
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">
                       <Image
@@ -325,7 +326,6 @@ export default function ModalSubscriptionUpgrade({
                     </span>
                     <p>Unlimited generate konten otomatis untuk semua CV</p>
                   </div>
-
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">
                       <Image
@@ -338,7 +338,6 @@ export default function ModalSubscriptionUpgrade({
                     </span>
                     <p>Unlimited cek skor CV</p>
                   </div>
-
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">
                       <Image

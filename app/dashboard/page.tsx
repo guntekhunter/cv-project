@@ -171,7 +171,14 @@ export default function Page() {
           userId={userId}
         />
       )}
-      {modalIsOpenNew && <CreateCv onClose={closeModalNew} cv={cv} />}
+      {modalIsOpenNew && (
+        <CreateCv
+          onClose={closeModalNew}
+          cv={cv}
+          setOpenModalSubsription={setModalSubscriptionUpgrade}
+          userId={userId}
+        />
+      )}
 
       {modalSubscriptionUpgrade && (
         <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
