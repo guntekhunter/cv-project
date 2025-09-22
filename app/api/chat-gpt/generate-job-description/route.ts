@@ -5,7 +5,7 @@ export const runtime = "edge"; // Required for streaming on Vercel Edge
 
 export async function POST(req: NextRequest) {
   const reqBody = await req.json();
-  const { jobTitle, company, role, jobDescription, beforeGenerate } =
+  const { jobTitle, company, role, jobDescription, beforeGenerate, languange } =
     reqBody.data;
 
   const encoder = new TextEncoder();
@@ -51,7 +51,7 @@ ${beforeGenerate ? `${beforeGenerate} perbaiki ini agar lebih cocok dengan job d
           messages: [
             {
               role: "system",
-              content: `You are an expert career consultant and job description writer. Create job descriptions in Indonesian language only, avoiding the words: ${forbiddenWords.join(", ")}.`,
+              content: `You are an expert career consultant and job description writer. Create job descriptions in ${languange} language only, avoiding the words: ${forbiddenWords.join(", ")}.`,
             },
             {
               role: "user",

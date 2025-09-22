@@ -5,7 +5,8 @@ export const runtime = "edge"; // Required for streaming on Vercel Edge
 
 export async function POST(req: NextRequest) {
   const reqBody = await req.json();
-  const { role, organisationName, division, beforeGenerate } = reqBody.data;
+  const { role, organisationName, division, beforeGenerate, languange } =
+    reqBody.data;
 
   const encoder = new TextEncoder();
 
@@ -50,7 +51,7 @@ ${beforeGenerate ? `${beforeGenerate} → perbaiki ini agar lebih relevan dengan
           messages: [
             {
               role: "system",
-              content: `You are an expert career consultant and organisation role writer. Create responsibility descriptions in Indonesian language only, avoiding the words: ${forbiddenWords.join(", ")}.`,
+              content: `You are an expert career consultant and organisation role writer. Create responsibility descriptions in ${languange} language only, avoiding the words: ${forbiddenWords.join(", ")}.`,
             },
             {
               role: "user",

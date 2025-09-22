@@ -60,9 +60,15 @@ type JobProps = {
   filtered: FilteredJobType;
   adding: boolean;
   onAddedChange: (val: boolean) => void;
+  languange: string;
 };
 
-export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
+export default function Job({
+  onAddedChange,
+  theData,
+  onJobChange,
+  languange,
+}: JobProps) {
   const [job, setJob] = useState<JobType>(theData);
   const [jobs, setJobs] = useState<JobType[]>([]);
   const [added, setAdded] = useState(false);
@@ -269,6 +275,7 @@ export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
       role,
       jobDescription,
       beforeGenerate,
+      languange,
       (chunk: string) => {
         console.log("Streaming chunk:", chunk);
         receivedChunks.push(chunk);

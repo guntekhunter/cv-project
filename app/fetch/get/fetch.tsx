@@ -206,12 +206,20 @@ export const generateJobDescription = async (
   role: string,
   jobDescription: string,
   beforeGenerate: string,
+  languange: string,
   onChunk?: (chunk: string) => void // opsional biar fleksibel
 ) => {
   const res = await fetch("/api/chat-gpt/generate-job-description", {
     method: "POST",
     body: JSON.stringify({
-      data: { jobTitle, company, role, jobDescription, beforeGenerate },
+      data: {
+        jobTitle,
+        company,
+        role,
+        jobDescription,
+        beforeGenerate,
+        languange,
+      },
     }),
   });
 
@@ -239,6 +247,7 @@ export const generateOrganisationResponsibility = async (
   organisationName: string,
   division: string,
   beforeGenerate: string,
+  languange: string,
   onChunk?: (chunk: string) => void // opsional biar bisa live streaming
 ) => {
   const res = await fetch("/api/chat-gpt/generate-organisation-description", {
@@ -247,7 +256,7 @@ export const generateOrganisationResponsibility = async (
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      data: { role, organisationName, division, beforeGenerate },
+      data: { role, organisationName, division, beforeGenerate, languange },
     }),
   });
 

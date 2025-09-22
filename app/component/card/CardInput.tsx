@@ -454,6 +454,7 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
           theData={organisation}
           onOrganisationChange={handleOrganisationChange}
           filtered={filteredOrganisation}
+          languange={languange}
         />
       )}
       {step === 4 && (
@@ -463,6 +464,7 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
           theData={job}
           onJobChange={handleJobChange}
           filtered={filteredJob}
+          languange={languange}
         />
       )}
       {step === 5 && (

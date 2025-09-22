@@ -59,15 +59,16 @@ type OrganisationProps = {
   filtered: FilteredBiodataType;
   adding: boolean;
   onAddedChange: (val: boolean) => void;
+  languange: string;
 };
 
 export default function Organisation({
   adding,
   onAddedChange,
-
   theData,
   onOrganisationChange,
   filtered,
+  languange,
 }: OrganisationProps) {
   const [organisation, setOrganisation] = useState<OrganisationType>(theData);
   const [organisations, setOrganisations] = useState<OrganisationType[]>([]);
@@ -267,6 +268,7 @@ export default function Organisation({
       organisationName,
       division,
       beforeGenerate,
+      languange,
       (chunk: string) => {
         console.log("Streaming chunk:", chunk);
         receivedChunks.push(chunk);
