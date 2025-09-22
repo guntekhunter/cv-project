@@ -5,9 +5,11 @@ export const runtime = "edge"; // Required for streaming on Vercel Edge
 
 export async function POST(req: NextRequest) {
   const reqBody = await req.json();
-  const { personal, requirenment } = reqBody.data;
+  const { personal, requirenment, languange } = reqBody.data;
 
   const encoder = new TextEncoder();
+
+  console.log(personal);
 
   const forbiddenWords = [
     "fungsional",
@@ -42,7 +44,7 @@ Output harus hanya berupa 1 professional summary, tanpa judul atau label tambaha
           messages: [
             {
               role: "system",
-              content: `You are an expert career consultant and professional CV writer. created it using Indonesian language,  Avoid using the following words in your response: ${forbiddenWords.join(", ")}.`,
+              content: `You are an expert career consultant and professional CV writer. created it using ${languange} language,  Avoid using the following words in your response: ${forbiddenWords.join(", ")}.`,
             },
             {
               role: "user",

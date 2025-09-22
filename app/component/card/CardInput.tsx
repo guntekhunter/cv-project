@@ -96,6 +96,7 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
   const [loading, setLoading] = useState(false);
   const [loadingPrefious, setLoadingPrefious] = useState(false);
   const [isReady, setIsReady] = useState(false);
+  const [languange, setLanguange] = useState("");
 
   const [hasFetched, setHasFetched] = useState(false);
 
@@ -175,6 +176,17 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
     }
   }, []);
   // the add button on organisation
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const lang = localStorage.getItem("languange");
+      console.log(lang, "bahasanya");
+      console.log(lang, "bahasa di parent");
+      if (lang) {
+        setLanguange(lang);
+      }
+    }
+  }, []);
 
   const handleOrganisationChange = (updatedOrganisation: Organisation) => {
     setOrganisation(updatedOrganisation);
@@ -432,6 +444,7 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
           theData={biodata}
           onBiodataChange={handleBiodataChange}
           filtered={filteredBiodata}
+          languange={languange}
         />
       )}
       {step === 6 && (

@@ -181,7 +181,7 @@ export const generateSummary = async (
 ) => {
   const res = await fetch("/api/chat-gpt/generate-summary", {
     method: "POST",
-    body: JSON.stringify({ data: { personal, requirenment } }),
+    body: JSON.stringify({ data: { personal, requirenment, languange } }),
   });
 
   const reader = res.body!.getReader();

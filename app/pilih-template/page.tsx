@@ -102,12 +102,12 @@ export default function Page() {
   };
 
   useEffect(() => {
-    if (enabled) {
+    if (!enabled) {
       setLanguange("indonesia");
-      localStorage.setItem("bahasa", "indonesia");
+      localStorage.setItem("languange", "indonesia");
     } else {
       setLanguange("inggris");
-      localStorage.setItem("bahasa", "inggris");
+      localStorage.setItem("languange", "inggris");
     }
   }, [enabled]);
 
@@ -116,6 +116,7 @@ export default function Page() {
     setIsNew(isHidden);
   }, []);
 
+  console.log(selected, "terklilk");
   return (
     <div className="relative w-full min-h-screen pt-[2rem] md:pt-[1rem]">
       {/* Gradient background */}
@@ -193,6 +194,7 @@ export default function Page() {
               className="w-full text-black bg-secondary"
               onClick={selectTemplate}
               loading={loading}
+              disabled={selected === undefined} // 👈 disable if `selected` is falsy
             >
               Pilih Template
             </Button>

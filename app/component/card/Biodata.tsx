@@ -37,12 +37,14 @@ type BiodataProps = {
   theData: BiodataType;
   onBiodataChange: (updatedBiodata: BiodataType) => void;
   filtered: FilteredBiodataType;
+  languange: string;
 };
 
 export default function Biodata({
   theData,
   onBiodataChange,
   filtered,
+  languange,
 }: BiodataProps) {
   const [biodata, setBiodata] = useState<BiodataType>(theData);
   const [image, setImage] = useState("");
@@ -119,6 +121,7 @@ export default function Biodata({
     const fullResponse = await generateSummary(
       personal,
       requirenment,
+      languange,
       (chunk: any) => {
         console.log("Streaming chunk:", chunk);
         receivedChunks.push(chunk);

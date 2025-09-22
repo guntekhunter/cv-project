@@ -24,7 +24,7 @@ export default function UseCv(props: any) {
   const [loadingStep, setLoadingStep] = useState<string | null>(null);
   const [chunkProgress, setChunkProgress] = useState<number>(0);
   const [showTextarea, setShowTextarea] = useState(false);
-  const [languange, setLanguange] = useState("");
+  const [languange, setLanguange] = useState("Indonesia");
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -81,8 +81,8 @@ export default function UseCv(props: any) {
         const totalExpectedChunks = 1000;
         const fullResponse = await getAiStreaming(
           pdfString,
-          languange,
           required,
+          languange,
           (chunk: any) => {
             console.log("Streaming chunk:", chunk);
             receivedChunks.push(chunk);
@@ -106,6 +106,8 @@ export default function UseCv(props: any) {
             user_id: userId,
             languange: props.languange,
           };
+
+          // set the language
 
           try {
             setLoadingStep("Menyimpan data ke database...");
@@ -153,12 +155,13 @@ export default function UseCv(props: any) {
   };
 
   useEffect(() => {
-    if (enabled) {
+    if (!enabled) {
       setLanguange("indonesia");
-      localStorage.setItem("bahasa", "indonesia");
+      localStorage.setItem("languange", "indonesia");
+      console.log(localStorage.getItem("languange"));
     } else {
       setLanguange("inggris");
-      localStorage.setItem("bahasa", "inggris");
+      localStorage.setItem("languange", "inggris");
     }
   }, [enabled]);
 
