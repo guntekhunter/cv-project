@@ -30,6 +30,8 @@ import {
 import { editOrganisationDragable } from "@/app/fetch/edit/fetch";
 import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
+import LoginModal from "../modal/LoginModal";
+import getCookie from "@/app/function/GetCookies";
 
 type OrganisationType = {
   organisation_name: string;
@@ -80,6 +82,8 @@ export default function Organisation({
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
 
+  const [token, setToken] = useState("");
+  const [modalIsOpen, setModalIsOpen] = useState(false);
   const sensors = useSensors(useSensor(PointerSensor));
   const handleDragEnd = async (event: any) => {
     const { active, over } = event;
@@ -131,6 +135,13 @@ export default function Organisation({
       setOrganisation(theData);
     }
   }, [theData]);
+
+  useEffect(() => {
+    const tokenCookes = getCookie("token");
+    if (tokenCookes) {
+      setToken(tokenCookes);
+    }
+  });
 
   const handleChange = (field: string, value: string) => {
     if (!added) {
@@ -248,55 +259,61 @@ export default function Organisation({
   }, [status]);
 
   const handleGenerateOrganisationResponsibility = async () => {
-    // Ambil data dari state organisation
-    const role = organisation.type || "";
-    const organisationName = organisation.organisation_name || "";
-    const division = organisation.division || "";
-    const beforeGenerate = organisation.responsibility || "";
+    if (!token) {
+      localStorage.setItem("is_scor", "true");
+      setModalIsOpen(true);
+    } else {
+      // Ambil data dari state organisation
+      const role = organisation.type || "";
+      const organisationName = organisation.organisation_name || "";
+      const division = organisation.division || "";
+      const beforeGenerate = organisation.responsibility || "";
 
-    const receivedChunks: string[] = [];
-    const totalExpectedChunks = 1000;
+      const receivedChunks: string[] = [];
+      const totalExpectedChunks = 1000;
 
-    // Kosongkan dulu field biar bisa "streaming ketik"
-    setOrganisation((prev: OrganisationType) => ({
-      ...prev,
-      responsibility: "",
-    }));
+      // Kosongkan dulu field biar bisa "streaming ketik"
+      setOrganisation((prev: OrganisationType) => ({
+        ...prev,
+        responsibility: "",
+      }));
 
-    const fullResponse = await generateOrganisationResponsibility(
-      role,
-      organisationName,
-      division,
-      beforeGenerate,
-      languange,
-      (chunk: string) => {
-        console.log("Streaming chunk:", chunk);
-        receivedChunks.push(chunk);
+      const fullResponse = await generateOrganisationResponsibility(
+        role,
+        organisationName,
+        division,
+        beforeGenerate,
+        languange,
+        (chunk: string) => {
+          console.log("Streaming chunk:", chunk);
+          receivedChunks.push(chunk);
 
-        // Update responsibility secara realtime
-        setOrganisation((prev: OrganisationType) => ({
-          ...prev,
-          responsibility: (prev.responsibility || "") + chunk,
-        }));
+          // Update responsibility secara realtime
+          setOrganisation((prev: OrganisationType) => ({
+            ...prev,
+            responsibility: (prev.responsibility || "") + chunk,
+          }));
 
-        // progress calculation (opsional)
-        const progress = Math.min(
-          (receivedChunks.length / totalExpectedChunks) * 100,
-          100
-        );
-        console.log("Progress:", progress);
-      }
-    );
+          // progress calculation (opsional)
+          const progress = Math.min(
+            (receivedChunks.length / totalExpectedChunks) * 100,
+            100
+          );
+          console.log("Progress:", progress);
+        }
+      );
 
-    // Pastikan hasil final tersimpan di responsibility
-    setOrganisation((prev: OrganisationType) => ({
-      ...prev,
-      responsibility: receivedChunks.join(""),
-    }));
+      // Pastikan hasil final tersimpan di responsibility
+      setOrganisation((prev: OrganisationType) => ({
+        ...prev,
+        responsibility: receivedChunks.join(""),
+      }));
+    }
   };
 
   return (
     <div className="space-y-[1rem]">
+      {modalIsOpen && <LoginModal />}
       <SuccessAdd success={status}>Riwayat Organisasi Ditambahkan</SuccessAdd>
       <UploadRequired type={3} show={required} />
       <h1 className="font-bold md:text-[1.5rem] w-full md:text-left text-center">

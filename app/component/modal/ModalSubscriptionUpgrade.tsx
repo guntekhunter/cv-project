@@ -10,10 +10,12 @@ import { editSubscription } from "@/app/fetch/edit/fetch";
 interface GetInsightProps {
   step?: number;
   setOpenModal: any;
+  isUpdate?: boolean;
 }
 
 export default function ModalSubscriptionUpgrade({
   setOpenModal,
+  isUpdate,
 }: GetInsightProps) {
   const [userId, setUserId] = useState<number | null>(null);
   const [token, setToken] = useState<string | null>(null);
