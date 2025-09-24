@@ -11,6 +11,8 @@ import UploadRequired from "../modal/UploadRequired";
 import {
   generateOrganisationResponsibility,
   getOrganisations,
+  getSubscription,
+  getSubscriptionLimit,
 } from "@/app/fetch/get/fetch";
 import TextAreaBulletPoint from "../input/TextAreaBulletPoint";
 import { deleteOrganisation } from "@/app/fetch/delete/fetch";
@@ -27,7 +29,10 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { editOrganisationDragable } from "@/app/fetch/edit/fetch";
+import {
+  editOrganisationDragable,
+  editSubscription,
+} from "@/app/fetch/edit/fetch";
 import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
 import LoginModal from "../modal/LoginModal";
@@ -81,6 +86,7 @@ export default function Organisation({
   const [cvId, setCvId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
+  const [userId, setUserId] = useState<number | null>(null);
 
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -258,11 +264,33 @@ export default function Organisation({
     }
   }, [status]);
 
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+
+    if (storedToken) setToken(storedToken);
+
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
+      }
+    }
+  }, []);
+
   const handleGenerateOrganisationResponsibility = async () => {
+    const res = await getSubscriptionLimit({ user_id: userId });
     if (!token) {
       localStorage.setItem("is_scor", "true");
       setModalIsOpen(true);
     } else {
+      if (res?.data.limits.score_limit.needUpgrade) {
+        setModalIsOpen(true);
+        return;
+      }
       // Ambil data dari state organisation
       const role = organisation.type || "";
       const organisationName = organisation.organisation_name || "";
@@ -302,6 +330,20 @@ export default function Organisation({
           console.log("Progress:", progress);
         }
       );
+
+      const resSubscription = await getSubscription({ user_id: userId });
+      const subscriptionData = resSubscription?.data?.data;
+      const subscriptionScor = Number(subscriptionData?.update_limit ?? 0);
+      const subscriptionId = subscriptionData?.id;
+
+      if (subscriptionId) {
+        const data = {
+          id: subscriptionId, // id from Supabase
+          update_limit: subscriptionScor + 1, // increment safely
+        };
+
+        await editSubscription(data);
+      }
 
       // Pastikan hasil final tersimpan di responsibility
       setOrganisation((prev: OrganisationType) => ({

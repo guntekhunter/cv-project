@@ -139,7 +139,7 @@ export default function Page() {
       return;
     }
 
-    if (res?.data.limits.score_limit.needUpgrade) {
+    if (res?.data.limits.update_limit.needUpgrade) {
       setModalSubscriptionUpgrade(true);
       return;
     }

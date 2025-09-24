@@ -6,9 +6,13 @@ import Label from "../input/Label";
 import TextArea from "../input/TextArea";
 import Required from "../error/Required";
 import { deleteImage } from "@/app/fetch/delete/fetch";
-import { editPersonalData } from "@/app/fetch/edit/fetch";
+import { editPersonalData, editSubscription } from "@/app/fetch/edit/fetch";
 import Image from "next/image";
-import { generateSummary } from "@/app/fetch/get/fetch";
+import {
+  generateSummary,
+  getSubscription,
+  getSubscriptionLimit,
+} from "@/app/fetch/get/fetch";
 import getCookie from "@/app/function/GetCookies";
 import ModalSubscriptionUpgrade from "../modal/ModalSubscriptionUpgrade";
 import LoginModal from "../modal/LoginModal";
@@ -58,6 +62,7 @@ export default function Biodata({
   const [loadingGenerate, setLoadingGenerate] = useState(false);
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [userId, setUserId] = useState<number | null>(null);
 
   const cancelImage = async () => {
     const url = biodata.photo; // Full image URL from Cloudinary
@@ -75,9 +80,6 @@ export default function Biodata({
 
     const publicId = folder ? `${folder}/${filename}` : filename;
 
-    console.log("📂 folder:", folder);
-    console.log("🆔 public_id:", publicId);
-
     const newData = {
       id: biodata.id,
       public_id: publicId,
@@ -91,6 +93,23 @@ export default function Biodata({
     await editPersonalData(newData);
     setImage("");
   };
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+
+    if (storedToken) setToken(storedToken);
+
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     if (theData) {
@@ -121,10 +140,16 @@ export default function Biodata({
   });
 
   const handleGenerateSummary = async () => {
+    const res = await getSubscriptionLimit({ user_id: userId });
     if (!token) {
       localStorage.setItem("is_scor", "true");
       setModalIsOpen(true);
     } else {
+      if (res?.data.limits.score_limit.needUpgrade) {
+        setModalIsOpen(true);
+        return;
+      }
+
       setLoadingGenerate(true);
       const personal = biodata.professional_summary;
       const requirenment = localStorage.getItem("requirenment") || "";
@@ -156,6 +181,19 @@ export default function Biodata({
         }
       );
 
+      const resSubscription = await getSubscription({ user_id: userId });
+      const subscriptionData = resSubscription?.data?.data;
+      const subscriptionScor = Number(subscriptionData?.update_limit ?? 0);
+      const subscriptionId = subscriptionData?.id;
+
+      if (subscriptionId) {
+        const data = {
+          id: subscriptionId, // id from Supabase
+          update_limit: subscriptionScor + 1, // increment safely
+        };
+
+        await editSubscription(data);
+      }
       // When finished, ensure the final summary is stored
       setBiodata((prev) => ({
         ...prev,

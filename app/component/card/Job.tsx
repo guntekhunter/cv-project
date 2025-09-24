@@ -14,14 +14,22 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { editJob, editJobDragable } from "@/app/fetch/edit/fetch";
+import {
+  editJob,
+  editJobDragable,
+  editSubscription,
+} from "@/app/fetch/edit/fetch";
 import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import SortableItem from "./sortable/SortableItem";
 import { deleteJob } from "@/app/fetch/delete/fetch";
-import { generateJobDescription, getJobs } from "@/app/fetch/get/fetch";
+import {
+  generateJobDescription,
+  getJobs,
+  getSubscription,
+} from "@/app/fetch/get/fetch";
 import { addJob } from "@/app/fetch/add/fetch";
 import Button from "../buttons/Button";
 import TextAreaBulletPoint from "../input/TextAreaBulletPoint";
@@ -83,6 +91,7 @@ export default function Job({
 
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [userId, setUserId] = useState<number | null>(null);
 
   const sensors = useSensors(useSensor(PointerSensor));
   const handleDragEnd = async (event: any) => {
@@ -122,6 +131,23 @@ export default function Job({
       setJob(theData);
     }
   }, [theData]);
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+
+    if (storedToken) setToken(storedToken);
+
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const cvIdString = localStorage.getItem("cv_id");
@@ -310,6 +336,20 @@ export default function Job({
           console.log("Progress:", progress);
         }
       );
+
+      const resSubscription = await getSubscription({ user_id: userId });
+      const subscriptionData = resSubscription?.data?.data;
+      const subscriptionScor = Number(subscriptionData?.update_limit ?? 0);
+      const subscriptionId = subscriptionData?.id;
+
+      if (subscriptionId) {
+        const data = {
+          id: subscriptionId, // id from Supabase
+          update_limit: subscriptionScor + 1, // increment safely
+        };
+
+        await editSubscription(data);
+      }
 
       // Pastikan hasil final tersimpan di responsibility
       setJob((prev) => ({
