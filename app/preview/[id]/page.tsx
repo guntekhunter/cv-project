@@ -193,6 +193,8 @@ export default function Page(props: any) {
     if (image) {
       const base64Image = await getBase64FromUrl(image); // ✅ image is guaranteed string here
 
+      const languange = biodata?.languange ?? null;
+
       if (type === 0) {
         generatePdfTextBased({
           biodata: { ...biodata, photo: base64Image },
@@ -201,6 +203,7 @@ export default function Page(props: any) {
           jobs,
           educations,
           organisations,
+          languange,
         });
       } else if (type === 1) {
         generatePdfTextBased2({
@@ -210,6 +213,7 @@ export default function Page(props: any) {
           jobs,
           educations,
           organisations,
+          languange,
         });
       }
     }

@@ -21,7 +21,7 @@ export const generatePdfTextBased = (data: {
   jobs: any[];
   educations: any[];
   organisations: any[];
-  languange: string;
+  languange?: string;
 }) => {
   const {
     biodata,
