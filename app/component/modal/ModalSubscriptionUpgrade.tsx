@@ -23,6 +23,7 @@ export default function ModalSubscriptionUpgrade({
   const [cvId, setCvId] = useState<number | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
   const [isScor, setIsScore] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const route = useRouter();
   const searchParams = useSearchParams();
@@ -155,16 +156,35 @@ export default function ModalSubscriptionUpgrade({
   }, []);
 
   useEffect(() => {
+    // baca localStorage hanya sekali ketika mount
+    const fromGenerated = localStorage.getItem("is_generated") === "true";
+    console.log(fromGenerated, "ini fromnya");
+    setIsGenerating(fromGenerated);
+  }, []);
+
+  useEffect(() => {
     const orderId = searchParams.get("order_id");
     const status = searchParams.get("transaction_status");
-    const cvId = localStorage.getItem("cv_id"); // ✅
-    const fromCv = localStorage.getItem("is_scor"); // ✅
 
-    if (fromCv && orderId && status === "settlement") {
-      route.replace(`/skor-cv`);
-    } else {
-      if (orderId && status === "settlement" && cvId) {
+    // grab localStorage flags
+    const cvId = localStorage.getItem("cv_id");
+    const fromCv = localStorage.getItem("is_scor") === "true";
+    const fromGenerated = localStorage.getItem("is_generated") === "true";
+
+    console.log("ini generated", fromGenerated, localStorage.getItem("token"));
+
+    // only redirect after successful payment
+    if (orderId && status === "settlement") {
+      // ✅ new logic
+      if (fromGenerated) {
+        route.replace("/buat-cv");
+      } else if (fromCv) {
+        route.replace("/skor-cv");
+      } else if (cvId) {
         route.replace(`/preview/${cvId}`);
+      } else {
+        // default fallback
+        route.replace("/dashboard");
       }
     }
   }, [route, searchParams]);

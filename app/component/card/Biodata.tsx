@@ -142,7 +142,9 @@ export default function Biodata({
   const handleGenerateSummary = async () => {
     const res = await getSubscriptionLimit({ user_id: userId });
     if (!token) {
-      localStorage.setItem("is_scor", "true");
+      // localStorage.setItem("is_scor", "true");
+      localStorage.setItem("is_generated", "true");
+      await new Promise((r) => setTimeout(r, 0)); // flush event loop
       setModalIsOpen(true);
     } else {
       if (res?.data.limits.score_limit.needUpgrade) {

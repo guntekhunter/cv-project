@@ -14,6 +14,7 @@ export default function ModalSubscription() {
   const [cvId, setCvId] = useState<number | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
   const [isScor, setIsScore] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const route = useRouter();
   const searchParams = useSearchParams();
@@ -67,13 +68,25 @@ export default function ModalSubscription() {
       };
 
       const res = await editSubscription(data);
-      console.log(res, "ini responsnya");
 
       if (res?.data?.data?.id) {
         localStorage.setItem("subscription_id", res.data.data.id);
       }
 
-      route.push(cvId ? `/preview/${cvId}` : `/dashboard`);
+      // read flags here instead of waiting for settlement
+      const cvId = localStorage.getItem("cv_id");
+      const fromCv = localStorage.getItem("is_scor") === "true";
+      const fromGenerated = localStorage.getItem("is_generated") === "true";
+
+      const goTo = fromGenerated
+        ? "/buat-cv"
+        : fromCv
+          ? "/skor-cv"
+          : cvId
+            ? `/preview/${cvId}`
+            : "/dashboard";
+
+      route.replace(goTo); // redirect immediately
     } else {
       // PLAN > 1 → handle payment
       const payload = {
@@ -146,16 +159,31 @@ export default function ModalSubscription() {
   }, []);
 
   useEffect(() => {
+    // baca localStorage hanya sekali ketika mount
+    const fromGenerated = localStorage.getItem("is_generated") === "true";
+    console.log(fromGenerated, "ini fromnya");
+    setIsGenerating(fromGenerated);
+  }, []);
+
+  useEffect(() => {
     const orderId = searchParams.get("order_id");
     const status = searchParams.get("transaction_status");
-    const cvId = localStorage.getItem("cv_id"); // ✅
-    const fromCv = localStorage.getItem("is_scor"); // ✅
 
-    if (fromCv && orderId && status === "settlement") {
-      route.replace(`/skor-cv`);
-    } else {
-      if (orderId && status === "settlement" && cvId) {
+    const cvId = localStorage.getItem("cv_id");
+    const fromCv = localStorage.getItem("is_scor") === "true";
+    const fromGenerated = localStorage.getItem("is_generated") === "true";
+
+    console.log("ini generated", fromGenerated);
+
+    if (orderId && status === "settlement") {
+      if (fromGenerated) {
+        route.replace("/buat-cv");
+      } else if (fromCv) {
+        route.replace("/skor-cv");
+      } else if (cvId) {
         route.replace(`/preview/${cvId}`);
+      } else {
+        route.replace("/dashboard");
       }
     }
   }, [route, searchParams]);

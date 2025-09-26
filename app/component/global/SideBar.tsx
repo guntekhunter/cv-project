@@ -35,41 +35,52 @@ export default function SideBar() {
 
   if (!isDashboard) return null;
 
+  console.log(token, tokeni, "ini tokennya");
+
   return (
-    <aside
-      className={`w-[20%] md:flex hidden bg-white px-[.8rem] min-h-screen py-[6rem] ${!token && !tokeni && "hidden"} border-r-[1px]`}
-    >
-      <nav className="space-y-[.8rem]">
-        <Link href="/dashboard" className={linkClass("/dashboard")}>
-          <Image src="/icons/home.png" alt="Dashboard" width={16} height={16} />
-          Dashboard
-        </Link>
+    <>
+      {(token || tokeni) && (
+        <aside
+          className={`w-[20%] md:flex bg-white px-[.8rem] min-h-screen py-[6rem] border-r-[1px]`}
+        >
+          <nav className="space-y-[.8rem]">
+            <Link href="/dashboard" className={linkClass("/dashboard")}>
+              <Image
+                src="/icons/home.png"
+                alt="Dashboard"
+                width={16}
+                height={16}
+              />
+              Dashboard
+            </Link>
 
-        <Link href="/skor-cv" className={linkClass("/skor-cv")}>
-          <Image
-            src="/icons/speedometer.png"
-            alt="Skor CV"
-            width={16}
-            height={16}
-          />
-          Skor CV
-        </Link>
+            <Link href="/skor-cv" className={linkClass("/skor-cv")}>
+              <Image
+                src="/icons/speedometer.png"
+                alt="Skor CV"
+                width={16}
+                height={16}
+              />
+              Skor CV
+            </Link>
 
-        <Link href="/blog" className={linkClass("/blog")}>
-          <Image src="/icons/paper.png" alt="Blog" width={16} height={16} />
-          Blog
-        </Link>
+            <Link href="/blog" className={linkClass("/blog")}>
+              <Image src="/icons/paper.png" alt="Blog" width={16} height={16} />
+              Blog
+            </Link>
 
-        <Link href="/monitor-loker" className={linkClass("/monitor-loker")}>
-          <Image
-            src="/icons/blog.png"
-            alt="Monitor Loker"
-            width={16}
-            height={16}
-          />
-          Monitor Loker
-        </Link>
-      </nav>
-    </aside>
+            <Link href="/monitor-loker" className={linkClass("/monitor-loker")}>
+              <Image
+                src="/icons/blog.png"
+                alt="Monitor Loker"
+                width={16}
+                height={16}
+              />
+              Monitor Loker
+            </Link>
+          </nav>
+        </aside>
+      )}
+    </>
   );
 }

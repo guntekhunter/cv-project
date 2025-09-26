@@ -293,7 +293,9 @@ export default function Job({
 
   const handleGenerateJobDescription = async () => {
     if (!token) {
-      localStorage.setItem("is_scor", "true");
+      // localStorage.setItem("is_scor", "true");
+      localStorage.setItem("is_generated", "true");
+      await new Promise((r) => setTimeout(r, 0)); // flush event loop
       setModalIsOpen(true);
     } else {
       setLoadingGenerate(true);
