@@ -19,17 +19,18 @@ export async function POST(req: NextRequest) {
     "fungsionalitas",
   ];
 
-  // Bangun konten user prompt dinamis untuk organisasi
+  // Prompt dynamic sesuai bahasa user
   let userContent = `
-Buat daftar tanggung jawab dalam organisasi dalam format **bullet point** (maksimal 3 poin).  
+Buat daftar tanggung jawab dalam organisasi dalam format **bullet point** (maksimal 3 poin) menggunakan bahasa **${languange}**.  
+
 Setiap poin harus mengikuti struktur ini:  
 **(Kata kerja pembuka) + (Peran yang dikerjakan) + (Program/kegiatan/divisi yang relevan) + (Tujuan/hasil yang dicapai) + (Durasi atau pencapaian, jika relevan).**
 
-Contoh gaya penulisan:  
+Contoh gaya penulisan (tetapi tetap gunakan bahasa **${languange}**):  
 • Memimpin divisi kreatif dalam menyusun program kerja tahunan untuk meningkatkan partisipasi anggota sebanyak 30%  
 • Bertanggung jawab mengoordinasi acara sosial bersama tim, berhasil melibatkan lebih dari 200 peserta dalam 3 bulan  
 
-Gunakan bahasa Indonesia yang sederhana, profesional, dan mudah dipahami.  
+Gunakan bahasa **${languange}** yang sederhana, profesional, dan mudah dipahami.  
 Hindari kata klise seperti: ${forbiddenWords.join(", ")}.  
 
 Informasi organisasi:  
@@ -47,11 +48,14 @@ ${beforeGenerate ? `${beforeGenerate} → perbaiki ini agar lebih relevan dengan
           model: "gpt-4o-mini",
           stream: true,
           temperature: 0.3,
-          response_format: { type: "json_object" },
+          // you can remove response_format if you want pure text,
+          // json_object forces JSON output
           messages: [
             {
               role: "system",
-              content: `You are an expert career consultant and organisation role writer. Create responsibility descriptions in ${languange} language only, avoiding the words: ${forbiddenWords.join(", ")}.`,
+              content: `You are an expert career consultant and organisation role writer. Always create responsibility descriptions **exactly** in ${languange} and avoid the words: ${forbiddenWords.join(
+                ", "
+              )}.`,
             },
             {
               role: "user",

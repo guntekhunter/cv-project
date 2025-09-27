@@ -9,8 +9,6 @@ export async function POST(req: NextRequest) {
 
   const encoder = new TextEncoder();
 
-  console.log(personal);
-
   const forbiddenWords = [
     "fungsional",
     "unggulan",
@@ -19,19 +17,20 @@ export async function POST(req: NextRequest) {
     "leading",
   ];
 
-  // Bangun konten user prompt dinamis
+  // Build dynamic user prompt
   let userContent = `
-Tulis satu **professional summary** yang singkat dan menarik (2–3 kalimat) untuk CV jangan terlalu panjang.  
+Tuliskan dalam bahasa **${languange}** satu professional summary yang singkat dan menarik (2–3 kalimat) untuk CV.  
 Gunakan bahasa yang sederhana, jelas, dan profesional, tanpa klise atau kalimat yang terlalu berat.  
 Soroti keterampilan utama, pengalaman paling relevan, serta tujuan karir dengan nada yang ramah dan mudah dipahami.  
 Hindari kalimat seperti: "berkomitmen untuk terus mengembangkan keterampilan" atau "berkontribusi pada pertumbuhan perusahaan dengan pendekatan inovatif".  
-Gunakan gaya seperti contoh ini:
+
+Gunakan gaya seperti contoh ini (tetapi tetap dalam bahasa **${languange}**):  
 "Pengembang web dengan pengalaman lebih dari 1 tahun dalam HTML, CSS, dan Bootstrap. Terampil membuat website responsif dan mudah digunakan. Terbiasa menulis kode rapi serta cepat mengatasi masalah teknis. Memiliki semangat belajar teknologi baru dalam Pengembang Web untuk mengembangkan keterampilan dan kreativitas."  
 
 Informasi kandidat: ${personal}.  
-Jika tersedia, sesuaikan juga dengan requirement berikut: ${requirenment || "berikan semacam template yang bisa mereka gunakan jika job descritionnya belum tersedia contoh: [[Jabatan/Peran] dengan pengalaman [durasi pengalaman, opsional] dalam [bidang utama/skill inti]. Terampil menggunakan [tools/teknologi/framework, opsional] untuk membuat [hasil/tujuan kerja, misalnya website responsif, aplikasi fungsional]"}.
+Jika tersedia, sesuaikan juga dengan requirement berikut: ${requirenment || "berikan semacam template yang bisa mereka gunakan jika job descritionnya belum tersedia contoh: [[Jabatan/Peran] dengan pengalaman [durasi pengalaman, opsional] dalam [bidang utama/skill inti]. Terampil menggunakan [tools/teknologi/framework, opsional] untuk membuat [hasil/tujuan kerja, misalnya website responsif, aplikasi]"}.
 
-Output harus hanya berupa 1 professional summary, tanpa judul atau label tambahan. jangan terlalu panjang
+Output harus hanya berupa 1 professional summary (tanpa judul atau label), dan gunakan bahasa **${languange}** sepenuhnya.
 `;
 
   const stream = new ReadableStream({
@@ -44,7 +43,10 @@ Output harus hanya berupa 1 professional summary, tanpa judul atau label tambaha
           messages: [
             {
               role: "system",
-              content: `You are an expert career consultant and professional CV writer. created it using ${languange} language,  Avoid using the following words in your response: ${forbiddenWords.join(", ")}.`,
+              content: `You are an expert career consultant and professional CV writer. 
+Always write exactly in ${languange} and avoid using the following words in your response: ${forbiddenWords.join(
+                ", "
+              )}.`,
             },
             {
               role: "user",

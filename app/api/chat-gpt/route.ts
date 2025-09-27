@@ -21,9 +21,7 @@ export async function POST(req: NextRequest) {
         const completion = await openai.chat.completions.create({
           model: "gpt-4o",
           stream: true,
-          response_format: { type: "json_object" },
           temperature: 0.2,
-          response_format: { type: "json_object" },
           messages: [
             {
               role: "system",
@@ -40,7 +38,7 @@ export async function POST(req: NextRequest) {
         "no_hp": this is phone numer but integer,
         "address": "",
         "photo": "",
-        "professional_summary": "enchange the data that you get and make it structural and better, EXAMPLE: [Professional Title] with [X] years of experience in [industry/field], skilled in [top 2–3 hard/soft skills]. Proven ability to [key achievement or result]. Passionate about [value, goal, or kind of impact you aim to create]. make it in indonesian"
+        "professional_summary": "enchange the data that you get and make it structural and better, EXAMPLE: [Professional Title] with [X] years of experience in [industry/field], skilled in [top 2–3 hard/soft skills]. Proven ability to [key achievement or result]. Passionate about [value, goal, or kind of impact you aim to create]. make it in ${languange}"
       },
       "Education": [
         {
