@@ -158,8 +158,6 @@ export default function Page() {
     setModalIsOpenNew(false);
   };
 
-  console.log(modalSubscriptionUpgrade, "inimi");
-
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50">
       {/* Modal */}

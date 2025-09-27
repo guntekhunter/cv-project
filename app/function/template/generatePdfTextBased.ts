@@ -299,7 +299,7 @@ export const generatePdfTextBased = (data: {
           x2: 515, // width of A4 page (approx) minus margins
           y2: 0,
           lineWidth: 0.7,
-          lineColor: "#000000", // optional: Tailwind gray-300
+          lineColor: "#000000",
         },
       ],
       margin: [0, 0, 0, 10],
@@ -339,14 +339,16 @@ export const generatePdfTextBased = (data: {
       }
 
       if (org.responsibility) {
+        // split like in WorkExperience: by bullet symbol OR newline
         const items = org.responsibility
-          .split("\n")
-          .filter((t: string) => t.trim());
+          .split("•")
+          .map((t: string) => t.trim())
+          .filter((t: string) => t);
 
         if (items.length) {
           items.forEach((i: string) => {
             docDefinition.content.push({
-              text: i,
+              text: `• ${i}`,
               style: "medium",
               margin: [12, 0, 0, 0],
             });

@@ -41,7 +41,7 @@ export default function SideBar() {
     <>
       {(token || tokeni) && (
         <aside
-          className={`w-[20%] md:flex bg-white px-[.8rem] min-h-screen py-[6rem] border-r-[1px]`}
+          className={`hidden md:flex w-[20%] bg-white px-[.8rem] min-h-screen py-[6rem] border-r-[1px]`}
         >
           <nav className="space-y-[.8rem]">
             <Link href="/dashboard" className={linkClass("/dashboard")}>
@@ -68,16 +68,16 @@ export default function SideBar() {
               <Image src="/icons/paper.png" alt="Blog" width={16} height={16} />
               Blog
             </Link>
-
-            <Link href="/monitor-loker" className={linkClass("/monitor-loker")}>
-              <Image
-                src="/icons/blog.png"
-                alt="Monitor Loker"
-                width={16}
-                height={16}
-              />
-              Monitor Loker
-            </Link>
+            {/* <Link href="/monitor-loker" className={linkClass("/monitor-loker")}>
+    <Image
+      src="/icons/blog.png"
+      alt="Monitor Loker"
+      width={16}
+      height={16}
+      clas
+    />
+    Monitor Loker
+  </Link> */}
           </nav>
         </aside>
       )}

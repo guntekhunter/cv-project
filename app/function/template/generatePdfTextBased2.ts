@@ -288,7 +288,9 @@ export const generatePdfTextBased2 = (data: {
                             margin: [0, 0, 0, 2],
                           },
                           {
-                            text: `${DateFormater(job.start_date)} - ${DateFormater(job.end_date)}`,
+                            text: `${DateFormater(job.start_date)} - ${DateFormater(
+                              job.end_date
+                            )}`,
                             style: "textMuted",
                             margin: [0, 0, 0, 2],
                           },
@@ -303,6 +305,16 @@ export const generatePdfTextBased2 = (data: {
                             : []),
                         ];
 
+                        // --- robust splitting: by newline OR bullet char (handles "• ..." inline) ---
+                        const responsibilityItems = job.responsibility
+                          ? job.responsibility
+                              .split(/[\r\n•]+/) // split on newline(s) or the bullet char
+                              .map((t: string) =>
+                                t.replace(/^[\s\-\u2022•]+/, "").trim()
+                              ) // remove leading bullets/dashes/spaces
+                              .filter((t: string) => t.length > 0)
+                          : [];
+
                         const rightColumnStack = [
                           ...(job.job_type
                             ? [
@@ -313,33 +325,24 @@ export const generatePdfTextBased2 = (data: {
                                 },
                               ]
                             : []),
-                          ...(job.responsibility
-                            ? job.responsibility
-                                .split("\n")
-                                .filter((t: string) => t.trim())
-                                .map((i: string) => ({
-                                  columns: [
-                                    // { width: 10, text: " " }, // optional left padding
-                                    {
-                                      width: "*",
-                                      columns: [
-                                        {
-                                          width: 5,
-                                          text: "•",
-                                          alignment: "left",
-                                        }, // manual bullet
-                                        {
-                                          width: "*",
-                                          text: i.replace(/^[-•]\s*/, ""),
-                                          style: "medium",
-                                        }, // clean if already has bullet
-                                      ],
-                                      columnGap: 5,
-                                    },
-                                  ],
-                                  margin: [0, 0, 0, 0],
-                                }))
-                            : []),
+                          ...responsibilityItems.map((item: string) => ({
+                            // bullet + text in 2-column row so wrapped lines align under the text column
+                            columns: [
+                              {
+                                width: 8, // narrow column for bullet
+                                text: "•",
+                                margin: [0, 2, 0, 0],
+                                alignment: "left",
+                              },
+                              {
+                                width: "*",
+                                text: item,
+                                style: "medium",
+                              },
+                            ],
+                            columnGap: 6,
+                            margin: [0, 0, 0, 2],
+                          })),
                         ];
 
                         return {
@@ -386,6 +389,14 @@ export const generatePdfTextBased2 = (data: {
                           );
                         const address = addressParts.join("-").trim();
 
+                        // split responsibilities into items
+                        const responsibilityItems = org.responsibility
+                          ? org.responsibility
+                              .split(/[\n•]+/) // split by newline or bullet
+                              .map((t: string) => t.trim())
+                              .filter(Boolean)
+                          : [];
+
                         return {
                           stack: [
                             {
@@ -406,7 +417,9 @@ export const generatePdfTextBased2 = (data: {
                                   style: "medium",
                                 },
                                 {
-                                  text: `${DateFormater(org.start_date)} - ${DateFormater(org.end_date)}`,
+                                  text: `${DateFormater(org.start_date)} - ${DateFormater(
+                                    org.end_date
+                                  )}`,
                                   style: "textMuted",
                                   alignment: "right",
                                 },
@@ -421,16 +434,15 @@ export const generatePdfTextBased2 = (data: {
                                   },
                                 ]
                               : []),
-                            ...(org.responsibility
-                              ? org.responsibility
-                                  .split("\n")
-                                  .filter((t: string) => t.trim())
-                                  .map((i: any) => ({
-                                    text: i,
-                                    style: "medium",
-                                    margin: [12, 0, 0, 0],
-                                  }))
-                              : []),
+                            // bullet style with wrap aligned under text, not bullet
+                            ...responsibilityItems.map((item: any) => ({
+                              columns: [
+                                { width: 12, text: "•" }, // bullet column
+                                { text: item, style: "medium" }, // text column
+                              ],
+                              columnGap: 0,
+                              margin: [12, 0, 0, 0],
+                            })),
                           ],
                         };
                       }),
