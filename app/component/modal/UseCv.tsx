@@ -24,6 +24,8 @@ export default function UseCv(props: any) {
   const [loadingStep, setLoadingStep] = useState<string | null>(null);
   const [chunkProgress, setChunkProgress] = useState<number>(0);
   const [showTextarea, setShowTextarea] = useState(false);
+  const [languange, setLanguange] = useState("Indonesia");
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
     const isClicked = localStorage.getItem("clicked");
@@ -80,6 +82,7 @@ export default function UseCv(props: any) {
         const fullResponse = await getAiStreaming(
           pdfString,
           required,
+          languange,
           (chunk: any) => {
             console.log("Streaming chunk:", chunk);
             receivedChunks.push(chunk);
@@ -98,7 +101,13 @@ export default function UseCv(props: any) {
         try {
           setLoadingStep("Menyiapkan CV...");
           parsed = JSON.parse(fullResponse);
-          const merged = { ...parsed, user_id: userId };
+          const merged = {
+            ...parsed,
+            user_id: userId,
+            languange: props.languange,
+          };
+
+          // set the language
 
           try {
             setLoadingStep("Menyimpan data ke database...");
@@ -140,6 +149,22 @@ export default function UseCv(props: any) {
   const handleKeyDown = () => {
     createCv;
   };
+
+  const handleLanguange = () => {
+    setEnabled(!enabled);
+  };
+
+  useEffect(() => {
+    if (!enabled) {
+      setLanguange("indonesia");
+      localStorage.setItem("languange", "indonesia");
+      console.log(localStorage.getItem("languange"));
+    } else {
+      setLanguange("inggris");
+      localStorage.setItem("languange", "inggris");
+    }
+  }, [enabled]);
+
   return (
     <div
       className={`fixed top-[-5rem] left-0 w-full h-[calc(100vh+5rem)] z-[100] bg-black bg-opacity-20 flex items-center justify-center ${props.isOpen ? "" : "hidden"}`}
@@ -282,6 +307,29 @@ export default function UseCv(props: any) {
                 />
               </>
             )}
+          </div>
+        )}
+        {(!clicked || clicked === "ai") && (
+          <div className="space-y-[.5rem] w-full flex justify-left">
+            <div className="space-y-[.5rem]">
+              <div className="flex w-full justify-center">
+                <button
+                  onClick={handleLanguange}
+                  className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${
+                    enabled ? "bg-green-500" : "bg-gray-300"
+                  }`}
+                >
+                  <div
+                    className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${
+                      enabled ? "translate-x-6" : "translate-x-0"
+                    }`}
+                  />
+                </button>
+              </div>
+              <p className="text-[.8rem] text-[#43214E] opacity-60 w-full text-center">
+                {languange}
+              </p>
+            </div>
           </div>
         )}
         <Button

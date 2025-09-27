@@ -180,17 +180,18 @@ export default function Navbar() {
             >
               Blog
             </div>
-
-            <div
-              className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
-                pathname === "/skor-cv"
-                  ? "underline decoration-secondary decoration-2 underline-offset-4"
-                  : ""
-              }`}
-              onClick={() => route.push("/skor-cv")}
-            >
-              Skor CV
-            </div>
+            {!token && !tokeni && (
+              <div
+                className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
+                  pathname === "/skor-cv"
+                    ? "underline decoration-secondary decoration-2 underline-offset-4"
+                    : ""
+                }`}
+                onClick={() => route.push("/skor-cv")}
+              >
+                Skor CV
+              </div>
+            )}
           </div>
 
           {/* Desktop Navigation */}

@@ -44,7 +44,7 @@ export default function Two(props: any) {
                     : "md:text-[.7rem] text-[.5rem]"
                 } font-bold`}
               >
-                Alamat
+                {props.languange === "indonesia" ? "Alamat" : "Address"}
               </h2>
               <p
                 className={`${
@@ -66,7 +66,7 @@ export default function Two(props: any) {
                     : "md:text-[.7rem] text-[.4rem]"
                 } font-bold`}
               >
-                Kontak
+                {props.languange === "indonesia" ? "Kontak" : "Contact"}
               </h2>
               <div className="md:pb-[.2rem] pb-[.2rem] w-full">
                 {props?.socialMedia?.map((item: any, index: number) => (
@@ -101,7 +101,9 @@ export default function Two(props: any) {
                       : "md:text-[.5rem] text-[.25rem]"
                   }`}
                 >
-                  <p className="whitespace-nowrap">No Hp</p>
+                  <p className="whitespace-nowrap">
+                    {props.languange === "indonesia" ? "No HP" : "Phone"}
+                  </p>
                   <p className="whitespace-nowrap">:</p>
                   <p className="break-words">{props.biodata?.no_hp}</p>
                 </div>
@@ -120,7 +122,9 @@ export default function Two(props: any) {
                     : "md:text-[.8rem] text-[.5rem]"
                 }`}
               >
-                Keterampilan dan Pencapaian
+                {props.languange === "indonesia"
+                  ? "Keterampinal & Pencapaian"
+                  : "Skills & Achievements"}
               </h2>
               <hr className="my-1 border-t border-black" />
               <ul
@@ -149,7 +153,9 @@ export default function Two(props: any) {
                   : "md:text-[.8rem] text-[.5rem]"
               }`}
             >
-              Riwayat Pendidikan
+              {props.languange === "indonesia"
+                ? "Riwayat Pendidikan"
+                : "Education"}
             </h2>
             <hr className="my-1 border-t border-black" />
             <div className="md:space-y-[.2rem] space-y-[.3rem]">
@@ -175,7 +181,9 @@ export default function Two(props: any) {
                     {DateFormater(item.end_date)}
                   </div>
                   {item.education_type === "universitas" && (
-                    <p className="italic">{`${item?.major}, IPK ${item.ipk}`}</p>
+                    <p className="italic">{`${item?.major}, ${
+                      props.languange === "indonesia" ? "IPK" : "GPA"
+                    } ${item.ipk}`}</p>
                   )}
                 </div>
               ))}
@@ -217,7 +225,9 @@ export default function Two(props: any) {
                   : "md:text-[.8rem] text-[.4rem]"
               }`}
             >
-              Pengalaman Kerja
+              {props.languange === "indonesia"
+                ? "Pengalaman Kerja"
+                : "Work Experience"}
             </h2>
             <hr className="md:my-1 border-t border-black" />
             {props.jobs?.map((item: any, index: any) => (
@@ -269,7 +279,9 @@ export default function Two(props: any) {
                 : "md:text-[.8rem] text-[.4rem]"
             }`}
           >
-            Pengalaman Berorganisasi
+            {props.languange === "indonesia"
+              ? "Pengalaman Organisasi"
+              : "Organizational Experience"}
           </h2>
           <hr className="my-1 border-t border-black" />
           <div className="space-y-[1rem]">

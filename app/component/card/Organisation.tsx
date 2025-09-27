@@ -11,6 +11,8 @@ import UploadRequired from "../modal/UploadRequired";
 import {
   generateOrganisationResponsibility,
   getOrganisations,
+  getSubscription,
+  getSubscriptionLimit,
 } from "@/app/fetch/get/fetch";
 import TextAreaBulletPoint from "../input/TextAreaBulletPoint";
 import { deleteOrganisation } from "@/app/fetch/delete/fetch";
@@ -27,9 +29,14 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { editOrganisationDragable } from "@/app/fetch/edit/fetch";
+import {
+  editOrganisationDragable,
+  editSubscription,
+} from "@/app/fetch/edit/fetch";
 import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
+import LoginModal from "../modal/LoginModal";
+import getCookie from "@/app/function/GetCookies";
 
 type OrganisationType = {
   organisation_name: string;
@@ -59,15 +66,16 @@ type OrganisationProps = {
   filtered: FilteredBiodataType;
   adding: boolean;
   onAddedChange: (val: boolean) => void;
+  languange: string;
 };
 
 export default function Organisation({
   adding,
   onAddedChange,
-
   theData,
   onOrganisationChange,
   filtered,
+  languange,
 }: OrganisationProps) {
   const [organisation, setOrganisation] = useState<OrganisationType>(theData);
   const [organisations, setOrganisations] = useState<OrganisationType[]>([]);
@@ -78,7 +86,10 @@ export default function Organisation({
   const [cvId, setCvId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
+  const [userId, setUserId] = useState<number | null>(null);
 
+  const [token, setToken] = useState("");
+  const [modalIsOpen, setModalIsOpen] = useState(false);
   const sensors = useSensors(useSensor(PointerSensor));
   const handleDragEnd = async (event: any) => {
     const { active, over } = event;
@@ -130,6 +141,13 @@ export default function Organisation({
       setOrganisation(theData);
     }
   }, [theData]);
+
+  useEffect(() => {
+    const tokenCookes = getCookie("token");
+    if (tokenCookes) {
+      setToken(tokenCookes);
+    }
+  });
 
   const handleChange = (field: string, value: string) => {
     if (!added) {
@@ -252,55 +270,100 @@ export default function Organisation({
     }
   }, [status]);
 
-  const handleGenerateOrganisationResponsibility = async () => {
-    // Ambil data dari state organisation
-    const role = organisation.type || "";
-    const organisationName = organisation.organisation_name || "";
-    const division = organisation.division || "";
-    const beforeGenerate = organisation.responsibility || "";
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
 
-    const receivedChunks: string[] = [];
-    const totalExpectedChunks = 1000;
+    if (storedToken) setToken(storedToken);
 
-    // Kosongkan dulu field biar bisa "streaming ketik"
-    setOrganisation((prev: OrganisationType) => ({
-      ...prev,
-      responsibility: "",
-    }));
-
-    const fullResponse = await generateOrganisationResponsibility(
-      role,
-      organisationName,
-      division,
-      beforeGenerate,
-      (chunk: string) => {
-        console.log("Streaming chunk:", chunk);
-        receivedChunks.push(chunk);
-
-        // Update responsibility secara realtime
-        setOrganisation((prev: OrganisationType) => ({
-          ...prev,
-          responsibility: (prev.responsibility || "") + chunk,
-        }));
-
-        // progress calculation (opsional)
-        const progress = Math.min(
-          (receivedChunks.length / totalExpectedChunks) * 100,
-          100
-        );
-        console.log("Progress:", progress);
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
       }
-    );
+    }
+  }, []);
 
-    // Pastikan hasil final tersimpan di responsibility
-    setOrganisation((prev: OrganisationType) => ({
-      ...prev,
-      responsibility: receivedChunks.join(""),
-    }));
+  const handleGenerateOrganisationResponsibility = async () => {
+    const res = await getSubscriptionLimit({ user_id: userId });
+    if (!token) {
+      // localStorage.setItem("is_scor", "true");
+      localStorage.setItem("is_generated", "true");
+      await new Promise((r) => setTimeout(r, 0)); // flush event loop
+      setModalIsOpen(true);
+    } else {
+      if (res?.data.limits.score_limit.needUpgrade) {
+        setModalIsOpen(true);
+        return;
+      }
+      // Ambil data dari state organisation
+      const role = organisation.type || "";
+      const organisationName = organisation.organisation_name || "";
+      const division = organisation.division || "";
+      const beforeGenerate = organisation.responsibility || "";
+
+      const receivedChunks: string[] = [];
+      const totalExpectedChunks = 1000;
+
+      // Kosongkan dulu field biar bisa "streaming ketik"
+      setOrganisation((prev: OrganisationType) => ({
+        ...prev,
+        responsibility: "",
+      }));
+
+      const fullResponse = await generateOrganisationResponsibility(
+        role,
+        organisationName,
+        division,
+        beforeGenerate,
+        languange,
+        (chunk: string) => {
+          console.log("Streaming chunk:", chunk);
+          receivedChunks.push(chunk);
+
+          // Update responsibility secara realtime
+          setOrganisation((prev: OrganisationType) => ({
+            ...prev,
+            responsibility: (prev.responsibility || "") + chunk,
+          }));
+
+          // progress calculation (opsional)
+          const progress = Math.min(
+            (receivedChunks.length / totalExpectedChunks) * 100,
+            100
+          );
+          console.log("Progress:", progress);
+        }
+      );
+
+      const resSubscription = await getSubscription({ user_id: userId });
+      const subscriptionData = resSubscription?.data?.data;
+      const subscriptionScor = Number(subscriptionData?.update_limit ?? 0);
+      const subscriptionId = subscriptionData?.id;
+
+      if (subscriptionId) {
+        const data = {
+          id: subscriptionId, // id from Supabase
+          update_limit: subscriptionScor + 1, // increment safely
+        };
+
+        await editSubscription(data);
+      }
+
+      // Pastikan hasil final tersimpan di responsibility
+      setOrganisation((prev: OrganisationType) => ({
+        ...prev,
+        responsibility: receivedChunks.join(""),
+      }));
+    }
   };
 
   return (
     <div className="space-y-[1rem]">
+      {modalIsOpen && <LoginModal />}
       <SuccessAdd success={status}>Riwayat Organisasi Ditambahkan</SuccessAdd>
       <UploadRequired type={3} show={required} />
       <h1 className="font-bold md:text-[1.5rem] w-full md:text-left text-center">

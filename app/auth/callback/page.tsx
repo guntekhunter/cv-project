@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase-client";
@@ -9,6 +10,7 @@ import { addUserEmail } from "@/app/fetch/add/fetch";
 export default function AuthCallbackPage() {
   const router = useRouter();
 
+  // track conversions
   useEffect(() => {
     if (typeof window !== "undefined" && window.ttq) {
       window.ttq.track("CompleteRegistration");
@@ -17,44 +19,48 @@ export default function AuthCallbackPage() {
   }, []);
 
   useEffect(() => {
-    const { data: listener } = supabase.auth.onAuthStateChange(
+    const { data: subscription } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (event === "SIGNED_IN" && session?.user?.email) {
           const { email } = session.user;
           const token = session.access_token;
 
-          // store email somewhere if needed
+          // store email to your backend if needed
           await addUserEmail({ email });
 
-          // check user in DB
-          const { data: existingUser } = await supabase
+          // check if user exists
+          const { data: existingUser, error: existingErr } = await supabase
             .from("user")
             .select("id")
             .eq("email", email)
             .maybeSingle();
 
-          let userId = existingUser?.id;
+          if (existingErr) {
+            console.error("Check user error:", existingErr);
+            return;
+          }
 
-          if (!existingUser) {
-            const { data: newUser } = await supabase
+          let userId: number | null = existingUser?.id ?? null;
+
+          // insert if not exists
+          if (!userId) {
+            const { data: newUser, error: insertError } = await supabase
               .from("user")
               .insert([{ email, auth_id: session.user.id }])
               .select("id")
               .single();
 
-            userId = newUser?.id;
+            if (insertError) {
+              console.error("Insert user error:", insertError);
+              return;
+            }
+            userId = newUser.id;
           }
 
-          // save auth data locally
-          localStorage.setItem("token", token);
-          localStorage.setItem("user", JSON.stringify(userId));
-          Cookies.set("token", token, { path: "/", expires: 1 });
-
-          // get CV id from storage
-          const cvId = localStorage.getItem("cv_id");
-
-          if (cvId && userId) {
-            // update cv ownership in DB
+          // update CV table if needed
+          const getCvId = localStorage.getItem("cv_id");
+          if (getCvId && userId) {
+            const cvId = parseInt(getCvId, 10);
             const { error: updateCvError } = await supabase
               .from("Cv")
               .update({ user_id: userId })
@@ -62,20 +68,27 @@ export default function AuthCallbackPage() {
 
             if (updateCvError) {
               console.error("CV Update error:", updateCvError);
+            } else {
+              console.log(`Cv ${cvId} linked to user ${userId}`);
             }
-
-            // redirect to preview with valid id
-            router.push(`/preview/${parseInt(cvId, 10)}`);
           } else {
-            // fallback if no cv_id is found
-            router.push("/dashboard");
+            console.warn("No cv_id found in localStorage");
           }
+
+          // store token and user id
+          localStorage.setItem("token", token);
+          localStorage.setItem("user", JSON.stringify(userId));
+          Cookies.set("token", token, { path: "/", expires: 1 });
+
+          // redirect to pembayaran
+          router.push("/pembayaran");
         }
       }
     );
 
+    // clean up subscription on unmount
     return () => {
-      listener.subscription.unsubscribe();
+      subscription.subscription.unsubscribe();
     };
   }, [router]);
 

@@ -1,9 +1,10 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../buttons/Button";
 import { addNewCv } from "@/app/fetch/add/fetch";
 import { useRouter } from "next/navigation";
+import { getSubscription, getSubscriptionLimit } from "@/app/fetch/get/fetch";
 
 export default function AddCv(props: any) {
   const [cvId, setCvId] = useState<number | undefined>();
@@ -62,19 +63,33 @@ export default function AddCv(props: any) {
     setCvId(e);
   };
 
-  const goToTemplate = () => {
-    localStorage.setItem("clicked", "ai");
-    setLoading(true);
-    localStorage.setItem("is_new", "false");
-    localStorage.setItem("step", "1");
-    route.push("/pilih-template");
+  const goToTemplate = async () => {
+    // find the subscription data, and check if the plan is not over the limit
+    const res = await getSubscriptionLimit({ user_id: props.userId });
+
+    if (res?.data.limits.cv_limit.needUpgrade) {
+      props.setOpenModalSubsription(true);
+    } else {
+      localStorage.setItem("clicked", "ai");
+      setLoading(true);
+      localStorage.setItem("is_new", "false");
+      localStorage.setItem("step", "1");
+      route.push("/pilih-template");
+    }
   };
-  const updateCv = () => {
-    localStorage.setItem("clicked", "baru");
-    setLoadingUpdate(true);
-    localStorage.setItem("is_new", "false");
-    localStorage.setItem("step", "1");
-    route.push("/pilih-template");
+
+  const updateCv = async () => {
+    // find out the plan is reach the plan or not
+    const res = await getSubscriptionLimit({ user_id: props.userId });
+    if (res?.data.limits.cv_limit.needUpgrade) {
+      props.setOpenModalSubsription(true);
+    } else {
+      localStorage.setItem("clicked", "baru");
+      setLoadingUpdate(true);
+      localStorage.setItem("is_new", "false");
+      localStorage.setItem("step", "1");
+      route.push("/pilih-template");
+    }
   };
 
   return (
@@ -92,40 +107,20 @@ export default function AddCv(props: any) {
             className="w-[2rem]"
           />
         </button>
-        <h2>Pilih CV</h2>
-        <div className="grid md:grid-cols-3 grid-cols-2 gap-[1rem] mt-[1rem]">
-          {props.cv.map((item: any) => {
-            const isActive = cvId === item.id;
-            return (
-              <button
-                key={item.id}
-                className={`py-[1rem] px-[1rem] rounded-md transition-all border  text-[.6rem] md:text-[1rem]
-          ${
-            isActive
-              ? "bg-blue-100 border-green-600 text-green-500"
-              : "bg-white border-green-300 text-green-700 hover:bg-gray-100"
-          }`}
-                onClick={() => addCv(item.id)}
-              >
-                {item.cv_name ?? "Tanpa Nama"}
-              </button>
-            );
-          })}
-        </div>
         <div className="flex space-x-[1rem]">
           <Button
             loading={loadingCv}
             className="mt-[1.5rem] bg-secondary px-[1rem]"
             onClick={updateCv}
           >
-            Update CV
+            Buat Manual
           </Button>
           <Button
             loading={loading}
             className="mt-[1.5rem] bg-secondary px-[1rem]"
             onClick={goToTemplate}
           >
-            Buat Baru
+            Upload CV
           </Button>
         </div>
       </div>

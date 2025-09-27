@@ -1,12 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoadingSingle from "../component/loading/LoadingSingle";
 import Button from "../component/buttons/Button";
 import { useRouter } from "next/navigation";
-import { streamGenerateScore } from "../fetch/get/fetch";
+import {
+  getSubscription,
+  getSubscriptionLimit,
+  streamGenerateScore,
+} from "../fetch/get/fetch";
 
 import { PieChart, Pie, Cell } from "recharts";
+import LoginModal from "../component/modal/LoginModal";
+import { addSubscription } from "../fetch/add/fetch";
+import { editSubscription } from "../fetch/edit/fetch";
+import { supabase } from "@/lib/supabase-client";
+import ModalSubscriptionUpgrade from "../component/modal/ModalSubscriptionUpgrade";
 
 // ✅ Full Circle Gauge Component
 const Gauge = ({ score }: { score: number }) => {
@@ -64,10 +73,42 @@ export default function Page() {
 
   const [chunkProgress, setChunkProgress] = useState(0);
   const [loadingStep, setLoadingStep] = useState<string | null>(null);
+  const [token, setToken] = useState("");
+  const [openModal, setOpenModal] = useState(false);
+  const [redirect, setRedirect] = useState("");
+  const [userId, setUserId] = useState<number | null>(null);
+
+  const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] =
+    useState(false);
 
   const [results, setResults] = useState<any[]>([]);
 
   const router = useRouter();
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+
+    if (storedToken) setToken(storedToken);
+
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const isToken = localStorage.getItem("token");
+    if (isToken) {
+      setToken(isToken);
+      setRedirect("/scor-cv");
+    }
+  }, []);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setIsUpload(true);
@@ -91,6 +132,19 @@ export default function Page() {
   };
 
   const handleSkor = async () => {
+    const res = await getSubscriptionLimit({ user_id: userId });
+
+    if (!token) {
+      setOpenModal(true);
+      return;
+    }
+
+    if (res?.data.limits.update_limit.needUpgrade) {
+      setModalSubscriptionUpgrade(true);
+      return;
+    }
+
+    // later, when you need to update the subscription:
     if (clicked === "ai") {
       try {
         setLoadingStep("Menganalisis CV...");
@@ -121,6 +175,23 @@ export default function Page() {
         }));
 
         setResults(parsedResult);
+
+        // get the subscription id from localStorage
+
+        const res = await getSubscription({ user_id: userId });
+
+        const subscriptionData = res?.data?.data;
+        const subscriptionScor = Number(subscriptionData?.score_limit ?? 0);
+        const subscriptionId = subscriptionData?.id;
+
+        if (subscriptionId) {
+          const data = {
+            id: subscriptionId, // id from Supabase
+            score_limit: subscriptionScor + 1, // increment safely
+          };
+
+          await editSubscription(data);
+        }
       } catch (err) {
         console.error("Error scoring CV:", err);
       } finally {
@@ -153,7 +224,15 @@ export default function Page() {
 
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50 py-[6rem]">
+      {modalSubscriptionUpgrade && (
+        <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
+      )}
       <div className="w-[90%] rounded-lg p-6">
+        <LoginModal
+          isOpen={openModal}
+          setOpenModal={setOpenModal}
+          redirectTo={redirect}
+        />
         <h1 className="text-xl font-bold mb-4">Skor CV</h1>
         <div className="space-y-6">
           {/* Upload box */}

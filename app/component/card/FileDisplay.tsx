@@ -15,7 +15,7 @@ import Two from "@/app/component/cv-template/Two";
 import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
-import Loading from "../loading/Loading";
+import ResumeSkeleton from "../loading/ResumeSkeleton";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -38,6 +38,7 @@ export default function Page(props: any) {
   const [openModal, setOpenModal] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [type, setType] = useState(0 || null);
+  const [languange, setLanguange] = useState("");
   const params = useParams(); // from `next/navigation`
   const userId = params.id;
 
@@ -75,6 +76,7 @@ export default function Page(props: any) {
       try {
         const res = await getCv(cvId);
         setType(res?.data.cv.type);
+        setLanguange(res?.data.cv.languange);
       } catch (error) {
         console.log(error);
       }
@@ -137,10 +139,13 @@ export default function Page(props: any) {
           );
 
           const typeLabels: Record<string, string> = {
-            hard_skils: "Keahlian Teknis",
-            soft_skils: "Keahlian Nonteknis",
-            certificate: "Sertifikat",
-            hoby: "Hobi",
+            hard_skils:
+              languange === "indonesia" ? "Keahlian Teknis" : "Hard Skills",
+            soft_skils:
+              languange === "indonesia" ? "Keahlian Nonteknis" : "Soft Skills",
+            certificate:
+              languange === "indonesia" ? "Sertifikat" : "Certificate",
+            hoby: languange === "indonesia" ? "Hobi" : "Hobby",
           };
 
           // Generate summary string output
@@ -156,7 +161,9 @@ export default function Page(props: any) {
                 Object.entries(types).forEach(([type, names]) => {
                   const label = typeLabels[type.toLowerCase()] || type;
 
-                  const profiderLabel = profider ? ` dari ${profider}` : "";
+                  const profiderLabel = profider
+                    ? ` ${languange === "indonesia" ? "dari" : "from"} ${profider}`
+                    : "";
                   const profiderYear = year ? `(${year})` : "";
 
                   output.push(
@@ -193,22 +200,23 @@ export default function Page(props: any) {
     }
 
     const getBase64FromUrl = async (url: string): Promise<string> => {
-  const res = await fetch(url);
-  
-  if (!res.ok) {
-    throw new Error(`Failed to fetch image: ${res.status} ${res.statusText}`);
-  }
+      const res = await fetch(url);
 
-  const blob = await res.blob();
-  const reader = new FileReader();
+      if (!res.ok) {
+        throw new Error(
+          `Failed to fetch image: ${res.status} ${res.statusText}`
+        );
+      }
 
-  return new Promise((resolve, reject) => {
-    reader.onloadend = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-};
+      const blob = await res.blob();
+      const reader = new FileReader();
 
+      return new Promise((resolve, reject) => {
+        reader.onloadend = () => resolve(reader.result as string);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    };
 
     if (image) {
       const base64Image = await getBase64FromUrl(image); // ✅ image is guaranteed string here
@@ -221,6 +229,7 @@ export default function Page(props: any) {
           jobs,
           educations,
           organisations,
+          languange: props.languange,
         });
       } else if (type === 1) {
         generatePdfTextBased2({
@@ -230,6 +239,7 @@ export default function Page(props: any) {
           jobs,
           educations,
           organisations,
+          languange: props.languange,
         });
       }
     }
@@ -291,6 +301,7 @@ export default function Page(props: any) {
             jobs={jobs}
             educations={educations}
             organisations={organisations}
+            languange={languange}
           />
         ) : type === 1 ? (
           <Two
@@ -302,12 +313,12 @@ export default function Page(props: any) {
             jobs={jobs}
             educations={educations}
             organisations={organisations}
+            languange={languange}
           />
         ) : (
-          <Loading />
+          <ResumeSkeleton />
         )}
       </div>
     </div>
-    // </div>
   );
 }

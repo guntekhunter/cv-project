@@ -21,6 +21,7 @@ export const generatePdfTextBased = (data: {
   jobs: any[];
   educations: any[];
   organisations: any[];
+  languange?: string;
 }) => {
   const {
     biodata,
@@ -29,6 +30,7 @@ export const generatePdfTextBased = (data: {
     jobs,
     educations,
     organisations,
+    languange,
   } = data;
 
   const docDefinition: any = {
@@ -97,7 +99,10 @@ export const generatePdfTextBased = (data: {
 
   if (groupedSkills?.length) {
     docDefinition.content.push({
-      text: "Keterampilan dan Pencapaian",
+      text:
+        languange === "indonesia"
+          ? "Keterampilan & Pencapaian"
+          : "Skills & Achievements",
       style: "subheader",
     });
 
@@ -136,7 +141,7 @@ export const generatePdfTextBased = (data: {
   // Work Experience
   if (jobs?.length) {
     docDefinition.content.push({
-      text: "Pengalaman Kerja",
+      text: languange === "indonesia" ? "Pengalaman Kerja" : "Work Experience",
       style: "subheader",
     });
 
@@ -218,7 +223,7 @@ export const generatePdfTextBased = (data: {
   // Education
   if (educations?.length) {
     docDefinition.content.push({
-      text: "Riwayat Pendidikan",
+      text: languange === "indonesia" ? "Riwayat Pendidikan" : "Education",
       style: "subheader",
     });
 
@@ -266,7 +271,9 @@ export const generatePdfTextBased = (data: {
 
       if (edu.education_type === "universitas") {
         docDefinition.content.push({
-          text: `${edu.major}, IPK ${edu.ipk}`,
+          text: `${edu.major}, ${
+            languange === "indonesia" ? "IPK" : "GPA"
+          } ${edu.ipk}`,
           style: ["italic", "medium"],
         });
       }
@@ -276,7 +283,10 @@ export const generatePdfTextBased = (data: {
   // Organisation
   if (organisations?.length) {
     docDefinition.content.push({
-      text: "Pengalaman Berorganisasi",
+      text:
+        languange === "indonesia"
+          ? "Pengalaman Organisasi"
+          : "Organizational Experience",
       style: "subheader",
     });
 

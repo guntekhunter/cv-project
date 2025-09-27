@@ -39,9 +39,6 @@ export default function Page() {
   };
 
   const handleRegister = async () => {
-    if (typeof window !== "undefined" && window.ttq) {
-      window.ttq.track("CompleteRegistration");
-    }
     // Check if password and confirm password match
     if (data.password !== data.confirmPassword) {
       setError("Password dan konfirmasi password tidak sama.");
@@ -153,15 +150,15 @@ export default function Page() {
       }
     }
 
+    console.log(cvId, userId, "inimi");
+
     // 4. Save token and user ID
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(userId));
     Cookies.set("token", token, { path: "/", expires: 1 }); // Optional cookie set
 
     // 5. Redirect to dashboard
-    // route.push("/dashboard");
-    // redirect to preview
-    route.push(`/preview/${cvId}`);
+    route.push("/pembayaran");
   };
 
   const signUp = async () => {

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { getAllArticles } from "./fetch/get/fetch";
 import ArticleItemList from "./component/article/ArticleListItem";
 import ArticleSkeleton from "./component/loading/ArticleSceleton";
+import AOS from "aos";
 
 interface Article {
   title: string;
@@ -110,6 +111,14 @@ export default function Home() {
     route.push("/blog");
   };
 
+  useEffect(() => {
+    AOS.init({
+      duration: 900, // animation duration (ms)
+      once: true, // only animate once
+      easing: "ease-out-back", // makes it bounce-like
+    });
+  }, []);
+
   return (
     <div className="min-h-screen relative p-[1rem]">
       {/* section one */}
@@ -125,6 +134,7 @@ export default function Home() {
             alt="star"
             width={500}
             height={500}
+            data-aos="zoom-in"
             className="absolute md:top-[20%] top-[30%] left-[20%] md:w-[2.3rem] w-[1.5rem] md:flex hidden"
           />
           {/* Center star */}
@@ -133,6 +143,7 @@ export default function Home() {
             alt="star"
             width={500}
             height={500}
+            data-aos="zoom-in"
             className="absolute md:top-[19%] top-[30%] md:left-1/2 left-[30%] -translate-x-1/2 w-[2rem] md:rotate-45"
           />
           <Image
@@ -140,6 +151,7 @@ export default function Home() {
             alt="star"
             width={500}
             height={500}
+            data-aos="zoom-in"
             className="absolute md:top-[19%] top-[18%] left-[90%] -translate-x-1/2 w-[1.3rem] rotate-45 md:hidden flex"
           />
           {/* Right star */}
@@ -148,6 +160,7 @@ export default function Home() {
             alt="star"
             width={500}
             height={500}
+            data-aos="zoom-in"
             className="absolute md:top-[25%] top-[30%] md:right-[10%] right-[5%] w-[1.9rem] md:w-[2.3rem] md:flex hidden"
           />
         </div>
@@ -161,14 +174,22 @@ export default function Home() {
             <div className="flex items-center justify-center">
               <div className="text-center space-y-[1rem] mt-[6rem] md:mt-0">
                 <div>
-                  <div className="w-full flex justify-center">
+                  <div
+                    className="w-full flex justify-center"
+                    data-aos="fade-up" // 👈 animasi naik ke atas
+                    data-aos-delay="200"
+                  >
                     <h1 className="tracking-tighter font-sans md:text-[3.5rem] text-[30px] font-normal leading-[1.3] text-accent text-xl md:leading-[1.2] md:w-full w-[80%] text-center md:pt-[2rem]">
                       Buat CV Profesional Gratis
                       <br />
                       dalam 5 Menit
                     </h1>
                   </div>
-                  <div className="w-full justify-center flex">
+                  <div
+                    className="w-full justify-center flex"
+                    data-aos="fade-up" // 👈 animasi naik ke atas
+                    data-aos-delay="400"
+                  >
                     <p className="md:text-[.8rem] text-[.6rem] py-[.5rem] px-[1rem] text-accent text-center w-[70%]">
                       Tanpa ribet, tanpa biaya, dan langsung siap kirim ke
                       perusahaan impianmu.
@@ -176,7 +197,11 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="w-full flex justify-center">
-                  <div className="md:w-full w-[70%] flex space-x-[1rem]">
+                  <div
+                    className="md:w-full w-[70%] flex space-x-[1rem]"
+                    data-aos="fade-up" // 👈 animasi naik ke atas
+                    data-aos-delay="200"
+                  >
                     <Button
                       className="font-medium md:px-[5rem] md:py-[.6rem] bg-[#FFE331] md:w-[50%] w-[60%] py-0 px-0 border border-accent"
                       loading={activeButton === "hero"}

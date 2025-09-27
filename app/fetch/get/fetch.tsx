@@ -126,15 +126,34 @@ export const getArticles = async (slug: any) => {
   }
 };
 
+export const getSubscription = async (subscription_id: any) => {
+  try {
+    const res = await axios.post("/api/get/get-subscription", subscription_id);
+    return res;
+  } catch (error) {
+    console.log("Failed to fetch organisations", error);
+  }
+};
+
+export const getSubscriptionLimit = async (user_id: any) => {
+  try {
+    const res = await axios.post("/api/get/get-subscription-limit", user_id);
+    return res;
+  } catch (error) {
+    console.log("Failed to fetch organisations", error);
+  }
+};
+
 //AI Streaming
 export const getAiStreaming = async (
   pdfString: string,
   required: string,
+  languange: string,
   onChunk: (chunk: string) => void
 ) => {
   const res = await fetch("/api/chat-gpt", {
     method: "POST",
-    body: JSON.stringify({ data: { pdfs: pdfString, required } }),
+    body: JSON.stringify({ data: { pdfs: pdfString, required, languange } }),
   });
 
   const reader = res.body!.getReader();
@@ -157,11 +176,12 @@ export const getAiStreaming = async (
 export const generateSummary = async (
   personal: string,
   requirenment?: string, // <-- jadikan optional
+  languange?: string,
   onChunk?: (chunk: string) => void // <-- juga optional biar fleksibel
 ) => {
   const res = await fetch("/api/chat-gpt/generate-summary", {
     method: "POST",
-    body: JSON.stringify({ data: { personal, requirenment } }),
+    body: JSON.stringify({ data: { personal, requirenment, languange } }),
   });
 
   const reader = res.body!.getReader();
@@ -186,12 +206,20 @@ export const generateJobDescription = async (
   role: string,
   jobDescription: string,
   beforeGenerate: string,
+  languange: string,
   onChunk?: (chunk: string) => void // opsional biar fleksibel
 ) => {
   const res = await fetch("/api/chat-gpt/generate-job-description", {
     method: "POST",
     body: JSON.stringify({
-      data: { jobTitle, company, role, jobDescription, beforeGenerate },
+      data: {
+        jobTitle,
+        company,
+        role,
+        jobDescription,
+        beforeGenerate,
+        languange,
+      },
     }),
   });
 
@@ -219,6 +247,7 @@ export const generateOrganisationResponsibility = async (
   organisationName: string,
   division: string,
   beforeGenerate: string,
+  languange: string,
   onChunk?: (chunk: string) => void // opsional biar bisa live streaming
 ) => {
   const res = await fetch("/api/chat-gpt/generate-organisation-description", {
@@ -227,7 +256,7 @@ export const generateOrganisationResponsibility = async (
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      data: { role, organisationName, division, beforeGenerate },
+      data: { role, organisationName, division, beforeGenerate, languange },
     }),
   });
 

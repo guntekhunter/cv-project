@@ -9,6 +9,7 @@ import Footer from "./component/global/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 import TikTokPixel from "./component/global/TiktokPixel";
+import SideBar from "./component/global/SideBar";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -66,7 +67,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-[#FBFBFB] font-sans relative text-black`}
+        className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-[#FBFBFB] font-sans relative selection:bg-[#6EE7B7] selection:text-white`}
       >
         {/* tiktok pixels */}
         <TikTokPixel />
@@ -82,7 +83,10 @@ export default function RootLayout({
 
         <Analytics />
         <Navbar />
-        {children}
+        <div className="flex">
+          <SideBar />
+          {children}
+        </div>
         <Footer />
 
         {/* Google Analytics */}

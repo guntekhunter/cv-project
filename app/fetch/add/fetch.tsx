@@ -71,6 +71,15 @@ export const addNewCv = async (data: any) => {
   }
 };
 
+export const addSubscription = async () => {
+  try {
+    const res = await axios.get("/api/add/add-subscription");
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 export const addUserEmail = async (data: { email: string }) => {
   try {
     const baseUrl =

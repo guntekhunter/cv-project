@@ -59,10 +59,17 @@ export default function Page() {
         const data = {
           type: cv.type,
           user_id: userId,
+          languange,
         };
 
         const res = await addCv(data);
+        console.log(res, "ini resnya");
         localStorage.setItem("cv_id", res?.data.data.id);
+        //set Subscription ID
+        localStorage.setItem(
+          "subscription_id",
+          res?.data?.subscription_id || ""
+        );
         if (res?.data.data.cv_id !== null) {
           router.push("/buat-cv");
         } else {
@@ -83,8 +90,8 @@ export default function Page() {
         }
         localStorage.removeItem("cv_new_id");
       }
-    } catch {
-      console.log("error");
+    } catch (err) {
+      console.error("SelectTemplate error:", err);
     } finally {
       setLoading(false);
     }
@@ -95,12 +102,12 @@ export default function Page() {
   };
 
   useEffect(() => {
-    if (enabled) {
+    if (!enabled) {
       setLanguange("indonesia");
-      localStorage.setItem("bahasa", "indonesia");
+      localStorage.setItem("languange", "indonesia");
     } else {
       setLanguange("inggris");
-      localStorage.setItem("bahasa", "inggris");
+      localStorage.setItem("languange", "inggris");
     }
   }, [enabled]);
 
@@ -109,12 +116,17 @@ export default function Page() {
     setIsNew(isHidden);
   }, []);
 
+  console.log(selected, "terklilk");
   return (
     <div className="relative w-full min-h-screen pt-[2rem] md:pt-[1rem]">
       {/* Gradient background */}
       {/* <div className="absolute top-0 left-0 z-[-2] h-full w-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div> */}
       <div className={`${isNew ? "hidden" : ""}`}>
-        <UseCv isOpen={isSelect} setIsOpen={setIsSelect} />
+        <UseCv
+          isOpen={isSelect}
+          setIsOpen={setIsSelect}
+          languange={languange}
+        />
       </div>
       {/* Blur layer */}
       <div className="absolute top-0 left-0 z-[-1] h-full w-full backdrop-blur-xl"></div>
@@ -133,7 +145,7 @@ export default function Page() {
               </p>
             </div>
           </div>
-          {/* <div className="space-y-[.5rem] w-full flex justify-center">
+          <div className="space-y-[.5rem] w-full flex justify-center">
             <div className="space-y-[.5rem]">
               <div className="flex w-full justify-center">
                 <button
@@ -153,7 +165,7 @@ export default function Page() {
                 {languange}
               </p>
             </div>
-          </div> */}
+          </div>
 
           <div className="grid md:grid-cols-2 gap-[2rem]">
             {[1, 2].map((_, i) => (
@@ -182,6 +194,7 @@ export default function Page() {
               className="w-full text-black bg-secondary"
               onClick={selectTemplate}
               loading={loading}
+              disabled={selected === undefined} // 👈 disable if `selected` is falsy
             >
               Pilih Template
             </Button>

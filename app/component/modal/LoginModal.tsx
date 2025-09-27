@@ -14,7 +14,12 @@ import { register } from "@/app/fetch/auth/fetch";
 import Label from "../input/Label";
 import InputField from "../input/InputField";
 
-export default function LoginModal({ step, isOpen, setOpenModal }: any) {
+export default function LoginModal({
+  step,
+  isOpen,
+  setOpenModal,
+  redirectTo,
+}: any) {
   const [data, setData] = useState({
     email: "",
     password: "",
@@ -25,13 +30,19 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
   const [error, setError] = useState(""); // for password mismatch
   const [errorEmail, setErrorEmail] = useState("");
   const [session, setSession] = useState<Session | null>(null);
+  const [shouldRedirect, setShouldRedirect] = useState(false);
   const route = useRouter();
 
   useEffect(() => {
-    const storedCvId = localStorage.getItem("cv_id");
-    if (storedCvId) {
-      setCvId(parseInt(storedCvId, 10));
-    }
+    const {
+      data: { subscription },
+    } = supabaseClient.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_IN" && session) {
+        setShouldRedirect(true); // mark that this was a new login
+        await handleUser(session);
+      }
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   const handleChange = (field: string, value: string) => {
@@ -139,10 +150,10 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
       userId = existingUser.id;
     }
 
-    let subscriptionId;
+    let subscriptionId: number | undefined;
     const idSubscription = localStorage.getItem("subscription_id");
     if (idSubscription) {
-      subscriptionId = idSubscription;
+      subscriptionId = parseInt(idSubscription);
     }
 
     // 3. Link CV if exists
@@ -153,13 +164,20 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
         .eq("id", cvId);
 
       // sign the subscription to signup user
-      const { error: errorSubscription } = await supabaseClient
-        .from("SubscriptionData")
-        .update({ user_id: userId })
-        .eq("id", subscriptionId);
+      if (subscriptionId && userId) {
+        const { error: errorSubscription } = await supabaseClient
+          .from("SubscriptionData")
+          .update({ user_id: userId })
+          .eq("id", subscriptionId);
 
-      if (errorSubscription) {
-        console.log("CV Subscription error:", errorSubscription);
+        if (errorSubscription) {
+          console.error(
+            "Failed to update SubscriptionData:",
+            errorSubscription
+          );
+        } else {
+          console.log("SubscriptionData updated for ID:", subscriptionId);
+        }
       }
 
       if (updateCvError) {
@@ -173,12 +191,10 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
     Cookies.set("token", token, { path: "/", expires: 1 }); // Optional cookie set
 
     // 5. Redirect to dashboard
-    // route.push("/pembayaran");
-    if (cvId) {
-      route.push(`/preview/${cvId}`);
-    } else {
-      route.push("/buat-cv"); // or /buat-cv
+    if (shouldRedirect) {
+      route.push("/pembayaran");
     }
+    // route.push(`/preview/${cvId}`);
   };
 
   const signUp = async () => {
@@ -289,17 +305,6 @@ export default function LoginModal({ step, isOpen, setOpenModal }: any) {
           </div>
         </div>
       </div>
-      {/* <div className="bg-white px-8 py-6 rounded-xl shadow-lg w-[90%] max-w-md transition-all duration-300 ease-in-out">
-        <h2 className="text-2xl font-semibold mb-4 text-center">Login</h2>
-        <div className="space-y-[1rem]">
-          <p className="w-full text-center text-gray-500 text-[.8rem]">
-            Untuk Download CV Harus Buat Akun
-          </p>
-          <Button onClick={login} className="bg-secondary ">
-            Buat Akun
-          </Button>
-        </div>
-      </div> */}
     </div>
   );
 }

@@ -14,14 +14,22 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { editJob, editJobDragable } from "@/app/fetch/edit/fetch";
+import {
+  editJob,
+  editJobDragable,
+  editSubscription,
+} from "@/app/fetch/edit/fetch";
 import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import SortableItem from "./sortable/SortableItem";
 import { deleteJob } from "@/app/fetch/delete/fetch";
-import { generateJobDescription, getJobs } from "@/app/fetch/get/fetch";
+import {
+  generateJobDescription,
+  getJobs,
+  getSubscription,
+} from "@/app/fetch/get/fetch";
 import { addJob } from "@/app/fetch/add/fetch";
 import Button from "../buttons/Button";
 import TextAreaBulletPoint from "../input/TextAreaBulletPoint";
@@ -29,6 +37,8 @@ import SortableItemJob from "./sortable/SortableItemJob";
 import Required from "../error/Required";
 import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
+import getCookie from "@/app/function/GetCookies";
+import LoginModal from "../modal/LoginModal";
 
 type JobType = {
   company_name: string;
@@ -60,9 +70,15 @@ type JobProps = {
   filtered: FilteredJobType;
   adding: boolean;
   onAddedChange: (val: boolean) => void;
+  languange: string;
 };
 
-export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
+export default function Job({
+  onAddedChange,
+  theData,
+  onJobChange,
+  languange,
+}: JobProps) {
   const [job, setJob] = useState<JobType>(theData);
   const [jobs, setJobs] = useState<JobType[]>([]);
   const [added, setAdded] = useState(false);
@@ -72,6 +88,10 @@ export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
   const [cvId, setCvId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
+
+  const [token, setToken] = useState("");
+  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [userId, setUserId] = useState<number | null>(null);
 
   const sensors = useSensors(useSensor(PointerSensor));
   const handleDragEnd = async (event: any) => {
@@ -111,6 +131,23 @@ export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
       setJob(theData);
     }
   }, [theData]);
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+
+    if (storedToken) setToken(storedToken);
+
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        console.log("objnya", userObj);
+        setUserId(userObj || null);
+      } catch (e) {
+        console.error("Invalid user data in localStorage:", e);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const cvIdString = localStorage.getItem("cv_id");
@@ -251,56 +288,86 @@ export default function Job({ onAddedChange, theData, onJobChange }: JobProps) {
     }
   }, [status]);
 
+  useEffect(() => {
+    const tokenCookes = getCookie("token");
+    if (tokenCookes) {
+      setToken(tokenCookes);
+    }
+  });
+
   const handleGenerateJobDescription = async () => {
-    setLoadingGenerate(true);
-    // Ambil data dari state biodata
-    const jobTitle = job.job_name || "";
-    const company = job.company_name || "";
-    const role = job.job_type || "";
-    const jobDescription = localStorage.getItem("requirenment") || "";
-    console.log(job.responsibility, "ini responsibilitinya");
-    const beforeGenerate = job.responsibility;
+    if (!token) {
+      // localStorage.setItem("is_scor", "true");
+      localStorage.setItem("is_generated", "true");
+      await new Promise((r) => setTimeout(r, 0)); // flush event loop
+      setModalIsOpen(true);
+    } else {
+      setLoadingGenerate(true);
+      // Ambil data dari state biodata
+      const jobTitle = job.job_name || "";
+      const company = job.company_name || "";
+      const role = job.job_type || "";
+      const jobDescription = localStorage.getItem("requirenment") || "";
+      console.log(job.responsibility, "ini responsibilitinya");
+      const beforeGenerate = job.responsibility;
 
-    const receivedChunks: string[] = [];
-    const totalExpectedChunks = 1000;
+      const receivedChunks: string[] = [];
+      const totalExpectedChunks = 1000;
 
-    // Kosongkan dulu field biar bisa "streaming ketik"
-    setJob((prev) => ({ ...prev, responsibility: "" }));
+      // Kosongkan dulu field biar bisa "streaming ketik"
+      setJob((prev) => ({ ...prev, responsibility: "" }));
 
-    const fullResponse = await generateJobDescription(
-      jobTitle,
-      company,
-      role,
-      jobDescription,
-      beforeGenerate,
-      (chunk: string) => {
-        console.log("Streaming chunk:", chunk);
-        receivedChunks.push(chunk);
+      const fullResponse = await generateJobDescription(
+        jobTitle,
+        company,
+        role,
+        jobDescription,
+        beforeGenerate,
+        languange,
+        (chunk: string) => {
+          console.log("Streaming chunk:", chunk);
+          receivedChunks.push(chunk);
 
-        // Update responsibility secara realtime
-        setJob((prev) => ({
-          ...prev,
-          responsibility: (prev.responsibility || "") + chunk,
-        }));
+          // Update responsibility secara realtime
+          setJob((prev) => ({
+            ...prev,
+            responsibility: (prev.responsibility || "") + chunk,
+          }));
 
-        // progress calculation
-        const progress = Math.min(
-          (receivedChunks.length / totalExpectedChunks) * 100,
-          100
-        );
-        console.log("Progress:", progress);
+          // progress calculation
+          const progress = Math.min(
+            (receivedChunks.length / totalExpectedChunks) * 100,
+            100
+          );
+          console.log("Progress:", progress);
+        }
+      );
+
+      const resSubscription = await getSubscription({ user_id: userId });
+      const subscriptionData = resSubscription?.data?.data;
+      const subscriptionScor = Number(subscriptionData?.update_limit ?? 0);
+      const subscriptionId = subscriptionData?.id;
+
+      if (subscriptionId) {
+        const data = {
+          id: subscriptionId, // id from Supabase
+          update_limit: subscriptionScor + 1, // increment safely
+        };
+
+        await editSubscription(data);
       }
-    );
 
-    // Pastikan hasil final tersimpan di responsibility
-    setJob((prev) => ({
-      ...prev,
-      responsibility: receivedChunks.join(""),
-    }));
+      // Pastikan hasil final tersimpan di responsibility
+      setJob((prev) => ({
+        ...prev,
+        responsibility: receivedChunks.join(""),
+      }));
+    }
   };
 
   return (
     <div className="space-y-[1rem]">
+      {modalIsOpen && <LoginModal />}
       <SuccessAdd success={status}>Pekerjaan Berhasil Ditambahkan</SuccessAdd>
       <h1 className="font-bold md:text-[1.5rem] w-full md:text-left text-center">
         Riwayat Pekerjaan

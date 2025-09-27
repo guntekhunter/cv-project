@@ -1,11 +1,12 @@
 import openai from "@/app/utils/openai";
 import { NextRequest } from "next/server";
+import { json } from "stream/consumers";
 
 export const runtime = "edge"; // Required for streaming on Vercel Edge
 
 export async function POST(req: NextRequest) {
   const reqBody = await req.json();
-  const { pdfs, required } = reqBody.data;
+  const { pdfs, required, languange } = reqBody.data;
 
   console.log("pdf", pdfs);
   console.log("required", required);
@@ -22,10 +23,11 @@ export async function POST(req: NextRequest) {
           stream: true,
           response_format: { type: "json_object" },
           temperature: 0.2,
+          response_format: { type: "json_object" },
           messages: [
             {
               role: "system",
-              content: `You are a helpful assistant. Extract structured data from the user's resume into a valid JSON object that matches the database schema.Return ONLY raw JSON (without markdown, without explanations, without code fences).. If you find sekarang or now on end date, today date is ${today}. Make all the date in timestamp format like [year-mount-day 00:00:00]. Format responsibilities in bullet points like • Mengerjakan halaman FAQ untuk website digides selama 1 bulan 22 hari. Use action verbs, include tools/technologies used, and results if possible. Use Indonesian.`,
+              content: `You are a helpful assistant. Extract structured data from the user's resume into a valid JSON object that matches the database schema.Return ONLY raw JSON (without markdown, without explanations, without code fences).. If you find sekarang or now on end date, today date is ${today}. Make all the date in timestamp format like [year-mount-day 00:00:00]. Format responsibilities in bullet points like • Mengerjakan halaman FAQ untuk website digides selama 1 bulan 22 hari. Use action verbs, include tools/technologies used, and results if possible. Use ${languange}`,
             },
             {
               role: "user",
