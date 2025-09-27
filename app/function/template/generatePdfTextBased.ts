@@ -21,7 +21,7 @@ export const generatePdfTextBased = (data: {
   jobs: any[];
   educations: any[];
   organisations: any[];
-  languange?: string;
+  languange?: any;
 }) => {
   const {
     biodata,
@@ -176,7 +176,7 @@ export const generatePdfTextBased = (data: {
             ],
           },
           {
-            text: `${DateFormater(job.start_date)} - ${DateFormater(job.end_date)}`,
+            text: `${DateFormater(job.start_date, languange)} - ${DateFormater(job.end_date, languange)}`,
             style: "textMuted",
             alignment: "right",
             margin: [12, 0, 0, 0],
@@ -259,7 +259,7 @@ export const generatePdfTextBased = (data: {
           },
           {
             width: "30%",
-            text: `${DateFormater(edu.start_date)} - ${DateFormater(edu.end_date)}`,
+            text: `${DateFormater(edu.start_date, languange)} - ${DateFormater(edu.end_date, languange)}`,
             style: "textMuted",
             alignment: "right",
           },
@@ -323,7 +323,7 @@ export const generatePdfTextBased = (data: {
           },
           {
             width: "30%",
-            text: `${DateFormater(org.start_date)} - ${DateFormater(org.end_date)}`,
+            text: `${DateFormater(org.start_date, languange)} - ${DateFormater(org.end_date, languange)}`,
             style: "textMuted",
             alignment: "right",
           },

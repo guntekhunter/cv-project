@@ -21,7 +21,7 @@ export const generatePdfTextBased2 = (data: {
   jobs: any[];
   educations: any[];
   organisations: any[];
-  languange: string;
+  languange: any;
 }) => {
   const {
     biodata,
@@ -184,7 +184,7 @@ export const generatePdfTextBased2 = (data: {
                   const schoolName = edu.school_name?.trim() || "";
                   const schoolAddress = edu.school_address?.trim() || "";
 
-                  const dateLine = `${DateFormater(edu.start_date)} - ${DateFormater(edu.end_date)}`;
+                  const dateLine = `${DateFormater(edu.start_date, languange)} - ${DateFormater(edu.end_date, languange)}`;
                   const majorLine =
                     edu.education_type === "universitas"
                       ? `${edu.major}${
@@ -288,8 +288,9 @@ export const generatePdfTextBased2 = (data: {
                             margin: [0, 0, 0, 2],
                           },
                           {
-                            text: `${DateFormater(job.start_date)} - ${DateFormater(
-                              job.end_date
+                            text: `${DateFormater(job.start_date, languange)} - ${DateFormater(
+                              job.end_date,
+                              languange
                             )}`,
                             style: "textMuted",
                             margin: [0, 0, 0, 2],
@@ -417,8 +418,9 @@ export const generatePdfTextBased2 = (data: {
                                   style: "medium",
                                 },
                                 {
-                                  text: `${DateFormater(org.start_date)} - ${DateFormater(
-                                    org.end_date
+                                  text: `${DateFormater(org.start_date, languange)} - ${DateFormater(
+                                    org.end_date,
+                                    languange
                                   )}`,
                                   style: "textMuted",
                                   alignment: "right",

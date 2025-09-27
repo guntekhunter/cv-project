@@ -177,8 +177,8 @@ export default function Two(props: any) {
                     </span>
                   </p>
                   <div>
-                    {DateFormater(item.start_date)} -{" "}
-                    {DateFormater(item.end_date)}
+                    {DateFormater(item.start_date, item.languange)} -{" "}
+                    {DateFormater(item.end_date, item.languange)}
                   </div>
                   {item.education_type === "universitas" && (
                     <p className="italic">{`${item?.major}, ${
@@ -251,8 +251,8 @@ export default function Two(props: any) {
                       {item.company_name}
                     </p>
                     <div>
-                      {DateFormater(item.start_date)} -{" "}
-                      {DateFormater(item.end_date)}
+                      {DateFormater(item.start_date, item.languange)} -{" "}
+                      {DateFormater(item.end_date, item.languange)}
                     </div>
                     <p className="text-gray-500">{item.company_address}</p>
                   </div>
@@ -306,8 +306,8 @@ export default function Two(props: any) {
                       {item.organisation_name}
                     </p>
                     <div>
-                      {DateFormater(item.start_date)} -{" "}
-                      {DateFormater(item.end_date)}
+                      {DateFormater(item.start_date, item.languange)} -{" "}
+                      {DateFormater(item.end_date, item.languange)}
                     </div>
                     <p className="text-gray-500">{item.address}</p>
                   </div>
