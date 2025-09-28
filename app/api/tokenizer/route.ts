@@ -2,7 +2,11 @@ import Midtrans from "midtrans-client";
 import { NextRequest, NextResponse } from "next/server";
 
 let snap = new Midtrans.Snap({
-  isProduction: false,
+  // sandbox
+  // isProduction: false,
+
+  // productions
+  isProduction: true,
   serverKey: process.env.SECRET as string,
   clientKey: process.env.NEXT_PUBLIC_CLIENT as string,
 });

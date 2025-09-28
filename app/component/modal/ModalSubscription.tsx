@@ -28,7 +28,7 @@ export default function ModalSubscription() {
   }, []);
 
   useEffect(() => {
-    const storedScore = localStorage.getItem("is_score");
+    const storedScore = localStorage.getItem("is_scor");
     if (storedScore) {
       setIsScore(true);
     }
@@ -143,7 +143,11 @@ export default function ModalSubscription() {
   };
 
   useEffect(() => {
-    const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
+    // sandbox
+    // const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
+
+    // productions
+    const snapScript = "https://app.midtrans.com/snap/snap.js";
     const clientKey = process.env.NEXT_PUBLIC_CLIENT ?? "";
 
     const script = document.createElement("script");
