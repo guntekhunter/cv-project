@@ -21,6 +21,7 @@ export default function Page() {
   const [userId, setUserId] = useState<number | null>(null);
   const [isSelect, setIsSelect] = useState(true);
   const [isNew, setIsNew] = useState(true);
+  const [isLanguange, setIsLanguange] = useState(false);
 
   useEffect(() => {
     const storedToken = localStorage.getItem("token");
@@ -102,21 +103,24 @@ export default function Page() {
   };
 
   useEffect(() => {
-    if (!enabled) {
-      setLanguange("indonesia");
-      localStorage.setItem("languange", "indonesia");
-    } else {
-      setLanguange("inggris");
-      localStorage.setItem("languange", "inggris");
+    if (!isLanguange) {
+      if (enabled) {
+        setLanguange("indonesia");
+        localStorage.setItem("languange", "indonesia");
+      } else {
+        setLanguange("inggris");
+        localStorage.setItem("languange", "inggris");
+      }
     }
-  }, [enabled]);
+  }, [enabled, isLanguange]);
 
   useEffect(() => {
     const isHidden = localStorage.getItem("is_new") !== "false";
     setIsNew(isHidden);
   }, []);
 
-  console.log(selected, "terklilk");
+  console.log(isLanguange, "inimi hasilnya");
+
   return (
     <div className="relative w-full min-h-screen pt-[2rem] md:pt-[1rem]">
       {/* Gradient background */}
@@ -126,6 +130,7 @@ export default function Page() {
           isOpen={isSelect}
           setIsOpen={setIsSelect}
           languange={languange}
+          setIsLanguange={setIsLanguange}
         />
       </div>
       {/* Blur layer */}
@@ -146,8 +151,8 @@ export default function Page() {
             </div>
           </div>
           <div className="space-y-[.5rem] w-full flex justify-center">
-            <div className="space-y-[.5rem]">
-              <div className="flex w-full justify-center">
+            <div className={`space-y-[.5rem] ${isLanguange ? "hidden" : ""}`}>
+              <div className={`flex w-full justify-center`}>
                 <button
                   onClick={handleLanguange}
                   className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${

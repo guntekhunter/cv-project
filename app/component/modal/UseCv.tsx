@@ -67,6 +67,7 @@ export default function UseCv(props: any) {
   const createCv = async (e: any) => {
     localStorage.setItem("requirenment", required);
     if (clicked === "ai") {
+      localStorage.setItem("is-create-by-ai", "true");
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: "create_cv_use_ai",
@@ -108,7 +109,6 @@ export default function UseCv(props: any) {
           };
 
           // set the language
-
           try {
             setLoadingStep("Menyimpan data ke database...");
             const res = await addNewCv(merged);
@@ -118,6 +118,7 @@ export default function UseCv(props: any) {
           } catch (error) {
             console.error("Gagal menyimpan CV:", error);
           } finally {
+            localStorage.setItem("is-create-by-ai", "true");
           }
         } catch (error) {
           console.error("Gagal memproses JSON:", error);
@@ -152,13 +153,13 @@ export default function UseCv(props: any) {
 
   const handleLanguange = () => {
     setEnabled(!enabled);
+    props.setIsLanguange(true);
   };
 
   useEffect(() => {
     if (!enabled) {
       setLanguange("indonesia");
       localStorage.setItem("languange", "indonesia");
-      console.log(localStorage.getItem("languange"));
     } else {
       setLanguange("inggris");
       localStorage.setItem("languange", "inggris");

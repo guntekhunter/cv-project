@@ -198,7 +198,6 @@ export default function Page(props: any) {
       setOpenModal(true);
       return;
     }
-
     const getBase64FromUrl = async (url: string): Promise<string> => {
       const res = await fetch(url);
 
@@ -261,7 +260,6 @@ export default function Page(props: any) {
     }
   }, [step]);
 
-  console.log(languange, "ini bahasanya");
   return (
     <div
       className={`bg-[#F6F6F6] w-full min-h-screen flex flex-col p-[2rem] justify-around relative ${

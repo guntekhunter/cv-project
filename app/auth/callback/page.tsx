@@ -57,30 +57,30 @@ export default function AuthCallbackPage() {
             userId = newUser.id;
           }
 
-          // update CV table if needed
-          const getCvId = localStorage.getItem("cv_id");
-          if (getCvId && userId) {
-            const cvId = parseInt(getCvId, 10);
-            const { error: updateCvError } = await supabase
-              .from("Cv")
-              .update({ user_id: userId })
-              .eq("id", cvId);
+          // // update CV table if needed
+          // const getCvId = localStorage.getItem("cv_id");
+          // if (getCvId && userId) {
+          //   const cvId = parseInt(getCvId, 10);
+          //   const { error: updateCvError } = await supabase
+          //     .from("Cv")
+          //     .update({ user_id: userId })
+          //     .eq("id", cvId);
 
-            if (updateCvError) {
-              console.error("CV Update error:", updateCvError);
-            } else {
-              console.log(`Cv ${cvId} linked to user ${userId}`);
-            }
-          } else {
-            console.warn("No cv_id found in localStorage");
-          }
+          //   if (updateCvError) {
+          //     console.error("CV Update error:", updateCvError);
+          //   } else {
+          //     console.log(`Cv ${cvId} linked to user ${userId}`);
+          //   }
+          // } else {
+          //   console.warn("No cv_id found in localStorage");
+          // }
 
-          // store token and user id
+          // // store token and user id
           localStorage.setItem("token", token);
           localStorage.setItem("user", JSON.stringify(userId));
           Cookies.set("token", token, { path: "/", expires: 1 });
 
-          // redirect to pembayaran
+          // // redirect to pembayaran
           router.push("/pembayaran");
         }
       }

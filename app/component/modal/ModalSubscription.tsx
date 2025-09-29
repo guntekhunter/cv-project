@@ -4,7 +4,7 @@ import Button from "../buttons/Button";
 import { useEffect, useState } from "react";
 import { getToken } from "@/app/fetch/payment/fetch";
 import { useRouter, useSearchParams } from "next/navigation";
-import { supabase as supabaseClient } from "@/lib/supabase-client";
+import { supabase, supabase as supabaseClient } from "@/lib/supabase-client";
 import { editSubscription } from "@/app/fetch/edit/fetch";
 
 export default function ModalSubscription() {
@@ -15,6 +15,7 @@ export default function ModalSubscription() {
   const [midtransToken, setMidtransToken] = useState("");
   const [isScor, setIsScore] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [updateIsUse, setUpdateIsUse] = useState(false);
 
   const route = useRouter();
   const searchParams = useSearchParams();
@@ -85,6 +86,24 @@ export default function ModalSubscription() {
           : cvId
             ? `/preview/${cvId}`
             : "/dashboard";
+
+      // update CV table if needed
+      const getCvId = localStorage.getItem("cv_id");
+      if (getCvId && userId) {
+        const cvId = parseInt(getCvId, 10);
+        const { error: updateCvError } = await supabase
+          .from("Cv")
+          .update({ user_id: userId })
+          .eq("id", cvId);
+
+        if (updateCvError) {
+          console.error("CV Update error:", updateCvError);
+        } else {
+          console.log(`Cv ${cvId} linked to user ${userId}`);
+        }
+      } else {
+        console.warn("No cv_id found in localStorage");
+      }
 
       route.replace(goTo); // redirect immediately
     } else {
@@ -192,6 +211,13 @@ export default function ModalSubscription() {
     }
   }, [route, searchParams]);
 
+  useEffect(() => {
+    const isUpdate = localStorage.getItem("is_new") !== "false";
+    if (isUpdate) {
+      setUpdateIsUse(isUpdate);
+    }
+  }, []);
+
   return (
     <section className="w-full flex justify-center space-y-[5rem] py-[2rem] relative">
       <div className="w-[80%] relative flex space-x-[2rem]">
@@ -201,7 +227,11 @@ export default function ModalSubscription() {
           </h2>
           <div className="w-full grid md:grid-cols-3 gap-[1rem] items-stretch">
             <div
-              className="flex flex-col justify-between h-full space-y-[2rem] px-[2rem] rounded-md bg-white z-[2] shadow-md py-[3rem] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
+              className={`
+    flex flex-col justify-between h-full space-y-[2rem] px-[2rem] rounded-md bg-white z-[2] shadow-md py-[3rem]
+    transition-transform duration-300 ease-in-out hover:scale-[1.03]
+    ${!updateIsUse ? "opacity-50 pointer-events-none" : ""}
+  `}
               style={{ boxShadow: "1px 1px 15px 1px rgba(0, 0, 0, 0.06)" }}
             >
               <div className="space-y-[2rem]">
