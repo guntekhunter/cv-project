@@ -65,12 +65,16 @@ export default function Other({
     onOtherChange(updatedOther);
   };
 
+  useEffect(() => {
+    onAddedChange(added);
+  }, [added, onAddedChange]);
+
   const addNewOther = async () => {
     setLoading(true);
 
     const requiredFields = ["name"];
     if (other.type === "certificate") {
-      requiredFields.push("provider");
+      requiredFields.push("profider"); // 👈 make sure consistent everywhere
     }
 
     const filteredOther = Object.fromEntries(
@@ -85,19 +89,20 @@ export default function Other({
 
     try {
       if (!hasMissingFields) {
-        const res = await addOther({ ...other, cv_id: cvId });
-        setAdded(!added);
-        const newAdd = !added;
-        onAddedChange(newAdd);
+        const payload = { ...other, cv_id: cvId };
+        const res = await addOther(payload);
+
+        setAdded((prev) => !prev); // ✅ just toggle once
         setOthers(res?.data.others);
 
-        const updatedOther = {
-          ...theData,
+        const updatedOther: OtherType = {
+          ...other,
           name: "",
-          profider: "",
+          profider: "", // reset properly
         };
         setOther(updatedOther);
         onOtherChange(updatedOther);
+
         setStatus(true);
       } else {
         setStatus(false);
@@ -147,7 +152,6 @@ export default function Other({
     }
   }, [status]);
 
-
   return (
     <div className="md:space-y-[1rem]">
       <SuccessAdd success={status}>
@@ -183,13 +187,14 @@ export default function Other({
           />
         </div>
         <>
-          {other.type !== "hoby" && (
+          {other.type !== "hoby" && other.type !== "soft_skils" && (
             <div className="space-y-[.5rem]">
               <Label name="Tahun" />
               <DatePickerYear name="year" onChange={handleChange} />
             </div>
           )}
         </>
+
         {other.type === "certificate" && (
           <div className="space-y-[.5rem]">
             <Label name="Instansi" />
