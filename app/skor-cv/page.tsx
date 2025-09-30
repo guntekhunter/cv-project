@@ -77,6 +77,7 @@ export default function Page() {
   const [openModal, setOpenModal] = useState(false);
   const [redirect, setRedirect] = useState("");
   const [userId, setUserId] = useState<number | null>(null);
+  const [isScoreLimit, setIsScoreLimit] = useState(false);
 
   const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] =
     useState(false);
@@ -131,20 +132,34 @@ export default function Page() {
     setIsUpload(false);
   };
 
-  const handleSkor = async () => {
-    const res = await getSubscriptionLimit({ user_id: userId });
+  useEffect(() => {
+    const saved = localStorage.getItem("limit");
+    if (saved !== null) {
+      setIsScoreLimit(JSON.parse(saved));
+    }
+  }, []);
 
-    if (!token) {
+  // 2. Sync whenever state changes
+  useEffect(() => {
+    localStorage.setItem("limit", JSON.stringify(isScoreLimit));
+  }, [isScoreLimit]);
+
+  console.log(isScoreLimit, "lewat atau nda");
+  const handleSkor = async () => {
+    setIsScoreLimit(false);
+    const res = await getSubscriptionLimit({ user_id: userId });
+    console.log(isScoreLimit, "ini score limit");
+    if (!token && isScoreLimit) {
+      // already used, block access
       setOpenModal(true);
       return;
     }
 
-    if (res?.data.limits.update_limit.needUpgrade) {
+    if (res?.data?.limits?.update_limit?.needUpgrade) {
       setModalSubscriptionUpgrade(true);
       return;
     }
 
-    // later, when you need to update the subscription:
     if (clicked === "ai") {
       try {
         setLoadingStep("Menganalisis CV...");
@@ -195,6 +210,7 @@ export default function Page() {
       } catch (err) {
         console.error("Error scoring CV:", err);
       } finally {
+        setIsScoreLimit(true); // ✅ not direct localStorage.setItem
         setLoadingStep(null);
       }
     }
