@@ -146,7 +146,6 @@ export default function Page() {
 
   console.log(isScoreLimit, "lewat atau nda");
   const handleSkor = async () => {
-    setIsScoreLimit(false);
     const res = await getSubscriptionLimit({ user_id: userId });
     console.log(isScoreLimit, "ini score limit");
     if (!token && isScoreLimit) {
@@ -162,7 +161,6 @@ export default function Page() {
 
     if (clicked === "ai") {
       try {
-        setLoadingStep("Menganalisis CV...");
         const receivedChunks: any[] = [];
         const totalSections = 8;
 
