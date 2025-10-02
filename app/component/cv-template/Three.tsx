@@ -10,7 +10,7 @@ export default function One(props: any) {
           props.biodata ? "" : "hidden"
         }`}
       >
-        <div className="w-[80%]">
+        <div className="w-[80%] flex justify-center">
           <h1
             className={`font-bold ${
               props.step !== 7
