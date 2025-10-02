@@ -12,6 +12,7 @@ import Button from "@/app/component/buttons/Button";
 import LoginModal from "@/app/component/modal/LoginModal";
 import One from "@/app/component/cv-template/One";
 import Two from "@/app/component/cv-template/Two";
+import Three from "@/app/component/cv-template/Three";
 import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
@@ -304,6 +305,18 @@ export default function Page(props: any) {
           />
         ) : type === 1 ? (
           <Two
+            biodata={biodata}
+            step={step}
+            image={image}
+            socialMedia={socialMedia}
+            groupedSkills={groupedSkillsUi}
+            jobs={jobs}
+            educations={educations}
+            organisations={organisations}
+            languange={languange}
+          />
+        ) : type === 2 ? (
+          <Three
             biodata={biodata}
             step={step}
             image={image}
