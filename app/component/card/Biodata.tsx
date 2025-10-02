@@ -45,6 +45,7 @@ type BiodataProps = {
   onBiodataChange: (updatedBiodata: BiodataType) => void;
   filtered: FilteredBiodataType;
   languange: string;
+  type?: number;
 };
 
 export default function Biodata({
@@ -52,6 +53,7 @@ export default function Biodata({
   onBiodataChange,
   filtered,
   languange,
+  type,
 }: BiodataProps) {
   const [biodata, setBiodata] = useState<BiodataType>(theData);
   const [image, setImage] = useState("");
@@ -65,32 +67,35 @@ export default function Biodata({
   const [userId, setUserId] = useState<number | null>(null);
 
   const cancelImage = async () => {
-    const url = biodata.photo; // Full image URL from Cloudinary
-    const afterUpload = url.split("/upload/")[1]; // 'v1750083103/cv-app/my-image.jpg'
+    const url = biodata.photo;
+    console.log(url, "url gambarnya");
 
+    const afterUpload = url.split("/upload/")[1];
     const parts = afterUpload.split("/");
 
-    // If the first part starts with "v" (e.g., "v1750083103"), skip it
+    // cek apakah ada "v123456" di depan
     const versionIsPresent = parts[0].startsWith("v");
     const cleanParts = versionIsPresent ? parts.slice(1) : parts;
 
-    const filenameWithExt = cleanParts.pop() || ""; // e.g. 'my-image.jpg'
-    const filename = filenameWithExt.split(".")[0]; // 'my-image'
-    const folder = cleanParts.join("/"); // 'cv-app'
+    const filenameWithExt = cleanParts.pop() || "";
+    const filename = filenameWithExt.split(".")[0];
+    const folder = cleanParts.join("/");
 
     const publicId = folder ? `${folder}/${filename}` : filename;
+    console.log("publicId final >>>", publicId);
 
-    const newData = {
-      id: biodata.id,
-      public_id: publicId,
-    };
-    {
-      biodata.name &&
-        biodata.address &&
-        biodata.professional_summary &&
-        (await deleteImage(newData));
+    if (biodata.id) {
+      await deleteImage({
+        public_id: publicId,
+        id: biodata.id,
+      });
     }
-    await editPersonalData(newData);
+
+    await editPersonalData({
+      id: biodata.id!,
+      photo: "",
+    });
+
     setImage("");
   };
 
@@ -210,48 +215,50 @@ export default function Biodata({
       {modalIsOpen && <LoginModal />}
       <h1 className="font-bold md:text-[1.5rem] text-[1rem]">Isi Biodata</h1>
       <div className="md:py-[2rem] md:text-[.9rem] text-[.6rem] space-y-[1rem]">
-        <div className="space-y-[.5rem]">
-          <Label name="Foto" />
-          {image ? (
-            <div>
-              <button
-                className="w-[1rem] transition-transform duration-300 hover:scale-110"
-                onClick={cancelImage}
-              >
-                <img src="/close.png" alt="" className="w-1rem" />
-              </button>
-              <img
-                src={image}
-                alt="Uploaded preview"
-                className="md:w-64 md:h-64 w-full h-50 object-cover rounded-lg"
-              />
-            </div>
-          ) : (
-            <>
-              {!loadingImage ? (
-                <InputPhoto
-                  name="photo"
-                  onChange={handleChange}
-                  id={biodata.id ?? 0}
-                  setLoadingImage={setLoadingImage}
-                  setInternetDisconnected={setInternetDisconnected}
+        {type !== 2 && (
+          <div className="space-y-[.5rem]">
+            <Label name="Foto" />
+            {image ? (
+              <div>
+                <button
+                  className="w-[1rem] transition-transform duration-300 hover:scale-110"
+                  onClick={cancelImage}
+                >
+                  <img src="/close.png" alt="" className="w-1rem" />
+                </button>
+                <img
+                  src={image}
+                  alt="Uploaded preview"
+                  className="md:w-64 md:h-64 w-full h-50 object-cover rounded-lg"
                 />
-              ) : (
-                <div className="md:w-[30%] md:h-[10rem] w-full h-[10rem] rounded-[1rem] border-[1px] flex items-center justify-center relative">
-                  <div className="w-8 h-8 border-4 border-t-transparent border-secondary rounded-full animate-spin"></div>
-                </div>
-              )}
-            </>
-          )}
-          <Required
-            required="Periksa koneksi internet!!"
-            className={`${!internetDisconnected ? "hidden" : ""}`}
-          />
-          <Required
-            required="masukkan foto dulu"
-            className={`${filtered.photo === undefined ? "hidden" : ""}`}
-          />
-        </div>
+              </div>
+            ) : (
+              <>
+                {!loadingImage ? (
+                  <InputPhoto
+                    name="photo"
+                    onChange={handleChange}
+                    id={biodata.id ?? 0}
+                    setLoadingImage={setLoadingImage}
+                    setInternetDisconnected={setInternetDisconnected}
+                  />
+                ) : (
+                  <div className="md:w-[30%] md:h-[10rem] w-full h-[10rem] rounded-[1rem] border-[1px] flex items-center justify-center relative">
+                    <div className="w-8 h-8 border-4 border-t-transparent border-secondary rounded-full animate-spin"></div>
+                  </div>
+                )}
+              </>
+            )}
+            <Required
+              required="Periksa koneksi internet!!"
+              className={`${!internetDisconnected ? "hidden" : ""}`}
+            />
+            <Required
+              required="masukkan foto dulu"
+              className={`${filtered.photo === undefined ? "hidden" : ""}`}
+            />
+          </div>
+        )}
         <div className="space-y-[.5rem]">
           <Label name="Nama" />
           <InputField

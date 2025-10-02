@@ -17,7 +17,7 @@ import SocialMedia from "./SocialMedia";
 import Other from "./Other";
 import UploadSuccess from "../modal/UploadSuccess";
 import UploadRequired from "../modal/UploadRequired";
-import { getBiodata } from "@/app/fetch/get/fetch";
+import { getBiodata, getCv } from "@/app/fetch/get/fetch";
 import Loading from "../loading/Loading";
 
 type BiodataType = {
@@ -97,7 +97,7 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
   const [loadingPrefious, setLoadingPrefious] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [languange, setLanguange] = useState("");
-
+  const [type, setType] = useState<number>();
   const [hasFetched, setHasFetched] = useState(false);
 
   const [organisations, setOrganisations] = useState([]);
@@ -178,6 +178,18 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
   // the add button on organisation
 
   useEffect(() => {
+    const fetchCv = async () => {
+      try {
+        const res = await getCv(cvId);
+        setType(res?.data.cv.type);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchCv();
+  }, [cvId]);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       const lang = localStorage.getItem("languange");
       console.log(lang, "bahasanya");
@@ -225,10 +237,14 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
 
       if (step === 1) {
         const missingFields = Object.entries(biodata)
-          .filter(
-            ([key, value]) =>
-              key !== "portfolio" && key !== "link" && value === ""
-          )
+          .filter(([key, value]) => {
+            // Skip optional fields
+            if (key === "portfolio" || key === "link") return false;
+            // Make photo optional if type === 2
+            if (key === "photo" && type === 2) return false;
+
+            return value === "";
+          })
           .map(([key]) => key);
 
         const hasMissingFields = missingFields.length > 0;
@@ -426,8 +442,6 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
     localStorage.setItem("step", step.toString());
   }, [step]);
 
-  console.log(step, "ini stepnya");
-
   if (!isReady) return <Loading />; // or a loading spinner
 
   return (
@@ -445,6 +459,7 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
           onBiodataChange={handleBiodataChange}
           filtered={filteredBiodata}
           languange={languange}
+          type={type}
         />
       )}
       {step === 6 && (

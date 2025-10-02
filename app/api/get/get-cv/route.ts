@@ -5,7 +5,6 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const id = body.id;
-
     const { data: cv, error } = await supabase
       .from("Cv")
       .select("*")

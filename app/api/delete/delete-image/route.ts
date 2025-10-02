@@ -16,6 +16,8 @@ export async function POST(req: NextRequest) {
     const public_id = body.public_id;
     const id = body.id;
 
+    console.log(id, "inimi kapang idnya");
+
     if (!public_id || !id) {
       return NextResponse.json(
         { error: "Missing public_id or id" },
@@ -30,6 +32,7 @@ export async function POST(req: NextRequest) {
     const result = await cloudinary.uploader.destroy(idPublic);
 
     // Clear the photo field in Supabase
+    // Update Supabase photo field
     const { data: updatedRow, error: updateError } = await supabase
       .from("PersonalData")
       .update({ photo: "" })
@@ -38,6 +41,13 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (updateError) throw updateError;
+
+    return NextResponse.json({
+      success: true,
+      message: "Image deleted successfully",
+      result,
+      updatedRow,
+    });
 
     // Check if photo is already empty (redundant now but kept from original)
     if (!updatedRow?.photo) {

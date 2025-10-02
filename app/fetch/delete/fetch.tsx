@@ -41,17 +41,19 @@ export const deleteOther = async (data: any) => {
     console.log(error);
   }
 };
-export const deleteImage = async (publicId: any) => {
+export const deleteImage = async (payload: {
+  public_id: string;
+  id: number;
+}) => {
   try {
-    const res = await axios.post(
-      "/api/delete/delete-image",
-      publicId // ✅ wrap in object
-    );
-    return res;
+    const res = await axios.post("/api/delete/delete-image", payload);
+    return res.data;
   } catch (error) {
     console.error("Delete failed:", error);
+    throw error;
   }
 };
+
 export const deleteCv = async (id: any) => {
   try {
     const res = await axios.post(
