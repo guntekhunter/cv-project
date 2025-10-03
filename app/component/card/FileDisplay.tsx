@@ -16,6 +16,7 @@ import Three from "@/app/component/cv-template/Three";
 import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
+import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
 import ResumeSkeleton from "../loading/ResumeSkeleton";
 
 export default function Page(props: any) {
@@ -199,49 +200,69 @@ export default function Page(props: any) {
       setOpenModal(true);
       return;
     }
-    const getBase64FromUrl = async (url: string): Promise<string> => {
-      const res = await fetch(url);
 
-      if (!res.ok) {
-        throw new Error(
-          `Failed to fetch image: ${res.status} ${res.statusText}`
-        );
-      }
-
-      const blob = await res.blob();
-      const reader = new FileReader();
-
-      return new Promise((resolve, reject) => {
-        reader.onloadend = () => resolve(reader.result as string);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
+    const getBase64FromUrl = (url: string): Promise<string> => {
+      return fetch(url)
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error(
+              `Failed to fetch image: ${res.status} ${res.statusText}`
+            );
+          }
+          return res.blob();
+        })
+        .then((blob) => {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result as string);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+        });
     };
 
-    if (image) {
-      const base64Image = await getBase64FromUrl(image); // ✅ image is guaranteed string here
+    let base64Image: string | undefined;
 
-      if (type === 0) {
-        generatePdfTextBased({
-          biodata: { ...biodata, photo: base64Image },
-          socialMedia,
-          groupedSkills,
-          jobs,
-          educations,
-          organisations,
-          languange: props.languange,
-        });
-      } else if (type === 1) {
-        generatePdfTextBased2({
-          biodata: { ...biodata, photo: base64Image },
-          socialMedia,
-          groupedSkills,
-          jobs,
-          educations,
-          organisations,
-          languange: props.languange,
-        });
+    // ✅ Only fetch if image exists and is not empty
+    if (image && image.trim() !== "") {
+      try {
+        base64Image = await getBase64FromUrl(image);
+      } catch (error) {
+        console.warn("Skipping photo because it could not be fetched:", error);
+        base64Image = undefined;
       }
+    }
+
+    if (type === 0) {
+      generatePdfTextBased({
+        biodata: { ...biodata, photo: base64Image || "" }, // fallback empty
+        socialMedia,
+        groupedSkills,
+        jobs,
+        educations,
+        organisations,
+        languange: props.languange,
+      });
+    } else if (type === 1) {
+      generatePdfTextBased2({
+        biodata: { ...biodata, photo: base64Image || "" },
+        socialMedia,
+        groupedSkills,
+        jobs,
+        educations,
+        organisations,
+        languange: props.languange,
+      });
+    } else if (type === 2) {
+      generatePdfTextBased3({
+        biodata: { ...biodata, photo: base64Image || "" },
+        socialMedia,
+        groupedSkills,
+        jobs,
+        educations,
+        organisations,
+        languange: props.languange,
+      });
     }
 
     localStorage.setItem("create_cv", "true");

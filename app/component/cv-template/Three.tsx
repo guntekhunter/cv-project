@@ -2,17 +2,17 @@ import BulletList from "@/app/function/BulletPointFormatter";
 import { DateFormater } from "@/app/function/DateFormater";
 import Image from "next/image";
 
-export default function One(props: any) {
+export default function Three(props: any) {
   return (
-    <div className="p-[2rem]">
+    <div className="p-[2rem] font-['Times_New_Roman']">
       <div
-        className={`flex bg-white overflow-visible space-x-[1rem] ${
+        className={`flex bg-white overflow-visible space-x-[1rem]  ${
           props.biodata ? "" : "hidden"
         }`}
       >
-        <div className="w-[80%] flex justify-center">
+        <div className="w-full">
           <h1
-            className={`font-bold ${
+            className={`font-bold w-full text-center ${
               props.step !== 7
                 ? "md:text-[.9rem] text-[.7rem]"
                 : "md:text-[1.9rem] text-[1rem]"
@@ -23,54 +23,81 @@ export default function One(props: any) {
           <div
             className={`${props.step !== 7 ? "md:text-[.3rem] text-[.2rem]" : "md:text-[.6rem] text-[.3rem]"} `}
           >
-            <div className="flex flex-wrap text-gray-400">
-              {props.socialMedia?.map((item: any, index: number) => (
-                <span key={index} className="inline-block">
-                  <a
-                    href={item.link_or_number}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline break-all"
-                  >
-                    {item.link_or_number}
-                  </a>
-                  {index !== props.socialMedia.length - 1 && (
-                    <span className="px-1">|</span>
+            <div className="flex flex-wrap text-gray-400 justify-center text-center">
+              <div>
+                {props.socialMedia?.map((item: any, index: number) => (
+                  <span key={index} className="inline-block">
+                    <a
+                      href={item.link_or_number}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline break-all"
+                    >
+                      {item.link_or_number}
+                    </a>
+                    {index !== props.socialMedia.length - 1 && (
+                      <span className="px-1">|</span>
+                    )}
+                  </span>
+                ))}
+                <span>
+                  {props.biodata?.myemail && (
+                    <>
+                      <span className="px-1">|</span>
+                      <a href={props.biodata?.myemail}>
+                        {props.biodata?.myemail}
+                      </a>
+                    </>
+                  )}
+                  {props.biodata?.no_hp && (
+                    <>
+                      <span className="px-1">|</span>
+                      <a
+                        href={`https://wa.me/62${props.biodata?.no_hp}?text=Halo%20${props.biodata?.name}`}
+                      >
+                        0{props.biodata?.no_hp}
+                      </a>
+                    </>
                   )}
                 </span>
-              ))}
-              <span>
-                {props.biodata?.myemail && (
-                  <>
-                    <span className="px-1">|</span>
-                    <a href={props.biodata?.myemail}>
-                      {props.biodata?.myemail}
-                    </a>
-                  </>
-                )}
-                {props.biodata?.no_hp && (
-                  <>
-                    <span className="px-1">|</span>
-                    <a
-                      href={`https://wa.me/62${props.biodata?.no_hp}?text=Halo%20${props.biodata?.name}`}
-                    >
-                      0{props.biodata?.no_hp}
-                    </a>
-                  </>
-                )}
-              </span>
-            </div>
-
-            <div className="md:pt-[2rem] pt-[1rem]">
-              <p className="italic">{props.biodata?.address}</p>
-              <p>{props.biodata?.professional_summary}</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      {/* professional_summary */}
+      <div
+        className={`${Array.isArray(props.groupedSkills) && props.groupedSkills.length > 0 ? "mt-[2rem]" : "hidden"}`}
+      >
+        <div
+          className={`${props.step !== 7 ? "md:text-[.3rem] text-[.2rem]" : "md:text-[.6rem] text-[.3rem]"} `}
+        >
+          <h2
+            className={`font-bold ${
+              props.step !== 7
+                ? "md:text-[.4rem] text-[.5rem]"
+                : "md:text-[.8rem] text-[.5rem]"
+            }`}
+          >
+            {props.languange === "indonesia"
+              ? "Deskripsi Diri"
+              : "Professional Summary"}
+          </h2>
+          <div className="border md:border-b-[1.2px] border-b-[.5px] border-gray-950 md:my-[.5rem] my-[.2rem]" />
+          <p
+            className={`md:space-y-[.5rem] space-y-[.1rem] ${
+              props.step !== 7
+                ? "md:text-[.3rem] text-[.2rem]"
+                : "md:text-[.6rem] text-[.3rem]"
+            } `}
+          >
+            {props.biodata?.professional_summary}
+          </p>
+        </div>
+      </div>
       {/* skills */}
       <div
-        className={`${Array.isArray(props.groupedSkills) && props.groupedSkills.length > 0 ? "" : "hidden"} md:pt-[1.5rem] pt-[.9rem]`}
+        className={`${Array.isArray(props.groupedSkills) && props.groupedSkills.length > 0 ? "" : "hidden"}`}
       >
         <div className="md:pt-[1rem] pt-[.5rem]">
           <h2
