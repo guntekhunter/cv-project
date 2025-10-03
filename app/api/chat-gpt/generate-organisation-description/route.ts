@@ -23,7 +23,9 @@ export async function POST(req: NextRequest) {
   let userContent = `
 Buat daftar tanggung jawab dalam organisasi dalam format **bullet point** (maksimal 3 poin) menggunakan bahasa **${languange}**.  
 
-Setiap poin harus mengikuti struktur ini:  
+⚠️ Penting: Setiap poin HARUS diawali dengan simbol "•" (bullet point), bukan tanda "-" atau angka.  
+
+Struktur setiap poin:  
 **(Kata kerja pembuka) + (Peran yang dikerjakan) + (Program/kegiatan/divisi yang relevan) + (Tujuan/hasil yang dicapai) + (Durasi atau pencapaian, jika relevan).**
 
 Contoh gaya penulisan (tetapi tetap gunakan bahasa **${languange}**):  
@@ -40,7 +42,6 @@ Informasi organisasi:
 
 ${beforeGenerate ? `${beforeGenerate} → perbaiki ini agar lebih relevan dengan jabatan organisasi` : ""}
 `;
-
   const stream = new ReadableStream({
     async start(controller) {
       try {

@@ -93,9 +93,7 @@ export const generatePdfTextBased3 = (data: {
   if (biodata?.professional_summary) {
     docDefinition.content.push({
       text:
-        languange === "indonesia"
-          ? "Ringkasan Profesional"
-          : "Professional Summary",
+        languange === "indonesia" ? "Deskripsi Diri" : "Professional Summary",
       style: "subheader",
       alignment: "left",
     });

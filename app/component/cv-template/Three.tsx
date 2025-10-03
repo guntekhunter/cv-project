@@ -4,9 +4,9 @@ import Image from "next/image";
 
 export default function Three(props: any) {
   return (
-    <div className="p-[2rem]">
+    <div className="p-[2rem] font-['Times_New_Roman']">
       <div
-        className={`flex bg-white overflow-visible space-x-[1rem] ${
+        className={`flex bg-white overflow-visible space-x-[1rem]  ${
           props.biodata ? "" : "hidden"
         }`}
       >
@@ -80,8 +80,8 @@ export default function Three(props: any) {
             }`}
           >
             {props.languange === "indonesia"
-              ? "Professional Summary"
-              : "Deskripsi Diri"}
+              ? "Deskripsi Diri"
+              : "Professional Summary"}
           </h2>
           <div className="border md:border-b-[1.2px] border-b-[.5px] border-gray-950 md:my-[.5rem] my-[.2rem]" />
           <p
