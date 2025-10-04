@@ -26,10 +26,10 @@ export default function AuthLoginCallback() {
       const { email } = session.user;
       const token = session.access_token;
 
-      // ✅ Only allow login if user exists
+      // ✅ Get both id and type
       const { data: existingUser, error: findErr } = await supabase
         .from("user")
-        .select("id")
+        .select("id, type")
         .eq("email", email)
         .maybeSingle();
 
@@ -45,12 +45,19 @@ export default function AuthLoginCallback() {
         return;
       }
 
+      const userId = existingUser.id;
+      const userType = existingUser.type ?? "user"; // default if null
+
       // Save session
       if (typeof window !== "undefined") {
         localStorage.setItem("token", token);
-        localStorage.setItem("user", JSON.stringify(existingUser.id));
+        localStorage.setItem("user", JSON.stringify(userId));
+        localStorage.setItem("userType", userType);
         Cookies.set("token", token, { path: "/", expires: 1 });
+        Cookies.set("userType", userType, { path: "/", expires: 1 });
       }
+
+      // Redirect based on type if needed
 
       router.replace("/dashboard");
     };

@@ -31,7 +31,7 @@ export default function AuthCallbackPage() {
           // check if user exists
           const { data: existingUser, error: existingErr } = await supabase
             .from("user")
-            .select("id")
+            .select("id, type")
             .eq("email", email)
             .maybeSingle();
 
@@ -41,13 +41,14 @@ export default function AuthCallbackPage() {
           }
 
           let userId: number | null = existingUser?.id ?? null;
+          let userType: string = existingUser?.type ?? "user";
 
           // insert if not exists
           if (!userId) {
             const { data: newUser, error: insertError } = await supabase
               .from("user")
               .insert([{ email, auth_id: session.user.id }])
-              .select("id")
+              .select("id, type")
               .single();
 
             if (insertError) {
@@ -55,6 +56,7 @@ export default function AuthCallbackPage() {
               return;
             }
             userId = newUser.id;
+            userType = newUser.type;
           }
 
           // // update CV table if needed
@@ -79,6 +81,7 @@ export default function AuthCallbackPage() {
           localStorage.setItem("token", token);
           localStorage.setItem("user", JSON.stringify(userId));
           Cookies.set("token", token, { path: "/", expires: 1 });
+          Cookies.set("userType", userType, { path: "/", expires: 1 });
 
           // // redirect to pembayaran
           router.push("/pembayaran");

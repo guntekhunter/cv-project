@@ -3,17 +3,29 @@ import { NextResponse, NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const token = request.cookies.get("token")?.value;
+  const userType = request.cookies.get("userType")?.value; // e.g. "admin" or "user"
   const pathname = request.nextUrl.pathname;
 
-  console.log(token, pathname, "coba lhat ini");
+  console.log({ token, userType, pathname });
 
-  // If user is trying to access /dashboard and is not authenticated
+  // Protected dashboard (only need token)
   if (pathname.startsWith("/dashboard") && !token) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
-  // If user is trying to access the home page and is authenticated
+  // Protected admin (must be admin)
+  if (pathname.startsWith("/admin")) {
+    if (!token) {
+      return NextResponse.redirect(new URL("/", request.url));
+    }
+    if (userType !== "admin") {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
+  }
+
+  // Redirect authenticated users away from home
   if (pathname === "/" && token) {
+    // ✅ Always go to dashboard, never admin
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
@@ -22,5 +34,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/dashboard"],
+  matcher: ["/", "/dashboard/:path*", "/admin/:path*"], // protect dashboard + admin
 };

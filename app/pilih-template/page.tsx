@@ -81,6 +81,7 @@ export default function Page() {
         const data = {
           cv_id: intId,
           type: cv.type,
+          languange,
         };
 
         const res = await editCv(data);
