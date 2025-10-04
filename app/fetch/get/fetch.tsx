@@ -144,6 +144,24 @@ export const getSubscriptionLimit = async (user_id: any) => {
   }
 };
 
+export const getUsers = async () => {
+  try {
+    const res = await axios.get("/api/get/get-users");
+    return res;
+  } catch (error) {
+    console.log("Failed to fetch organisations", error);
+  }
+};
+
+export const getAllCv = async () => {
+  try {
+    const res = await axios.get("/api/get/get-all-cv");
+    return res;
+  } catch (error) {
+    console.log("Failed to fetch organisations", error);
+  }
+};
+
 //AI Streaming
 export const getAiStreaming = async (
   pdfString: string,
