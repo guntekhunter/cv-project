@@ -86,7 +86,7 @@ export default function Page() {
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Job Title */}
           <div className="space-y-[.7rem]">
-            <Label name="Job Title" />
+            <Label name="Posisi" />
             <InputField
               placeHolder="Frontend Developer"
               name="job_title"
