@@ -8,7 +8,7 @@ type MainButtonProps = {
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   className?: string;
-  children?: string;
+  children: any;
 };
 
 export default function MainButton({

@@ -8,6 +8,7 @@ import InputField from "../component/input/InputField";
 import Required from "../component/error/Required";
 import TextArea from "../component/input/TextArea";
 import ButtonSubmited from "../component/buttons/ButtonSubmited";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
   const [form, setForm] = useState({
@@ -19,6 +20,7 @@ export default function Page() {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const route = useRouter();
 
   const handleChange = (field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -74,7 +76,7 @@ export default function Page() {
       console.error(err);
       setMessage("Failed to submit application.");
     } finally {
-      setLoading(false);
+      route.push("/monitor-loker");
     }
   };
 

@@ -29,7 +29,13 @@ export default function SideBar() {
     if (storedToken && tokenCookes) setToken(storedToken);
   });
 
-  const showOnPages = ["/dashboard", "/skor-cv", "/admin", "/monitor-loker"];
+  const showOnPages = [
+    "/dashboard",
+    "/skor-cv",
+    "/admin",
+    "/monitor-loker",
+    "/create-new-job",
+  ];
 
   const isDashboard = showOnPages.includes(pathname);
 

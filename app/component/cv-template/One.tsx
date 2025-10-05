@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function One(props: any) {
   console.log(props.languange, "bahasanya");
   return (
-    <div className="p-[2rem]">
+    <div className="p-[2rem] min-h-screen">
       <div
         className={`flex bg-white overflow-visible space-x-[1rem] ${
           props.biodata ? "" : "hidden"
