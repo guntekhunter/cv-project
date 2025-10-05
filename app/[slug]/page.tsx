@@ -49,7 +49,7 @@ export default function Article() {
         <Image
           className="w-full"
           src={`${articleData.image}`}
-          alt=""
+          alt="buat-cv"
           width={500}
           height={500}
         />
