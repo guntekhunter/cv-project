@@ -96,3 +96,14 @@ export const addUserEmail = async (data: { email: string }) => {
     console.log(error);
   }
 };
+
+// aplications tracker
+export const addAplication = async (data: any) => {
+  try {
+    const res = await axios.post("/api/add/add-jobs", data);
+    return res.data; // only return the payload
+  } catch (error: any) {
+    console.error("Axios error:", error.response?.data || error.message);
+    throw error;
+  }
+};

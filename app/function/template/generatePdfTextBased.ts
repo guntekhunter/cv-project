@@ -1,10 +1,12 @@
 import pdfMake from "pdfmake/build/pdfmake";
 import * as pdfFonts from "pdfmake/build/vfs_fonts";
-import { vfs as openSansVfs } from "@/lib/openSansVfs";
 import { DateFormater } from "../DateFormater";
+import { vfs as openSansVfs } from "@/lib/openSansVfs";
 
-pdfMake.vfs = openSansVfs;
+// Inject all the fonts into pdfMake vfs
+pdfMake.vfs = { ...openSansVfs };
 
+// Tell pdfMake how to use them
 pdfMake.fonts = {
   OpenSans: {
     normal: "OpenSans-Regular.ttf",

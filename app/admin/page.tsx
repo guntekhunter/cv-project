@@ -22,7 +22,7 @@ export default function page() {
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white py-[6rem] text-black">
       <div className="w-[95%] rounded-lg p-6 space-y-[1rem]">
-        <div className="w-full grid grid-cols-3 gap-[1rem]">
+        <div className="w-full grid grid-cols-2 md:grid-cols-2 gap-[1rem]">
           <div className="p-[2rem] rounded-md border shadow-sm space-y-[1rem] bg-gradient-to-b from-green-300  to-green-400 text-white">
             <p className="text-gray-100">Users</p>
             <p className="text-[2rem] font-bold">{users?.length ?? 0}</p>

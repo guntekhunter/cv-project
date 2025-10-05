@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function Three(props: any) {
   return (
-    <div className="p-[2rem] font-['Times_New_Roman']">
+    <div className="p-[2rem] font-['Times_New_Roman'] min-h-screen">
       <div
         className={`flex bg-white overflow-visible space-x-[1rem]  ${
           props.biodata ? "" : "hidden"

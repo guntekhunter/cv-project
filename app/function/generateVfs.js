@@ -2,34 +2,33 @@
 const fs = require("fs");
 const path = require("path");
 
-// list font yang mau kamu convert
+// List OpenSans fonts that you want to embed
 const fonts = [
   {
-    name: "TimesNewRoman.ttf",
-    file: path.resolve(process.cwd(), "fonts/times.ttf"),
+    name: "OpenSans-Regular.ttf",
+    file: path.resolve(process.cwd(), "fonts/OpenSans-Regular.ttf"),
   },
   {
-    name: "TimesNewRoman-Bold.ttf",
-    file: path.resolve(process.cwd(), "fonts/timesbd.ttf"),
+    name: "OpenSans-Bold.ttf",
+    file: path.resolve(process.cwd(), "fonts/OpenSans-Bold.ttf"),
   },
   {
-    name: "TimesNewRoman-Italic.ttf",
-    file: path.resolve(process.cwd(), "fonts/timesi.ttf"),
+    name: "OpenSans-Italic.ttf",
+    file: path.resolve(process.cwd(), "fonts/OpenSans-Italic.ttf"),
   },
   {
-    name: "TimesNewRoman-BoldItalic.ttf",
-    file: path.resolve(process.cwd(), "fonts/timesbi.ttf"),
+    name: "OpenSans-BoldItalic.ttf",
+    file: path.resolve(process.cwd(), "fonts/OpenSans-BoldItalic.ttf"),
   },
 ];
 
-// hasil file akan disimpan di /lib/timesVfs.ts
-const outputPath = path.resolve(__dirname, "../../lib/timesVfs.ts");
+// Output file to /lib/openSansVfs.ts
+const outputPath = path.resolve(__dirname, "../../lib/openSansVfs.ts");
 
 const vfs = {};
 fonts.forEach((font) => {
-  const filePath = path.resolve(__dirname, "..", font.file);
-  if (fs.existsSync(filePath)) {
-    const data = fs.readFileSync(filePath);
+  if (fs.existsSync(font.file)) {
+    const data = fs.readFileSync(font.file);
     vfs[font.name] = data.toString("base64");
     console.log(`✅ Converted ${font.file}`);
   } else {
@@ -37,7 +36,7 @@ fonts.forEach((font) => {
   }
 });
 
-// bungkus ke format typescript
+// Write to TypeScript file
 const tsContent = `export const vfs = ${JSON.stringify(vfs, null, 2)};`;
 
 fs.writeFileSync(outputPath, tsContent);

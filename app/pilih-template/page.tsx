@@ -174,7 +174,7 @@ export default function Page() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-[2rem]">
-            {[1, 2, 3].map((_, i) => (
+            {[0, 1, 2].map((_, i) => (
               <button
                 onClick={() => select(i)}
                 key={i}

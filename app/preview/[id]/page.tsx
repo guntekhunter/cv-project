@@ -21,6 +21,8 @@ import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
 import GetInsight from "@/app/component/modal/GetInsight";
+import Three from "@/app/component/cv-template/Three";
+import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -85,6 +87,8 @@ export default function Page(props: any) {
 
         console.log(personalId, "hasil");
         const res = await getAllData(cvId, personalId);
+
+        console.log(res);
 
         setType(res?.data.cvData.type);
 
@@ -183,56 +187,68 @@ export default function Page(props: any) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.readAsDataURL(blob);
-        reader.onloadend = () => {
-          resolve(reader.result as string);
-        };
+        reader.onloadend = () => resolve(reader.result as string);
         reader.onerror = reject;
       });
     };
 
-    if (image) {
-      const base64Image = await getBase64FromUrl(image); // ✅ image is guaranteed string here
-
+    try {
       const languange = biodata?.languange ?? null;
 
-      if (type === 0) {
-        generatePdfTextBased({
-          biodata: { ...biodata, photo: base64Image },
+      // 🖼 Templates 1 & 2 (require image)
+      if ((type === 0 || type === 1) && image) {
+        const base64Image = await getBase64FromUrl(image);
+
+        if (type === 0) {
+          generatePdfTextBased({
+            biodata: { ...biodata, photo: base64Image },
+            socialMedia,
+            groupedSkills,
+            jobs,
+            educations,
+            organisations,
+            languange: props.languange,
+          });
+        } else if (type === 1) {
+          generatePdfTextBased2({
+            biodata: { ...biodata, photo: base64Image },
+            socialMedia,
+            groupedSkills,
+            jobs,
+            educations,
+            organisations,
+            languange: props.languange,
+          });
+        }
+      }
+
+      // 📄 Template 3 (no image needed)
+      if (type === 2) {
+        generatePdfTextBased3({
+          biodata: { ...biodata },
           socialMedia,
           groupedSkills,
           jobs,
           educations,
           organisations,
-          languange,
-        });
-      } else if (type === 1) {
-        generatePdfTextBased2({
-          biodata: { ...biodata, photo: base64Image },
-          socialMedia,
-          groupedSkills,
-          jobs,
-          educations,
-          organisations,
-          languange,
+          languange: props.languange,
         });
       }
-    }
 
-    try {
+      // 🔍 Check user insight
       const personalIdString = localStorage.getItem("user");
       const personalId =
         personalIdString !== null ? parseInt(personalIdString) : 0;
 
-      console.log(personalId, "inimi");
       const res = await getUser(personalId);
-      console.log(res?.data.user, "hasilnya");
       if (!res?.data.user.insight) {
         setModalInsight(true);
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -283,8 +299,19 @@ export default function Page(props: any) {
                 educations={educations}
                 organisations={organisations}
               />
-            ) : (
+            ) : type === 0 ? (
               <Two
+                biodata={biodata}
+                step={7}
+                image={image}
+                socialMedia={socialMedia}
+                groupedSkills={groupedSkillsUi}
+                jobs={jobs}
+                educations={educations}
+                organisations={organisations}
+              />
+            ) : (
+              <Three
                 biodata={biodata}
                 step={7}
                 image={image}
