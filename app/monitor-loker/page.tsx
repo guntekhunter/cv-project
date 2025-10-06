@@ -5,6 +5,8 @@ import { getAplications } from "../fetch/get/fetch";
 import { useRouter } from "next/navigation";
 import MainButton from "../component/buttons/MainButton";
 import Image from "next/image";
+import { editAplications } from "../fetch/edit/fetch";
+import EditableDateJobs from "../component/input/EditableDateJobs";
 
 export default function Page() {
   const [lokers, setLokers] = useState<any[]>([]);
@@ -27,14 +29,37 @@ export default function Page() {
 
   const handleUpdateStatus = async (id: number, status: string) => {
     try {
+      console.log(id, status);
+      const payload = {
+        id,
+        status,
+      };
+      const res = await editAplications(payload);
+      setLokers(res?.data.applications);
       setLoadingIdAction(id); // show loading for this row
-      
     } catch (error) {
       console.error("Error updating status:", error);
       // optionally show toast or error message
     } finally {
       setLoadingIdAction(null); // stop loading
       setOpenIndex(null); // close dropdown
+    }
+  };
+
+  const handleFieldSave = async (updated: any) => {
+    console.log(updated, "nimi");
+    let { interview_date, id } = updated;
+
+    try {
+      const payload = {
+        id,
+        interview_date,
+      };
+      const res = await editAplications(payload);
+      setLokers(res?.data.applications);
+      // await editJob(updated);
+    } catch (err) {
+      console.error("Failed to save:", err);
     }
   };
 
@@ -63,7 +88,7 @@ export default function Page() {
 
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white md:py-[6rem] py-[4rem] text-black">
-      <div className="w-[95%] rounded-lg p-6 space-y-[1rem]">
+      <div className="w-full rounded-lg p-6 space-y-[1rem]">
         <h1 className="font-medium text-[.9rem] mb-4">Monitor Loker</h1>
         <div className="w-full">
           <div className="text-[.6rem] flex w-full space-x-[1rem] mb-4">
@@ -89,20 +114,104 @@ export default function Page() {
               lokers.map((item: any, index: number) => (
                 <div
                   key={item.id || index}
-                  className="p-[1rem] border border-gray-300 rounded-[.8rem] mb-3"
+                  className="p-[1rem] border border-gray-300 rounded-[.8rem] mb-3 space-y-[1rem]"
                 >
-                  <div className="font-medium text-[.8rem]">
-                    {item.job?.title || "Tanpa Judul"} -{" "}
-                    {item.job?.company || "-"}
+                  <div className="space-y-[.7rem]">
+                    <div className="flex items-center justify-between w-full">
+                      {/* Left section: Job title & company */}
+                      <div className="font-medium flex flex-col justify-center">
+                        <p className="text-[1rem] leading-tight">
+                          {item.job?.title || "Tanpa Judul"}
+                        </p>
+                        <p className="text-[.6rem] text-gray-600">
+                          {item.job.company || "Tanpa Nama"}
+                        </p>
+                      </div>
+
+                      {/* Right section: Status button */}
+                      <div className="relative flex items-center">
+                        <button
+                          onClick={() =>
+                            setOpenIndex(openIndex === index ? null : index)
+                          }
+                          className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] ${
+                            item.status === "Dikirim"
+                              ? "bg-blue-200"
+                              : item.status === "Interview"
+                                ? "bg-yellow-200"
+                                : item.status === "Ditolak"
+                                  ? "bg-red-200"
+                                  : item.status === "Digosting"
+                                    ? "bg-gray-200"
+                                    : "bg-secondary"
+                          }`}
+                        >
+                          {loadingIdAction === item.id
+                            ? "Loading..."
+                            : item.status || "Pilih Status"}
+                        </button>
+
+                        {openIndex === index && (
+                          <div className="absolute right-0 top-full mt-1 w-[10rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
+                            <div className="py-1 flex flex-col">
+                              {[
+                                "Dikirim",
+                                "Interview",
+                                "Ditolak",
+                                "Digosting",
+                              ].map((statusOption) => (
+                                <button
+                                  key={statusOption}
+                                  onClick={() => {
+                                    handleUpdateStatus(item.id, statusOption);
+                                    setLoadingIdAction(item.id);
+                                    setOpenIndex(null);
+                                  }}
+                                  className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
+                                    statusOption === "Ditolak"
+                                      ? "text-red-600"
+                                      : "text-gray-700"
+                                  }`}
+                                >
+                                  {statusOption}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Divider line */}
+                    <hr />
+
+                    <div className="space-y-[.5rem]">
+                      <div className="text-[.6rem] text-gray-500 flex justify-between">
+                        <p>Tanggal Daftar: </p>
+                        <p>
+                          {item.created_at
+                            ? new Date(item.created_at).toLocaleDateString(
+                                "id-ID"
+                              )
+                            : "-"}
+                        </p>
+                      </div>
+                      <div className="flex text-[.7rem] items-center justify-between">
+                        <p className="text-[.6rem] text-gray-500 h-full">
+                          Tanggal Interview:
+                        </p>
+                        <div className="flex items-center text-gray-500 text-[.6rem]">
+                          <EditableDateJobs
+                            value={item.interview_date}
+                            fieldKey="interview_date"
+                            itemId={item.id}
+                            cvId={item.cv_id}
+                            onSave={handleFieldSave}
+                          />
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-[.7rem] text-gray-600">
-                    Status: <span className="font-semibold">{item.status}</span>
-                  </p>
-                  <p className="text-[.7rem] text-gray-500">
-                    {item.created_at
-                      ? new Date(item.created_at).toLocaleDateString("id-ID")
-                      : "-"}
-                  </p>
                 </div>
               ))
             ) : (
@@ -123,11 +232,14 @@ export default function Page() {
                         Tanggal Lamaran
                       </th>
                       <th className="px-3 py-2 text-left font-medium">
+                        Tanggal Interview
+                      </th>
+                      <th className="px-3 py-2 text-left font-medium">
                         Status
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="bg-red-200 divide-y divide-gray-100">
+                  <tbody className="divide-y divide-gray-100">
                     {lokers.map((item: any, index: number) => (
                       <tr
                         key={item.id || index}
@@ -146,12 +258,26 @@ export default function Page() {
                               )
                             : "-"}
                         </td>
+                        <td
+                          className={`px-3 py-2 text-gray-500 ${item.status === "Interview" || item.interview_date ? "" : "hidden"}`}
+                        >
+                          <EditableDateJobs
+                            value={item.interview_date}
+                            fieldKey="interview_date"
+                            itemId={item.id}
+                            cvId={item.cv_id}
+                            onSave={handleFieldSave}
+                          />
+                        </td>
                         <td className="px-3 py-2 font-semibold text-gray-600 relative">
                           <button
                             onClick={() =>
                               setOpenIndex(openIndex === index ? null : index)
                             }
-                            className="px-2 py-1 ring-1 ring-accent rounded bg-secondary text-accent w-full"
+                            className={`px-2 py-1 ring-1 ring-accent rounded text-accent w-full ${item.status === "Dikirim" ? "bg-blue-200" : ""}
+      ${item.status === "Interview" ? "bg-yellow-200" : ""}
+      ${item.status === "Ditolak" ? "bg-red-200" : ""}
+      ${item.status === "Digosting" ? "bg-gray-200" : ""}`}
                           >
                             {loadingIdAction === item.id
                               ? "Loading ..."
@@ -161,28 +287,28 @@ export default function Page() {
                           {openIndex === index && (
                             <div className="absolute w-[10rem] top-[2.5rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
                               <div className="py-1 flex flex-col">
-                                {["Dikirim", "Interview", "Ditolak"].map(
-                                  (statusOption) => (
-                                    <button
-                                      key={statusOption}
-                                      onClick={() => {
-                                        handleUpdateStatus(
-                                          item.id,
-                                          statusOption
-                                        );
-                                        setLoadingIdAction(item.id);
-                                        setOpenIndex(null);
-                                      }}
-                                      className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
-                                        statusOption === "Ditolak"
-                                          ? "text-red-600"
-                                          : "text-gray-700"
-                                      }`}
-                                    >
-                                      {statusOption}
-                                    </button>
-                                  )
-                                )}
+                                {[
+                                  "Dikirim",
+                                  "Interview",
+                                  "Ditolak",
+                                  "Digosting",
+                                ].map((statusOption) => (
+                                  <button
+                                    key={statusOption}
+                                    onClick={() => {
+                                      handleUpdateStatus(item.id, statusOption);
+                                      setLoadingIdAction(item.id);
+                                      setOpenIndex(null);
+                                    }}
+                                    className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
+                                      statusOption === "Ditolak"
+                                        ? "text-red-600"
+                                        : "text-gray-700"
+                                    }`}
+                                  >
+                                    {statusOption}
+                                  </button>
+                                ))}
                               </div>
                             </div>
                           )}

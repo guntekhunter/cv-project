@@ -106,3 +106,12 @@ export const editCvId = async (data: any) => {
     console.log(error);
   }
 };
+
+export const editAplications = async (data: any) => {
+  try {
+    const res = await axios.post("/api/edit/edit-aplications", data);
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};

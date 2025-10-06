@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
           status,
           created_at,
           user_id,
+          interview_date,
           job:Jobs (
             id,
             title,
