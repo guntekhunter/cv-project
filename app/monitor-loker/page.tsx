@@ -135,13 +135,13 @@ export default function Page() {
                             setOpenIndex(openIndex === index ? null : index)
                           }
                           className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] ${
-                            item.status === "Dikirim"
+                            item.status === "dikirim"
                               ? "bg-blue-200"
-                              : item.status === "Interview"
+                              : item.status === "interview"
                                 ? "bg-yellow-200"
-                                : item.status === "Ditolak"
+                                : item.status === "ditolak"
                                   ? "bg-red-200"
-                                  : item.status === "Digosting"
+                                  : item.status === "digosting"
                                     ? "bg-gray-200"
                                     : "bg-secondary"
                           }`}
@@ -155,10 +155,10 @@ export default function Page() {
                           <div className="absolute right-0 top-full mt-1 w-[10rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
                             <div className="py-1 flex flex-col">
                               {[
-                                "Dikirim",
-                                "Interview",
-                                "Ditolak",
-                                "Digosting",
+                                "dikirim",
+                                "interview",
+                                "ditolak",
+                                "digosting",
                               ].map((statusOption) => (
                                 <button
                                   key={statusOption}
@@ -244,6 +244,9 @@ export default function Page() {
                       <tr
                         key={item.id || index}
                         className="hover:bg-gray-50 relative"
+                        onClick={() =>
+                          route.push(`/monitor-loker/detail/${item.id}`)
+                        }
                       >
                         <td className="px-3 py-2">
                           {item.job?.title || "Tanpa Judul"}
@@ -258,9 +261,7 @@ export default function Page() {
                               )
                             : "-"}
                         </td>
-                        <td
-                          className={`px-3 py-2 text-gray-500 ${item.status === "Interview" || item.interview_date ? "" : "hidden"}`}
-                        >
+                        <td className={`px-3 py-2 text-gray-500 `}>
                           <EditableDateJobs
                             value={item.interview_date}
                             fieldKey="interview_date"
@@ -275,9 +276,9 @@ export default function Page() {
                               setOpenIndex(openIndex === index ? null : index)
                             }
                             className={`px-2 py-1 ring-1 ring-accent rounded text-accent w-full ${item.status === "Dikirim" ? "bg-blue-200" : ""}
-      ${item.status === "Interview" ? "bg-yellow-200" : ""}
-      ${item.status === "Ditolak" ? "bg-red-200" : ""}
-      ${item.status === "Digosting" ? "bg-gray-200" : ""}`}
+      ${item.status === "interview" ? "bg-yellow-200" : ""}
+      ${item.status === "ditolak" ? "bg-red-200" : ""}
+      ${item.status === "digosting" ? "bg-gray-200" : ""}`}
                           >
                             {loadingIdAction === item.id
                               ? "Loading ..."
@@ -288,10 +289,10 @@ export default function Page() {
                             <div className="absolute w-[10rem] top-[2.5rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
                               <div className="py-1 flex flex-col">
                                 {[
-                                  "Dikirim",
-                                  "Interview",
-                                  "Ditolak",
-                                  "Digosting",
+                                  "dikirim",
+                                  "interview",
+                                  "ditolak",
+                                  "digosting",
                                 ].map((statusOption) => (
                                   <button
                                     key={statusOption}

@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
           )
         `
       )
+      .order("id")
       .eq("user_id", updatedApplication.user_id);
 
     if (fetchError) throw fetchError;

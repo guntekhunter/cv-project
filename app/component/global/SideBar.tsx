@@ -35,11 +35,14 @@ export default function SideBar() {
     "/admin",
     "/monitor-loker",
     "/create-new-job",
+    "/monitor-loker/detail",
   ];
 
-  const isDashboard = showOnPages.includes(pathname);
+  const shouldShow =
+    showOnPages.includes(pathname) ||
+    pathname.startsWith("/monitor-loker/detail/");
 
-  if (!isDashboard) return null;
+  if (!shouldShow) return null;
 
   console.log(token, tokeni, "ini tokennya");
 

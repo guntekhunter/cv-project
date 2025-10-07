@@ -30,6 +30,7 @@ export async function POST(req: NextRequest) {
           )
         `
       )
+      .order("id")
       .eq("user_id", user_id); // 👈 filter by user_id
 
     if (error) {
