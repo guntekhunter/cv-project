@@ -114,6 +114,7 @@ export default function Page() {
               lokers.map((item: any, index: number) => (
                 <div
                   key={item.id || index}
+                  onClick={() => route.push(`/monitor-loker/detail/${item.id}`)}
                   className="p-[1rem] border border-gray-300 rounded-[.8rem] mb-3 space-y-[1rem]"
                 >
                   <div className="space-y-[.7rem]">
@@ -162,7 +163,8 @@ export default function Page() {
                               ].map((statusOption) => (
                                 <button
                                   key={statusOption}
-                                  onClick={() => {
+                                  onClick={(e) => {
+                                    e.stopPropagation();
                                     handleUpdateStatus(item.id, statusOption);
                                     setLoadingIdAction(item.id);
                                     setOpenIndex(null);
@@ -272,13 +274,16 @@ export default function Page() {
                         </td>
                         <td className="px-3 py-2 font-semibold text-gray-600 relative">
                           <button
-                            onClick={() =>
-                              setOpenIndex(openIndex === index ? null : index)
-                            }
-                            className={`px-2 py-1 ring-1 ring-accent rounded text-accent w-full ${item.status === "Dikirim" ? "bg-blue-200" : ""}
-      ${item.status === "interview" ? "bg-yellow-200" : ""}
-      ${item.status === "ditolak" ? "bg-red-200" : ""}
-      ${item.status === "digosting" ? "bg-gray-200" : ""}`}
+                            onClick={(e) => {
+                              e.stopPropagation(); // ✅ prevent <tr> onClick
+                              setOpenIndex(openIndex === index ? null : index);
+                            }}
+                            className={`px-2 py-1 ring-1 ring-accent rounded text-accent w-full
+    ${item.status === "dikirim" ? "bg-blue-200" : ""}
+    ${item.status === "interview" ? "bg-yellow-200" : ""}
+    ${item.status === "ditolak" ? "bg-red-200" : ""}
+    ${item.status === "digosting" ? "bg-gray-200" : ""}
+  `}
                           >
                             {loadingIdAction === item.id
                               ? "Loading ..."
@@ -296,7 +301,8 @@ export default function Page() {
                                 ].map((statusOption) => (
                                   <button
                                     key={statusOption}
-                                    onClick={() => {
+                                    onClick={(e) => {
+                                      e.stopPropagation(); // ✅ prevent <tr> onClick
                                       handleUpdateStatus(item.id, statusOption);
                                       setLoadingIdAction(item.id);
                                       setOpenIndex(null);

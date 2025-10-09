@@ -1,4 +1,5 @@
 "use client";
+import MainButton from "@/app/component/buttons/MainButton";
 import { editAplications } from "@/app/fetch/edit/fetch";
 import { getAplication } from "@/app/fetch/get/fetch";
 import { useParams } from "next/navigation";
@@ -29,21 +30,24 @@ export default function Page(props: any) {
   }, [param.id]);
 
   const changeStatus = async (id: string, status: string) => {
+    setLoading(true);
     const payload = {
       id,
       status,
     };
     try {
       const res = await editAplications(payload);
-      console.log(res, "ini respondnya");
+      setData(res?.data.updated);
+      console.log(res?.data.updated, "ini respondnya");
     } catch (error) {
       console.log(error);
     } finally {
       setLoading(false);
+      setOpenModal(false);
     }
   };
 
-  console.log(openModal, "ini teropen");
+  console.log(openModal, "ini teropen", data);
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white md:py-[6rem] py-[4rem] text-black">
       <div className="w-full rounded-lg p-6 space-y-[1rem]">
@@ -56,7 +60,7 @@ export default function Page(props: any) {
             <p className="text-[.6rem]">{job?.title}</p>
           </div>
           <p className="text-[.6rem]">{job?.description}</p>
-          <button
+          <MainButton
             onClick={() => setOpenModal(!openModal)}
             className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] relative ${
               data.status === "dikirim"
@@ -71,32 +75,34 @@ export default function Page(props: any) {
             }`}
           >
             {data.status}
-          </button>
+          </MainButton>
 
           {/* {openModal && ( */}
-          <div className="absolute right-0 top-full mt-1 w-[10rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
-            <div className="py-1 flex flex-col">
-              {["dikirim", "interview", "ditolak", "digosting"].map(
-                (statusOption) => (
-                  <button
-                    key={statusOption}
-                    onClick={() => {
-                      changeStatus(data.id, statusOption);
-                      setLoading(true);
-                    }}
-                    className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
-                      statusOption === "Ditolak"
-                        ? "text-red-600"
-                        : "text-gray-700"
-                    }`}
-                  >
-                    {statusOption}
-                  </button>
-                )
-              )}
+          {openModal && (
+            // <div className="absolute right-0 top-full mt-1 w-[10rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
+            <div className="absolute w-[10rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
+              <div className="py-1 flex flex-col">
+                {["dikirim", "interview", "ditolak", "digosting"].map(
+                  (statusOption) => (
+                    <button
+                      key={statusOption}
+                      onClick={() => {
+                        changeStatus(data.id, statusOption);
+                        setLoading(true);
+                      }}
+                      className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
+                        statusOption === "Ditolak"
+                          ? "text-red-600"
+                          : "text-gray-700"
+                      }`}
+                    >
+                      {statusOption}
+                    </button>
+                  )
+                )}
+              </div>
             </div>
-          </div>
-          {/* )} */}
+          )}
         </div>
       </div>
     </div>

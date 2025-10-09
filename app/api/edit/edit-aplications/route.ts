@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
   const reqBody = await req.json();
-  const { id, status } = reqBody;
+  const { id } = reqBody;
 
   try {
     // 1. Update the status field in Aplications table based on ID
