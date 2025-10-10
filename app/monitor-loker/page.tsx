@@ -7,12 +7,16 @@ import MainButton from "../component/buttons/MainButton";
 import Image from "next/image";
 import { editAplications } from "../fetch/edit/fetch";
 import EditableDateJobs from "../component/input/EditableDateJobs";
+import LoadingSkeleton from "../component/loading/LoadingSkeleton";
+import LoadingSingle from "../component/loading/LoadingSingle";
+import ArticleSkeleton from "../component/loading/ArticleSceleton";
 
 export default function Page() {
   const [lokers, setLokers] = useState<any[]>([]);
   const [message, setMessage] = useState("");
   const [isMobile, setIsMobile] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loadingData, setLoadingData] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [loadingIdAction, setLoadingIdAction] = useState<number | null>(null);
 
@@ -73,15 +77,22 @@ export default function Page() {
 
   useEffect(() => {
     const fetch = async () => {
-      const storedUser = localStorage.getItem("user");
-      if (!storedUser) {
-        setMessage("User not logged in");
-        return;
+      try {
+        setLoadingData(true);
+        const storedUser = localStorage.getItem("user");
+        if (!storedUser) {
+          setMessage("User not logged in");
+          return;
+        }
+        const userId = parseInt(storedUser, 10);
+        const res = await getAplications(userId);
+        setLokers(res?.data.data || []);
+        console.log(res, "ini renya");
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoadingData(false);
       }
-      const userId = parseInt(storedUser, 10);
-      const res = await getAplications(userId);
-      setLokers(res?.data.data || []);
-      console.log(res, "ini renya");
     };
     fetch();
   }, []);
@@ -108,6 +119,8 @@ export default function Page() {
             </MainButton>
           </div>
 
+          {loadingData && <ArticleSkeleton />}
+
           {lokers?.length > 0 ? (
             isMobile ? (
               // Mobile view: cards
@@ -122,19 +135,20 @@ export default function Page() {
                       {/* Left section: Job title & company */}
                       <div className="font-medium flex flex-col justify-center">
                         <p className="text-[1rem] leading-tight">
-                          {item.job?.title || "Tanpa Judul"}
+                          {item.job.company || "Tanpa Nama"}
                         </p>
                         <p className="text-[.6rem] text-gray-600">
-                          {item.job.company || "Tanpa Nama"}
+                          {item.job?.title || "Tanpa Judul"}
                         </p>
                       </div>
 
                       {/* Right section: Status button */}
                       <div className="relative flex items-center">
                         <button
-                          onClick={() =>
-                            setOpenIndex(openIndex === index ? null : index)
-                          }
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOpenIndex(openIndex === index ? null : index);
+                          }}
                           className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] ${
                             item.status === "dikirim"
                               ? "bg-blue-200"
@@ -251,10 +265,10 @@ export default function Page() {
                         }
                       >
                         <td className="px-3 py-2">
-                          {item.job?.title || "Tanpa Judul"}
+                          {item.job?.company || "Tanpa Nama"}
                         </td>
                         <td className="px-3 py-2">
-                          {item.job?.company || "-"}
+                          {item.job?.title || "Tanpa Judul"}
                         </td>
                         <td className="px-3 py-2 text-gray-500">
                           {item.created_at
