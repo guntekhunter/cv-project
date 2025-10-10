@@ -22,6 +22,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/register", "lib/openSansVfs1.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/register", "lib/openSansVfs1.js", "lib/openSansVfs.js", "lib/combinedVfs.js"],
   "exclude": ["node_modules"]
 }

@@ -1,18 +1,8 @@
 import pdfMake from "pdfmake/build/pdfmake";
 import * as pdfFonts from "pdfmake/build/vfs_fonts";
-import { vfs as timesVf } from "@/lib/timesVfs";
+import { vfs as timesVf } from "@/lib/combinedVfs";
 import { DateFormater } from "../DateFormater";
-
-pdfMake.vfs = timesVf;
-
-pdfMake.fonts = {
-  TimesNewRoman: {
-    normal: "TimesNewRoman.ttf",
-    bold: "TimesNewRoman-Bold.ttf",
-    italics: "TimesNewRoman-Italic.ttf",
-    bolditalics: "TimesNewRoman-BoldItalic.ttf",
-  },
-};
+import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
 
 export const generatePdfTextBased3 = (data: {
   biodata: any;
@@ -22,6 +12,7 @@ export const generatePdfTextBased3 = (data: {
   educations: any[];
   organisations: any[];
   languange?: any;
+  fontFamily?: "OpenSans";
 }) => {
   const {
     biodata,
@@ -31,7 +22,10 @@ export const generatePdfTextBased3 = (data: {
     educations,
     organisations,
     languange,
+    fontFamily = "OpenSans",
   } = data;
+
+  const pdfMake = createPdfMakeInstance(fontFamily);
 
   const docDefinition: any = {
     pageSize: "A4",
