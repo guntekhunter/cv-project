@@ -3,7 +3,6 @@ import { DateFormater } from "@/app/function/DateFormater";
 import Image from "next/image";
 
 export default function One(props: any) {
-  console.log(props.languange, "bahasanya");
   return (
     <div className="p-[2rem] min-h-screen">
       <div
