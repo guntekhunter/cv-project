@@ -138,7 +138,7 @@ export default function Page(props: any) {
             soft_skils:
               theLanguange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
             certificate:
-              theLanguange === "inggris" ? "Certificate" : "Sertifikat",
+              theLanguange === "inggris" ? "Certificate" : "Sertifikat",  
             hoby: theLanguange === "inggris" ? "Hobby" : "Hobi",
           };
 

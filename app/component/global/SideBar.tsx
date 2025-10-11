@@ -1,5 +1,6 @@
 "use client"; // because we’re using a hook
 
+import { getUser } from "@/app/fetch/get/fetch";
 import getCookie from "@/app/function/GetCookies";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { useEffect, useState } from "react";
 export default function SideBar() {
   const [tokeni, setTokeni] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [user, setUser] = useState([]);
   const pathname = usePathname();
 
   const linkClass = (href: string) =>
@@ -44,7 +46,24 @@ export default function SideBar() {
 
   if (!shouldShow) return null;
 
-  console.log(token, tokeni, "ini tokennya");
+  useEffect(() => {
+    const fetch = async () => {
+      const storedUserId = localStorage.getItem("user");
+
+      if (!storedUserId) return; // exit early if not found
+
+      const userId = parseInt(storedUserId, 10); // correctly define userId here
+
+      try {
+        const res = await getUser(userId);
+        console.log(res); // optional: handle the response
+      } catch (error) {
+        console.error("Failed to fetch user:", error);
+      }
+    };
+
+    fetch();
+  }, []);
 
   return (
     <>
