@@ -1,6 +1,6 @@
 "use client";
 
-import { getUser } from "@/app/fetch/get/fetch";
+import { getSubscription, getUser } from "@/app/fetch/get/fetch";
 import getCookie from "@/app/function/GetCookies";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,37 +10,39 @@ import { useEffect, useState } from "react";
 export default function SideBar() {
   const [tokeni, setTokeni] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
-  const [user, setUser] = useState([]);
+  const [user, setUser] = useState<any>(null); // more specific type than []
   const pathname = usePathname();
 
-  // ✅ run hooks first — always
+  // ✅ Only run once on mount (fixed missing [])
   useEffect(() => {
-    const tokenCookes = getCookie("token");
-    if (tokenCookes) {
-      setTokeni(tokenCookes);
-    }
+    const tokenCookies = getCookie("token");
+    if (tokenCookies) setTokeni(tokenCookies);
+
     const storedToken = localStorage.getItem("token");
-    if (storedToken && tokenCookes) setToken(storedToken);
-  }, []); // ✅ added missing dependency array
+    if (storedToken && tokenCookies) setToken(storedToken);
+  }, []);
 
-  // useEffect(() => {
-  //   const fetchUser = async () => {
-  //     const storedUserId = localStorage.getItem("user");
-  //     if (!storedUserId) return;
-  //     const userId = parseInt(storedUserId, 10);
+  // ✅ Fetch user once when mounted
+  useEffect(() => {
+    const fetchUser = async () => {
+      const storedUserId = localStorage.getItem("user");
+      if (!storedUserId) return;
 
-  //     try {
-  //       const res = await getUser(userId);
-  //       setUser(res); // optional
-  //     } catch (error) {
-  //       console.error("Failed to fetch user:", error);
-  //     }
-  //   };
+      try {
+        const userId = parseInt(storedUserId, 10);
+        const res = await getSubscription({ user_id: userId });
+        setUser(res);
+      } catch (error) {
+        console.error("Failed to fetch user:", error);
+      }
+    };
 
-  //   fetchUser();
-  // }, []);
+    fetchUser();
+  }, []);
 
-  // ✅ after all hooks
+  console.log(user, "ini idnya kapang");
+
+  // ✅ Page visibility logic (safe to place after hooks)
   const showOnPages = [
     "/dashboard",
     "/skor-cv",
@@ -54,9 +56,9 @@ export default function SideBar() {
     showOnPages.includes(pathname) ||
     pathname.startsWith("/monitor-loker/detail/");
 
-  // ✅ now it’s safe to conditionally return
   if (!shouldShow) return null;
 
+  // ✅ Reusable link class function
   const linkClass = (href: string) =>
     `flex items-center gap-2 text-[.8rem] font-medium rounded-md py-[.3rem] px-[1rem] cursor-pointer transition-colors duration-200
      ${
@@ -68,7 +70,7 @@ export default function SideBar() {
   return (
     <>
       {(token || tokeni) && (
-        <aside className="hidden md:flex w-[20%] bg-white px-[.8rem] min-h-screen py-[6rem] border-r-[1px]">
+        <aside className="hidden md:flex w-[20%] bg-white px-[.8rem] min-h-screen py-[6rem] border-r">
           <nav className="space-y-[.8rem]">
             <Link href="/dashboard" className={linkClass("/dashboard")}>
               <Image
@@ -94,6 +96,20 @@ export default function SideBar() {
               <Image src="/icons/paper.png" alt="Blog" width={16} height={16} />
               Blog
             </Link>
+            {user?.data.data.plan_id === 3 && (
+              <Link
+                href="/monitor-loker"
+                className={linkClass("/monitor-loker")}
+              >
+                <Image
+                  src="/icons/monitor.png"
+                  alt="Blog"
+                  width={16}
+                  height={16}
+                />
+                Monitor Loker
+              </Link>
+            )}
           </nav>
         </aside>
       )}

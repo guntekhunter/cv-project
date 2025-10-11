@@ -83,9 +83,9 @@ export default function Page() {
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white py-[6rem] text-black">
       <div className="w-[95%] rounded-lg p-6 space-y-[1rem]">
-        <h1 className="text-2xl font-bold">Tambah Loker</h1>
+        <h1 className="font-medium text-[.9rem] mb-4">Tambah Loker</h1>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6 text-[.6rem]">
           {/* Job Title */}
           <div className="space-y-[.7rem]">
             <Label name="Posisi" />
@@ -131,7 +131,9 @@ export default function Page() {
           </div>
 
           {/* Submit */}
-          <ButtonSubmited loading={loading}>Tambahkan</ButtonSubmited>
+          <ButtonSubmited loading={loading} className="text-[.6rem]">
+            Tambahkan
+          </ButtonSubmited>
         </form>
 
         {message && <p className="mt-4 text-sm text-green-600">{message}</p>}

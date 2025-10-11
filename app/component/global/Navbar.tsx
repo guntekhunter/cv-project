@@ -5,7 +5,7 @@ import Button from "../buttons/Button";
 import { usePathname, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import Image from "next/image";
-import { getUser } from "@/app/fetch/get/fetch";
+import { getSubscription, getUser } from "@/app/fetch/get/fetch";
 import getCookie from "@/app/function/GetCookies";
 import { supabase as supabaseClient } from "@/lib/supabase-client";
 
@@ -19,6 +19,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [activeButton, setActiveButton] = useState<string | null>(null);
+  const [user, setUser] = useState<any>(null);
 
   const route = useRouter();
   const pathname = usePathname(); // this changes when route changes
@@ -126,6 +127,23 @@ export default function Navbar() {
       setActiveButton(null);
     }
   }, [pathname]);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      const storedUserId = localStorage.getItem("user");
+      if (!storedUserId) return;
+
+      try {
+        const userId = parseInt(storedUserId, 10);
+        const res = await getSubscription({ user_id: userId });
+        setUser(res);
+      } catch (error) {
+        console.error("Failed to fetch user:", error);
+      }
+    };
+
+    fetchUser();
+  }, []);
 
   return shouldHideNavbar ? null : (
     <>
@@ -312,6 +330,21 @@ export default function Navbar() {
                 >
                   Skor CV
                 </div>
+                {user?.data.data.plan_id === 3 && (
+                  <div
+                    className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                      pathname === "/monitor-loker"
+                        ? "underline decoration-secondary decoration-2 underline-offset-4"
+                        : ""
+                    }`}
+                    onClick={() => {
+                      setIsOpen(false);
+                      route.push("/monitor-loker");
+                    }}
+                  >
+                    Monitor Loker
+                  </div>
+                )}
               </>
 
               {token && tokeni ? (
