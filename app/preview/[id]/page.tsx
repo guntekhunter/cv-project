@@ -23,6 +23,7 @@ import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBa
 import GetInsight from "@/app/component/modal/GetInsight";
 import Three from "@/app/component/cv-template/Three";
 import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
+import { language } from "gray-matter";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -46,6 +47,7 @@ export default function Page(props: any) {
   const [token, setToken] = useState<string | null>(null);
   const [type, setType] = useState(0 || null);
   const [modalInsight, setModalInsight] = useState(false);
+  const [languange, setLaguange] = useState("indonesia");
   const params = useParams(); // from `next/navigation`
   const userId = params.id;
 
@@ -85,9 +87,7 @@ export default function Page(props: any) {
         const personalId =
           personalIdString !== null ? parseInt(personalIdString) : 0;
 
-        console.log(personalId, "hasil");
         const res = await getAllData(cvId, personalId);
-
         console.log(res);
 
         setType(res?.data.cvData.type);
@@ -95,17 +95,23 @@ export default function Page(props: any) {
         if (res?.data?.biodata?.photo) {
           setImage(res?.data.biodata.photo ?? "");
         }
+
         if (res) {
           setBiodata(res?.data.biodata);
           if (res?.data.socialMedias) {
             setSocialMedia(res?.data.socialMedias);
           }
+
           setSkills(res?.data.others);
           setJobs(res?.data.jobs);
           setEducation(res?.data.educations);
           setOrganisations(res?.data.organisations);
+          setLaguange(res?.data.cv);
+          setLaguange(res?.data.cvData.languange);
 
-          // Langkah: Proses dan kelompokkan data 'others'
+          const theLanguange = res?.data.cvData.languange;
+
+          // 🔹 Group "others" data safely
           const data = res?.data.others ?? [];
           const grouped: Record<string, Record<string, string[]>> = {};
 
@@ -117,45 +123,68 @@ export default function Page(props: any) {
             }: {
               name: string;
               type: string;
-              year: string;
+              year?: string;
             }) => {
-              if (!grouped[year]) grouped[year] = {};
-              if (!grouped[year][type]) grouped[year][type] = [];
-              grouped[year][type].push(name);
+              const safeYear = year && year !== "undefined" ? year : ""; // ✅ normalize year
+              if (!grouped[safeYear]) grouped[safeYear] = {};
+              if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
+              grouped[safeYear][type].push(name);
             }
           );
 
           const typeLabels: Record<string, string> = {
-            hard_skils: "Keahlian Teknis",
-            soft_skils: "Keahlian Nonteknis",
-            certificate: "Sertifikat",
-            hoby: "Hobi",
+            hard_skils:
+              theLanguange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
+            soft_skils:
+              theLanguange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
+            certificate:
+              theLanguange === "inggris" ? "Certificate" : "Sertifikat",  
+            hoby: theLanguange === "inggris" ? "Hobby" : "Hobi",
           };
 
+          // 🔹 Generate groupedSkills (text format)
           const output: string[] = [];
 
           Object.keys(grouped)
             .sort()
-            .forEach((year) => {
-              const types = grouped[year];
+            .forEach((yearKey) => {
+              const types = grouped[yearKey];
+              const year =
+                yearKey && yearKey !== "undefined" && yearKey !== "null"
+                  ? yearKey
+                  : "";
+
               Object.entries(types).forEach(([type, names]) => {
                 const label = typeLabels[type.toLowerCase()] || type;
-                output.push(`${label} (${year}): ${names.join(", ")}`);
+                const yearText = year ? ` (${year})` : ""; // ✅ only show if valid year
+                const nameList = Array.isArray(names)
+                  ? names.join(", ")
+                  : String(names);
+
+                output.push(`${label}${yearText}: ${nameList}`);
               });
             });
 
-          setGroupedSkills(output); // simpan hasilnya
+          setGroupedSkills(output);
 
+          // 🔹 Generate groupedSkillsUi (UI format)
           const outputUi: { title: string; items: string }[] = [];
 
           Object.keys(grouped)
             .sort()
-            .forEach((year) => {
-              const types = grouped[year];
+            .forEach((yearKey) => {
+              const types = grouped[yearKey];
+              const year =
+                yearKey && yearKey !== "undefined" && yearKey !== "null"
+                  ? yearKey
+                  : "";
+
               Object.entries(types).forEach(([type, names]) => {
                 const label = typeLabels[type.toLowerCase()] || type;
+                const title = year ? `${label} (${year})` : label; // ✅ hide () if no year
+
                 outputUi.push({
-                  title: `${label} (${year})`,
+                  title,
                   items: names.join(", "),
                 });
               });
@@ -164,6 +193,7 @@ export default function Page(props: any) {
           setGroupedSkillsUi(outputUi);
         }
       };
+
       getAllTheData();
     }
   }, [step, cvId]);

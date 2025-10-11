@@ -1,20 +1,21 @@
 import pdfMake from "pdfmake/build/pdfmake";
 import * as pdfFonts from "pdfmake/build/vfs_fonts";
 import { DateFormater } from "../DateFormater";
-import { vfs as openSansVfs } from "@/lib/openSansVfs";
+import { vfs as openSansVfs } from "@/lib/combinedVfs";
+import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
 
 // Inject all the fonts into pdfMake vfs
-pdfMake.vfs = { ...openSansVfs };
+// pdfMake.vfs = openSansVfs;
 
-// Tell pdfMake how to use them
-pdfMake.fonts = {
-  OpenSans: {
-    normal: "OpenSans-Regular.ttf",
-    bold: "OpenSans-Bold.ttf",
-    italics: "OpenSans-Italic.ttf",
-    bolditalics: "OpenSans-BoldItalic.ttf",
-  },
-};
+// // Tell pdfMake how to use them
+// pdfMake.fonts = {
+//   OpenSans: {
+//     normal: "OpenSans-Regular.ttf",
+//     bold: "OpenSans-Bold.ttf",
+//     italics: "OpenSans-Italic.ttf",
+//     bolditalics: "OpenSans-BoldItalic.ttf",
+//   },
+// };
 
 export const generatePdfTextBased = (data: {
   biodata: any;
@@ -24,6 +25,7 @@ export const generatePdfTextBased = (data: {
   educations: any[];
   organisations: any[];
   languange?: any;
+  fontFamily?: "OpenSans";
 }) => {
   const {
     biodata,
@@ -33,7 +35,10 @@ export const generatePdfTextBased = (data: {
     educations,
     organisations,
     languange,
+    fontFamily = "OpenSans",
   } = data;
+
+  const pdfMake = createPdfMakeInstance(fontFamily);
 
   const docDefinition: any = {
     pageSize: "A4",

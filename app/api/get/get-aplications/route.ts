@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
           status,
           created_at,
           user_id,
+          interview_date,
           job:Jobs (
             id,
             title,
@@ -29,6 +30,7 @@ export async function POST(req: NextRequest) {
           )
         `
       )
+      .order("id")
       .eq("user_id", user_id); // 👈 filter by user_id
 
     if (error) {
