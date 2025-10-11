@@ -1,20 +1,9 @@
 "use client";
-import {
-  getAllData,
-  getCv,
-  getUser,
-  getUserModal,
-} from "@/app/fetch/get/fetch";
-import BulletList from "@/app/function/BulletPointFormatter";
-import { DateFormater } from "@/app/function/DateFormater";
+import { getAllData, getUser } from "@/app/fetch/get/fetch";
 import React, { useEffect, useRef, useState } from "react";
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
 import JSConfetti from "js-confetti";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Button from "@/app/component/buttons/Button";
-import LoginModal from "@/app/component/modal/LoginModal";
 import One from "@/app/component/cv-template/One";
 import Two from "@/app/component/cv-template/Two";
 import { useParams } from "next/navigation";
@@ -23,7 +12,6 @@ import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBa
 import GetInsight from "@/app/component/modal/GetInsight";
 import Three from "@/app/component/cv-template/Three";
 import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
-import { language } from "gray-matter";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -138,7 +126,7 @@ export default function Page(props: any) {
             soft_skils:
               theLanguange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
             certificate:
-              theLanguange === "inggris" ? "Certificate" : "Sertifikat",  
+              theLanguange === "inggris" ? "Certificate" : "Sertifikat",
             hoby: theLanguange === "inggris" ? "Hobby" : "Hobi",
           };
 
