@@ -90,7 +90,7 @@ export default function Page(props: any) {
                         changeStatus(data.id, statusOption);
                         setLoading(true);
                       }}
-                      className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
+                      className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 text-[.6rem] ${
                         statusOption === "Ditolak"
                           ? "text-red-600"
                           : "text-gray-700"
