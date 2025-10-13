@@ -1,4 +1,5 @@
 "use client";
+import Button from "@/app/component/buttons/Button";
 import MainButton from "@/app/component/buttons/MainButton";
 import { editAplications } from "@/app/fetch/edit/fetch";
 import { getAplication } from "@/app/fetch/get/fetch";
@@ -56,13 +57,15 @@ export default function Page(props: any) {
         </h1>
         <div className="space-y-[1rem] p-[1rem] shadow-md">
           <div>
-            <p className="text-[1rem] font-medium">{job?.company}</p>
-            <p className="text-[.6rem]">{job?.title}</p>
+            <p className="md:text-[1.5rem] text-[1rem] font-medium">
+              {job?.company}
+            </p>
+            <p className="text-[.6rem] italic">{job?.title}</p>
           </div>
           <p className="text-[.6rem]">{job?.description}</p>
           <MainButton
             onClick={() => setOpenModal(!openModal)}
-            className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] relative ${
+            className={`px-6 py-1 ring-1 ring-accent text-accent text-[.7rem] relative rounded-md ${
               data.status === "dikirim"
                 ? "bg-blue-200"
                 : data.status === "interview"
@@ -84,7 +87,7 @@ export default function Page(props: any) {
               <div className="py-1 flex flex-col">
                 {["dikirim", "interview", "ditolak", "digosting"].map(
                   (statusOption) => (
-                    <button
+                    <MainButton
                       key={statusOption}
                       onClick={() => {
                         changeStatus(data.id, statusOption);
@@ -97,12 +100,23 @@ export default function Page(props: any) {
                       }`}
                     >
                       {statusOption}
-                    </button>
+                    </MainButton>
                   )
                 )}
               </div>
             </div>
           )}
+        </div>
+        <div className="rounded-md px-[1rem] py-[1rem] text-[.6rem] space-y-[1rem]">
+          <h1 className="font-medium text-[1rem]">CV dan Surat Lamaran</h1>
+          <div className="flex space-x-[1rem]">
+            <MainButton className="py-1 rounded-md bg-secondary border-accent border-[1px]">
+              Download CV
+            </MainButton>
+            <MainButton className="py-1 rounded-md bg-secondary border-accent border-[1px]">
+              Download Surat Lamaran
+            </MainButton>
+          </div>
         </div>
       </div>
     </div>
