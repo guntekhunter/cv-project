@@ -31,7 +31,6 @@ export default function Page() {
     setLoading(true);
     setMessage("");
     setErrors({});
-    console.log("uhhuy");
 
     try {
       // Validation
@@ -67,9 +66,6 @@ export default function Page() {
       };
 
       const res = await addAplication(data);
-
-      console.log("Application added:", res);
-
       setMessage("Application submitted!");
       setForm({ description: "", job_title: "", company: "" });
     } catch (err: any) {

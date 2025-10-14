@@ -8,9 +8,6 @@ export async function POST(req: NextRequest) {
   const reqBody = await req.json();
   const { pdfs, required, languange } = reqBody.data;
 
-  console.log("pdf", pdfs);
-  console.log("required", required);
-
   const today = new Date().toISOString().split("T")[0];
 
   const encoder = new TextEncoder();

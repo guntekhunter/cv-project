@@ -96,7 +96,6 @@ export default function Home() {
       try {
         const res = await getAllArticles("agung");
         setArticles(res?.data.data);
-        console.log(res, "ini resnya");
       } catch (error) {
         console.log(error);
       } finally {

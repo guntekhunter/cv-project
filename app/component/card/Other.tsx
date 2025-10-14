@@ -121,7 +121,6 @@ export default function Other({
       const parsedId = idString !== null ? parseInt(idString) : 0;
       const res = await getOthers(parsedId);
       setOthers(res?.data.others || []);
-      console.log("skillsnya", res?.data);
     };
     getAllOther(); // <== invoke the function
   }, [cvId]);

@@ -90,9 +90,9 @@ export default function Education({
     setEducations(updatedOrder);
     try {
       const res = await editEducationDragable(updatedOrder);
-      if (res?.status === 200) {
-        console.log("Organisations order updated successfully!");
-      }
+      // if (res?.status === 200) {
+      //   console.log("Organisations order updated successfully!");
+      // }
     } catch (error) {
       console.error(
         "Failed to update organisations order on the server",
@@ -165,7 +165,6 @@ export default function Education({
             key !== "ipk" && key !== "school_address" && value === ""
         )
       );
-      console.log(filteredEducation);
     } else {
       filteredEducation = Object.fromEntries(
         Object.entries(education).filter(
@@ -175,8 +174,6 @@ export default function Education({
     }
 
     setFilteredEducation(filteredEducation);
-
-    console.log("ini dari education", filteredEducation);
 
     const hasMissingFields = Object.keys(filteredEducation).length > 0;
     try {
@@ -224,7 +221,6 @@ export default function Education({
   };
 
   const handleFieldSave = async (updated: any) => {
-    console.log(updated, "nimi");
     try {
       const res = await editEdu(updated);
       setEducations(res?.data.updatedData || []);

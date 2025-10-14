@@ -114,9 +114,9 @@ export default function Job({
     setJobs(updatedOrder);
     try {
       const res = await editJobDragable(updatedOrder);
-      if (res?.status === 200) {
-        console.log("Organisations order updated successfully!");
-      }
+      // if (res?.status === 200) {
+      //   console.log("Organisations order updated successfully!");
+      // }
     } catch (error) {
       console.error(
         "Failed to update organisations order on the server",
@@ -126,7 +126,6 @@ export default function Job({
   };
 
   useEffect(() => {
-    console.log(theData);
     if (theData) {
       setJob(theData);
     }
@@ -141,7 +140,6 @@ export default function Job({
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        console.log("objnya", userObj);
         setUserId(userObj || null);
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
@@ -250,7 +248,6 @@ export default function Job({
   };
 
   const handleFieldSave = async (updated: any) => {
-    console.log(updated, "nimi");
     try {
       const res = await editJob(updated);
       setJobs(res?.data.updatedData || []);
@@ -308,7 +305,6 @@ export default function Job({
       const company = job.company_name || "";
       const role = job.job_type || "";
       const jobDescription = localStorage.getItem("requirenment") || "";
-      console.log(job.responsibility, "ini responsibilitinya");
       const beforeGenerate = job.responsibility;
 
       const receivedChunks: string[] = [];
@@ -325,7 +321,6 @@ export default function Job({
         beforeGenerate,
         languange,
         (chunk: string) => {
-          console.log("Streaming chunk:", chunk);
           receivedChunks.push(chunk);
 
           // Update responsibility secara realtime
@@ -339,7 +334,6 @@ export default function Job({
             (receivedChunks.length / totalExpectedChunks) * 100,
             100
           );
-          console.log("Progress:", progress);
         }
       );
 

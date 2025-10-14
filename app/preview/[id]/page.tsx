@@ -76,7 +76,6 @@ export default function Page(props: any) {
           personalIdString !== null ? parseInt(personalIdString) : 0;
 
         const res = await getAllData(cvId, personalId);
-        console.log(res);
 
         setType(res?.data.cvData.type);
 

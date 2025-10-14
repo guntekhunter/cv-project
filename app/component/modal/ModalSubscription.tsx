@@ -21,7 +21,6 @@ export default function ModalSubscription() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    console.log(localStorage.getItem("subscription_id"));
     const storedCvId = localStorage.getItem("cv_id");
     if (storedCvId) {
       setCvId(parseInt(storedCvId, 10));

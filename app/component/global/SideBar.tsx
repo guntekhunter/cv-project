@@ -40,8 +40,6 @@ export default function SideBar() {
     fetchUser();
   }, []);
 
-  console.log(user, "ini idnya kapang");
-
   // ✅ Page visibility logic (safe to place after hooks)
   const showOnPages = [
     "/dashboard",

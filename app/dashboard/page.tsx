@@ -51,7 +51,6 @@ export default function Page() {
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        console.log("objnya", userObj);
         setUserId(userObj || null);
         setUserEmail(userObj?.email || null);
       } catch (e) {
@@ -84,10 +83,6 @@ export default function Page() {
       setTotalPages(paginations.totalPages);
     }
   }, [cvs, paginations]);
-
-  const handleOpen = (e: any) => {
-    console.log(e);
-  };
 
   const handleEdit = (e: any) => {
     localStorage.setItem("cv_id", e);
@@ -140,7 +135,6 @@ export default function Page() {
   };
 
   const addCv = () => {
-    console.log("teklik");
     setModalIsOpen(true);
   };
 

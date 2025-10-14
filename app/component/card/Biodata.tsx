@@ -68,7 +68,6 @@ export default function Biodata({
 
   const cancelImage = async () => {
     const url = biodata.photo;
-    console.log(url, "url gambarnya");
 
     const afterUpload = url.split("/upload/")[1];
     const parts = afterUpload.split("/");
@@ -82,7 +81,6 @@ export default function Biodata({
     const folder = cleanParts.join("/");
 
     const publicId = folder ? `${folder}/${filename}` : filename;
-    console.log("publicId final >>>", publicId);
 
     if (biodata.id) {
       await deleteImage({
@@ -108,7 +106,6 @@ export default function Biodata({
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        console.log("objnya", userObj);
         setUserId(userObj || null);
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
@@ -171,7 +168,6 @@ export default function Biodata({
         requirenment,
         languange,
         (chunk: any) => {
-          console.log("Streaming chunk:", chunk);
           receivedChunks.push(chunk);
 
           // Update biodata.professional_summary in real-time like ChatGPT typing

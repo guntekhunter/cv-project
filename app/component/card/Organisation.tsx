@@ -118,9 +118,9 @@ export default function Organisation({
     // Call API to update backend
     try {
       const res = await editOrganisationDragable(updatedOrder);
-      if (res?.status === 200) {
-        console.log("Organisations order updated successfully!");
-      }
+      // if (res?.status === 200) {
+      //   console.log("Organisations order updated successfully!");
+      // }
     } catch (error) {
       console.error(
         "Failed to update organisations order on the server",
@@ -193,8 +193,6 @@ export default function Organisation({
     );
 
     setFilteredOrganisation(filteredOrganisation);
-
-    console.log(filteredOrganisation, "iini terfilternya");
 
     const hasMissingFields = Object.keys(filteredOrganisation).length > 0;
     try {
@@ -279,7 +277,6 @@ export default function Organisation({
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        console.log("objnya", userObj);
         setUserId(userObj || null);
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
@@ -321,7 +318,6 @@ export default function Organisation({
         beforeGenerate,
         languange,
         (chunk: string) => {
-          console.log("Streaming chunk:", chunk);
           receivedChunks.push(chunk);
 
           // Update responsibility secara realtime
@@ -335,7 +331,6 @@ export default function Organisation({
             (receivedChunks.length / totalExpectedChunks) * 100,
             100
           );
-          console.log("Progress:", progress);
         }
       );
 

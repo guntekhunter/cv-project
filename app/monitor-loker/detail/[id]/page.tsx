@@ -48,14 +48,16 @@ export default function Page(props: any) {
     }
   };
 
-  console.log(openModal, "ini teropen", data);
+  const generateCV = () => {
+    console.log("generated");
+  };
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white md:py-[6rem] py-[4rem] text-black">
       <div className="w-full rounded-lg p-6 space-y-[1rem]">
         <h1 className="font-medium text-[1rem] w-full text-center">
           Detail Loker
         </h1>
-        <div className="space-y-[1rem] p-[1rem] shadow-md">
+        <div className="space-y-[1rem] p-[1rem] border-gray-300 border rounded-md">
           <div>
             <p className="md:text-[1.5rem] text-[1rem] font-medium">
               {job?.company}
@@ -107,14 +109,14 @@ export default function Page(props: any) {
             </div>
           )}
         </div>
-        <div className="rounded-md px-[1rem] py-[1rem] text-[.6rem] space-y-[1rem]">
+        <div className="rounded-md px-[1rem] py-[1rem] text-[.6rem] space-y-[1rem] border-gray-300 border">
           <h1 className="font-medium text-[1rem]">CV dan Surat Lamaran</h1>
           <div className="flex space-x-[1rem]">
-            <MainButton className="py-1 rounded-md bg-secondary border-accent border-[1px]">
-              Download CV
-            </MainButton>
-            <MainButton className="py-1 rounded-md bg-secondary border-accent border-[1px]">
-              Download Surat Lamaran
+            <MainButton
+              className="py-1 rounded-md bg-secondary border-accent border-[1px]"
+              onClick={generateCV}
+            >
+              Buat CV & Surat Lamaran
             </MainButton>
           </div>
         </div>

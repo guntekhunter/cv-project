@@ -5,8 +5,6 @@ export async function POST(req: NextRequest) {
   const data = await req.json();
   const { insight, user_id } = data;
 
-  console.log(insight, user_id, "ini bede");
-
   try {
     const { data: updated, error: updateError } = await supabase
       .from("user")

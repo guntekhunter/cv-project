@@ -192,8 +192,6 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const lang = localStorage.getItem("languange");
-      console.log(lang, "bahasanya");
-      console.log(lang, "bahasa di parent");
       if (lang) {
         setLanguange(lang);
       }

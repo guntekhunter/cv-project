@@ -6,8 +6,6 @@ export async function POST(req: NextRequest) {
   const file = formData.get("file") as File;
 
   try {
-    console.log("Received file:", file.name);
-
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 

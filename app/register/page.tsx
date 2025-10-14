@@ -150,8 +150,6 @@ export default function Page() {
       }
     }
 
-    console.log(cvId, userId, "inimi");
-
     // 4. Save token and user ID
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(userId));

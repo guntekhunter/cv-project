@@ -29,7 +29,6 @@ export default function ModalSubscriptionUpgrade({
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    console.log(localStorage.getItem("subscription_id"));
     const storedCvId = localStorage.getItem("cv_id");
     if (storedCvId) {
       setCvId(parseInt(storedCvId, 10));
@@ -77,7 +76,6 @@ export default function ModalSubscriptionUpgrade({
       };
 
       const res = await editSubscription(data);
-      console.log(res, "ini responsnya");
 
       if (res?.data?.data?.id) {
         localStorage.setItem("subscription_id", res.data.data.id);
@@ -103,7 +101,6 @@ export default function ModalSubscriptionUpgrade({
           };
 
           const res = await editSubscription(data);
-          console.log(res, "ini responsnya");
           if (res?.data?.data?.id) {
             localStorage.setItem("subscription_id", res.data.data.id);
           }

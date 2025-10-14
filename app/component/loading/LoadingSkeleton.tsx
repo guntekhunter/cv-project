@@ -1,6 +1,5 @@
 // components/LoadingScreen.tsx
 export default function LoadingSkeleton(props: any) {
-  console.log(props.loadingStep, "ini stepnya");
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white bg-opacity-90">
       {props.loadingStep && (

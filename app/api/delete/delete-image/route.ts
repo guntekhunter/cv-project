@@ -16,8 +16,6 @@ export async function POST(req: NextRequest) {
     const public_id = body.public_id;
     const id = body.id;
 
-    console.log(id, "inimi kapang idnya");
-
     if (!public_id || !id) {
       return NextResponse.json(
         { error: "Missing public_id or id" },
@@ -26,7 +24,6 @@ export async function POST(req: NextRequest) {
     }
 
     const idPublic = public_id.toString();
-    console.log("Deleting Cloudinary image:", idPublic);
 
     // Delete image from Cloudinary
     const result = await cloudinary.uploader.destroy(idPublic);

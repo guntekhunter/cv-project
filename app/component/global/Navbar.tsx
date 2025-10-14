@@ -27,7 +27,6 @@ export default function Navbar() {
   const fetchUser = async (id: number) => {
     try {
       const res = await getUser(id);
-      console.log(res);
       setUserEmail(res?.data.user.email);
     } catch (error) {
       console.log(error);
@@ -55,8 +54,6 @@ export default function Navbar() {
       }
     }
   }, [pathname]);
-
-  console.log("Loaded userEmail from localStorage:", userEmail);
   // useEffect(() => {
   //   const email = localStorage.getItem("email");
   //   setUserEmail(email);
@@ -74,7 +71,6 @@ export default function Navbar() {
 
   const signOut = async () => {
     const { error } = await supabaseClient.auth.signOut();
-    console.log(error);
   };
 
   const logOut = () => {
@@ -91,8 +87,6 @@ export default function Navbar() {
 
     route.push("/");
   };
-
-  console.log(userEmail);
 
   const shouldHideNavbar = pathname === "/login" || pathname === "/register";
 

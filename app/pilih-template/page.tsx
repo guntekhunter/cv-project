@@ -64,7 +64,6 @@ export default function Page() {
         };
 
         const res = await addCv(data);
-        console.log(res, "ini resnya");
         localStorage.setItem("cv_id", res?.data.data.id);
         //set Subscription ID
         localStorage.setItem(
@@ -119,8 +118,6 @@ export default function Page() {
     const isHidden = localStorage.getItem("is_new") !== "false";
     setIsNew(isHidden);
   }, []);
-
-  console.log(isLanguange, "inimi hasilnya");
 
   return (
     <div className="relative w-full min-h-screen pt-[2rem] md:pt-[1rem]">

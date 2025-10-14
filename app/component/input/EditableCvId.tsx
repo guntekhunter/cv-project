@@ -30,8 +30,6 @@ export default function EditableCvId({
 
         const res = await editCvName(data);
 
-        console.log(res, "ini respondnya");
-
         setIsEditing(false); // ✅ close input on success
         onSuccess?.(cvName); // optional: update parent
       } catch (error) {

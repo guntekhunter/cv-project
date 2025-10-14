@@ -95,7 +95,6 @@ export default function Page() {
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        console.log("objnya", userObj);
         setUserId(userObj || null);
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
@@ -143,11 +142,8 @@ export default function Page() {
   useEffect(() => {
     localStorage.setItem("limit", JSON.stringify(isScoreLimit));
   }, [isScoreLimit]);
-
-  console.log(isScoreLimit, "lewat atau nda");
   const handleSkor = async () => {
     const res = await getSubscriptionLimit({ user_id: userId });
-    console.log(isScoreLimit, "ini score limit");
     if (!token && isScoreLimit) {
       // already used, block access
       setOpenModal(true);

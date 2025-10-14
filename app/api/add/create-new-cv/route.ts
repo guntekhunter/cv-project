@@ -22,8 +22,6 @@ export async function POST(req: NextRequest) {
     SocialMedia,
   } = body;
 
-  console.log(user_id, "user id didalam buat baru");
-
   // 0. Pastikan CV sudah ada (atau buat baru)
   const { data: cvData, error: cvError } = await supabase
     .from("Cv")
@@ -70,8 +68,6 @@ export async function POST(req: NextRequest) {
 
   const personalId = personal.id;
 
-  console.log(personalId, "ini personal data dinya");
-
   // 2. Education
   if (Education.length) {
     const educationWithId = Education.map(stripId).map((e: any) => ({
@@ -116,8 +112,6 @@ export async function POST(req: NextRequest) {
     }));
     thePersonalId = workWithId.personal_data_id;
     const data = await supabase.from("SocialMedia").insert(workWithId);
-
-    console.log(data);
   }
 
   return NextResponse.json({

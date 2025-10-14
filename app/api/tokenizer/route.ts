@@ -15,8 +15,6 @@ export async function POST(req: NextRequest) {
   try {
     const { id, subscriptionType, price, cv_id } = await req.json();
 
-    console.log(id, subscriptionType, price);
-
     // Parameter transaksi sesuai dokumentasi Midtrans
     const parameter = {
       transaction_details: {
@@ -45,7 +43,6 @@ export async function POST(req: NextRequest) {
     // Panggil fungsi createTransaction (pakai tanda kurung!)
     const transaction = await snap.createTransaction(parameter);
 
-    console.log(transaction, "ini transaction");
     return NextResponse.json({ token: transaction.token });
   } catch (error) {
     console.error("Midtrans error:", error);

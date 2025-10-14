@@ -53,7 +53,6 @@ export default function UseCv(props: any) {
 
     const data = await res.json();
     setPdfString(data.text);
-    console.log("Extracted Text:", data.text);
     setIsUpload(false);
   };
   useEffect(() => {
@@ -85,7 +84,6 @@ export default function UseCv(props: any) {
           required,
           languange,
           (chunk: any) => {
-            console.log("Streaming chunk:", chunk);
             receivedChunks.push(chunk);
             const progress = Math.min(
               (receivedChunks.length / totalExpectedChunks) * 100,

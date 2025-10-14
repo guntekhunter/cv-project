@@ -27,7 +27,6 @@ export async function GET(req: NextRequest) {
       if (insertErr) {
         console.error("Insert failed:", insertErr);
       } else {
-        console.log("New subscription:", newSubscription);
         subscriptionId = newSubscription.id; // ✅ only the id
       }
     }

@@ -21,8 +21,6 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-
-    console.log("reqBody:", reqBody);
   } catch (err) {
     return NextResponse.json(
       { status: false, error: "Invalid JSON payload" },

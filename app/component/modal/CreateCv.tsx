@@ -27,8 +27,6 @@ export default function CreateCv(props: any) {
   const addCv = async (e: any) => {
     const selected = props.cv.find((cvItem: any) => cvItem.id === e);
     if (!selected || !selected.PersonalData) return;
-
-    console.log(selected, selected.selectedPersonalData, "ini cvnya");
     // Set the state with the correct shape
 
     const social = selected.PersonalData?.SocialMedia ?? [];

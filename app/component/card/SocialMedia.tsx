@@ -76,9 +76,9 @@ export default function SocialMedia({
     setSocialMedias(updatedOrder);
     try {
       const res = await editSocialMediaDragable(updatedOrder);
-      if (res?.status === 200) {
-        console.log("Organisations order updated successfully!");
-      }
+      // if (res?.status === 200) {
+      //   console.log("Organisations order updated successfully!");
+      // }
     } catch (error) {
       console.error(
         "Failed to update organisations order on the server",
@@ -202,7 +202,6 @@ export default function SocialMedia({
       // setPersonalId(parsedId);
       const res = await getSocialMedias(parsedId);
       setSocialMedias(res?.data.socialMedias || []);
-      console.log("respom", res?.data.socialMedias);
     };
     getAllEdication(); // <== invoke the function
   }, []);

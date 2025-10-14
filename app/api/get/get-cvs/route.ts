@@ -7,8 +7,6 @@ export async function POST(req: NextRequest) {
 
     const { user_id, page = 1, limit = 10 } = body;
 
-    console.log(user_id, "ini usernya", body);
-
     const from = (page - 1) * limit;
     const to = from + limit - 1;
 

@@ -5,7 +5,6 @@ export default function UploadSuccess(props: any) {
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    console.log(props.type, "typenya");
     if (props.type === 2) {
       setStatus("Biodata");
     } else if (props.type === 3) {
