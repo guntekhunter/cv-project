@@ -1,8 +1,13 @@
 "use client";
 import Button from "@/app/component/buttons/Button";
 import MainButton from "@/app/component/buttons/MainButton";
+import LoadingSkeleton from "@/app/component/loading/LoadingSkeleton";
 import { editAplications } from "@/app/fetch/edit/fetch";
-import { getAplication } from "@/app/fetch/get/fetch";
+import {
+  getAiStreaming,
+  getAplication,
+  getUserCv,
+} from "@/app/fetch/get/fetch";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -11,7 +16,37 @@ export default function Page(props: any) {
   const [job, setJob] = useState<any>({});
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loadingStep, setLoadingStep] = useState<string | null>(null);
+  const [chunkProgress, setChunkProgress] = useState<number>(0);
+  const [message, setMessage] = useState("");
+  const [required, setRequired] = useState("");
+  const [languange, setLanguange] = useState("indonesia");
+  const [pdfString, setPdfString] = useState("");
   const param = useParams();
+
+  useEffect(() => {
+    const fetch = async () => {
+      try {
+        const storedUser = localStorage.getItem("user");
+        if (!storedUser) {
+          setMessage("User not logged in");
+          return;
+        }
+        const userId = parseInt(storedUser, 10);
+        console.log(userId, "inimi");
+        const data = {
+          user_id: userId,
+        };
+        const res = await getUserCv(data);
+        console.log(res, "uhhuy");
+      } catch (error) {
+        console.log(error);
+      } finally {
+        console.log("uhhuy");
+      }
+    };
+    fetch();
+  }, []);
 
   useEffect(() => {
     const fetch = async () => {
@@ -25,10 +60,14 @@ export default function Page(props: any) {
 
       setData(res?.data.data);
       setJob(res?.data.data.job);
+      setRequired(
+        `perusahaan:${res?.data.data.job.company} , deskripsi pekerjaan: ${res?.data.data.job.description}, posisi: ${res?.data.data.job.title}`
+      );
     };
 
     fetch();
   }, [param.id]);
+  console.log(required);
 
   const changeStatus = async (id: string, status: string) => {
     setLoading(true);
@@ -39,7 +78,6 @@ export default function Page(props: any) {
     try {
       const res = await editAplications(payload);
       setData(res?.data.updated);
-      console.log(res?.data.updated, "ini respondnya");
     } catch (error) {
       console.log(error);
     } finally {
@@ -49,10 +87,75 @@ export default function Page(props: any) {
   };
 
   const generateCV = () => {
-    console.log("generated");
+    try {
+      setLoadingStep("Mengambil data CV...");
+      // const receivedChunks: string[] = [];
+      // const totalExpectedChunks = 1000;
+      // const fullResponse = await getAiStreaming(
+      //   pdfString,
+      //   required,
+      //   languange,
+      //   (chunk: any) => {
+      //     receivedChunks.push(chunk);
+      //     const progress = Math.min(
+      //       (receivedChunks.length / totalExpectedChunks) * 100,
+      //       100
+      //     );
+      //     setChunkProgress(Math.floor(progress));
+      //     setLoadingStep(`Tunggu Sebentar... ${Math.floor(progress)}%`);
+      //   }
+      // );
+
+      // let parsed;
+      // let id;
+
+      // try {
+      //   setLoadingStep("Menyiapkan CV...");
+      //   parsed = JSON.parse(fullResponse);
+      //   const merged = {
+      //     ...parsed,
+      //     user_id: userId,
+      //     languange: props.languange,
+      //   };
+
+      //   // set the language
+      //   try {
+      //     setLoadingStep("Menyimpan data ke database...");
+      //     const res = await addNewCv(merged);
+
+      //     id = String(res?.data.cv_id);
+      //     localStorage.setItem("cv_new_id", id);
+      //   } catch (error) {
+      //     console.error("Gagal menyimpan CV:", error);
+      //   } finally {
+      //     localStorage.setItem("is-create-by-ai", "true");
+      //   }
+      // } catch (error) {
+      //   console.error("Gagal memproses JSON:", error);
+      // } finally {
+      //   setLoadingStep("Mengarahkan ke halaman buat cv...");
+      //   route.push("/pilih-template");
+      //   props.setIsOpen(false);
+      // }
+      // } catch (err) {
+      //   console.error("Error creating CV:", err);
+      // } finally {
+      //   setLoadingStep(null);
+      // }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      console.log("selesai");
+    }
   };
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white md:py-[6rem] py-[4rem] text-black">
+      {loadingStep && (
+        <LoadingSkeleton
+          loadingStep={loadingStep}
+          chunkProgress={chunkProgress}
+        />
+      )}
       <div className="w-full rounded-lg p-6 space-y-[1rem]">
         <h1 className="font-medium text-[1rem] w-full text-center">
           Detail Loker

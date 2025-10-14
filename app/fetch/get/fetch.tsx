@@ -184,6 +184,15 @@ export const getAplication = async (id: string) => {
   }
 };
 
+export const getUserCv = async (data: any) => {
+  try {
+    const res = await axios.post("/api/get/get-user-cv", data);
+    return res;
+  } catch (error) {
+    console.log("Failed to fetch organisations", error);
+  }
+};
+
 //AI Streaming
 export const getAiStreaming = async (
   pdfString: string,
