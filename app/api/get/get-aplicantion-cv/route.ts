@@ -1,0 +1,87 @@
+import { NextRequest, NextResponse } from "next/server";
+import { supabase } from "@/lib/supabase";
+
+export async function POST(req: NextRequest) {
+  try {
+    const reqBody = await req.json();
+    const { user_id, aplication_id } = reqBody;
+
+    // 1️⃣ Fetch the newest CV for this user
+    const { data: cvData, error: cvError } = await supabase
+      .from("Cv")
+      .select("id, cv_name, user_id, languange")
+      .eq("user_id", user_id)
+      .or("job_id")
+      .order("createdAt", { ascending: false })
+      .limit(1)
+      .single();
+    if (cvError) throw cvError;
+
+    const cv_id = cvData.id;
+
+    // 2️⃣ Fetch related data using cv_id
+    const { data: biodata, error: biodataError } = await supabase
+      .from("PersonalData")
+      .select("address, professional_summary, name, myemail, no_hp, id")
+      .eq("cv_id", cv_id)
+      .single();
+    if (biodataError) throw biodataError;
+
+    const { data: organisations, error: orgError } = await supabase
+      .from("Organisation")
+      .select(
+        "organisation_name, address, division, type, responsibility, start_date, end_date"
+      )
+      .eq("cv_id", cv_id)
+      .order("order_index", { ascending: true });
+    if (orgError) throw orgError;
+
+    const { data: jobs, error: jobError } = await supabase
+      .from("WorkExperience")
+      .select(
+        "company_name, company_address, responsibility, company_description, job_type, job_name"
+      )
+      .eq("cv_id", cv_id)
+      .order("order_index", { ascending: true });
+    if (jobError) throw jobError;
+
+    const { data: educations, error: eduError } = await supabase
+      .from("Education")
+      .select(
+        "school_name, major, ipk, education_type, school_address, start_date, end_date"
+      )
+      .eq("cv_id", cv_id)
+      .order("order_index", { ascending: true });
+    if (eduError) throw eduError;
+
+    const { data: socialMedias, error: smError } = await supabase
+      .from("SocialMedia")
+      .select("name, link_or_number")
+      .eq("personal_data_id", biodata.id)
+      .order("order_index", { ascending: true });
+    if (smError) throw smError;
+
+    const { data: others, error: otherError } = await supabase
+      .from("Other")
+      .select("type, name, year") // also fixed "tye" and trailing comma
+      .eq("cv_id", cv_id);
+    if (otherError) throw otherError;
+
+    return NextResponse.json({
+      status: true,
+      cvData,
+      biodata,
+      organisations,
+      jobs,
+      educations,
+      socialMedias,
+      others,
+    });
+  } catch (err: any) {
+    console.error("Failed to fetch newest CV data:", err?.message || err);
+    return NextResponse.json({
+      status: false,
+      error: err.message || "Something went wrong",
+    });
+  }
+}
