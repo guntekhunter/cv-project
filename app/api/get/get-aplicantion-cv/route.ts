@@ -4,20 +4,27 @@ import { supabase } from "@/lib/supabase";
 export async function POST(req: NextRequest) {
   try {
     const reqBody = await req.json();
-    const { user_id, aplication_id } = reqBody;
+    const { aplication_id } = reqBody;
 
-    // 1️⃣ Fetch the newest CV for this user
+    // 1️⃣ Fetch the newest CV for this user (returns an array)
     const { data: cvData, error: cvError } = await supabase
       .from("Cv")
       .select("id, cv_name, user_id, languange")
-      .eq("user_id", user_id)
-      .or("job_id")
+      // .eq("user_id", user_id)
+      .eq("job_id", aplication_id)
       .order("createdAt", { ascending: false })
-      .limit(1)
-      .single();
+      .limit(1);
+
     if (cvError) throw cvError;
 
-    const cv_id = cvData.id;
+    // ✅ Safely get the first CV entry
+    const latestCV = cvData && cvData.length > 0 ? cvData[0] : null;
+
+    if (!latestCV) {
+      throw new Error("No CV found for this user and application.");
+    }
+
+    const cv_id = latestCV.id;
 
     // 2️⃣ Fetch related data using cv_id
     const { data: biodata, error: biodataError } = await supabase
@@ -63,13 +70,13 @@ export async function POST(req: NextRequest) {
 
     const { data: others, error: otherError } = await supabase
       .from("Other")
-      .select("type, name, year") // also fixed "tye" and trailing comma
+      .select("type, name, year")
       .eq("cv_id", cv_id);
     if (otherError) throw otherError;
 
     return NextResponse.json({
       status: true,
-      cvData,
+      cv: latestCV,
       biodata,
       organisations,
       jobs,

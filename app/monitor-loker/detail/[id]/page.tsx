@@ -7,6 +7,7 @@ import { editAplications } from "@/app/fetch/edit/fetch";
 import {
   getAiStreaming,
   getAplication,
+  getAplicationCv,
   getUserCv,
 } from "@/app/fetch/get/fetch";
 import { useParams, useRouter } from "next/navigation";
@@ -27,6 +28,25 @@ export default function Page(props: any) {
   const param = useParams();
 
   const route = useRouter();
+
+  useEffect(() => {
+    const fetch = async () => {
+      const data = {
+        user_id: userId,
+        aplication_id: param.id,
+      };
+
+      console.log(data, "ini data payloadnya");
+      try {
+        const res = await getAplicationCv(data);
+      } catch (error) {
+      } finally {
+      }
+    };
+    fetch();
+  }, []);
+
+  console.log(userId);
 
   useEffect(() => {
     const fetch = async () => {
@@ -191,80 +211,6 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
           setLoadingStep(`Tunggu Sebentar... ${Math.floor(progress)}%`);
         }
       );
-
-      //       const fullResponse = `{
-      //   "status": true,
-      //   "biodata": {
-      //     "name": "Agung Haeruddin",
-      //     "professional_summary": "Seorang desainer interior dengan ketertarikan pada desain modern minimalis dan pengalaman dalam proyek residensial serta komersial.",
-      //     "myemail": "agung@example.com",
-      //     "address": "Jl. Perintis Kemerdekaan No. 45, Makassar",
-      //     "no_hp": "08123456789"
-      //   },
-      //   "cvData": {
-      //     "id": 1277,
-      //     "cv_name": "CV_Interior_Designer",
-      //     "user_id": 3,
-      //     "languange": "indonesia"
-      //   },
-      //   "educations": [
-      //     {
-      //       "school_name": "Universitas Muslim Indonesia",
-      //       "major": "Teknik Informatika",
-      //       "ipk": "3.85",
-      //       "education_type": "S1",
-      //       "school_address": "Makassar, Sulawesi Selatan",
-      //       "start_date": "2019-08-01",
-      //       "end_date": "2023-07-15"
-      //     }
-      //   ],
-      //   "jobs": [
-      //     {
-      //       "company_name": "PT Pevesindo Bone",
-      //       "company_address": "Makassar",
-      //       "job_name": "UI/UX Designer",
-      //       "job_type": "Full-Time",
-      //       "company_description": "Perusahaan material interior yang fokus pada inovasi plafon PVC dan panel dinding.",
-      //       "responsibility": "Merancang antarmuka aplikasi internal dan mengembangkan pengalaman pengguna."
-      //     }
-      //   ],
-      //   "organisations": [
-      //     {
-      //       "organisation_name": "Himpunan Mahasiswa Teknik Informatika",
-      //       "address": "Makassar",
-      //       "division": "Kreatif",
-      //       "type": "Organisasi Mahasiswa",
-      //       "responsibility": "Mengatur acara desain dan pelatihan teknologi.",
-      //       "start_date": "2020-01-01",
-      //       "end_date": "2022-12-31"
-      //     }
-      //   ],
-      //   "others": [
-      //     {
-      //       "type": "Sertifikasi",
-      //       "name": "UI/UX Design Essentials",
-      //       "year": "2023",
-      //       "profider": "Dicoding Indonesia"
-      //     },
-      //     {
-      //       "type": "Keahlian",
-      //       "name": "Adobe Photoshop",
-      //       "year": "2022",
-      //       "profider": "Self-taught"
-      //     }
-      //   ],
-      //   "socialMedias": [
-      //     {
-      //       "name": "LinkedIn",
-      //       "link_or_number": "linkedin.com/in/agunghaeruddin"
-      //     },
-      //     {
-      //       "name": "WhatsApp",
-      //       "link_or_number": "08123456789"
-      //     }
-      //   ]
-      // }
-      // `;
 
       setLoadingStep("Menyiapkan CV...");
 
