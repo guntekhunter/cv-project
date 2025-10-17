@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
     // 1️⃣ Fetch the newest CV for this user (returns an array)
     const { data: cvData, error: cvError } = await supabase
       .from("Cv")
-      .select("id, cv_name, user_id, languange")
+      .select("id, cv_name, user_id, languange, type")
       // .eq("user_id", user_id)
       .eq("job_id", aplication_id)
       .order("createdAt", { ascending: false })

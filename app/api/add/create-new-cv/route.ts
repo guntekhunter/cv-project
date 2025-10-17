@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       {
         user_id,
         job_id,
-        type: 0, // or any fallback
+        type: 2, // or any fallback
         temp_token: null,
         languange,
       },
