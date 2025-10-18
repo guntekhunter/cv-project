@@ -510,11 +510,15 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
           onClick={before}
           loading={loadingPrefious}
           disabled={step === 1}
-          className={`${step === 1 && "opacity-50 cursor-not-allowed"}`}
+          className={`${step === 1 && "opacity-50 cursor-not-allowed"} bg-secondary`}
         >
           Sebelumnya
         </MainButton>
-        <MainButton onClick={handleButton} loading={loading}>
+        <MainButton
+          onClick={handleButton}
+          loading={loading}
+          className="bg-secondary"
+        >
           Selanjutnya
         </MainButton>
       </div>

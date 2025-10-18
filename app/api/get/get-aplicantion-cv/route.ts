@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     // 2️⃣ Fetch related data using cv_id
     const { data: biodata, error: biodataError } = await supabase
       .from("PersonalData")
-      .select("address, professional_summary, name, myemail, no_hp, id")
+      .select("address, professional_summary, name, myemail, no_hp, id, photo")
       .eq("cv_id", cv_id)
       .single();
     if (biodataError) throw biodataError;

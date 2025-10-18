@@ -42,6 +42,7 @@ export default function Page(props: any) {
   const [languange, setLaguange] = useState("indonesia");
   const [socialMedia, setSocialMedia] = useState<any>([]);
   const [image, setImage] = useState<string | null>(null);
+  const [cvId, setCvId] = useState<number | null>(null);
   const param = useParams();
 
   const route = useRouter();
@@ -59,6 +60,8 @@ export default function Page(props: any) {
 
         console.log(res?.data.status);
         setIsCv(res?.data.status);
+
+        setCvId(res?.data.cv.id);
 
         setType(res?.data.cv.type);
 
@@ -182,6 +185,7 @@ export default function Page(props: any) {
           user_id: userIds,
         };
         const res = await getUserCv(data);
+        console.log(res, "coba ini");
         const d = res?.data;
         const b = d?.biodata;
         const j = d?.jobs || [];
@@ -396,6 +400,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
       // 🧩 Fetch fresh CV data first
       const data = { aplication_id: param.id };
       const res = await getAplicationCv(data);
+      console.log(res, "cobaaaaa");
       if (!res) return;
 
       // ✅ Extract data
@@ -511,6 +516,15 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
     }
   };
 
+  const handleEdit = (e: any) => {
+    localStorage.setItem("cv_id", e);
+    console.log(cvId, "coba");
+    localStorage.setItem("cv_new_id", `${cvId}`);
+    route.push("/pilih-template");
+  };
+
+  console.log(cvId, "COBA YANG INI");
+
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white md:py-[6rem] py-[4rem] text-black">
       {loadingStep && (
@@ -597,7 +611,10 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
                   >
                     Download
                   </MainButton>
-                  <MainButton className="py-1 rounded-md bg-[#FFE331] border-accent border-[1px] px-[.4rem]">
+                  <MainButton
+                    className="py-1 rounded-md bg-[#FFE331] border-accent border-[1px] px-[.4rem]"
+                    onClick={() => handleEdit(cvId)}
+                  >
                     Edit
                   </MainButton>
                 </div>
