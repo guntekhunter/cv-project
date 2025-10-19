@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
     Other,
     WorkExperience,
     SocialMedia,
+    job_id,
   } = body;
 
   // 0. Pastikan CV sudah ada (atau buat baru)
@@ -28,7 +29,8 @@ export async function POST(req: NextRequest) {
     .insert([
       {
         user_id,
-        type: 0, // or any fallback
+        job_id,
+        type: 2, // or any fallback
         temp_token: null,
         languange,
       },

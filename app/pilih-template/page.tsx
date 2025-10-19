@@ -132,7 +132,7 @@ export default function Page() {
         />
       </div>
       {/* Blur layer */}
-      <div className="absolute top-0 left-0 z-[-1] h-full w-full backdrop-blur-xl"></div>
+      <div className="absolute top-0 left-0 z-[-1] h-full w-full backdrop-blur-xl" />
 
       {/* Main content */}
       <div className="w-full flex justify-center items-center min-h-screen py-[3rem] relative">
