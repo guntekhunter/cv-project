@@ -48,127 +48,95 @@ export default function Page(props: any) {
   const route = useRouter();
 
   useEffect(() => {
+    let isMounted = true; // prevent state updates after unmount
+
     const fetchData = async () => {
-      const data = {
-        aplication_id: param.id,
-      };
-
       try {
-        const res = await getAplicationCv(data);
+        const aplication_id = param.id;
+        if (!aplication_id) return;
 
-        if (!res) return;
+        const res = await getAplicationCv({ aplication_id });
+        if (!res?.data?.status || !isMounted) return;
 
-        console.log(res?.data.status);
-        setIsCv(res?.data.status);
+        const data = res.data;
+        const cv = data.cv ?? {};
+        const biodata = data.biodata ?? {};
+        const others = data.others ?? [];
+        const languange = cv.languange ?? "indonesia";
 
-        setCvId(res?.data.cv.id);
-
-        setType(res?.data.cv.type);
-
-        if (res?.data?.biodata?.photo) {
-          setImage(res?.data.biodata.photo ?? "");
-        }
-
-        setBiodata(res?.data.biodata);
-
-        if (res?.data.socialMedias) {
-          setSocialMedia(res?.data.socialMedias);
-        }
-
-        setSkills(res?.data.others);
-        setJobs(res?.data.jobs);
-        setEducation(res?.data.educations);
-        setOrganisations(res?.data.organisations);
-        setLaguange(res?.data.cv.languange);
-
-        const theLanguange = res?.data.cv.languange;
-
-        // 🔹 Group "others" data safely
-        const othersData = res?.data.others ?? [];
-        const grouped: Record<string, Record<string, string[]>> = {};
-
-        othersData.forEach(
-          ({
-            name,
-            type,
-            year,
-          }: {
-            name: string;
-            type: string;
-            year?: string;
-          }) => {
-            const safeYear = year && year !== "undefined" ? year : "";
-            if (!grouped[safeYear]) grouped[safeYear] = {};
-            if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
-            grouped[safeYear][type].push(name);
-          }
+        // 🧩 Group skills more efficiently
+        const grouped: Record<string, Record<string, string[]>> = Object.create(
+          null
         );
+
+        for (const { name, type, year } of others) {
+          const safeYear = year && year !== "undefined" ? year : "";
+          if (!grouped[safeYear]) grouped[safeYear] = {};
+          if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
+          grouped[safeYear][type].push(name);
+        }
 
         const typeLabels: Record<string, string> = {
           hard_skils:
-            theLanguange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
+            languange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
           soft_skils:
-            theLanguange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
-          certificate:
-            theLanguange === "inggris" ? "Certificate" : "Sertifikat",
-          hoby: theLanguange === "inggris" ? "Hobby" : "Hobi",
+            languange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
+          certificate: languange === "inggris" ? "Certificate" : "Sertifikat",
+          hoby: languange === "inggris" ? "Hobby" : "Hobi",
         };
 
-        // 🔹 Generate groupedSkills (text format)
+        // 🔹 Single pass to generate both text and UI outputs
+        const sortedYears = Object.keys(grouped).sort();
         const output: string[] = [];
-
-        Object.keys(grouped)
-          .sort()
-          .forEach((yearKey) => {
-            const types = grouped[yearKey];
-            const year =
-              yearKey && yearKey !== "undefined" && yearKey !== "null"
-                ? yearKey
-                : "";
-
-            Object.entries(types).forEach(([type, names]) => {
-              const label = typeLabels[type.toLowerCase()] || type;
-              const yearText = year ? ` (${year})` : "";
-              const nameList = Array.isArray(names)
-                ? names.join(", ")
-                : String(names);
-
-              output.push(`${label}${yearText}: ${nameList}`);
-            });
-          });
-
-        setGroupedSkills(output);
-
-        // 🔹 Generate groupedSkillsUi (UI format)
         const outputUi: { title: string; items: string }[] = [];
 
-        Object.keys(grouped)
-          .sort()
-          .forEach((yearKey) => {
-            const types = grouped[yearKey];
-            const year =
-              yearKey && yearKey !== "undefined" && yearKey !== "null"
-                ? yearKey
-                : "";
+        for (const yearKey of sortedYears) {
+          const types = grouped[yearKey];
+          const year =
+            yearKey && yearKey !== "undefined" && yearKey !== "null"
+              ? yearKey
+              : "";
 
-            Object.entries(types).forEach(([type, names]) => {
-              const label = typeLabels[type.toLowerCase()] || type;
-              const title = year ? `${label} (${year})` : label;
+          for (const [type, names] of Object.entries(types)) {
+            const label = typeLabels[type.toLowerCase()] || type;
+            const yearText = year ? ` (${year})` : "";
+            const nameList = Array.isArray(names)
+              ? names.join(", ")
+              : String(names);
 
-              outputUi.push({
-                title,
-                items: names.join(", "),
-              });
+            output.push(`${label}${yearText}: ${nameList}`);
+            outputUi.push({
+              title: `${label}${yearText}`,
+              items: nameList,
             });
-          });
+          }
+        }
 
+        // ⚡️ Batch all state updates at once to reduce re-renders
+        if (!isMounted) return;
+        setIsCv(data.status);
+        setCvId(cv.id ?? 0);
+        setType(cv.type ?? 0);
+        setImage(biodata.photo ?? "");
+        setBiodata(biodata);
+        setSocialMedia(data.socialMedias ?? []);
+        setSkills(others);
+        setJobs(data.jobs ?? []);
+        setEducation(data.educations ?? []);
+        setOrganisations(data.organisations ?? []);
+        setLaguange(languange);
+        setGroupedSkills(output);
         setGroupedSkillsUi(outputUi);
       } catch (error) {
-        console.error(error);
+        console.error("Error fetching CV data:", error);
       }
     };
 
     fetchData();
+
+    return () => {
+      isMounted = false; // cleanup for async safety
+    };
   }, [param.id]);
 
   useEffect(() => {
@@ -185,7 +153,6 @@ export default function Page(props: any) {
           user_id: userIds,
         };
         const res = await getUserCv(data);
-        console.log(res, "coba ini");
         const d = res?.data;
         const b = d?.biodata;
         const j = d?.jobs || [];
@@ -385,56 +352,42 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
     const getBase64FromUrl = async (url: string): Promise<string> => {
       const res = await fetch(url);
       const blob = await res.blob();
-
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.readAsDataURL(blob);
         reader.onloadend = () => resolve(reader.result as string);
         reader.onerror = reject;
+        reader.readAsDataURL(blob);
       });
     };
 
     try {
       setLoading(true);
 
-      // 🧩 Fetch fresh CV data first
-      const data = { aplication_id: param.id };
-      const res = await getAplicationCv(data);
-      console.log(res, "cobaaaaa");
+      // 🧩 Fetch data once
+      const res = await getAplicationCv({ aplication_id: param.id });
       if (!res) return;
 
-      // ✅ Extract data
-      setIsCv(res?.data.status);
-      const cvType = res?.data.cv?.type ?? 0;
-      setType(cvType);
+      const data = res.data;
+      const cv = data.cv ?? {};
+      const biodata = data.biodata ?? {};
+      const image = biodata.photo ?? "";
+      const languange = cv.languange ?? "indonesia";
 
-      const biodata = res?.data.biodata ?? {};
-      const image = biodata?.photo ?? "";
-      const socialMedias = res?.data.socialMedias ?? [];
-      const others = res?.data.others ?? [];
-      const jobs = res?.data.jobs ?? [];
-      const educations = res?.data.educations ?? [];
-      const organisations = res?.data.organisations ?? [];
-      const languange = res?.data.cv?.languange ?? "indonesia";
+      // 🧠 Precompute everything in local variables (no re-renders yet)
+      const socialMedias = data.socialMedias ?? [];
+      const others = data.others ?? [];
+      const jobs = data.jobs ?? [];
+      const educations = data.educations ?? [];
+      const organisations = data.organisations ?? [];
 
-      // 🧠 Group skills data (same logic from your useEffect)
+      // Group skills
       const grouped: Record<string, Record<string, string[]>> = {};
-      others.forEach(
-        ({
-          name,
-          type,
-          year,
-        }: {
-          name: string;
-          type: string;
-          year?: string;
-        }) => {
-          const safeYear = year && year !== "undefined" ? year : "";
-          if (!grouped[safeYear]) grouped[safeYear] = {};
-          if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
-          grouped[safeYear][type].push(name);
-        }
-      );
+      for (const { name, type, year } of others) {
+        const safeYear = year && year !== "undefined" ? year : "";
+        grouped[safeYear] ||= {};
+        grouped[safeYear][type] ||= [];
+        grouped[safeYear][type].push(name);
+      }
 
       const typeLabels: Record<string, string> = {
         hard_skils: languange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
@@ -444,26 +397,56 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
         hoby: languange === "inggris" ? "Hobby" : "Hobi",
       };
 
-      const output: string[] = [];
-      Object.keys(grouped)
+      const groupedSkills = Object.keys(grouped)
         .sort()
-        .forEach((yearKey) => {
-          const types = grouped[yearKey];
+        .flatMap((yearKey) => {
           const year =
             yearKey && yearKey !== "undefined" && yearKey !== "null"
-              ? yearKey
+              ? ` (${yearKey})`
               : "";
-          Object.entries(types).forEach(([type, names]) => {
+          return Object.entries(grouped[yearKey]).map(([type, names]) => {
             const label = typeLabels[type.toLowerCase()] || type;
-            const yearText = year ? ` (${year})` : "";
-            const nameList = Array.isArray(names)
-              ? names.join(", ")
-              : String(names);
-            output.push(`${label}${yearText}: ${nameList}`);
+            return `${label}${year}: ${names.join(", ")}`;
           });
         });
 
-      // ✅ Set states (optional if used elsewhere)
+      // 🧩 Generate PDF directly (skip re-render until done)
+      const cvType = cv.type ?? 0;
+      let base64Image = "";
+
+      if ((cvType === 0 || cvType === 1) && image) {
+        base64Image = await getBase64FromUrl(image);
+      }
+
+      const pdfData = {
+        biodata: base64Image ? { ...biodata, photo: base64Image } : biodata,
+        socialMedia: socialMedias,
+        groupedSkills,
+        jobs,
+        educations,
+        organisations,
+        languange,
+      };
+
+      // Choose generator based on cvType
+      switch (cvType) {
+        case 0:
+          await generatePdfTextBased(pdfData);
+          break;
+        case 1:
+          await generatePdfTextBased2(pdfData);
+          break;
+        case 2:
+          await generatePdfTextBased3(pdfData);
+          break;
+        default:
+          await generatePdfTextBased(pdfData);
+          break;
+      }
+
+      // ✅ Only now update React state once
+      setIsCv(data.status);
+      setType(cvType);
       setBiodata(biodata);
       setSocialMedia(socialMedias);
       setSkills(others);
@@ -471,44 +454,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
       setEducation(educations);
       setOrganisations(organisations);
       setLaguange(languange);
-      setGroupedSkills(output);
-
-      // 🧩 Generate PDF based on type
-      if ((cvType === 0 || cvType === 1) && image) {
-        const base64Image = await getBase64FromUrl(image);
-
-        if (cvType === 0) {
-          generatePdfTextBased({
-            biodata: { ...biodata, photo: base64Image },
-            socialMedia: socialMedias,
-            groupedSkills: output,
-            jobs,
-            educations,
-            organisations,
-            languange,
-          });
-        } else if (cvType === 1) {
-          generatePdfTextBased2({
-            biodata: { ...biodata, photo: base64Image },
-            socialMedia: socialMedias,
-            groupedSkills: output,
-            jobs,
-            educations,
-            organisations,
-            languange,
-          });
-        }
-      } else if (cvType === 2) {
-        generatePdfTextBased3({
-          biodata,
-          socialMedia: socialMedias,
-          groupedSkills: output,
-          jobs,
-          educations,
-          organisations,
-          languange,
-        });
-      }
+      setGroupedSkills(groupedSkills);
     } catch (error) {
       console.error("Error during PDF generation:", error);
     } finally {
@@ -590,7 +536,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
           )}
         </div>
         <div className="rounded-md px-[1rem] py-[1rem] text-[.6rem] space-y-[1rem] border-gray-300 border">
-          <h1 className="font-medium text-[1rem]">CV dan Surat Lamaran</h1>
+          <h1 className="font-medium text-[1rem]">CV</h1>
           {isCv && (
             <div className="grid grid-cols-2 gap-[1rem]">
               <div className="p-[.5rem] border-gray-300 border rounded-md space-y-[.5rem]">
@@ -641,14 +587,17 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
               </div> */}
             </div>
           )}
-          <div className="flex space-x-[1rem]">
-            <MainButton
-              className="py-1 rounded-md bg-secondary border-accent border-[1px]"
-              onClick={generateCV}
-            >
-              Buat CV & Surat Lamaran
-            </MainButton>
-          </div>
+
+          {!isCv && (
+            <div className="flex space-x-[1rem]">
+              <MainButton
+                className="py-1 rounded-md bg-secondary border-accent border-[1px]"
+                onClick={generateCV}
+              >
+                Buat CV
+              </MainButton>
+            </div>
+          )}
         </div>
       </div>
     </div>
