@@ -8,7 +8,7 @@ metadata: Cari tips menulis CV online untuk kerja remote atau freelance? Pelajar
 ---
 
 Zaman sekarang kerja gak harus di kantor. Banyak banget perusahaan yang buka peluang **remote** atau **freelance**, tapi cara bikin CV-nya beda lho dari CV kantor biasa.  
-Nah, biar kamu gak salah arah, yuk bahas bareng tentang perbedaan dan **tips menulis CV online** yang cocok buat kerja remote.
+Nah, biar nggak salah, kita akan bahas perbedaan dan **tips menulis CV online** yang cocok buat kerja remote.
 
 ---
 
