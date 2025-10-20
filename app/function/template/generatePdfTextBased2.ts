@@ -38,6 +38,8 @@ export const generatePdfTextBased2 = (data: {
 
   const pdfMake = createPdfMakeInstance(fontFamily);
 
+  console.log(languange, "ini dalam pdfnya");
+
   const docDefinition: any = {
     pageSize: "A4",
     pageMargins: [20, 20, 20, 20],

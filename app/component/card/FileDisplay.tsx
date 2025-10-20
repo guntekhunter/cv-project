@@ -282,6 +282,8 @@ export default function Page(props: any) {
     }
   }, [step]);
 
+  console.log(languange, "ini bahasanya");
+
   return (
     <div
       className={`bg-[#F6F6F6] w-full min-h-screen flex flex-col p-[2rem] justify-around relative ${

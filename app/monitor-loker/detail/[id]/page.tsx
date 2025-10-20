@@ -149,10 +149,14 @@ export default function Page(props: any) {
         }
         const userIds = parseInt(storedUser, 10);
         setUserId(userIds);
+
         const data = {
           user_id: userIds,
         };
+        console.log(data, "datanya");
         const res = await getUserCv(data);
+
+        console.log(res?.data, "ini resnya");
         const d = res?.data;
         const b = d?.biodata;
         const j = d?.jobs || [];

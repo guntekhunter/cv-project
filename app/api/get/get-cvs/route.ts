@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
         { count: "exact" } // so we get the total count
       )
       .eq("user_id", user_id)
-      .order("id", { ascending: true })
+      .order("id", { ascending: false })
       .range(from, to);
 
     if (error) {

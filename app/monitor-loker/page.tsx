@@ -239,10 +239,10 @@ export default function Page() {
                   <thead>
                     <tr>
                       <th className="px-3 py-2 text-left font-medium">
-                        Job Title
+                        Company
                       </th>
                       <th className="px-3 py-2 text-left font-medium">
-                        Company
+                        Job Title
                       </th>
                       <th className="px-3 py-2 text-left font-medium">
                         Tanggal Lamaran

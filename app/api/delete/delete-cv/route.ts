@@ -62,6 +62,7 @@ export async function POST(req: NextRequest) {
       .from("Cv")
       .select("*")
       .eq("user_id", user_id)
+      .order("id", { ascending: false })
       .range(from, to);
     if (fetchError) throw fetchError;
 

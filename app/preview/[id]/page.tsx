@@ -71,9 +71,10 @@ export default function Page(props: any) {
   useEffect(() => {
     if (cvId > 0) {
       const getAllTheData = async () => {
-        const personalIdString = localStorage.getItem("personal_id");
+        const personalIdString = localStorage.getItem("user");
         const personalId =
           personalIdString !== null ? parseInt(personalIdString) : 0;
+        console.log(personalId, "inimi");
 
         const res = await getAllData(cvId, personalId);
 
@@ -97,6 +98,7 @@ export default function Page(props: any) {
           setLaguange(res?.data.cvData.languange);
 
           const theLanguange = res?.data.cvData.languange;
+          setLaguange(theLanguange);
 
           // 🔹 Group "others" data safely
           const data = res?.data.others ?? [];
@@ -210,8 +212,6 @@ export default function Page(props: any) {
     };
 
     try {
-      const languange = biodata?.languange ?? null;
-
       // 🖼 Templates 1 & 2 (require image)
       if ((type === 0 || type === 1) && image) {
         const base64Image = await getBase64FromUrl(image);
@@ -224,7 +224,7 @@ export default function Page(props: any) {
             jobs,
             educations,
             organisations,
-            languange: props.languange,
+            languange,
           });
         } else if (type === 1) {
           generatePdfTextBased2({
@@ -234,7 +234,7 @@ export default function Page(props: any) {
             jobs,
             educations,
             organisations,
-            languange: props.languange,
+            languange,
           });
         }
       }
@@ -248,7 +248,7 @@ export default function Page(props: any) {
           jobs,
           educations,
           organisations,
-          languange: props.languange,
+          languange,
         });
       }
 
@@ -315,6 +315,7 @@ export default function Page(props: any) {
                 jobs={jobs}
                 educations={educations}
                 organisations={organisations}
+                languange={languange}
               />
             ) : type === 0 ? (
               <Two
@@ -326,6 +327,7 @@ export default function Page(props: any) {
                 jobs={jobs}
                 educations={educations}
                 organisations={organisations}
+                languange={languange}
               />
             ) : (
               <Three
@@ -337,6 +339,7 @@ export default function Page(props: any) {
                 jobs={jobs}
                 educations={educations}
                 organisations={organisations}
+                languange={languange}
               />
             )}
           </div>

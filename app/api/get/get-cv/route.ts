@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
       .from("Cv")
       .select("*")
       .eq("id", id)
-      .single();
+      .maybeSingle();
 
     if (error) {
       console.error("Supabase error:", error);

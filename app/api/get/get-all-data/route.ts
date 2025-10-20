@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
       .from("Cv")
       .select("*")
       .eq("id", cv_id)
-      .single();
+      .maybeSingle();
 
     if (cvError) throw cvError;
 
@@ -21,7 +21,8 @@ export async function POST(req: NextRequest) {
       .from("PersonalData")
       .select("*")
       .eq("cv_id", cv_id)
-      .single();
+      .limit(1)
+      .maybeSingle();
 
     if (biodataError) throw biodataError;
 

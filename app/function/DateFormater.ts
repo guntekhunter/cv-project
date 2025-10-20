@@ -1,13 +1,19 @@
 export function DateFormater(
   dateString: string,
-  lang: "indonesia" | "english" = "indonesia"
+  lang: string = "indonesia"
 ): string {
-  if (!dateString) return ""; // handle empty/null
+  if (!dateString) return "";
 
   const date = new Date(dateString);
 
-  // pakai locale sesuai param
-  const locale = lang === "english" ? "en-US" : "id-ID";
+  // normalize to lowercase
+  const normalizedLang = lang.toLowerCase();
+
+  // support both “english” and “inggris”
+  const locale =
+    normalizedLang === "english" || normalizedLang === "inggris"
+      ? "en-US"
+      : "id-ID";
 
   return date.toLocaleDateString(locale, {
     month: "long",

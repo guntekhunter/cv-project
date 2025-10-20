@@ -172,8 +172,8 @@ export default function Three(props: any) {
                     </p>
                   </div>
                   <div>
-                    {DateFormater(item.start_date, item.languange)} -{" "}
-                    {DateFormater(item.end_date, item.languange)}
+                    {DateFormater(item.start_date, props.languange)} -{" "}
+                    {DateFormater(item.end_date, props.languange)}
                   </div>
                 </div>
 
@@ -225,8 +225,8 @@ export default function Three(props: any) {
                   </p>
                 </div>
                 <div>
-                  {DateFormater(item.start_date, item.languange)} -{" "}
-                  {DateFormater(item.end_date, item.languange)}
+                  {DateFormater(item.start_date, props.languange)} -{" "}
+                  {DateFormater(item.end_date, props.languange)}
                 </div>
               </div>
               {item.education_type === "universitas" && (
@@ -267,8 +267,8 @@ export default function Three(props: any) {
                   </p>
                 </div>
                 <div>
-                  {DateFormater(item.start_date, item.languange)} -{" "}
-                  {DateFormater(item.end_date, item.languange)}
+                  {DateFormater(item.start_date, props.languange)} -{" "}
+                  {DateFormater(item.end_date, props.languange)}
                 </div>
               </div>
               <p className="italic">{item.division}</p>
