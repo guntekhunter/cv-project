@@ -101,9 +101,8 @@ export default function Page(props: any) {
 
         if (res) {
           setBiodata(res?.data.biodata);
-          if (res?.data.socialMedias) {
-            setSocialMedia(res?.data.socialMedias);
-          }
+          if (res?.data.socialMedias) setSocialMedia(res.data.socialMedias);
+
           setSkills(res?.data.others);
           setJobs(res?.data.jobs);
           setEducation(res?.data.educations);
@@ -125,18 +124,22 @@ export default function Page(props: any) {
               profider,
             }: {
               name: string;
-              type: string;
+              type: string | null;
               year: string;
-              profider?: string;
+              profider?: string | null;
             }) => {
-              const safeProfider = profider?.trim() || ""; // handle undefined/null
+              if (!year || !name) return; // skip invalid entries
+
+              const safeProfider = (profider ?? "").trim();
+              const safeType = (type ?? "").toString().toLowerCase();
 
               if (!grouped[year]) grouped[year] = {};
               if (!grouped[year][safeProfider])
                 grouped[year][safeProfider] = {};
-              if (!grouped[year][safeProfider][type])
-                grouped[year][safeProfider][type] = [];
-              grouped[year][safeProfider][type].push(name);
+              if (!grouped[year][safeProfider][safeType])
+                grouped[year][safeProfider][safeType] = [];
+
+              grouped[year][safeProfider][safeType].push(name);
             }
           );
 
@@ -158,22 +161,22 @@ export default function Page(props: any) {
             .sort()
             .forEach((year) => {
               const profiders = grouped[year];
+
               Object.keys(profiders).forEach((profider) => {
                 const types = profiders[profider];
-                let label: string;
+
                 Object.entries(types).forEach(([type, names]) => {
-                  if (type) {
-                    label =
-                      typeLabels[type?.toLowerCase?.()] || type || "Unknown";
-                  }
+                  const safeType = (type ?? "").toString().toLowerCase();
+                  const label = typeLabels[safeType] || type || "Unknown";
 
                   const profiderLabel = profider
                     ? ` ${languange === "indonesia" ? "dari" : "from"} ${profider}`
                     : "";
+
                   const profiderYear = year ? `(${year})` : "";
 
                   output.push(
-                    `${label}${profiderLabel} (${year}): ${names.join(", ")}`
+                    `${label}${profiderLabel} ${profiderYear}: ${names.join(", ")}`
                   );
 
                   outputUi.push({
