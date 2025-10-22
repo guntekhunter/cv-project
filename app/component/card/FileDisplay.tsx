@@ -160,9 +160,12 @@ export default function Page(props: any) {
               const profiders = grouped[year];
               Object.keys(profiders).forEach((profider) => {
                 const types = profiders[profider];
+                let label: string;
                 Object.entries(types).forEach(([type, names]) => {
-                  const label =
-                    typeLabels[type?.toLowerCase?.()] || type || "Unknown";
+                  if (type) {
+                    label =
+                      typeLabels[type?.toLowerCase?.()] || type || "Unknown";
+                  }
 
                   const profiderLabel = profider
                     ? ` ${languange === "indonesia" ? "dari" : "from"} ${profider}`
