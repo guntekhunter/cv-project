@@ -1,15 +1,12 @@
-export function DateFormater(
-  dateString: string,
-  lang: string = "indonesia"
-): string {
+export function DateFormater(dateString: string, lang?: string | null): string {
   if (!dateString) return "";
 
   const date = new Date(dateString);
 
-  // normalize to lowercase
-  const normalizedLang = lang.toLowerCase();
+  // ✅ safely handle null / undefined / non-string
+  const normalizedLang =
+    typeof lang === "string" ? lang.toLowerCase() : "indonesia";
 
-  // support both “english” and “inggris”
   const locale =
     normalizedLang === "english" || normalizedLang === "inggris"
       ? "en-US"
