@@ -71,10 +71,10 @@ export default function Page(props: any) {
   useEffect(() => {
     if (cvId > 0) {
       const getAllTheData = async () => {
-        const personalIdString = localStorage.getItem("user");
+        const personalIdString = localStorage.getItem("personal_id");
         const personalId =
           personalIdString !== null ? parseInt(personalIdString) : 0;
-        console.log(personalId, "inimi");
+        console.log(personalId, cvId, "inimi");
 
         const res = await getAllData(cvId, personalId);
 

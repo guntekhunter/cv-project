@@ -47,18 +47,27 @@ const EditableDateJobs: React.FC<EditableDateProps> = ({
         type="date"
         className="md:px-[1rem] md:py-[.5rem] border border-[#F6F6F6] rounded-[10px]"
         value={dateValue}
-        onChange={(e) => setDateValue(e.target.value)}
+        onClick={(e) => e.stopPropagation()}
+        onChange={(e) => {
+          setDateValue(e.target.value);
+        }}
         onKeyDown={handleKeyDown}
       />
       <div>
         <button
-          onClick={handleSave}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleSave();
+          }}
           className="text-white bg-green-600 hover:bg-green-700 px-2 py-1 rounded"
         >
           Save
         </button>
         <button
-          onClick={handleCancel}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleCancel();
+          }}
           className="bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded"
         >
           Cancel
@@ -66,7 +75,13 @@ const EditableDateJobs: React.FC<EditableDateProps> = ({
       </div>
     </div>
   ) : (
-    <span className="cursor-pointer" onClick={() => setIsEditing(true)}>
+    <span
+      className="cursor-pointer"
+      onClick={(e) => {
+        e.stopPropagation();
+        setIsEditing(true);
+      }}
+    >
       {DateFormaterWithDate(value) || "-"}
     </span>
   );

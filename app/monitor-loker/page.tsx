@@ -279,7 +279,7 @@ export default function Page() {
                         </td>
                         <td className={`px-3 py-2 text-gray-500 `}>
                           <EditableDateJobs
-                            value={item.interview_date}
+                            value={item.interview_date||""}
                             fieldKey="interview_date"
                             itemId={item.id}
                             cvId={item.cv_id}
