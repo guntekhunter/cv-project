@@ -77,13 +77,15 @@ export default function Page() {
         }
       } else {
         const intId = parseInt(idCv);
+        console.log(languange, "ini bahasanya");
         const data = {
           cv_id: intId,
           type: cv.type,
-          languange,
+          languange: languange,
         };
 
         const res = await editCv(data);
+        console.log(res, "ommaleka");
         localStorage.setItem("cv_id", res?.data.data.id);
         if (res?.data.data.cv_id !== null) {
           router.push("/buat-cv");

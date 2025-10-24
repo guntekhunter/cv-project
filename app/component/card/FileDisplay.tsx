@@ -86,6 +86,8 @@ export default function Page(props: any) {
     fetchCv();
   }, [cvId]);
 
+  console.log(type, "ini typenya");
+
   useEffect(() => {
     if (cvId > 0) {
       const getAllTheData = async () => {

@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
     // Update the social media entry by id
     const { data: updated, error: updateError } = await supabase
       .from("Cv")
-      .update({ type: reqBody.type })
+      .update({ type: reqBody.type, languange: reqBody.languange })
       .eq("id", reqBody.cv_id)
       .select()
       .maybeSingle();
