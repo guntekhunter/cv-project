@@ -43,6 +43,8 @@ export default function Page(props: any) {
   const [socialMedia, setSocialMedia] = useState<any>([]);
   const [image, setImage] = useState<string | null>(null);
   const [cvId, setCvId] = useState<number | null>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [isLanguange, setIsLanguange] = useState(false);
   const param = useParams();
 
   const route = useRouter();
@@ -473,7 +475,21 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
     route.push("/pilih-template");
   };
 
-  console.log(cvId, "COBA YANG INI");
+  const handleLanguange = () => {
+    setEnabled(!enabled);
+  };
+
+  useEffect(() => {
+    if (!isLanguange) {
+      if (enabled) {
+        setLaguange("indonesia");
+        localStorage.setItem("languange", "indonesia");
+      } else {
+        setLaguange("inggris");
+        localStorage.setItem("languange", "inggris");
+      }
+    }
+  }, [enabled, isLanguange]);
 
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-white md:py-[6rem] py-[4rem] text-black">
@@ -541,6 +557,27 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
         </div>
         <div className="rounded-md px-[1rem] py-[1rem] text-[.6rem] space-y-[1rem] border-gray-300 border">
           <h1 className="font-medium text-[1rem]">CV</h1>
+          <div className="space-y-[.5rem] w-full flex">
+            <div className={`space-y-[.5rem] ${isLanguange ? "hidden" : ""}`}>
+              <div className={`flex w-full justify-center`}>
+                <button
+                  onClick={handleLanguange}
+                  className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${
+                    enabled ? "bg-green-500" : "bg-gray-300"
+                  }`}
+                >
+                  <div
+                    className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${
+                      enabled ? "translate-x-6" : "translate-x-0"
+                    }`}
+                  />
+                </button>
+              </div>
+              <p className="text-[.8rem] text-[#43214E] opacity-60 w-full text-center">
+                {languange}
+              </p>
+            </div>
+          </div>
           {isCv && (
             <div className="grid grid-cols-2 gap-[1rem]">
               <div className="p-[.5rem] border-gray-300 border rounded-md space-y-[.5rem]">
