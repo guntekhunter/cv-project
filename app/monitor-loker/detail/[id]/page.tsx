@@ -294,6 +294,8 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
       const receivedChunks = [];
       const totalExpectedChunks = 1000;
 
+      console.log(languange)
+
       const fullResponse = await getAiStreaming(
         pdfString,
         required,
