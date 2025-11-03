@@ -7,6 +7,7 @@ export const runtime = "edge"; // Required for streaming on Vercel Edge
 export async function POST(req: NextRequest) {
   const reqBody = await req.json();
   const { pdfs, required, languange } = reqBody.data;
+  console.log("ini bahasanya", languange);
 
   const today = new Date().toISOString().split("T")[0];
 

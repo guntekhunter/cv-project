@@ -45,6 +45,7 @@ export default function Page(props: any) {
   const [cvId, setCvId] = useState<number | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [isLanguange, setIsLanguange] = useState(false);
+  const [loadingDownload, setLoadingDownload] = useState(false);
   const param = useParams();
 
   const route = useRouter();
@@ -287,6 +288,8 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
     }
   };
 
+  console.log(languange, "berbahasalah");
+
   const generateCV = async () => {
     try {
       setLoadingStep("Mengambil data CV...");
@@ -294,7 +297,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
       const receivedChunks = [];
       const totalExpectedChunks = 1000;
 
-      console.log(languange)
+      console.log(languange, "ini bahasanya");
 
       const fullResponse = await getAiStreaming(
         pdfString,
@@ -357,6 +360,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
   };
 
   const handleDownloadPDF = async () => {
+    setLoadingDownload(true);
     const getBase64FromUrl = async (url: string): Promise<string> => {
       const res = await fetch(url);
       const blob = await res.blob();
@@ -369,8 +373,6 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
     };
 
     try {
-      setLoading(true);
-
       // 🧩 Fetch data once
       const res = await getAplicationCv({ aplication_id: param.id });
       if (!res) return;
@@ -466,7 +468,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
     } catch (error) {
       console.error("Error during PDF generation:", error);
     } finally {
-      setLoading(false);
+      setLoadingDownload(false);
     }
   };
 
@@ -595,6 +597,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
                 <p className="text-[.6rem]">CV</p>
                 <div className="grid grid-cols-2 gap-[.5rem]">
                   <MainButton
+                    loading={loadingDownload}
                     className="py-1 rounded-md bg-secondary border-accent border-[1px] px-[.4rem]"
                     onClick={handleDownloadPDF}
                   >
