@@ -244,7 +244,7 @@ export default function ModalSubscription() {
                     </h3>
                   </div>
                 </div>
-                <Button onClick={() => subscribe(1, 0)}>Coba</Button>
+                <Button onClick={() => subscribe(1, 0)}>Mulai</Button>
                 <div className="text-[.8rem] space-y-[1rem] text-gray-500">
                   <div className="flex space-x-[1rem] items-start">
                     <span>
@@ -288,7 +288,7 @@ export default function ModalSubscription() {
                 </div>
               </div>
               <Button className="bg-white" onClick={() => subscribe(2, 10000)}>
-                Coba
+                Berlangganan
               </Button>
               <div className="text-[.8rem] space-y-[1rem] text-white">
                 <div className="flex space-x-[1rem] items-start">
@@ -356,11 +356,13 @@ export default function ModalSubscription() {
                       Rp 100.000
                     </p>
                     <h3 className="text-accent w-full text-center font-semibold text-[1.5rem]">
-                      Rp. 25.000/bln
+                      Rp. 19.000/bln
                     </h3>
                   </div>
                 </div>
-                <Button onClick={() => subscribe(3, 25000)}>Coba</Button>
+                <Button onClick={() => subscribe(3, 19000)}>
+                  Berlangganan
+                </Button>
                 <div className="text-[.8rem] space-y-[1rem] text-gray-500">
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">
