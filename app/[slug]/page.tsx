@@ -57,7 +57,7 @@ export default function Article() {
           {articleData.date}
         </p>
         <article
-          className="prose prose-zinc max-w-none text-[.7rem] md:text-[.8rem]"
+          className="prose prose-zinc prose-a:text-green-600 max-w-none text-[.7rem] md:text-[.8rem]"
           dangerouslySetInnerHTML={{ __html: articleData.constHtml }}
         />
       </div>

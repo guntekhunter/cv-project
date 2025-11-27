@@ -1,7 +1,7 @@
 "use client";
 import { getAllData, getUser } from "@/app/fetch/get/fetch";
 import React, { useEffect, useRef, useState } from "react";
-import JSConfetti from "js-confetti";
+import  JSConfetti from "js-confetti";
 import { usePathname } from "next/navigation";
 import Button from "@/app/component/buttons/Button";
 import One from "@/app/component/cv-template/One";
