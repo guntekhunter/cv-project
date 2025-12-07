@@ -15,6 +15,8 @@ Kadang, perbandingan dengan teman saat cari kerja bukan hanya menyakitkan. Ia bi
 
 ---
 
+Baca juga: [Kenapa HRD Jarang Balas? Ini Penjelasan dari Sisi Mereka](https://www.buatcv.id/12-hal-penting-ketika-membuat-cv)
+
 ## Kenapa Membandingkan Diri Saat Cari Kerja Begitu Menyakitkan?
 
 Ada beberapa alasan psikologis dan sosial yang membuatnya terasa berat:
@@ -50,6 +52,8 @@ menambah luka yang sudah ada di dalam diri.
 
 ---
 
+Baca juga: [kenapa sih sekarang makin susah cari kerja?](https://www.buatcv.id/kenapa-makin-susah-cari-kerja)
+
 ## Kenapa Bisa Ada Teman yang Terlihat “Lebih Cepat Dapat Kerja”?
 
 Ini pertanyaan yang sering membuat kita overthinking:
@@ -74,18 +78,23 @@ Bukan salah kita — karena tidak ada yang mengajarkan bagaimana membuat **CV ya
 
 Bukan berarti kita tidak punya kemampuan. Sering kali alasannya teknis:
 
-| Penyebab                                 | Dampaknya                           |
-| ---------------------------------------- | ----------------------------------- |
-| Informasi penting tenggelam dalam desain | HRD kesulitan membaca               |
-| Tidak pakai format ATS                   | CV ter-filter sistem sebelum dibaca |
-| Skill tidak ditulis jelas                | Disangka tidak memenuhi kriteria    |
-| Pengalaman tidak dibagi poin             | HRD tidak bisa scan cepat           |
+❌ Informasi penting tenggelam dalam desain → HRD kesulitan membaca
+❌ Tidak pakai format ATS → CV ter-filter sistem sebelum dibaca
+❌ Skill tidak ditulis jelas → Disangka tidak memenuhi kriteria
+❌ Pengalaman tidak dibagi poin → HRD tidak bisa scan cepat
+
+✅ Informasi penting jelas dan ringkas → HRD mudah membaca
+✅ Gunakan format ATS-friendly → CV lolos sistem dan dibaca HRD
+✅ Tulis skill secara spesifik dan relevan → HRD tahu kemampuanmu
+✅ Bagi pengalaman kerja dalam poin jelas → HRD bisa scan cepat dan menangkap
 
 Ketika ratusan orang melamar posisi yang sama, **HRD hanya punya waktu 5–10 detik** untuk melakukan screening awal.
 
 Dalam waktu sesingkat itu, hanya **CV yang dilirik HRD** — yang informasinya ringkas, jelas, dan relevan — yang akan lanjut ke tahap interview.
 
 ---
+
+Baca juga: [12 Hal Penting Ketika Membuat CV](https://www.buatcv.id/12-hal-penting-ketika-membuat-cv)
 
 ## Jadi, Bagaimana Meningkatkan Peluang Diterima Kerja?
 
@@ -112,6 +121,8 @@ Gagal interview bukan berarti gagal sebagai manusia. Ditolak HRD bukan berarti t
 
 ---
 
+Baca juga: [Membuat CV di Canva: Mudah, Tapi Ada Alternatif yang Lebih Praktis](https://www.buatcv.id/cv-canva-dan-alternatifnya)
+
 ## Tips Praktis untuk Membuat **CV yang Dilirik HRD**
 
 1. **Buka dengan ringkasan singkat** — 2–3 kalimat yang menjelaskan siapa kamu dan apa yang kamu tawarkan.
@@ -132,7 +143,9 @@ Kalau kamu ingin mulai memperbaiki peluang dari hal yang paling berdampak, mulai
 
 ---
 
-### CTA & Internal Linking (untuk publikasi di buatcv.id)
+Baca juga: [Kesalahan Umum dalam Cara Menulis Skill di CV](https://www.buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv)
+
+### Kesimpulan
 
 Untuk mengarahkan pembaca menjadi pengguna, tambahkan blok CTA yang hangat dan tidak memaksa setelah artikel:
 
