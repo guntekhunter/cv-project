@@ -78,7 +78,7 @@ Bukan salah kita — karena tidak ada yang mengajarkan bagaimana membuat **CV ya
 
 Bukan berarti kita tidak punya kemampuan. Sering kali alasannya teknis:
 
-❌ Informasi penting tenggelam dalam desain → HRD kesulitan membaca
+❌ Desain berlebihan → HRD kesulitan kumpulin data
 
 ❌ Tidak pakai format ATS → CV ter-filter sistem sebelum dibaca
 
