@@ -79,13 +79,19 @@ Bukan salah kita — karena tidak ada yang mengajarkan bagaimana membuat **CV ya
 Bukan berarti kita tidak punya kemampuan. Sering kali alasannya teknis:
 
 ❌ Informasi penting tenggelam dalam desain → HRD kesulitan membaca
+
 ❌ Tidak pakai format ATS → CV ter-filter sistem sebelum dibaca
+
 ❌ Skill tidak ditulis jelas → Disangka tidak memenuhi kriteria
+
 ❌ Pengalaman tidak dibagi poin → HRD tidak bisa scan cepat
 
 ✅ Informasi penting jelas dan ringkas → HRD mudah membaca
+
 ✅ Gunakan format ATS-friendly → CV lolos sistem dan dibaca HRD
+
 ✅ Tulis skill secara spesifik dan relevan → HRD tahu kemampuanmu
+
 ✅ Bagi pengalaman kerja dalam poin jelas → HRD bisa scan cepat dan menangkap
 
 Ketika ratusan orang melamar posisi yang sama, **HRD hanya punya waktu 5–10 detik** untuk melakukan screening awal.
@@ -100,11 +106,11 @@ Baca juga: [12 Hal Penting Ketika Membuat CV](https://www.buatcv.id/12-hal-penti
 
 Berikut langkah praktis yang dapat langsung kamu terapkan:
 
-### 🔹 1. Fokus pada Progres Diri, Bukan Kecepatan Orang Lain
+### 1. Fokus pada Progres Diri, Bukan Kecepatan Orang Lain
 
 Perbandingan tidak akan mengubah apa pun kecuali menguras tenaga. Tapi tiap langkah kecil yang kamu lakukan — belajar skill, mengirim lamaran, memperbaiki CV — semuanya _progress_.
 
-### 🔹 2. Buat CV yang Dilirik HRD
+### 2. Buat CV yang Dilirik HRD
 
 Tidak perlu desain paling wah — yang penting:
 
@@ -115,7 +121,7 @@ Tidak perlu desain paling wah — yang penting:
 
 Semakin jelas informasi di dalam CV, semakin besar kemungkinan lamaranmu dibaca manusia, bukan hanya disaring oleh sistem.
 
-### 🔹 3. Bangun Narasi Diri yang Positif
+### 3. Bangun Narasi Diri yang Positif
 
 Gagal interview bukan berarti gagal sebagai manusia. Ditolak HRD bukan berarti tidak berharga. Yang penting: terus bergerak, memperbaiki, dan mencoba lagi.
 
