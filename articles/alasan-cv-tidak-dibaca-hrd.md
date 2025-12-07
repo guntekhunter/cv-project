@@ -1,13 +1,13 @@
 ---
 title: Kenapa HRD Jarang Balas? Ini Penjelasan dari Sisi Mereka
-date: 12-12-2025
+date: 5-12-2025
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1764949291/artikel-buat-cv/Group_181_zyswmm.webp
 metadata: Bingung lamaran tidak dibalas HRD? Buat CV menarik dan lolos ATS di buatcv.id. Tingkatkan peluang dipanggil interview dan raih pekerjaan impianmu sekarang.
 ---
 
-anyak pencari kerja mengalami hal yang sama: mengirim puluhan bahkan ratusan lamaran, berharap satu notifikasi email masuk, tetapi yang muncul justru kesunyian. Hari berganti hari tanpa kabar, dan akhirnya muncul pikiran: _“Apa aku tidak cukup baik? Apa ada yang salah dengan diriku?”_
+Banyak pencari kerja mengalami hal yang sama: mengirim puluhan bahkan ratusan lamaran, berharap satu notifikasi email masuk, tetapi yang muncul justru kesunyian. Hari berganti hari tanpa kabar, dan akhirnya muncul pikiran: _“Apa aku tidak cukup baik? Apa ada yang salah dengan diriku?”_
 
 Rasa kecewa, lelah, dan frustasi itu sangat manusiawi. Tapi sebelum kamu menghakimi diri sendiri, penting untuk mengetahui satu hal:
 
@@ -71,12 +71,12 @@ HRD bisa mengenali pola:
 - tidak menyebut perusahaan/posisi dengan tepat
 - dokumen dikirim tanpa membaca poin job description
 
-Sementara kandidat yang _sungguh-sungguh ingin bergabung_ melakukan:
+Sementara kandidat yang _sungguh-sungguh mau bergabung_ melakukan:
 
 - riset perusahaan
 - menyesuaikan isi CV
 - menyoroti pengalaman relevan
-- menjelaskan alasan ingin bekerja di sana
+- menjelaskan alasan mau bekerja di sana
 
 Di sinilah HRD bisa membedakan mana pelamar yang sekadar _apply everything_ dan mana yang _truly want the job_.
 
@@ -140,9 +140,9 @@ Kamu hanya butuh:
 
 Baca juga: [Membuat CV di Canva: Mudah, Tapi Ada Alternatif yang Lebih Praktis](https://www.buatcv.id/cv-canva-dan-alternatifnya)
 
-## 💬 Call to Action
+## Kesimpulan
 
-Jika kamu ingin CV-mu **dilirik HRD, lolos sistem ATS, dan meningkatkan peluang dipanggil interview**, kamu bisa membuat CV profesional dalam hitungan menit di:
+Kalau kamu mau CV-mu **dilirik HRD, lolos sistem ATS, dan meningkatkan peluang dipanggil interview**, kamu bisa membuat CV profesional dalam hitungan menit di:
 
 👉 [**https://buatcv.id**](https://buatcv.id)
 
