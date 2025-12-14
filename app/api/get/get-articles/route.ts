@@ -2,18 +2,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCategorisedArticles } from "@/lib/article";
 
-export async function POST(req: NextRequest) {
+export function POST() {
   try {
-    const articles = getCategorisedArticles();
-    return NextResponse.json({
-      status: true,
-      data: articles,
-    });
+    const articles = getCategorisedArticles(); // sync, hapus await
+    return NextResponse.json({ status: true, data: articles });
   } catch (error) {
-    console.error("API Error:", error);
-    return NextResponse.json(
-      { status: false, message: "Internal server error" },
-      { status: 500 }
-    );
+    console.error(error);
+    return NextResponse.json({ status: false }, { status: 500 });
   }
 }

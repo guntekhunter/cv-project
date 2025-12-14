@@ -7,8 +7,6 @@ import { remark } from "remark";
 import html from "remark-html";
 
 import type { ArcticleItem } from "@/types";
-import { title } from "process";
-import { metadata } from "@/app/layout";
 
 const articleDirectory = path.join(process.cwd(), "articles");
 
