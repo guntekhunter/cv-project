@@ -1,5 +1,5 @@
 ---
-title: Rasanya Melamar Kerja Berbulan-bulan Tapi Belum Ada Panggilan?
+title: Sudah Melamar Kerja Berbulan-bulan Tapi Belum Ada Panggilan?
 date: 17-12-2025
 category: tips
 id: tips
