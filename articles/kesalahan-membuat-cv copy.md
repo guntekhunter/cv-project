@@ -8,7 +8,7 @@ metadata: Hindari kesalahan membuat CV yang bikin HRD langsung skip lamaranmu—
 ---
 
 Sudah kirim **cv fresh graduate** ke banyak perusahaan tapi belum juga dipanggil interview?  
-Tenang, kamu nggak sendirian.
+Tenang, kebanyakan orang pernah ngalamin itu.
 
 Faktanya, banyak **fresh graduate** sebenarnya punya potensi, tapi CV-nya justru bikin HR ragu — bahkan sebelum sampai ke tahap interview. Yang bikin tricky, kesalahannya sering **nggak terasa salah**.
 
