@@ -48,10 +48,11 @@ export default function Article() {
         </h1>
         <Image
           className="w-full"
-          src={`${articleData.image}`}
+          src={articleData.image}
           alt="buatcv.id"
           width={500}
           height={500}
+          unoptimized
         />
         <p className="text-[.7rem] md:text-[.8rem] text-gray-500 italic">
           {articleData.date}
