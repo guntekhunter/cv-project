@@ -23,7 +23,8 @@ const ArticleItemList = ({ category, articles }: Props) => {
             <div className="w-full h-[150px] overflow-hidden rounded-md">
               <Image
                 src={article.image}
-                alt=""
+                alt={article.title}
+                unoptimized
                 width={1000}
                 height={1000}
                 className="w-full h-full object-cover object-top"
