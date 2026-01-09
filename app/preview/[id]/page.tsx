@@ -1,7 +1,7 @@
 "use client";
 import { getAllData, getUser } from "@/app/fetch/get/fetch";
 import React, { useEffect, useRef, useState } from "react";
-import  JSConfetti from "js-confetti";
+import JSConfetti from "js-confetti";
 import { usePathname } from "next/navigation";
 import Button from "@/app/component/buttons/Button";
 import One from "@/app/component/cv-template/One";
@@ -9,6 +9,7 @@ import Two from "@/app/component/cv-template/Two";
 import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
+import { generatePdfTextBased4 } from "@/app/function/template/generatePdfTextBased4";
 import GetInsight from "@/app/component/modal/GetInsight";
 import Three from "@/app/component/cv-template/Three";
 import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
@@ -242,6 +243,18 @@ export default function Page(props: any) {
       // 📄 Template 3 (no image needed)
       if (type === 2) {
         generatePdfTextBased3({
+          biodata: { ...biodata },
+          socialMedia,
+          groupedSkills,
+          jobs,
+          educations,
+          organisations,
+          languange,
+        });
+      }
+
+      if (type === 3) {
+        generatePdfTextBased4({
           biodata: { ...biodata },
           socialMedia,
           groupedSkills,

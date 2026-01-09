@@ -1,19 +1,5 @@
-import pdfMake from "pdfmake/build/pdfmake";
-import * as pdfFonts from "pdfmake/build/vfs_fonts";
-import { vfs as openSansVfs } from "@/lib/combinedVfs";
 import { DateFormater } from "../DateFormater";
 import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
-
-pdfMake.vfs = openSansVfs;
-
-pdfMake.fonts = {
-  OpenSans: {
-    normal: "OpenSans-Regular.ttf",
-    bold: "OpenSans-Bold.ttf",
-    italics: "OpenSans-Italic.ttf",
-    bolditalics: "OpenSans-BoldItalic.ttf",
-  },
-};
 
 export const generatePdfTextBased2 = (data: {
   biodata: any;

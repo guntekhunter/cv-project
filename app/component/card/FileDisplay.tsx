@@ -17,6 +17,7 @@ import { useParams } from "next/navigation";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
 import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
+import { generatePdfTextBased4 } from "@/app/function/template/generatePdfTextBased4";
 import ResumeSkeleton from "../loading/ResumeSkeleton";
 
 export default function Page(props: any) {
@@ -242,6 +243,7 @@ export default function Page(props: any) {
       }
     }
 
+    console.log(type, "ini typenya");
     if (type === 0) {
       generatePdfTextBased({
         biodata: { ...biodata, photo: base64Image || "" }, // fallback empty
@@ -272,8 +274,17 @@ export default function Page(props: any) {
         organisations,
         languange: props.languange,
       });
+    } else if (type === 3) {
+      generatePdfTextBased4({
+        biodata: { ...biodata, photo: base64Image || "" },
+        socialMedia,
+        groupedSkills,
+        jobs,
+        educations,
+        organisations,
+        languange: props.languange,
+      });
     }
-
     localStorage.setItem("create_cv", "true");
     localStorage.setItem("id_cv", `${cvId}`);
     setLoading(false);

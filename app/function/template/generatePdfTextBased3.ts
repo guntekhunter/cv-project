@@ -1,6 +1,3 @@
-import pdfMake from "pdfmake/build/pdfmake";
-import * as pdfFonts from "pdfmake/build/vfs_fonts";
-import { vfs as timesVf } from "@/lib/combinedVfs";
 import { DateFormater } from "../DateFormater";
 import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
 
