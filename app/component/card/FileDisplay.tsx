@@ -19,6 +19,7 @@ import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBa
 import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
 import { generatePdfTextBased4 } from "@/app/function/template/generatePdfTextBased4";
 import ResumeSkeleton from "../loading/ResumeSkeleton";
+import Four from "../cv-template/Four";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -360,6 +361,18 @@ export default function Page(props: any) {
           />
         ) : type === 2 ? (
           <Three
+            biodata={biodata}
+            step={step}
+            image={image}
+            socialMedia={socialMedia}
+            groupedSkills={groupedSkillsUi}
+            jobs={jobs}
+            educations={educations}
+            organisations={organisations}
+            languange={languange}
+          />
+        ) : type === 3 ? (
+          <Four
             biodata={biodata}
             step={step}
             image={image}

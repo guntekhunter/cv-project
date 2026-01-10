@@ -347,26 +347,6 @@ export default function Home() {
                   </p>
                 </div>
 
-                <div>
-                  <p className="text-lg font-semibold">
-                    <span>Visi &amp; Misi</span>
-                  </p>
-                  <p className="text-gray-700 leading-relaxed">
-                    <span>
-                      Visi saya sederhana: membantu jutaan jobseeker di
-                      Indonesia meningkatkan peluang karier lewat CV yang kuat
-                      dan relevan di mata HRD.
-                    </span>
-                  </p>
-                  <p className="text-gray-700 mb-6 leading-relaxed">
-                    <span>
-                      Misi kami adalah menjadikan proses membuat CV lebih cepat,
-                      praktis, dan terbuka untuk semua orang tanpa perlu skill
-                      desain atau pengalaman panjang.
-                    </span>
-                  </p>
-                </div>
-
                 {/* <div>
                   <p className="text-lg font-semibold">
                     <span>Portfolioku ada dibawah yaah</span>
