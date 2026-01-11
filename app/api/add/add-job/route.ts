@@ -26,16 +26,9 @@ export async function POST(req: NextRequest) {
 
     if (insertError) throw insertError;
 
-    // 2. Fetch all jobs related to this CV, ordered by order_index
-    const { data: jobs, error: fetchError } = await supabase
-      .from("WorkExperience")
-      .select("*")
-      .eq("cv_id", reqBody.cv_id)
-      .order("order_index", { ascending: true });
+    // 2. Fetch step REMOVED for optimization
 
-    if (fetchError) throw fetchError;
-
-    return NextResponse.json({ status: true, data: newJob, jobs });
+    return NextResponse.json({ status: true, data: newJob });
   } catch (err: any) {
     console.error("Supabase error:", err);
     return NextResponse.json(

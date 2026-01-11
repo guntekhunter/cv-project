@@ -59,7 +59,8 @@ export default function AuthLoginCallback() {
 
       // Redirect based on type if needed
 
-      router.replace("/dashboard");
+      // router.replace("/dashboard");
+      window.location.href = "/dashboard";
     };
 
     // Small delay to let Supabase session be ready

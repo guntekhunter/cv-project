@@ -56,7 +56,8 @@ export default function Page() {
         localStorage.setItem("user", JSON.stringify(user.id));
         Cookies.set("token", token, { path: "/", expires: 1 });
 
-        route.push("/dashboard");
+        // route.push("/dashboard");
+        window.location.href = "/dashboard";
       } else {
         setError(res?.data.data || "Terjadi kesalahan saat login.");
       }

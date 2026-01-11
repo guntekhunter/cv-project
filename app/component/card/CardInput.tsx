@@ -10,6 +10,7 @@ import {
   addPersonalData,
   addSocialMedia,
 } from "@/app/fetch/add/fetch";
+import { editPersonalData } from "@/app/fetch/edit/fetch";
 import Organisation from "./Organisation";
 import Job from "./Job";
 import Education from "./Education";
@@ -17,8 +18,9 @@ import SocialMedia from "./SocialMedia";
 import Other from "./Other";
 import UploadSuccess from "../modal/UploadSuccess";
 import UploadRequired from "../modal/UploadRequired";
-import { getBiodata, getCv } from "@/app/fetch/get/fetch";
+import { getBiodata, getCv } from "@/app/fetch/get/fetch"; // Keep for initial step 1 check
 import Loading from "../loading/Loading";
+import { useCvData } from "@/hook/useCvData";
 
 type BiodataType = {
   address: string;
@@ -71,6 +73,7 @@ type OtherType = {
   year: string;
   cv_id: number;
   profider: string;
+  id?: number;
 };
 
 type SocialMediaType = {
@@ -81,32 +84,22 @@ type SocialMediaType = {
 
 type CardInputProps = {
   onChangeStep: (val: number) => void;
+  onDraftChange?: (val: any) => void;
 };
 
-export default function CardInput({ onChangeStep }: CardInputProps) {
-  const [step, setStep] = useState(1); // safe default
-  const [status, setStatus] = useState(false);
-  const [required, setRequired] = useState(false);
-  const [filteredBiodata, setFilteredBiodata] = useState<any>({});
-  const [filteredOrganisation, setFilteredOrganisation] = useState<any>({});
-  const [filteredEducation, setFilteredEducation] = useState<any>({});
-  const [filteredJob, setFilteredJob] = useState<any>({});
-  const [filteredSocialMedia, setFilteredSocialMedia] = useState<any>({});
-  const refMyWork = useRef<HTMLDivElement | null>(null);
+export default function CardInput({ onChangeStep, onDraftChange }: CardInputProps) {
+  const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [loadingPrefious, setLoadingPrefious] = useState(false);
   const [isReady, setIsReady] = useState(false);
-  const [languange, setLanguange] = useState("");
-  const [type, setType] = useState<number>();
-  const [hasFetched, setHasFetched] = useState(false);
-
-  const [organisations, setOrganisations] = useState([]);
-  const [educations, setEducations] = useState([]);
-  const [jobs, setJobs] = useState([]);
-  // button add status
+  const [userId, setUserId] = useState(0);
+  const [cvId, setCvId] = useState(0);
+  const [status, setStatus] = useState(false);
+  const [required, setRequired] = useState(false);
+  const [languange, setLanguange] = useState("id");
+  const [type, setType] = useState(1);
   const [added, setAdded] = useState(false);
-  const [cvId, setCvId] = useState<number>(0);
-  const [userId, setUserId] = useState<number>();
+
   const [biodata, setBiodata] = useState<BiodataType>({
     address: "",
     professional_summary: "",
@@ -115,7 +108,9 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
     cv_id: 0,
     myemail: "",
     no_hp: 0,
+    id: 0
   });
+  const [filteredBiodata, setFilteredBiodata] = useState<any>({});
 
   const [organisation, setOrganisation] = useState<Organisation>({
     organisation_name: "",
@@ -125,8 +120,9 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
     responsibility: "",
     start_date: new Date(),
     end_date: new Date(),
-    cv_id: cvId,
+    cv_id: 0
   });
+  const [filteredOrganisation, setFilteredOrganisation] = useState<any>({});
 
   const [job, setJob] = useState<JobType>({
     company_name: "",
@@ -137,8 +133,9 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
     job_name: "",
     start_date: new Date(),
     end_date: new Date(),
-    cv_id: cvId,
+    cv_id: 0
   });
+  const [filteredJob, setFilteredJob] = useState<any>({});
 
   const [education, setEducation] = useState<EducationType>({
     school_name: "",
@@ -148,299 +145,243 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
     school_address: "",
     start_date: new Date(),
     end_date: new Date(),
-    cv_id: cvId,
+    cv_id: 0
   });
+  const [filteredEducation, setFilteredEducation] = useState<any>({});
 
   const [socialMedia, setSocialMedia] = useState<SocialMediaType>({
     name: "",
     link_or_number: "",
-    personal_data_id: userId || 0,
+    personal_data_id: 0
   });
 
   const [other, setOther] = useState<OtherType>({
     type: "",
     name: "",
     year: "",
-    profider: "",
-    cv_id: cvId,
+    cv_id: 0,
+    profider: ""
   });
 
-  const handleBiodataChange = (updatedBiodata: BiodataType) => {
-    setBiodata(updatedBiodata);
-  };
-
-  useEffect(() => {
-    const cvIdString = localStorage.getItem("cv_id");
-    if (cvIdString) {
-      setCvId(parseInt(cvIdString));
-    }
-  }, []);
-  // the add button on organisation
-
-  useEffect(() => {
-    const fetchCv = async () => {
-      try {
-        const res = await getCv(cvId);
-        setType(res?.data.cv.type);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    fetchCv();
-  }, [cvId]);
+  const refMyWork = useRef<HTMLDivElement>(null);
+  const { cvData, mutate } = useCvData(cvId, userId);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const lang = localStorage.getItem("languange");
-      if (lang) {
-        setLanguange(lang);
-      }
+      const storedStep = localStorage.getItem("step");
+      if (storedStep) setStep(Number(storedStep));
+
+      const storedCvId = localStorage.getItem("cv_id");
+      if (storedCvId) setCvId(Number(storedCvId));
+
+      const storedUserId = localStorage.getItem("personal_id");
+      if (storedUserId) setUserId(Number(storedUserId));
+
+      setIsReady(true);
     }
   }, []);
 
+  useEffect(() => {
+    if (cvData?.biodata) {
+      setBiodata((prev) => ({
+        ...prev,
+        ...cvData.biodata,
+        id: cvData.biodata.id,
+        cv_id: cvData.biodata.cv_id
+      }));
+    }
+  }, [cvData]);
+
+
+  // --- Handlers ---
+
+  const handleBiodataChange = (updatedBiodata: BiodataType) => {
+    setBiodata(updatedBiodata);
+    if (onDraftChange) onDraftChange({ biodata: updatedBiodata });
+  };
   const handleOrganisationChange = (updatedOrganisation: Organisation) => {
     setOrganisation(updatedOrganisation);
+    if (onDraftChange) onDraftChange({ organisation: updatedOrganisation });
   };
-
   const handleJobChange = (updatedJob: JobType) => {
     setJob(updatedJob);
+    if (onDraftChange) onDraftChange({ job: updatedJob });
   };
-
   const handleEducationChange = (updatedEducation: EducationType) => {
     setEducation(updatedEducation);
+    if (onDraftChange) onDraftChange({ education: updatedEducation });
   };
-
   const handleSocialMedia = (updatedSocialMedia: SocialMediaType) => {
     setSocialMedia(updatedSocialMedia);
+    if (onDraftChange) onDraftChange({ socialMedia: updatedSocialMedia });
   };
-
   const handleOther = (updatedOther: OtherType) => {
     setOther(updatedOther);
+    if (onDraftChange) onDraftChange({ other: updatedOther });
   };
 
   useEffect(() => {
-    const savedStep = localStorage.getItem("step");
-    if (savedStep) {
-      setStep(parseInt(savedStep, 10));
+    onChangeStep(step);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("step", step.toString());
     }
-    setIsReady(true); // ✅ only then allow rendering
-  }, []);
+  }, [step]);
+
 
   const handleButton = async () => {
-    setLoading(!loading);
+    setLoading(true);
     try {
-      if (typeof window !== "undefined") {
-        localStorage.setItem("step", step.toString());
-      }
-
       if (step === 1) {
         const missingFields = Object.entries(biodata)
           .filter(([key, value]) => {
-            // Skip optional fields
             if (key === "portfolio" || key === "link") return false;
             // Make photo optional if type === 2
             if (key === "photo" && type === 2) return false;
-
+            // allow id to be undefined or 0
+            if (key === "id") return false;
             return value === "";
           })
           .map(([key]) => key);
 
-        const hasMissingFields = missingFields.length > 0;
-
-        if (hasMissingFields) {
-          setFilteredBiodata(
-            Object.fromEntries(missingFields.map((key) => [key, ""]))
-          );
+        if (missingFields.length > 0) {
+          setFilteredBiodata(Object.fromEntries(missingFields.map((key) => [key, ""])));
           setRequired(true);
-          return; // 🚫 Stop here
+          setLoading(false);
+          return;
         }
 
         try {
-          const res = await addPersonalData({
-            ...biodata,
-            cv_id: cvId,
-            no_hp: Number(biodata.no_hp),
-          });
+          if (biodata.id && biodata.id !== 0) {
+            await editPersonalData({ ...biodata, no_hp: Number(biodata.no_hp) });
+            mutate();
+            setStep((prev) => prev + 1);
+            setStatus(true);
+          } else {
+            const res = await addPersonalData({ ...biodata, cv_id: cvId, no_hp: Number(biodata.no_hp) });
+            if (res?.data?.data?.id) {
+              const newUserId = res.data.data.id;
+              setUserId(newUserId);
+              localStorage.setItem("personal_id", newUserId.toString());
 
-          if (typeof window !== "undefined") {
-            localStorage.setItem("personal_id", res?.data.data.id.toString());
+              // Mutate SWR to update preview
+              mutate();
+
+              setStep((prev) => prev + 1);
+              setStatus(true);
+            }
           }
 
-          setUserId(res?.data.data.id);
-          setStep((prev) => prev + 1);
-          setStatus(true);
         } catch (error) {
-          console.log(error);
-          setStep((prev) => prev + 1);
+          console.error(error);
+          // setStep((prev) => prev + 1); // Allow proceed on error?
         }
-      } else if (step === 2) {
-        const filteredSocialMedia = Object.fromEntries(
-          Object.entries(socialMedia).filter(
-            ([key, value]) =>
-              key !== "portfolio" && key !== "link" && value === ""
-          )
-        );
+      } else if (step === 2) { // Social Media
+        // Logic: Check if inputs are empty. If not empty, save. If empty but list has items, proceed.
+        const isInputEmpty = !socialMedia.name && !socialMedia.link_or_number;
+        // Note: socialMedia state might not reset after add, need to check specific implementation or just simpler check
 
-        setFilteredSocialMedia(filteredSocialMedia);
-        const hasMissingFields = Object.keys(filteredSocialMedia).length > 0;
+        const hasInputs = socialMedia.name !== "" || socialMedia.link_or_number !== "";
 
-        if (!hasMissingFields) {
+        if (hasInputs) {
           const res = await addSocialMedia(socialMedia, userId);
-          setSocialMedia(res?.data.socialMedia);
-          setStatus(true);
+          setSocialMedia(prev => ({ ...prev, name: "", link_or_number: "" })); // reset
+          if (res?.data?.socialMedia) {
+            // SWR mutation would ideally verify the list is updated
+            mutate();
+            setStatus(true);
+          }
         } else {
-          if (Object.keys(filteredSocialMedia).length >= 2) {
+          // Check if we have existing items (from SWR data)
+          const existingItems = cvData?.socialMedias || [];
+          if (existingItems.length >= 1) { // Rule: at least 1? or 2?
+            setStep((prev) => prev + 1);
             setStatus(true);
             setRequired(false);
-            setStep((prev) => prev + 1);
           } else {
             setRequired(true);
           }
         }
-      } else if (step === 3) {
+      } else if (step === 3) { // Skills / Other
         setStep((prev) => prev + 1);
         setStatus(true);
-      } else if (step === 4) {
-        const filteredJob = Object.fromEntries(
-          Object.entries(job).filter(
-            ([key, value]) =>
-              key !== "portfolio" && key !== "link" && value === ""
-          )
-        );
-
-        setFilteredJob(filteredJob);
-        const hasMissingFields = Object.keys(filteredJob).length > 0;
-
-        if (!hasMissingFields) {
+      } else if (step === 4) { // Job
+        const hasInputs = job.company_name !== "";
+        if (hasInputs) {
           const res = await addJob({ ...job, cv_id: cvId });
-          setJobs(res?.data.jobs);
+          setJob(prev => ({
+            ...prev,
+            company_name: "",
+            company_address: "",
+            responsibility: "",
+            company_description: ""
+          }));
+          mutate();
           setStatus(true);
         } else {
-          if (Object.keys(filteredJob).length >= 5) {
+          const existingItems = cvData?.jobs || [];
+          if (existingItems.length > 0 || Object.keys(job).filter(k => job[k as keyof JobType] === "").length >= 5) { // Relaxed validation
+            setStep((prev) => prev + 1);
             setStatus(true);
             setRequired(false);
-            setStep((prev) => prev + 1);
           } else {
             setRequired(true);
           }
         }
-      } else if (step === 5) {
-        const filteredEducation = Object.fromEntries(
-          Object.entries(education).filter(
-            ([key, value]) =>
-              key !== "portfolio" && key !== "link" && value === ""
-          )
-        );
-
-        setFilteredEducation(filteredEducation);
-        const hasMissingFields = Object.keys(filteredEducation).length > 0;
-
-        if (!hasMissingFields) {
+      } else if (step === 5) { // Education
+        const hasInputs = education.school_name !== "";
+        if (hasInputs) {
           const res = await addEducation(education);
-          setEducations(res?.data.educations);
+          setEducation(prev => ({ ...prev, school_name: "", major: "" }));
+          mutate();
           setStatus(true);
         } else {
-          if (Object.keys(filteredEducation).length >= 5) {
+          const existingItems = cvData?.educations || [];
+          if (existingItems.length > 0) {
+            setStep((prev) => prev + 1);
             setStatus(true);
             setRequired(false);
-            setStep((prev) => prev + 1);
           } else {
             setRequired(true);
           }
         }
-      } else if (step === 6) {
-        const filteredOrganisation = Object.fromEntries(
-          Object.entries(organisation).filter(
-            ([key, value]) =>
-              key !== "portfolio" && key !== "link" && value === ""
-          )
-        );
-
-        setFilteredOrganisation(filteredOrganisation);
-        const hasMissingFields = Object.keys(filteredOrganisation).length > 0;
-
-        if (!hasMissingFields) {
+      } else if (step === 6) { // Organisation
+        const hasInputs = organisation.organisation_name !== "";
+        if (hasInputs) {
           const res = await addOrganisation(organisation);
-          setOrganisations(res?.data.organisations);
+          setOrganisation(prev => ({ ...prev, organisation_name: "", responsibility: "" }));
+          mutate();
           setStatus(true);
         } else {
-          if (Object.keys(filteredOrganisation).length >= 5) {
-            setStatus(true);
-            setRequired(false);
-            setStep((prev) => prev + 1);
-          } else {
-            setRequired(true);
-          }
+          setStep((prev) => prev + 1); // Allow skip/proceed
+          setStatus(true);
+          setRequired(false);
         }
       }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
       refMyWork.current?.scrollIntoView({ behavior: "smooth" });
     } catch (error) {
-      console.log("Error mengirim data:", error);
+      console.log("Error sending data:", error);
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    onChangeStep(step);
-  }, [step]);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       setStatus(false);
-    }, 5000); // 3 detik
-
-    // Cleanup function untuk mencegah memory leak jika komponen unmount sebelum timeout selesai
-    return () => clearTimeout(timeout);
-  }, [status]);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
       setRequired(false);
-    }, 3000); // 3 detik
-
-    // Cleanup function untuk mencegah memory leak jika komponen unmount sebelum timeout selesai
+    }, 3000);
     return () => clearTimeout(timeout);
-  }, [required]);
+  }, [status, required]);
 
   const before = () => {
-    setLoadingPrefious(true);
-    if (step !== 1) {
-      setStep(step - 1);
-    } else {
-    }
-    setLoadingPrefious(false);
+    if (step !== 1) setStep(step - 1);
   };
 
-  useEffect(() => {
-    if (step === 1 && !hasFetched) {
-      const getAllEdication = async () => {
-        const idString = localStorage.getItem("cv_id");
-        const parsedId = idString !== null ? parseInt(idString) : 0;
-        const res = await getBiodata(parsedId);
 
-        if (res?.data.biodatas) {
-          setBiodata(res.data.biodatas);
-          setHasFetched(true);
-        }
-      };
-      getAllEdication();
-    }
-  }, [step, hasFetched]);
-
-  useEffect(() => {
-    const savedStep = localStorage.getItem("step");
-    if (savedStep) {
-      setStep(parseInt(savedStep, 10));
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("step", step.toString());
-  }, [step]);
-
-  if (!isReady) return <Loading />; // or a loading spinner
+  if (!isReady) return <Loading />;
 
   return (
     <div
@@ -449,7 +390,6 @@ export default function CardInput({ onChangeStep }: CardInputProps) {
     >
       <UploadSuccess type={step} success={status} />
       <UploadRequired type={step} show={required} />
-      {/* Kirim biodata ke child agar tidak undefined */}
 
       {step === 1 && (
         <Biodata

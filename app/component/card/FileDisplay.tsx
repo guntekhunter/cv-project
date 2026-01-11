@@ -1,51 +1,33 @@
 "use client";
-import { getAllData, getCv } from "@/app/fetch/get/fetch";
-import BulletList from "@/app/function/BulletPointFormatter";
-import { DateFormater } from "@/app/function/DateFormater";
-import React, { useEffect, useRef, useState } from "react";
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
+import React, { useEffect, useRef, useState, useMemo } from "react";
 import JSConfetti from "js-confetti";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useParams } from "next/navigation";
 import Button from "@/app/component/buttons/Button";
 import LoginModal from "@/app/component/modal/LoginModal";
 import One from "@/app/component/cv-template/One";
 import Two from "@/app/component/cv-template/Two";
 import Three from "@/app/component/cv-template/Three";
-import { useParams } from "next/navigation";
+import Four from "../cv-template/Four";
+import ResumeSkeleton from "../loading/ResumeSkeleton";
 import { generatePdfTextBased } from "@/app/function/template/generatePdfTextBased";
 import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBased2";
 import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
 import { generatePdfTextBased4 } from "@/app/function/template/generatePdfTextBased4";
-import ResumeSkeleton from "../loading/ResumeSkeleton";
-import Four from "../cv-template/Four";
+import { getCv } from "@/app/fetch/get/fetch"; // Keep for manual specific checks if needed
+import { useCvData } from "@/hook/useCvData";
 
 export default function Page(props: any) {
-  const [biodata, setBiodata] = useState<any>(null);
-  const [socialMedia, setSocialMedia] = useState<any>([]);
-  const [skills, setSkills] = useState<any>([]);
-  const [jobs, setJobs] = useState<any>([]);
-  const [educations, setEducation] = useState<any>([]);
-  const [organisations, setOrganisations] = useState<any>([]);
   const step = props.step;
   const [cvId, setCvId] = useState<number>(0);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [groupedSkills, setGroupedSkills] = useState<string[]>([]);
-  const [groupedSkillsUi, setGroupedSkillsUi] = useState<
-    { title: string; items: string }[]
-  >([]);
-  const [sectionHeight, setSectionHeight] = useState<number>(0);
+  const [personalId, setPersonalId] = useState<number>(0);
   const pdfRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(false);
-  const [image, setImage] = useState<string | null>(null);
   const [openModal, setOpenModal] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [type, setType] = useState(0 || null);
   const [languange, setLanguange] = useState("");
   const params = useParams(); // from `next/navigation`
   const userId = params.id;
-
   const pathname = usePathname();
 
   useEffect(() => {
@@ -53,173 +35,177 @@ export default function Page(props: any) {
     if (storedToken) setToken(storedToken);
   }, [pathname]);
 
-  useEffect(() => {
-    if (sectionRef.current) {
-      const { height } = sectionRef.current.getBoundingClientRect();
-      setSectionHeight(height);
-    }
-  }, [biodata, socialMedia]);
-
+  // Load IDs from storage/params
   useEffect(() => {
     if (typeof window !== "undefined") {
       let id = 0;
-
       if (typeof userId === "string") {
         id = parseInt(userId);
       } else {
         const cvIdString = localStorage.getItem("cv_id");
         id = cvIdString !== null ? parseInt(cvIdString) : 0;
       }
-
       setCvId(id);
+
+      const personalIdString = localStorage.getItem("personal_id");
+      const pId = personalIdString !== null ? parseInt(personalIdString) : 0;
+      setPersonalId(pId);
     }
   }, [userId]);
 
+  // Use Shared Data Hook
+  const { cvData, isLoading } = useCvData(cvId, personalId);
+
+  // Sync specific fields if needed or derive directly
   useEffect(() => {
-    const fetchCv = async () => {
-      try {
-        const res = await getCv(cvId);
-        setType(res?.data.cv.type);
-        setLanguange(res?.data.cv.languange);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    fetchCv();
-  }, [cvId]);
-
-  console.log(type, "ini typenya");
-
-  useEffect(() => {
-    if (cvId > 0) {
-      const getAllTheData = async () => {
-        const personalIdString = localStorage.getItem("personal_id");
-        const personalId =
-          personalIdString !== null ? parseInt(personalIdString) : 0;
-
-        const res = await getAllData(cvId, personalId);
-
-        if (res?.data?.biodata?.photo) {
-          setImage(res?.data.biodata.photo ?? "");
-        }
-
-        if (res) {
-          setBiodata(res?.data.biodata);
-          if (res?.data.socialMedias) setSocialMedia(res.data.socialMedias);
-
-          setSkills(res?.data.others);
-          setJobs(res?.data.jobs);
-          setEducation(res?.data.educations);
-          setOrganisations(res?.data.organisations);
-
-          const data = res?.data.others ?? [];
-
-          // Grouping by year → provider → type
-          const grouped: Record<
-            string,
-            Record<string, Record<string, string[]>>
-          > = {};
-
-          data.forEach(
-            ({
-              name,
-              type,
-              year,
-              profider,
-            }: {
-              name: string;
-              type: string | null;
-              year: string;
-              profider?: string | null;
-            }) => {
-              if (!year || !name) return; // skip invalid entries
-
-              const safeProfider = (profider ?? "").trim();
-              const safeType = (type ?? "").toString().toLowerCase();
-
-              if (!grouped[year]) grouped[year] = {};
-              if (!grouped[year][safeProfider])
-                grouped[year][safeProfider] = {};
-              if (!grouped[year][safeProfider][safeType])
-                grouped[year][safeProfider][safeType] = [];
-
-              grouped[year][safeProfider][safeType].push(name);
-            }
-          );
-
-          const typeLabels: Record<string, string> = {
-            hard_skils:
-              languange === "indonesia" ? "Keahlian Teknis" : "Hard Skills",
-            soft_skils:
-              languange === "indonesia" ? "Keahlian Nonteknis" : "Soft Skills",
-            certificate:
-              languange === "indonesia" ? "Sertifikat" : "Certificate",
-            hoby: languange === "indonesia" ? "Hobi" : "Hobby",
-          };
-
-          // Generate summary string output
-          const output: string[] = [];
-          const outputUi: { title: string; items: string }[] = [];
-
-          Object.keys(grouped)
-            .sort()
-            .forEach((year) => {
-              const profiders = grouped[year];
-
-              Object.keys(profiders).forEach((profider) => {
-                const types = profiders[profider];
-
-                Object.entries(types).forEach(([type, names]) => {
-                  const safeType = (type ?? "").toString().toLowerCase();
-                  const label = typeLabels[safeType] || type || "Unknown";
-
-                  const profiderLabel = profider
-                    ? ` ${languange === "indonesia" ? "dari" : "from"} ${profider}`
-                    : "";
-
-                  const profiderYear = year ? `(${year})` : "";
-
-                  output.push(
-                    `${label}${profiderLabel} ${profiderYear}: ${names.join(", ")}`
-                  );
-
-                  outputUi.push({
-                    title: `${label}${profiderLabel} ${profiderYear}`,
-                    items: names.join(", "),
-                  });
-                });
-              });
-            });
-
-          setGroupedSkills(output);
-          setGroupedSkillsUi(outputUi);
+    if (typeof window !== "undefined" && cvId > 0) {
+      // We might still need getCv for 'type' and 'languange' if not in getAllData
+      const fetchCvSettings = async () => {
+        try {
+          const res = await getCv(cvId);
+          setType(res?.data.cv.type);
+          setLanguange(res?.data.cv.languange);
+        } catch (error) {
+          console.log(error);
         }
       };
-
-      getAllTheData();
+      fetchCvSettings();
     }
-  }, [step, cvId]);
+  }, [cvId]);
 
-  useEffect(() => {
-    return () => {
-      if (image) URL.revokeObjectURL(image);
+
+  // Derive state from cvData
+  let biodata = cvData?.biodata || null;
+  let socialMedia = cvData?.socialMedias || [];
+  let skills = cvData?.others || [];
+  let jobs = cvData?.jobs || [];
+  let educations = cvData?.educations || [];
+  let organisations = cvData?.organisations || [];
+  const image = biodata?.photo || null;
+
+  // --- Realtime Draft Merging ---
+  // If draft data exists, we overlay/append it for preview
+  if (props.draft) {
+    if (step === 1 && props.draft.biodata) {
+      biodata = { ...biodata, ...props.draft.biodata };
+      // Note: Photo changes (base64) might behave differently, assumes draft has string path or base64
+    }
+    if (step === 2 && props.draft.socialMedia) {
+      const draftItem = props.draft.socialMedia;
+      if (draftItem.name || draftItem.link_or_number) {
+        socialMedia = [...socialMedia, { ...draftItem, id: "draft" }];
+      }
+    }
+    if (step === 3 && props.draft.other) {
+      const draftItem = props.draft.other;
+      if (draftItem.name || draftItem.profider) {
+        skills = [...skills, { ...draftItem, id: "draft" }];
+      }
+    }
+    if (step === 4 && props.draft.job) {
+      const draftItem = props.draft.job;
+      // Only show if there's some content
+      if (draftItem.company_name || draftItem.job_name) {
+        jobs = [...jobs, { ...draftItem, id: "draft" }];
+      }
+    }
+    if (step === 5 && props.draft.education) {
+      const draftItem = props.draft.education;
+      if (draftItem.school_name || draftItem.major) {
+        educations = [...educations, { ...draftItem, id: "draft" }];
+      }
+    }
+    if (step === 6 && props.draft.organisation) {
+      const draftItem = props.draft.organisation;
+      if (draftItem.organisation_name) {
+        organisations = [...organisations, { ...draftItem, id: "draft" }];
+      }
+    }
+  }
+
+
+  // Memoize complex calculations
+  const groupedSkillsUi = useMemo(() => {
+    if (!skills || skills.length === 0) return [];
+
+    // Safety check for skills to avoid errors with draft items
+    const safeSkills = skills.map((s: any) => ({
+      ...s,
+      year: s.year || "Now", // Draft might not have year
+    }));
+
+    const grouped: Record<string, Record<string, Record<string, string[]>>> = {};
+
+    safeSkills.forEach(
+      ({ name, type, year, profider }: { name: string; type: string | null; year: string; profider?: string | null }) => {
+        if (!name) return; // skip invalid entries
+
+        const safeProfider = (profider ?? "").trim();
+        const safeType = (type ?? "").toString().toLowerCase();
+
+        // Draft check
+        const safeYear = year.toString();
+
+        if (!grouped[safeYear]) grouped[safeYear] = {};
+        if (!grouped[safeYear][safeProfider]) grouped[safeYear][safeProfider] = {};
+        if (!grouped[safeYear][safeProfider][safeType]) grouped[safeYear][safeProfider][safeType] = [];
+
+        grouped[safeYear][safeProfider][safeType].push(name);
+      }
+    );
+
+    const typeLabels: Record<string, string> = {
+      hard_skils: languange === "indonesia" ? "Keahlian Teknis" : "Hard Skills",
+      soft_skils: languange === "indonesia" ? "Keahlian Nonteknis" : "Soft Skills",
+      certificate: languange === "indonesia" ? "Sertifikat" : "Certificate",
+      hoby: languange === "indonesia" ? "Hobi" : "Hobby",
     };
-  }, [image]);
+
+    const outputUi: { title: string; items: string }[] = [];
+
+    Object.keys(grouped).sort().reverse().forEach((year) => {
+      const profiders = grouped[year];
+      Object.keys(profiders).forEach((profider) => {
+        const types = profiders[profider];
+        Object.entries(types).forEach(([type, names]) => {
+          const safeType = (type ?? "").toString().toLowerCase();
+          const label = typeLabels[safeType] || type || "Unknown";
+          const profiderLabel = profider ? ` ${languange === "indonesia" ? "dari" : "from"} ${profider}` : "";
+          const profiderYear = year !== "Now" ? `(${year})` : "";
+
+          outputUi.push({
+            title: `${label}${profiderLabel} ${profiderYear}`,
+            items: names.join(", "),
+          });
+        });
+      });
+    });
+
+    return outputUi;
+  }, [skills, languange]);
+
+  // Confetti on finish
+  useEffect(() => {
+    if (step === 7) {
+      const jsConfetti = new JSConfetti();
+      jsConfetti.addConfetti({
+        confettiColors: ["#1FC578", "#00371A", "#00FF89", "#338F64"],
+      });
+    }
+  }, [step]);
+
 
   const handleDownloadPDF = async () => {
     if (!token) {
       setOpenModal(true);
       return;
     }
+    setLoading(true);
 
     const getBase64FromUrl = (url: string): Promise<string> => {
       return fetch(url)
         .then((res) => {
-          if (!res.ok) {
-            throw new Error(
-              `Failed to fetch image: ${res.status} ${res.statusText}`
-            );
-          }
+          if (!res.ok) throw new Error(`Failed to fetch image`);
           return res.blob();
         })
         .then((blob) => {
@@ -234,7 +220,6 @@ export default function Page(props: any) {
 
     let base64Image: string | undefined;
 
-    // ✅ Only fetch if image exists and is not empty
     if (image && image.trim() !== "") {
       try {
         base64Image = await getBase64FromUrl(image);
@@ -244,98 +229,59 @@ export default function Page(props: any) {
       }
     }
 
-    console.log(type, "ini typenya");
-    if (type === 0) {
-      generatePdfTextBased({
-        biodata: { ...biodata, photo: base64Image || "" }, // fallback empty
-        socialMedia,
-        groupedSkills,
-        jobs,
-        educations,
-        organisations,
-        languange: props.languange,
-      });
-    } else if (type === 1) {
-      generatePdfTextBased2({
+    const pdfGenerator =
+      type === 0 ? generatePdfTextBased :
+        type === 1 ? generatePdfTextBased2 :
+          type === 2 ? generatePdfTextBased3 :
+            type === 3 ? generatePdfTextBased4 : null;
+
+    if (pdfGenerator) {
+      pdfGenerator({
         biodata: { ...biodata, photo: base64Image || "" },
         socialMedia,
-        groupedSkills,
-        jobs,
-        educations,
-        organisations,
-        languange: props.languange,
-      });
-    } else if (type === 2) {
-      generatePdfTextBased3({
-        biodata: { ...biodata, photo: base64Image || "" },
-        socialMedia,
-        groupedSkills,
-        jobs,
-        educations,
-        organisations,
-        languange: props.languange,
-      });
-    } else if (type === 3) {
-      generatePdfTextBased4({
-        biodata: { ...biodata, photo: base64Image || "" },
-        socialMedia,
-        groupedSkills,
+        groupedSkills: [], // Legacy param, simpler to pass empty if not used by all
         jobs,
         educations,
         organisations,
         languange: props.languange,
       });
     }
+
     localStorage.setItem("create_cv", "true");
     localStorage.setItem("id_cv", `${cvId}`);
     setLoading(false);
   };
 
-  useEffect(() => {
-    const fetch = () => {
-      const jsConfetti = new JSConfetti();
-      jsConfetti.addConfetti({
-        confettiColors: ["#1FC578", "#00371A", "#00FF89", "#338F64"],
-      });
-    };
-    if (step === 7) {
-      fetch();
-    }
-  }, [step]);
-
-  console.log(languange, "ini bahasanya");
 
   return (
     <div
-      className={`bg-[#F6F6F6] w-full min-h-screen flex flex-col p-[2rem] justify-around relative ${
-        step !== 7 ? "text-[.5rem]" : "text-[1rem]"
-      }  relative text-black`}
+      className={`bg-[#F6F6F6] w-full min-h-screen flex flex-col p-[2rem] justify-around relative ${step !== 7 ? "text-[.5rem]" : "text-[1rem]"
+        }  relative text-black`}
     >
       <div className="w-full relative">
         <Button
           loading={loading}
           onClick={handleDownloadPDF}
-          className={`top-[5rem] right-4 z-[1] w-auto px-4 py-2 bg-secondary text-accent rounded transition-opacity duration-500 delay-300 opacity-100 hover:bg-secondary hover:opacity-80 shadow-lg text-[.8rem] ${
-            step !== 7 ? "hidden" : "block"
-          } z-100`}
+          className={`top-[5rem] right-4 z-[1] w-auto px-4 py-2 bg-secondary text-accent rounded transition-opacity duration-500 delay-300 opacity-100 hover:bg-secondary hover:opacity-80 shadow-lg text-[.8rem] ${step !== 7 ? "hidden" : "block"
+            } z-100`}
         >
           Download PDF
         </Button>
       </div>
       <LoginModal step={step} isOpen={openModal} setOpenModal={setOpenModal} />
 
-      {/* <div className="bg-[#F6F6F6] w-full min-h-screen flex flex-col items-center justify-center p-[2rem] relative text-black"> */}
       <div
-        // className="w-full mx-[1rem] my-[1rem] bg-white px-[2rem] py-[2rem] space-y-[1rem] h-auto overflow-visible"
         className="w-full md:mx-[1rem] md:my-[1rem] bg-white space-y-[1rem]"
         style={{
-          minHeight: "100vh", // allow full height
+          minHeight: "100vh",
           height: "auto",
           overflow: "visible",
         }}
         ref={pdfRef}
       >
-        {type === 0 ? (
+        {isLoading && !biodata ? (
+          <ResumeSkeleton />
+        ) : type === 0 ? (
           <One
             biodata={biodata}
             step={step}
@@ -390,3 +336,4 @@ export default function Page(props: any) {
     </div>
   );
 }
+

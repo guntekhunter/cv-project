@@ -46,16 +46,9 @@ export async function POST(req: NextRequest) {
       newOther = data;
     }
 
-    // 4. Get updated list of all "Other" entries for given cv_id
-    const { data: others, error: listError } = await supabase
-      .from("Other")
-      .select("*")
-      .eq("cv_id", reqBody.cv_id)
-      .order("id", { ascending: true });
+    // 4. List fetch REMOVED for optimization
 
-    if (listError) throw listError;
-
-    return NextResponse.json({ status: true, data: newOther, others });
+    return NextResponse.json({ status: true, data: newOther });
   } catch (err: any) {
     console.error("Supabase error:", err);
     return NextResponse.json(

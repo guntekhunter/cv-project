@@ -1,12 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import InputField from "../input/InputField";
-import InputPhoto from "../input/InputPhoto";
 import Label from "../input/Label";
-import MainButton from "../buttons/MainButton";
-import TextArea from "../input/TextArea";
+import TextAreaBulletPoint from "../input/TextAreaBulletPoint";
 import InputDate from "../input/Date";
 import DropDown from "../input/DropDown";
+import Button from "../buttons/Button";
 import {
   closestCenter,
   DndContext,
@@ -23,22 +22,19 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import SortableItem from "./sortable/SortableItem";
 import { deleteJob } from "@/app/fetch/delete/fetch";
 import {
   generateJobDescription,
-  getJobs,
   getSubscription,
-} from "@/app/fetch/get/fetch";
+} from "@/app/fetch/get/fetch"; // getJobs removed
 import { addJob } from "@/app/fetch/add/fetch";
-import Button from "../buttons/Button";
-import TextAreaBulletPoint from "../input/TextAreaBulletPoint";
 import SortableItemJob from "./sortable/SortableItemJob";
 import Required from "../error/Required";
 import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
 import getCookie from "@/app/function/GetCookies";
 import LoginModal from "../modal/LoginModal";
+import { useCvData } from "@/hook/useCvData";
 
 type JobType = {
   company_name: string;
@@ -80,12 +76,16 @@ export default function Job({
   languange,
 }: JobProps) {
   const [job, setJob] = useState<JobType>(theData);
-  const [jobs, setJobs] = useState<JobType[]>([]);
+  // Removed local 'jobs' state init to empty, will rely on SWR mostly but need local for drag
+  // Actually dnd-kit needs local state to handle drag immediately
+  // We will initialize jobs from SWR and keep it in sync
+
   const [added, setAdded] = useState(false);
   const [filteredJob, setFilteredJob] = useState<any>({});
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
   const [cvId, setCvId] = useState<number>(0);
+  const [personalId, setPersonalId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
 
@@ -93,7 +93,19 @@ export default function Job({
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [userId, setUserId] = useState<number | null>(null);
 
+  // SWR
+  const { cvData, mutate } = useCvData(cvId, personalId);
+  const [jobs, setJobs] = useState<any[]>([]);
+
+  // Sync SWR data to local state for Drag & Drop support
+  useEffect(() => {
+    if (cvData?.jobs) {
+      setJobs(cvData.jobs);
+    }
+  }, [cvData]);
+
   const sensors = useSensors(useSensor(PointerSensor));
+
   const handleDragEnd = async (event: any) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
@@ -105,23 +117,23 @@ export default function Job({
     const [movedItem] = newOrder.splice(oldIndex, 1);
     newOrder.splice(newIndex, 0, movedItem);
 
-    // ✅ Update each item's order_index based on new position
     const updatedOrder = newOrder.map((item: any, index: any) => ({
       ...item,
-      order_index: index + 1, // or index, depending on your system
+      order_index: index + 1,
     }));
 
     setJobs(updatedOrder);
+    // Optimistic SWR update for order
+    if (cvData) {
+      mutate({ ...cvData, jobs: updatedOrder }, false);
+    }
+
     try {
-      const res = await editJobDragable(updatedOrder);
-      // if (res?.status === 200) {
-      //   console.log("Organisations order updated successfully!");
-      // }
+      await editJobDragable(updatedOrder);
+      mutate(); // revalidate
     } catch (error) {
-      console.error(
-        "Failed to update organisations order on the server",
-        error
-      );
+      console.error(error);
+      mutate(); // rollback
     }
   };
 
@@ -149,23 +161,22 @@ export default function Job({
 
   useEffect(() => {
     const cvIdString = localStorage.getItem("cv_id");
-    if (cvIdString) {
-      setCvId(parseInt(cvIdString));
-    }
+    if (cvIdString) setCvId(parseInt(cvIdString));
+
+    const pIdString = localStorage.getItem("personal_id");
+    if (pIdString) setPersonalId(parseInt(pIdString));
   }, []);
 
   const handleChange = (field: string, value: string) => {
-    if (!added) {
-    } else {
-      if (!Object.keys(job).includes(field)) return; // Mencegah field yang tidak valid
+    if (added) {
+      if (!Object.keys(job).includes(field)) return;
       const updatedJob = {
         ...job,
-        [field]: field.includes("date") ? new Date(value) : value, // ✅ Convert string to Date object
+        [field]: field.includes("date") ? new Date(value) : value,
       };
 
       setJob(updatedJob);
       onJobChange(updatedJob);
-      // isAdded(true);
     }
   };
 
@@ -187,7 +198,7 @@ export default function Job({
   };
 
   const addNewJob = async () => {
-    setLoading(!loading);
+    setLoading(true);
     const filteredJob = Object.fromEntries(
       Object.entries(job).filter(
         ([key, value]) =>
@@ -202,14 +213,26 @@ export default function Job({
 
     const hasMissingFields = Object.keys(filteredJob).length > 0;
     try {
-      // Use `hasMissingFields` instead of waiting for `isRequired`
       if (!hasMissingFields) {
         const res = await addJob({ ...job, cv_id: cvId });
+
+        // OPTIMIZED: Update SWR cache manually by appending the new item
+        // API now returns { status: true, data: newJob }
+        if (res?.data?.data && cvData) {
+          const newJob = res.data.data;
+          const currentJobs = cvData.jobs || [];
+          await mutate({ ...cvData, jobs: [...currentJobs, newJob] }, false);
+        } else {
+          // Fallback
+          await mutate();
+        }
+
         setAdded(!added);
         const newAdd = !added;
         onAddedChange(newAdd);
 
-        setJobs(res?.data.jobs);
+        // setJobs(res?.data.jobs); // handled by mutate/SWR
+
         const updatedJob = {
           ...theData,
           company_name: "",
@@ -221,7 +244,6 @@ export default function Job({
         };
         setJob(updatedJob);
         onJobChange(updatedJob);
-        // setStep((prev) => prev + 1);
         setStatus(true);
       } else {
         if (Object.keys(filteredJob).length >= 5) {
@@ -238,19 +260,34 @@ export default function Job({
     }
   };
 
+  // --- Optimistic Delete ---
   const deleteOnList = async (id: any, cv: any) => {
-    const data = {
-      id,
-      cv,
-    };
-    const res = await deleteJob(data);
-    setJobs(res?.data.updatedData || []);
+    // 1. Instant UI Feedback
+    const currentJobs = [...jobs];
+    const newJobs = currentJobs.filter(j => j.id !== id);
+    setJobs(newJobs);
+
+    // 2. Sync SWR cache
+    if (cvData) {
+      mutate({ ...cvData, jobs: newJobs }, false);
+    }
+
+    try {
+      const data = { id, cv };
+      await deleteJob(data);
+      // SUCCESS: No need to re-fetch/mutate, our optimistic update is final.
+    } catch (error) {
+      console.error("Delete failed", error);
+      // REVERT: If API fails, re-fetch to restore correct state
+      mutate(); // rollback
+    }
   };
 
   const handleFieldSave = async (updated: any) => {
     try {
       const res = await editJob(updated);
-      setJobs(res?.data.updatedData || []);
+      await mutate();
+      // setJobs(res?.data.updatedData || []);
     } catch (err) {
       console.error("Failed to save:", err);
     }
@@ -259,29 +296,21 @@ export default function Job({
   useEffect(() => {
     const timeout = setTimeout(() => {
       setRequired(false);
-    }, 3000); // 3 detik
-
-    // Cleanup function untuk mencegah memory leak jika komponen unmount sebelum timeout selesai
+    }, 3000);
     return () => clearTimeout(timeout);
   }, [required]);
 
-  useEffect(() => {
-    const getAllJob = async () => {
-      const idString = localStorage.getItem("cv_id");
-      const parsedId = idString !== null ? parseInt(idString) : 0;
-      const res = await getJobs(parsedId);
-      setJobs(res?.data.jobs || []);
-    };
-    getAllJob(); // <== invoke the function
-  }, []);
+  // REMOVED manual getAllJob effect
+  // useEffect(() => {
+  //   const getAllJob = async () => { ... }
+  // }, []);
 
   useEffect(() => {
     if (status) {
       const timer = setTimeout(() => {
         setStatus(false);
-      }, 800); // 2 seconds
-
-      return () => clearTimeout(timer); // Cleanup if component unmounts
+      }, 800);
+      return () => clearTimeout(timer);
     }
   }, [status]);
 
@@ -294,13 +323,11 @@ export default function Job({
 
   const handleGenerateJobDescription = async () => {
     if (!token) {
-      // localStorage.setItem("is_scor", "true");
       localStorage.setItem("is_generated", "true");
-      await new Promise((r) => setTimeout(r, 0)); // flush event loop
+      await new Promise((r) => setTimeout(r, 0));
       setModalIsOpen(true);
     } else {
       setLoadingGenerate(true);
-      // Ambil data dari state biodata
       const jobTitle = job.job_name || "";
       const company = job.company_name || "";
       const role = job.job_type || "";
@@ -310,7 +337,6 @@ export default function Job({
       const receivedChunks: string[] = [];
       const totalExpectedChunks = 1000;
 
-      // Kosongkan dulu field biar bisa "streaming ketik"
       setJob((prev) => ({ ...prev, responsibility: "" }));
 
       const fullResponse = await generateJobDescription(
@@ -323,13 +349,11 @@ export default function Job({
         (chunk: string) => {
           receivedChunks.push(chunk);
 
-          // Update responsibility secara realtime
           setJob((prev) => ({
             ...prev,
             responsibility: (prev.responsibility || "") + chunk,
           }));
 
-          // progress calculation
           const progress = Math.min(
             (receivedChunks.length / totalExpectedChunks) * 100,
             100
@@ -344,18 +368,17 @@ export default function Job({
 
       if (subscriptionId) {
         const data = {
-          id: subscriptionId, // id from Supabase
-          update_limit: subscriptionScor + 1, // increment safely
+          id: subscriptionId,
+          update_limit: subscriptionScor + 1,
         };
-
         await editSubscription(data);
       }
 
-      // Pastikan hasil final tersimpan di responsibility
       setJob((prev) => ({
         ...prev,
         responsibility: receivedChunks.join(""),
       }));
+      setLoadingGenerate(false); // finish loading
     }
   };
 
@@ -366,26 +389,6 @@ export default function Job({
       <h1 className="font-bold md:text-[1.5rem] w-full md:text-left text-center">
         Riwayat Pekerjaan
       </h1>
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragEnd={handleDragEnd}
-      >
-        <SortableContext
-          items={jobs.map((item: any) => item.id)}
-          strategy={verticalListSortingStrategy}
-        >
-          {jobs?.map((item: any, key: any) => (
-            <SortableItemJob
-              key={item.id}
-              item={item}
-              index={key}
-              editJobName={handleFieldSave}
-              deleteOnList={deleteOnList}
-            />
-          ))}
-        </SortableContext>
-      </DndContext>
       <div className={`${added ? "" : "hidden"}`}>
         <div className="py-[2rem] md:text-[.9rem] text-[.7rem] space-y-[1rem]">
           <div className="space-y-[.5rem]">
@@ -398,9 +401,8 @@ export default function Job({
             />
             <Required
               required="masukkan nama perusahaamu"
-              className={`${
-                filteredJob.company_name === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredJob.company_name === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -413,9 +415,8 @@ export default function Job({
             />
             <Required
               required="masukkan Deskripsi Perusahaanmu"
-              className={`${
-                filteredJob.company_description === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredJob.company_description === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -478,9 +479,8 @@ export default function Job({
             />
             <Required
               required="masukkan Kantormu"
-              className={`${
-                filteredJob.responsibility === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredJob.responsibility === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -498,9 +498,8 @@ export default function Job({
             />
             <Required
               required="masukkan alamat kampusmu"
-              className={`${
-                filteredJob.job_type === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredJob.job_type === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -508,9 +507,8 @@ export default function Job({
             <InputDate name="start_date" onChange={handleChange} />
             <Required
               required="masukkan alamat kampusmu"
-              className={`${
-                filteredJob.start_date === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredJob.start_date === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -518,9 +516,8 @@ export default function Job({
             <InputDate name="end_date" onChange={handleChange} />
             <Required
               required="masukkan alamat kampusmu"
-              className={`${
-                filteredJob.end_date === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredJob.end_date === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <Button
@@ -534,9 +531,8 @@ export default function Job({
       </div>
       <button
         onClick={addingJob}
-        className={`w-full md:h-[5rem] h-[4rem] rounded-md border-[1.5px] border-dashed border-[#828282] justify-around flex align-middle items-center ${
-          added ? "hover:bg-[#ffe9e9]" : "hover:bg-[#efe9ff]"
-        } ease-in-out duration-500 cursor-pointer`}
+        className={`w-full md:h-[5rem] h-[4rem] rounded-md border-[1.5px] border-dashed border-[#828282] justify-around flex align-middle items-center ${added ? "hover:bg-[#ffe9e9]" : "hover:bg-[#efe9ff]"
+          } ease-in-out duration-500 cursor-pointer`}
       >
         <div>
           {added ? (
@@ -550,6 +546,26 @@ export default function Job({
           )}
         </div>
       </button>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={jobs.map((item: any) => item.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          {jobs?.map((item: any, key: any) => (
+            <SortableItemJob
+              key={item.id}
+              item={item}
+              index={key}
+              editJobName={handleFieldSave}
+              deleteOnList={deleteOnList}
+            />
+          ))}
+        </SortableContext>
+      </DndContext>
     </div>
   );
 }

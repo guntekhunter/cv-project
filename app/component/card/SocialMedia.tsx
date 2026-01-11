@@ -1,10 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import InputField from "../input/InputField";
-import InputPhoto from "../input/InputPhoto";
 import Label from "../input/Label";
-import MainButton from "../buttons/MainButton";
-import TextArea from "../input/TextArea";
 import DropDown from "../input/DropDown";
 import {
   closestCenter,
@@ -16,7 +13,7 @@ import {
 import { editSocialMediaDragable } from "@/app/fetch/edit/fetch";
 import { addSocialMedia } from "@/app/fetch/add/fetch";
 import { deleteSocialMedia } from "@/app/fetch/delete/fetch";
-import { getSocialMedias } from "@/app/fetch/get/fetch";
+// getSocialMedias removed
 import {
   SortableContext,
   verticalListSortingStrategy,
@@ -24,6 +21,7 @@ import {
 import SortableItemSocialMedia from "./sortable/SortableItemSocialMedia";
 import Button from "../buttons/Button";
 import SuccessAdd from "../modal/SuccessAdd";
+import { useCvData } from "@/hook/useCvData";
 
 type SocialMediaType = {
   name: string;
@@ -44,16 +42,26 @@ export default function SocialMedia({
   onSocialMediaChange,
 }: SocialMediaProps) {
   const [socialMedia, setSocialMedia] = useState<SocialMediaType>(theData);
-  const [socialMedias, setSocialMedias] = useState<SocialMediaType[]>([]);
-  const [filteredSocialMedia, setFilteredSocialMedia] = useState<any>({});
   const [added, setAdded] = useState(false);
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
   const [userId, setUserId] = useState<number>();
-  const [personalId, setPersonalId] = useState<number>(0);
+  const [cvId, setCvId] = useState<number>(0); // needed for hook
   const [loading, setLoading] = useState(false);
 
+  // SWR Hook
+  const { cvData, mutate } = useCvData(cvId, userId || 0);
+  const [socialMedias, setSocialMedias] = useState<any[]>([]);
+
+  // Sync SWR data to local state for Drag & Drop
+  useEffect(() => {
+    if (cvData?.socialMedias) {
+      setSocialMedias(cvData.socialMedias);
+    }
+  }, [cvData]);
+
   const sensors = useSensors(useSensor(PointerSensor));
+
   const handleDragEnd = async (event: any) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
@@ -67,32 +75,33 @@ export default function SocialMedia({
     const [movedItem] = newOrder.splice(oldIndex, 1);
     newOrder.splice(newIndex, 0, movedItem);
 
-    // ✅ Update each item's order_index based on new position
     const updatedOrder = newOrder.map((item: any, index: any) => ({
       ...item,
-      order_index: index + 1, // or index, depending on your system
+      order_index: index + 1,
     }));
 
     setSocialMedias(updatedOrder);
+    // Optimistic Update order in cache
+    if (cvData) {
+      mutate({ ...cvData, socialMedias: updatedOrder }, false);
+    }
+
     try {
-      const res = await editSocialMediaDragable(updatedOrder);
-      // if (res?.status === 200) {
-      //   console.log("Organisations order updated successfully!");
-      // }
+      await editSocialMediaDragable(updatedOrder);
+      mutate();
     } catch (error) {
-      console.error(
-        "Failed to update organisations order on the server",
-        error
-      );
+      console.error("Failed to update order", error);
+      mutate();
     }
   };
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const storedId = localStorage.getItem("personal_id");
-      if (storedId) {
-        setUserId(parseInt(storedId));
-      }
+      if (storedId) setUserId(parseInt(storedId));
+
+      const storedCvId = localStorage.getItem("cv_id");
+      if (storedCvId) setCvId(parseInt(storedCvId));
     }
   }, []);
 
@@ -103,14 +112,12 @@ export default function SocialMedia({
   }, [theData]);
 
   const handleChange = (field: string, value: string) => {
-    if (!Object.keys(socialMedia).includes(field)) return; // Mencegah field yang tidak valid
-
+    if (!Object.keys(socialMedia).includes(field)) return;
     const updatedSocialMedia = { ...socialMedia, [field]: value };
     setSocialMedia(updatedSocialMedia);
     onSocialMediaChange(updatedSocialMedia);
   };
 
-  // ini tambahannya
   const addingMediaSocial = () => {
     setAdded(!added);
     const newAdd = !added;
@@ -125,25 +132,50 @@ export default function SocialMedia({
   };
 
   const addNewSocialMedia = async () => {
-    setLoading(!loading);
+    setLoading(true);
+    // Filter out unwanted keys like 'major'/'ipk' if they exist in state but not social types
     const filteredSocialMedia = Object.fromEntries(
       Object.entries(socialMedia).filter(
         ([key, value]) => key !== "major" && key !== "ipk" && value === ""
       )
     );
 
-    setFilteredSocialMedia(filteredSocialMedia);
-
     const hasMissingFields = Object.keys(filteredSocialMedia).length > 0;
-    // Use `hasMissingFields` instead of waiting for `isRequired`
+
     try {
       if (!hasMissingFields) {
         const res = await addSocialMedia(socialMedia, userId);
+
+        // OPTIMIZED: Update SWR cache manually by appending
+        if (res?.data?.data && cvData) {
+          const newSocial = res.data.data;
+          const currentList = cvData.socialMedias || [];
+          // If it was an update (id exists) we replace, if new we push.
+          // API logic handles upsert, but typically returns the new/updated item.
+          // Check if item with same ID exists in list
+          const index = currentList.findIndex((i: any) => i.id === newSocial.id);
+          let newList;
+          if (index !== -1) {
+            // update existing
+            newList = [...currentList];
+            newList[index] = newSocial;
+          } else {
+            // add new
+            newList = [...currentList, newSocial];
+          }
+          await mutate({ ...cvData, socialMedias: newList }, false);
+        } else {
+          // Fallback
+          await mutate();
+        }
+
+
         setAdded(!added);
         const newAdd = !added;
         onAddedChange(newAdd);
 
-        setSocialMedias(res?.data.socialMedias);
+        // setSocialMedias(...) removed, handled by SWR
+
         const updatedSocialMedias = {
           ...theData,
           name: "",
@@ -151,7 +183,6 @@ export default function SocialMedia({
         };
         setSocialMedia(updatedSocialMedias);
         onSocialMediaChange(updatedSocialMedias);
-        // setStep((prev) => prev + 1);
         setStatus(true);
       } else {
         if (Object.keys(filteredSocialMedia).length >= 3) {
@@ -169,46 +200,43 @@ export default function SocialMedia({
   };
 
   const deleteOnList = async (id: any, cv: any) => {
-    const data = {
-      id,
-      cv,
-      personalId: userId,
-    };
-    const res = await deleteSocialMedia(data);
-    setSocialMedias(res?.data.updatedData || []);
+    // 1. Instant UI Feedback
+    const currentList = [...socialMedias];
+    const newList = currentList.filter(e => e.id !== id);
+    setSocialMedias(newList);
+
+    // 2. Sync SWR cache
+    if (cvData) {
+      mutate({ ...cvData, socialMedias: newList }, false);
+    }
+
+    try {
+      const data = {
+        id,
+        cv,
+        personalId: userId,
+      };
+      await deleteSocialMedia(data);
+      // SUCCESS: Optimistic update is final. No mutate.
+    } catch (error) {
+      console.error("Delete failed", error);
+      mutate();
+    }
   };
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       setRequired(false);
-    }, 800); // 3 detik
-
-    // Cleanup function untuk mencegah memory leak jika komponen unmount sebelum timeout selesai
+    }, 800);
     return () => clearTimeout(timeout);
   }, [required]);
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const idString = localStorage.getItem("personal_id");
-      const parsedId = idString !== null ? parseInt(idString) : 0;
-      setPersonalId(parsedId);
-    }
-  }, []);
-
-  useEffect(() => {
-    const getAllEdication = async () => {
-      const idString = localStorage.getItem("personal_id");
-      const parsedId = idString !== null ? parseInt(idString) : 0;
-      // setPersonalId(parsedId);
-      const res = await getSocialMedias(parsedId);
-      setSocialMedias(res?.data.socialMedias || []);
-    };
-    getAllEdication(); // <== invoke the function
-  }, []);
+  // Removed manual fetch
+  // useEffect(() => { ... }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
-      e.preventDefault(); // optional: prevent form submission if needed
+      e.preventDefault();
       addNewSocialMedia();
     }
   };
@@ -217,9 +245,9 @@ export default function SocialMedia({
     if (status) {
       const timer = setTimeout(() => {
         setStatus(false);
-      }, 800); // 2 seconds
+      }, 800);
 
-      return () => clearTimeout(timer); // Cleanup if component unmounts
+      return () => clearTimeout(timer);
     }
   }, [status]);
 
@@ -229,25 +257,6 @@ export default function SocialMedia({
       <h1 className="font-bold md:text-[1.5rem] w-full text-center md:text-left">
         Isi Sosial Media
       </h1>
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragEnd={handleDragEnd}
-      >
-        <SortableContext
-          items={socialMedias.map((item: any) => item.id)}
-          strategy={verticalListSortingStrategy}
-        >
-          {socialMedias?.map((item: any, key: any) => (
-            <SortableItemSocialMedia
-              key={item.id}
-              item={item}
-              index={key}
-              deleteOnList={deleteOnList}
-            />
-          ))}
-        </SortableContext>
-      </DndContext>
       <div className={`${added ? "" : "hidden"}`}>
         <div className="py-[2rem] md:text-[.9rem] text-[.7rem] space-y-[1rem]">
           <div className="space-y-[.5rem]">
@@ -288,9 +297,8 @@ export default function SocialMedia({
       </div>
       <button
         onClick={addingMediaSocial}
-        className={`w-full md:h-[5rem] h-[4rem] rounded-md border-[1.5px] border-dashed border-[#828282] justify-around flex align-middle items-center ${
-          added ? "hover:bg-[#ffe9e9]" : "hover:bg-[#efe9ff]"
-        } ease-in-out duration-500 cursor-pointer`}
+        className={`w-full md:h-[5rem] h-[4rem] rounded-md border-[1.5px] border-dashed border-[#828282] justify-around flex align-middle items-center ${added ? "hover:bg-[#ffe9e9]" : "hover:bg-[#efe9ff]"
+          } ease-in-out duration-500 cursor-pointer`}
       >
         <div>
           {added ? (
@@ -304,6 +312,25 @@ export default function SocialMedia({
           )}
         </div>
       </button>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={socialMedias.map((item: any) => item.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          {socialMedias?.map((item: any, key: any) => (
+            <SortableItemSocialMedia
+              key={item.id}
+              item={item}
+              index={key}
+              deleteOnList={deleteOnList}
+            />
+          ))}
+        </SortableContext>
+      </DndContext>
     </div>
   );
 }

@@ -25,16 +25,9 @@ export async function POST(req: NextRequest) {
 
     if (insertError) throw insertError;
 
-    // 2. Fetch all education entries for the same CV
-    const { data: educations, error: fetchError } = await supabase
-      .from("Education")
-      .select("*")
-      .eq("cv_id", reqBody.cv_id)
-      .order("order_index", { ascending: true }); // Remove if order_index doesn't exist
+    // 2. Fetch step REMOVED for optimization
 
-    if (fetchError) throw fetchError;
-
-    return NextResponse.json({ status: true, data: newEducation, educations });
+    return NextResponse.json({ status: true, data: newEducation });
   } catch (err: any) {
     console.error("Supabase error:", err);
     return NextResponse.json(

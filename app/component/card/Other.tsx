@@ -1,19 +1,16 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import InputField from "../input/InputField";
-import InputPhoto from "../input/InputPhoto";
 import Label from "../input/Label";
-import MainButton from "../buttons/MainButton";
-import TextArea from "../input/TextArea";
 import DropDown from "../input/DropDown";
 import Button from "../buttons/Button";
 import { addOther } from "@/app/fetch/add/fetch";
-import { getOthers } from "@/app/fetch/get/fetch";
 import { deleteOther } from "@/app/fetch/delete/fetch";
 import LitleCard from "./cardLoops/LitleCard";
 import DatePickerYear from "../input/DatePickerYear";
 import Required from "../error/Required";
 import SuccessAdd from "../modal/SuccessAdd";
+import { useCvData } from "@/hook/useCvData";
 
 type OtherType = {
   type: string;
@@ -27,6 +24,8 @@ type OtherProps = {
   theData: OtherType;
   onOtherChange: (updatedOtherMedia: OtherType) => void;
   onAddedChange: (val: boolean) => void;
+  // We allow passing IDs optionally, but we'll try to get them from storage/hook if missing
+  cvId?: number;
 };
 
 export default function Other({
@@ -35,19 +34,32 @@ export default function Other({
   onAddedChange,
 }: OtherProps) {
   const [other, setOther] = useState<OtherType>(theData);
-  const [others, setOthers] = useState<OtherType[]>([]);
+  // Remove local 'others' state, strictly use SWR data
   const [filteredOther, setFilteredOther] = useState<any>({});
   const [added, setAdded] = useState(false);
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
+
+  // IDs state
   const [cvId, setCvId] = useState<number>(0);
+  const [personalId, setPersonalId] = useState<number>(0);
+
   const [loading, setLoading] = useState(false);
+
+  // --- SWR Integration ---
+  // We need both IDs to fetch using the shared hook
+  const { cvData, mutate } = useCvData(cvId, personalId);
+  const others = cvData?.others || [];
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const cvIdString = localStorage.getItem("cv_id");
       const parsedCvId = cvIdString !== null ? parseInt(cvIdString) : 0;
       setCvId(parsedCvId);
+
+      const pIdString = localStorage.getItem("personal_id");
+      const parsedPId = pIdString !== null ? parseInt(pIdString) : 0;
+      setPersonalId(parsedPId);
     }
   }, []);
 
@@ -58,8 +70,7 @@ export default function Other({
   }, [theData]);
 
   const handleChange = (field: string, value: string) => {
-    if (!Object.keys(other).includes(field)) return; // Mencegah field yang tidak valid
-
+    if (!Object.keys(other).includes(field)) return;
     const updatedOther = { ...other, [field]: value };
     setOther(updatedOther);
     onOtherChange(updatedOther);
@@ -74,7 +85,7 @@ export default function Other({
 
     const requiredFields = ["name"];
     if (other.type === "certificate") {
-      requiredFields.push("profider"); // 👈 make sure consistent everywhere
+      requiredFields.push("profider");
     }
 
     const filteredOther = Object.fromEntries(
@@ -90,15 +101,24 @@ export default function Other({
     try {
       if (!hasMissingFields) {
         const payload = { ...other, cv_id: cvId };
+
         const res = await addOther(payload);
 
-        setAdded((prev) => !prev); // ✅ just toggle once
-        setOthers(res?.data.others);
+        if (res?.data?.data && cvData) {
+          // OPTIMIZED: Update cache manually by appending single item
+          const newOther = res.data.data;
+          const currentOthers = cvData.others || [];
+          await mutate({ ...cvData, others: [...currentOthers, newOther] }, false);
+        } else {
+          await mutate(); // Fallback
+        }
+
+        setAdded((prev) => !prev);
 
         const updatedOther: OtherType = {
           ...other,
           name: "",
-          profider: "", // reset properly
+          profider: "",
         };
         setOther(updatedOther);
         onOtherChange(updatedOther);
@@ -115,28 +135,33 @@ export default function Other({
     }
   };
 
-  useEffect(() => {
-    const getAllOther = async () => {
-      const idString = localStorage.getItem("cv_id");
-      const parsedId = idString !== null ? parseInt(idString) : 0;
-      const res = await getOthers(parsedId);
-      setOthers(res?.data.others || []);
-    };
-    getAllOther(); // <== invoke the function
-  }, [cvId]);
 
-  const deleteOnList = async (id: any, cv_id: any) => {
-    const data = {
-      id,
-      cv_id,
-    };
-    const res = await deleteOther(data);
-    setOthers(res?.data.updatedData || []);
+  // --- Optimistic Delete ---
+  const deleteOnList = async (id: number, cv_id: number) => {
+    // Immediate UI update attempt
+    const currentOthers = [...others];
+    const newOthers = currentOthers.filter((item: any) => item.id !== id);
+
+    // 1. Optimistic update: Update SWR cache locally immediately
+    // We construct the new data shape. Assuming cvData structure.
+    if (cvData) {
+      mutate({ ...cvData, others: newOthers }, false);
+    }
+
+    try {
+      const data = { id, cv_id: cv_id };
+      await deleteOther(data);
+      // SUCCESS: Optimistic update is final.
+    } catch (error) {
+      console.error("Delete failed", error);
+      // Rollback if needed
+      mutate();
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
-      e.preventDefault(); // optional: prevent form submission if needed
+      e.preventDefault();
       addNewOther();
     }
   };
@@ -145,9 +170,8 @@ export default function Other({
     if (status) {
       const timer = setTimeout(() => {
         setStatus(false);
-      }, 800); // 2 seconds
-
-      return () => clearTimeout(timer); // Cleanup if component unmounts
+      }, 800);
+      return () => clearTimeout(timer);
     }
   }, [status]);
 
@@ -160,6 +184,7 @@ export default function Other({
         Isi Keahlian/Sertifikat
       </h1>
       <div className="flex flex-wrap gap-2">
+        {/* Render from SWR data */}
         {others?.map((item: any, index: any) => (
           <LitleCard
             key={index}

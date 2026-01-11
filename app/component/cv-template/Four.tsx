@@ -170,36 +170,36 @@ export default function Four(props: any) {
 
         {/* CONTACT INFO */}
         <div
-          className={`flex flex-col gap-3 font-medium text-gray-600 mt-2 ${props.step !== 7
+          className={`flex flex-col gap-1 font-medium text-gray-600 mt-2 ${props.step !== 7
             ? "md:text-[.3rem] text-[.25rem]"
             : "md:text-[.5rem] text-[.25rem]"
             }`}
         >
           {props.biodata?.no_hp && (
-            <div className="flex items-center gap-3 justify-end">
-              <span>{props.biodata.no_hp}</span>
+            <div className="flex items-center gap-3 justify-start">
               <span className="font-bold text-gray-900">M</span>
+              <span>{props.biodata.no_hp}</span>
             </div>
           )}
           {props.biodata?.myemail && (
-            <div className="flex items-center gap-3 justify-end">
-              <span>{props.biodata.myemail}</span>
+            <div className="flex items-center gap-3 justify-start">
               <span className="font-bold text-gray-900">@</span>
+              <span>{props.biodata.myemail}</span>
             </div>
           )}
           {props.socialMedia?.map((item: any, index: number) => (
             <div
               key={index}
-              className="flex items-center gap-3 justify-end"
+              className="flex items-center gap-3 justify-start"
             >
-              <span className="break-all">{item.link_or_number}</span>
               <span className="font-bold text-gray-900">W</span>
+              <span className="break-all">{item.link_or_number}</span>
             </div>
           ))}
           {props.biodata?.address && (
-            <div className="flex items-center gap-3 justify-end">
-              <span>{props.biodata.address}</span>
+            <div className="flex items-center gap-3 justify-start">
               <MapPinIcon className="w-4 h-4 text-gray-900" />
+              <span>{props.biodata.address}</span>
             </div>
           )}
         </div>

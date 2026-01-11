@@ -15,17 +15,11 @@ export async function POST(req: NextRequest) {
 
     if (deleteError) throw deleteError;
 
-    // 2. Fetch updated list of organisations for the same CV
-    const { data: organisations, error: fetchError } = await supabase
-      .from("Organisation")
-      .select("*")
-      .eq("cv_id", reqBody.cv); // Make sure `cv` is correct
-
-    if (fetchError) throw fetchError;
+    // 2. Fetch updated list REMOVED for optimization
 
     return NextResponse.json({
+      status: true,
       deleted,
-      organisations,
     });
   } catch (err: any) {
     console.error("Supabase error:", err);
