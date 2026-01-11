@@ -95,6 +95,7 @@ Urutan:
 Ini bagian yang **paling diperhatikan HRD**.
 
 Susun dari:
+
 ➡️ Pengalaman terbaru  
 ➡️ Ke pengalaman lama
 
@@ -149,6 +150,7 @@ Masukkan:
 Banyak CV gagal bukan karena isinya jelek, tapi karena susunannya salah.
 
 Kesalahan yang sering terjadi:
+
 ❌ Data tidak berurutan  
 ❌ Informasi penting malah di akhir  
 ❌ Terlalu panjang (lebih dari 2 halaman)  
