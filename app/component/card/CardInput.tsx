@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { mutate as globalMutate } from "swr";
 import Biodata from "./Biodata";
 import MainButton from "../buttons/MainButton";
 import {
@@ -253,7 +254,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
         try {
           if (biodata.id && biodata.id !== 0) {
             await editPersonalData({ ...biodata, no_hp: Number(biodata.no_hp) });
-            mutate();
+            globalMutate([cvId, userId]);
             setStep((prev) => prev + 1);
             setStatus(true);
           } else {
@@ -264,7 +265,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
               localStorage.setItem("personal_id", newUserId.toString());
 
               // Mutate SWR to update preview
-              mutate();
+              globalMutate([cvId, newUserId]);
 
               setStep((prev) => prev + 1);
               setStatus(true);
@@ -287,7 +288,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
           setSocialMedia(prev => ({ ...prev, name: "", link_or_number: "" })); // reset
           if (res?.data?.socialMedia) {
             // SWR mutation would ideally verify the list is updated
-            mutate();
+            globalMutate([cvId, userId]);
             setStatus(true);
           }
         } else {
@@ -315,7 +316,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
             responsibility: "",
             company_description: ""
           }));
-          mutate();
+          globalMutate([cvId, userId]);
           setStatus(true);
         } else {
           const existingItems = cvData?.jobs || [];
@@ -332,7 +333,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
         if (hasInputs) {
           const res = await addEducation(education);
           setEducation(prev => ({ ...prev, school_name: "", major: "" }));
-          mutate();
+          globalMutate([cvId, userId]);
           setStatus(true);
         } else {
           const existingItems = cvData?.educations || [];
@@ -349,7 +350,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
         if (hasInputs) {
           const res = await addOrganisation(organisation);
           setOrganisation(prev => ({ ...prev, organisation_name: "", responsibility: "" }));
-          mutate();
+          globalMutate([cvId, userId]);
           setStatus(true);
         } else {
           setStep((prev) => prev + 1); // Allow skip/proceed

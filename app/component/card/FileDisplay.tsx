@@ -71,7 +71,7 @@ export default function Page(props: any) {
       };
       fetchCvSettings();
     }
-  }, [cvId]);
+  }, [cvId, step]);
 
 
   // Derive state from cvData
@@ -182,7 +182,7 @@ export default function Page(props: any) {
     });
 
     return outputUi;
-  }, [skills, languange]);
+  }, [skills, languange, step]);
 
   // Confetti on finish
   useEffect(() => {
