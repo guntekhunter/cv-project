@@ -46,19 +46,11 @@ export async function POST(req: NextRequest) {
       newOther = data;
     }
 
-    // Return all social medias for this user ordered by order_index
-    const { data: socialMedias, error: listError } = await supabase
-      .from("SocialMedia")
-      .select("*")
-      .eq("personal_data_id", userId)
-      .order("order_index", { ascending: true });
-
-    if (listError) throw listError;
+    // List fetch REMOVED for optimization
 
     return NextResponse.json({
       status: true,
       data: newOther,
-      socialMedias,
     });
   } catch (err: any) {
     console.error("Error handling social media:", err.message || err);

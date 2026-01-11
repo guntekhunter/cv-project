@@ -39,19 +39,11 @@ export async function POST(req: NextRequest) {
 
     if (insertError) throw insertError;
 
-    // 3. Fetch updated list of organisations
-    const { data: organisations, error: fetchError } = await supabase
-      .from("Organisation")
-      .select("*")
-      .eq("cv_id", reqBody.cv_id)
-      .order("order_index", { ascending: true });
-
-    if (fetchError) throw fetchError;
+    // 3. List fetch REMOVED for optimization
 
     return NextResponse.json({
       status: true,
       data: newOrganisation,
-      organisations,
     });
   } catch (err: any) {
     console.error("Supabase error:", err);

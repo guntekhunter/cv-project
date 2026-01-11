@@ -15,18 +15,11 @@ export async function POST(req: NextRequest) {
 
     if (deleteError) throw deleteError;
 
-    // 2. Fetch remaining social media entries for the same personal_data_id
-    const { data: updatedData, error: fetchError } = await supabase
-      .from("SocialMedia")
-      .select("*")
-      .eq("personal_data_id", reqBody.personalId)
-      .order("order_index", { ascending: true });
-
-    if (fetchError) throw fetchError;
+    // List fetch REMOVED for optimization
 
     return NextResponse.json({
+      status: true,
       deleted,
-      updatedData,
     });
   } catch (err: any) {
     console.error("Supabase error:", err);

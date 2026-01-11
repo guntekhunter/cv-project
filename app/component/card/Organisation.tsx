@@ -10,7 +10,7 @@ import UploadSuccess from "../modal/UploadSuccess";
 import UploadRequired from "../modal/UploadRequired";
 import {
   generateOrganisationResponsibility,
-  getOrganisations,
+  // getOrganisations removed
   getSubscription,
   getSubscriptionLimit,
 } from "@/app/fetch/get/fetch";
@@ -21,7 +21,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import SortableItem from "./sortable/SortableItem"; // Adjust the path based on your file structure
+import SortableItem from "./sortable/SortableItem";
 import {
   closestCenter,
   DndContext,
@@ -37,6 +37,7 @@ import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
 import LoginModal from "../modal/LoginModal";
 import getCookie from "@/app/function/GetCookies";
+import { useCvData } from "@/hook/useCvData";
 
 type OrganisationType = {
   organisation_name: string;
@@ -78,7 +79,7 @@ export default function Organisation({
   languange,
 }: OrganisationProps) {
   const [organisation, setOrganisation] = useState<OrganisationType>(theData);
-  const [organisations, setOrganisations] = useState<OrganisationType[]>([]);
+  // Remove empty init, sync with SWR
   const [added, setAdded] = useState(false);
   const [filteredOrganisation, setFilteredOrganisation] = useState<any>({});
   const [status, setStatus] = useState(false);
@@ -86,11 +87,26 @@ export default function Organisation({
   const [cvId, setCvId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
+  // We can derive userId from props or context but local state is fine if needed for other logic
   const [userId, setUserId] = useState<number | null>(null);
 
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
+
+  // SWR
+  const personalId = userId || 0;
+  const { cvData, mutate } = useCvData(cvId, personalId); // userId needed? usually hook needs cvId mainly for lists
+  const [organisations, setOrganisations] = useState<any[]>([]);
+
+  // Sync SWR -> Local State
+  useEffect(() => {
+    if (cvData?.organisations) {
+      setOrganisations(cvData.organisations);
+    }
+  }, [cvData]);
+
   const sensors = useSensors(useSensor(PointerSensor));
+
   const handleDragEnd = async (event: any) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
@@ -106,34 +122,30 @@ export default function Organisation({
     const [movedItem] = newOrder.splice(oldIndex, 1);
     newOrder.splice(newIndex, 0, movedItem);
 
-    // ✅ Update each item's order_index based on new position
     const updatedOrder = newOrder.map((item: any, index: any) => ({
       ...item,
-      order_index: index + 1, // or index, depending on your system
+      order_index: index + 1,
     }));
 
-    // Update frontend state
     setOrganisations(updatedOrder);
 
-    // Call API to update backend
+    // Optimistic Update cache
+    if (cvData) {
+      mutate({ ...cvData, organisations: updatedOrder }, false);
+    }
+
     try {
-      const res = await editOrganisationDragable(updatedOrder);
-      // if (res?.status === 200) {
-      //   console.log("Organisations order updated successfully!");
-      // }
+      await editOrganisationDragable(updatedOrder);
+      mutate();
     } catch (error) {
-      console.error(
-        "Failed to update organisations order on the server",
-        error
-      );
+      console.error("Failed to update order", error);
+      mutate();
     }
   };
 
   useEffect(() => {
     const cvIdString = localStorage.getItem("cv_id");
-    if (cvIdString) {
-      setCvId(parseInt(cvIdString));
-    }
+    if (cvIdString) setCvId(parseInt(cvIdString));
   }, []);
 
   useEffect(() => {
@@ -152,15 +164,14 @@ export default function Organisation({
   const handleChange = (field: string, value: string) => {
     if (!added) {
     } else {
-      if (!Object.keys(organisation).includes(field)) return; // Mencegah field yang tidak valid
+      if (!Object.keys(organisation).includes(field)) return;
       const updatedOrganisation = {
         ...organisation,
-        [field]: field.includes("date") ? new Date(value) : value, // ✅ Convert string to Date object
+        [field]: field.includes("date") ? new Date(value) : value,
       };
 
       setOrganisation(updatedOrganisation);
       onOrganisationChange(updatedOrganisation);
-      // isAdded(true);
     }
   };
 
@@ -170,18 +181,18 @@ export default function Organisation({
     onAddedChange(newAdd);
     const updatedOrganisation = {
       ...theData,
-      address: "", // ✅ Convert string to Date object
-      responsibility: "", // ✅ Convert string to Date object
-      organisation_name: "", // ✅ Convert string to Date object
-      division: "", // ✅ Convert string to Date object
-      type: "", // ✅ Convert string to Date object
+      address: "",
+      responsibility: "",
+      organisation_name: "",
+      division: "",
+      type: "",
     };
     setOrganisation(updatedOrganisation);
     onOrganisationChange(updatedOrganisation);
   };
 
   const addNewOrganisation = async () => {
-    setLoading(!loading);
+    setLoading(true);
     const filteredOrganisation = Object.fromEntries(
       Object.entries(organisation).filter(
         ([key, value]) =>
@@ -196,25 +207,36 @@ export default function Organisation({
 
     const hasMissingFields = Object.keys(filteredOrganisation).length > 0;
     try {
-      // Use `hasMissingFields` instead of waiting for `isRequired`
       if (!hasMissingFields) {
         const res = await addOrganisation({ ...organisation, cv_id: cvId });
+
+        // OPTIMIZED: Update SWR cache manually by appending
+        if (res?.data?.data && cvData) {
+          const newOrg = res.data.data;
+          const currentList = cvData.organisations || [];
+          await mutate({ ...cvData, organisations: [...currentList, newOrg] }, false);
+        } else {
+          await mutate();
+        }
+
+
         setAdded(!added);
         const newAdd = !added;
         onAddedChange(newAdd);
-        setOrganisations(res?.data.organisations);
+
+        // setOrganisations(...) removed, handled by SWR
+
         const updatedOrganisation = {
           ...theData,
-          address: "", // ✅ Convert string to Date object
-          responsibility: "", // ✅ Convert string to Date object
-          organisation_name: "", // ✅ Convert string to Date object
-          division: "", // ✅ Convert string to Date object
-          type: "", // ✅ Convert string to Date object
+          address: "",
+          responsibility: "",
+          organisation_name: "",
+          division: "",
+          type: "",
         };
         setOrganisation(updatedOrganisation);
         onOrganisationChange(updatedOrganisation);
         setStatus(true);
-        // setStep((prev) => prev + 1);
       } else {
         if (Object.keys(filteredOrganisation).length >= 5) {
           setStatus(false);
@@ -231,32 +253,35 @@ export default function Organisation({
   };
 
   const deleteOnList = async (id: any, cv: any) => {
-    const data = {
-      id,
-      cv,
-    };
-    const res = await deleteOrganisation(data);
-    setOrganisations(res?.data.organisations || []);
+    // 1. Instant UI Feedback
+    const currentList = [...organisations];
+    const newList = currentList.filter(e => e.id !== id);
+    setOrganisations(newList);
+
+    // 2. Sync SWR cache
+    if (cvData) {
+      mutate({ ...cvData, organisations: newList }, false);
+    }
+
+    try {
+      const data = { id, cv };
+      await deleteOrganisation(data);
+      // SUCCESS: Optimistic update is final.
+    } catch (error) {
+      console.error("Delete failed", error);
+      mutate();
+    }
   };
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       setRequired(false);
-    }, 3000); // 3 detik
-
-    // Cleanup function untuk mencegah memory leak jika komponen unmount sebelum timeout selesai
+    }, 3000);
     return () => clearTimeout(timeout);
   }, [required]);
 
-  useEffect(() => {
-    const getAllOrganisation = async () => {
-      const idString = localStorage.getItem("cv_id");
-      const parsedId = idString !== null ? parseInt(idString) : 0;
-      const res = await getOrganisations(parsedId);
-      setOrganisations(res?.data.organisations || []);
-    };
-    getAllOrganisation(); // <== invoke the function
-  }, []);
+  // Removed manual getOrganisations effect
+  // useEffect(() => { ... }, []);
 
   useEffect(() => {
     if (status) {
@@ -364,25 +389,6 @@ export default function Organisation({
       <h1 className="font-bold md:text-[1.5rem] w-full md:text-left text-center">
         Isi Riwayat Organisasi
       </h1>
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragEnd={handleDragEnd}
-      >
-        <SortableContext
-          items={organisations.map((item: any) => item.id)}
-          strategy={verticalListSortingStrategy}
-        >
-          {organisations?.map((item: any, key: any) => (
-            <SortableItem
-              key={item.id}
-              item={item}
-              index={key}
-              deleteOnList={deleteOnList}
-            />
-          ))}
-        </SortableContext>
-      </DndContext>
       <div className={`${added ? "" : "hidden"}`}>
         <div className="py-[2rem] md:text-[.9rem] text-[.7rem] space-y-[1rem]">
           <div className="space-y-[.5rem]">
@@ -395,11 +401,10 @@ export default function Organisation({
             />
             <Required
               required="masukkan nama organisasi dulu"
-              className={`${
-                filteredOrganisation.organisation_name === undefined
-                  ? "hidden"
-                  : "block"
-              }`}
+              className={`${filteredOrganisation.organisation_name === undefined
+                ? "hidden"
+                : "block"
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -412,9 +417,8 @@ export default function Organisation({
             />
             <Required
               required="masukkan alamat kampusmu"
-              className={`${
-                filteredOrganisation.address === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredOrganisation.address === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -427,9 +431,8 @@ export default function Organisation({
             />
             <Required
               required="masukkan type dulu"
-              className={`${
-                filteredOrganisation.type === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredOrganisation.type === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -442,9 +445,8 @@ export default function Organisation({
             />
             <Required
               required="masukkan devisimu dulu"
-              className={`${
-                filteredOrganisation.division === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredOrganisation.division === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -481,11 +483,10 @@ export default function Organisation({
             />
             <Required
               required="masukkan tanggung jawab dulu"
-              className={`${
-                filteredOrganisation.responsibility === undefined
-                  ? "hidden"
-                  : ""
-              }`}
+              className={`${filteredOrganisation.responsibility === undefined
+                ? "hidden"
+                : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -493,9 +494,8 @@ export default function Organisation({
             <InputDate name="start_date" onChange={handleChange} />
             <Required
               required="masukkan tanggal masuk dulu"
-              className={`${
-                filteredOrganisation.start_date === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredOrganisation.start_date === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <div className="space-y-[.5rem]">
@@ -503,9 +503,8 @@ export default function Organisation({
             <InputDate name="end_date" onChange={handleChange} />
             <Required
               required="masukkan tanggal selesai dulu"
-              className={`${
-                filteredOrganisation.end_date === undefined ? "hidden" : ""
-              }`}
+              className={`${filteredOrganisation.end_date === undefined ? "hidden" : ""
+                }`}
             />
           </div>
           <Button
@@ -519,9 +518,8 @@ export default function Organisation({
       </div>
       <button
         onClick={addingOrganisation}
-        className={`w-full md:h-[5rem] h-[4rem] rounded-md border-[1.5px] border-dashed border-[#828282] justify-around flex align-middle items-center ${
-          added ? "hover:bg-[#ffe9e9]" : "hover:bg-[#efe9ff]"
-        } ease-in-out duration-500 cursor-pointer`}
+        className={`w-full md:h-[5rem] h-[4rem] rounded-md border-[1.5px] border-dashed border-[#828282] justify-around flex align-middle items-center ${added ? "hover:bg-[#ffe9e9]" : "hover:bg-[#efe9ff]"
+          } ease-in-out duration-500 cursor-pointer`}
       >
         <div>
           {added ? (
@@ -535,6 +533,25 @@ export default function Organisation({
           )}
         </div>
       </button>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={organisations.map((item: any) => item.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          {organisations?.map((item: any, key: any) => (
+            <SortableItem
+              key={item.id}
+              item={item}
+              index={key}
+              deleteOnList={deleteOnList}
+            />
+          ))}
+        </SortableContext>
+      </DndContext>
     </div>
   );
 }

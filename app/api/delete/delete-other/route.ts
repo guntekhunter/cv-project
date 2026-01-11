@@ -15,17 +15,11 @@ export async function POST(req: NextRequest) {
 
     if (deleteError) throw deleteError;
 
-    // 2. Fetch all remaining 'Other' records for the same CV
-    const { data: updatedData, error: fetchError } = await supabase
-      .from("Other")
-      .select("*")
-      .eq("cv_id", reqBody.cv_id);
-
-    if (fetchError) throw fetchError;
+    // 2. Fetch all remaining records REMOVED for optimization
 
     return NextResponse.json({
+      status: true,
       deleted,
-      updatedData,
     });
   } catch (err: any) {
     console.error("Supabase error:", err);

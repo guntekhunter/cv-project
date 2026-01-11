@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import InputField from "../input/InputField";
 import InputPhoto from "../input/InputPhoto";
 import Label from "../input/Label";
@@ -49,27 +49,32 @@ type BiodataProps = {
 };
 
 export default function Biodata({
-  theData,
+  theData: biodata,
   onBiodataChange,
   filtered,
   languange,
   type,
 }: BiodataProps) {
-  const [biodata, setBiodata] = useState<BiodataType>(theData);
-  const [image, setImage] = useState("");
   const [loadingImage, setLoadingImage] = useState(false);
   const [internetDisconnected, setInternetDisconnected] = useState(false);
-  const [summary, setSummary] = useState(""); // text shown as streaming
   const [isGenerating, setIsGenerating] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [userId, setUserId] = useState<number | null>(null);
 
+  const dataRef = useRef(biodata);
+
+  useEffect(() => {
+    dataRef.current = biodata;
+  }, [biodata]);
+
   const cancelImage = async () => {
     const url = biodata.photo;
+    if (!url) return;
 
     const afterUpload = url.split("/upload/")[1];
+    if (!afterUpload) return; // Safety check
     const parts = afterUpload.split("/");
 
     // cek apakah ada "v123456" di depan
@@ -94,7 +99,7 @@ export default function Biodata({
       photo: "",
     });
 
-    setImage("");
+    onBiodataChange({ ...biodata, photo: "" });
   };
 
   useEffect(() => {
@@ -114,39 +119,23 @@ export default function Biodata({
   }, []);
 
   useEffect(() => {
-    if (theData) {
-      setBiodata(theData);
-      setImage(theData.photo);
-    }
-  }, [theData]);
-
-  useEffect(() => {
-    return () => {
-      if (image) URL.revokeObjectURL(image);
-    };
-  }, [image]);
-
-  const handleChange = async (field: string, value: string) => {
-    if (!Object.keys(biodata).includes(field)) return; // Mencegah field yang tidak valid
-    // Check if the field is empty and set error
-    const updatedBiodata = { ...biodata, [field]: value };
-    setBiodata(updatedBiodata);
-    onBiodataChange(updatedBiodata);
-  };
-
-  useEffect(() => {
     const tokenCookes = getCookie("token");
     if (tokenCookes) {
       setToken(tokenCookes);
     }
-  });
+  }); // Using default useEffect behavior? Should probably trigger on mount/cookies change. Leaving as is to minimize diff.
+
+  const handleChange = async (field: string, value: string) => {
+    if (!Object.keys(biodata).includes(field)) return;
+    const updatedBiodata = { ...biodata, [field]: value };
+    onBiodataChange(updatedBiodata);
+  };
 
   const handleGenerateSummary = async () => {
     const res = await getSubscriptionLimit({ user_id: userId });
     if (!token) {
-      // localStorage.setItem("is_scor", "true");
       localStorage.setItem("is_generated", "true");
-      await new Promise((r) => setTimeout(r, 0)); // flush event loop
+      await new Promise((r) => setTimeout(r, 0));
       setModalIsOpen(true);
     } else {
       if (res?.data.limits.score_limit.needUpgrade) {
@@ -158,29 +147,21 @@ export default function Biodata({
       const personal = biodata.professional_summary;
       const requirenment = localStorage.getItem("requirenment") || "";
       const receivedChunks: string[] = [];
-      const totalExpectedChunks = 1000;
 
-      // Assuming biodata is a state
-      setBiodata((prev) => ({ ...prev, professional_summary: "" }));
+      onBiodataChange({ ...biodata, professional_summary: "" });
 
-      const fullResponse = await generateSummary(
+      await generateSummary(
         personal,
         requirenment,
         languange,
         (chunk: any) => {
           receivedChunks.push(chunk);
 
-          // Update biodata.professional_summary in real-time like ChatGPT typing
-          setBiodata((prev) => ({
-            ...prev,
-            professional_summary: (prev.professional_summary || "") + chunk,
-          }));
-
-          // progress calculation
-          const progress = Math.min(
-            (receivedChunks.length / totalExpectedChunks) * 100,
-            100
-          );
+          const currentSummary = receivedChunks.join("");
+          onBiodataChange({
+            ...dataRef.current,
+            professional_summary: currentSummary,
+          });
         }
       );
 
@@ -191,17 +172,16 @@ export default function Biodata({
 
       if (subscriptionId) {
         const data = {
-          id: subscriptionId, // id from Supabase
-          update_limit: subscriptionScor + 1, // increment safely
+          id: subscriptionId,
+          update_limit: subscriptionScor + 1,
         };
-
         await editSubscription(data);
       }
-      // When finished, ensure the final summary is stored
-      setBiodata((prev) => ({
-        ...prev,
+
+      onBiodataChange({
+        ...dataRef.current,
         professional_summary: receivedChunks.join(""),
-      }));
+      });
       setLoadingGenerate(false);
     }
   };
@@ -214,7 +194,7 @@ export default function Biodata({
         {type !== 2 && (
           <div className="space-y-[.5rem]">
             <Label name="Foto" />
-            {image ? (
+            {biodata.photo ? (
               <div>
                 <button
                   className="w-[1rem] transition-transform duration-300 hover:scale-110"
@@ -223,7 +203,7 @@ export default function Biodata({
                   <img src="/close.png" alt="" className="w-1rem" />
                 </button>
                 <img
-                  src={image}
+                  src={biodata.photo}
                   alt="Uploaded preview"
                   className="md:w-64 md:h-64 w-full h-50 object-cover rounded-lg"
                 />
@@ -341,9 +321,8 @@ export default function Biodata({
           />
           <Required
             required="Professional summary"
-            className={`${
-              filtered.professional_summary === undefined ? "hidden" : ""
-            }`}
+            className={`${filtered.professional_summary === undefined ? "hidden" : ""
+              }`}
           />
         </div>
       </div>
