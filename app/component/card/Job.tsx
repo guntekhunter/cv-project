@@ -67,6 +67,8 @@ type JobProps = {
   adding: boolean;
   onAddedChange: (val: boolean) => void;
   languange: string;
+  cvId: number;
+  personalId: number;
 };
 
 export default function Job({
@@ -74,6 +76,8 @@ export default function Job({
   theData,
   onJobChange,
   languange,
+  cvId,
+  personalId,
 }: JobProps) {
   const [job, setJob] = useState<JobType>(theData);
   // Removed local 'jobs' state init to empty, will rely on SWR mostly but need local for drag
@@ -84,8 +88,6 @@ export default function Job({
   const [filteredJob, setFilteredJob] = useState<any>({});
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
-  const [cvId, setCvId] = useState<number>(0);
-  const [personalId, setPersonalId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
 
@@ -159,13 +161,7 @@ export default function Job({
     }
   }, []);
 
-  useEffect(() => {
-    const cvIdString = localStorage.getItem("cv_id");
-    if (cvIdString) setCvId(parseInt(cvIdString));
-
-    const pIdString = localStorage.getItem("personal_id");
-    if (pIdString) setPersonalId(parseInt(pIdString));
-  }, []);
+  // Removed manual ID loading from localStorage, using props
 
   const handleChange = (field: string, value: string) => {
     if (added) {

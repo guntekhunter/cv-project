@@ -51,12 +51,16 @@ type EducationProps = {
   theData: EducationType;
   adding: boolean;
   onEducationChange: (updatedBiodata: EducationType) => void;
+  cvId: number;
+  personalId: number;
 };
 
 export default function Education({
   onAddedChange,
   theData,
   onEducationChange,
+  cvId,
+  personalId,
 }: EducationProps) {
   const [education, setEducation] = useState<EducationType>(theData);
   // Remove local empty init, use SWR sync
@@ -64,8 +68,6 @@ export default function Education({
   const [filteredEducation, setFilteredEducation] = useState<any>({});
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
-  const [cvId, setCvId] = useState<number>(0);
-  const [personalId, setPersonalId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
 
   // SWR
@@ -112,13 +114,7 @@ export default function Education({
     }
   };
 
-  useEffect(() => {
-    const cvIdString = localStorage.getItem("cv_id");
-    if (cvIdString) setCvId(parseInt(cvIdString));
-
-    const pIdString = localStorage.getItem("personal_id");
-    if (pIdString) setPersonalId(parseInt(pIdString));
-  }, []);
+  // Removed manual ID loading from localStorage, using props
 
   useEffect(() => {
     if (theData) {

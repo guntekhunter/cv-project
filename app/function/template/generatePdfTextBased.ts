@@ -67,7 +67,7 @@ export const generatePdfTextBased = (data: {
 
   // Header with Name and Image
   const headerColumns: any[] = [];
-  if (biodata?.photo) {
+  if (biodata?.photo && (biodata.photo.startsWith("data:image/jpeg") || biodata.photo.startsWith("data:image/png") || biodata.photo.startsWith("data:image/jpg"))) {
     headerColumns.push({
       image: biodata.photo,
       width: 80,
@@ -278,9 +278,8 @@ export const generatePdfTextBased = (data: {
 
       if (edu.education_type === "universitas") {
         docDefinition.content.push({
-          text: `${edu.major}, ${
-            languange === "indonesia" ? "IPK" : "GPA"
-          } ${edu.ipk}`,
+          text: `${edu.major}, ${languange === "indonesia" ? "IPK" : "GPA"
+            } ${edu.ipk}`,
           style: ["italic", "medium"],
         });
       }

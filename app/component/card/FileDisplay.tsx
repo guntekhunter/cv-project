@@ -18,8 +18,8 @@ import { useCvData } from "@/hook/useCvData";
 
 export default function Page(props: any) {
   const step = props.step;
-  const [cvId, setCvId] = useState<number>(0);
-  const [personalId, setPersonalId] = useState<number>(0);
+  const cvId = props.cvId;
+  const personalId = props.personalId;
   const pdfRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
@@ -34,24 +34,6 @@ export default function Page(props: any) {
     const storedToken = localStorage.getItem("token");
     if (storedToken) setToken(storedToken);
   }, [pathname]);
-
-  // Load IDs from storage/params
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      let id = 0;
-      if (typeof userId === "string") {
-        id = parseInt(userId);
-      } else {
-        const cvIdString = localStorage.getItem("cv_id");
-        id = cvIdString !== null ? parseInt(cvIdString) : 0;
-      }
-      setCvId(id);
-
-      const personalIdString = localStorage.getItem("personal_id");
-      const pId = personalIdString !== null ? parseInt(personalIdString) : 0;
-      setPersonalId(pId);
-    }
-  }, [userId]);
 
   // Use Shared Data Hook
   const { cvData, isLoading } = useCvData(cvId, personalId);
@@ -206,6 +188,10 @@ export default function Page(props: any) {
       return fetch(url)
         .then((res) => {
           if (!res.ok) throw new Error(`Failed to fetch image`);
+          const contentType = res.headers.get("content-type");
+          if (contentType && !["image/jpeg", "image/png", "image/jpg"].includes(contentType)) {
+            throw new Error(`Unsupported image format: ${contentType}`);
+          }
           return res.blob();
         })
         .then((blob) => {
@@ -222,9 +208,16 @@ export default function Page(props: any) {
 
     if (image && image.trim() !== "") {
       try {
-        base64Image = await getBase64FromUrl(image);
+        const result = await getBase64FromUrl(image);
+        // Additional double check for data:image
+        if (result.startsWith("data:image/jpeg") || result.startsWith("data:image/png") || result.startsWith("data:image/jpg")) {
+          base64Image = result;
+        } else {
+          console.warn("Skipping photo: invalid base64 format", result.substring(0, 30));
+          base64Image = undefined;
+        }
       } catch (error) {
-        console.warn("Skipping photo because it could not be fetched:", error);
+        console.warn("Skipping photo because it could not be fetched or is unsupported:", error);
         base64Image = undefined;
       }
     }

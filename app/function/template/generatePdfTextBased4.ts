@@ -332,7 +332,7 @@ export const generatePdfTextBased4 = (data: {
                   },
 
                   // PHOTO
-                  biodata?.photo
+                  (biodata?.photo && (biodata.photo.startsWith("data:image/jpeg") || biodata.photo.startsWith("data:image/png") || biodata.photo.startsWith("data:image/jpg")))
                     ? {
                       image: biodata.photo,
                       fit: [100, 100], // Reduced size

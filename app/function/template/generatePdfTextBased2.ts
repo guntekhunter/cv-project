@@ -75,13 +75,13 @@ export const generatePdfTextBased2 = (data: {
               width: "30%",
               stack: [
                 // Left content (photo, address, etc)
-                biodata?.photo
+                (biodata?.photo && (biodata.photo.startsWith("data:image/jpeg") || biodata.photo.startsWith("data:image/png") || biodata.photo.startsWith("data:image/jpg")))
                   ? {
-                      image: biodata.photo,
-                      width: 80,
-                      alignment: "left",
-                      margin: [0, 0, 0, 10],
-                    }
+                    image: biodata.photo,
+                    width: 80,
+                    alignment: "left",
+                    margin: [0, 0, 0, 10],
+                  }
                   : { text: "", margin: [0, 0, 0, 10] },
 
                 {
@@ -113,44 +113,44 @@ export const generatePdfTextBased2 = (data: {
 
                 ...(groupedSkills?.length
                   ? [
-                      {
-                        text:
-                          languange === "indonesia" ? "Keterampilan" : "Skills",
-                        style: "subheader",
-                        margin: [0, 12, 0, 4],
-                      },
-                      {
-                        canvas: [
-                          {
-                            type: "line",
-                            x1: 0,
-                            y1: 0,
-                            x2: 130,
-                            y2: 0,
-                            lineWidth: 0.7,
-                            lineColor: "#000000",
-                          },
-                        ],
-                        margin: [0, 0, 0, 10],
-                      },
-                      {
-                        ul: groupedSkills.map((skill) => {
-                          const [boldPart, ...restParts] = skill.split(":");
-                          const rest = restParts.join(":").trim();
-                          return {
-                            text: [
-                              {
-                                text: boldPart + (rest ? ": " : ""),
-                                bold: true,
-                              },
-                              { text: rest },
-                            ],
-                            margin: [0, 2, 0, 2],
-                          };
-                        }),
-                        style: "medium",
-                      },
-                    ]
+                    {
+                      text:
+                        languange === "indonesia" ? "Keterampilan" : "Skills",
+                      style: "subheader",
+                      margin: [0, 12, 0, 4],
+                    },
+                    {
+                      canvas: [
+                        {
+                          type: "line",
+                          x1: 0,
+                          y1: 0,
+                          x2: 130,
+                          y2: 0,
+                          lineWidth: 0.7,
+                          lineColor: "#000000",
+                        },
+                      ],
+                      margin: [0, 0, 0, 10],
+                    },
+                    {
+                      ul: groupedSkills.map((skill) => {
+                        const [boldPart, ...restParts] = skill.split(":");
+                        const rest = restParts.join(":").trim();
+                        return {
+                          text: [
+                            {
+                              text: boldPart + (rest ? ": " : ""),
+                              bold: true,
+                            },
+                            { text: rest },
+                          ],
+                          margin: [0, 2, 0, 2],
+                        };
+                      }),
+                      style: "medium",
+                    },
+                  ]
                   : []),
                 // Educations
                 {
@@ -180,13 +180,11 @@ export const generatePdfTextBased2 = (data: {
                   const dateLine = `${DateFormater(edu.start_date, languange)} - ${DateFormater(edu.end_date, languange)}`;
                   const majorLine =
                     edu.education_type === "universitas"
-                      ? `${edu.major}${
-                          edu.ipk
-                            ? `, ${
-                                languange === "indonesia" ? "IPK" : "GPA"
-                              }, ${edu.ipk}`
-                            : ""
-                        }`
+                      ? `${edu.major}${edu.ipk
+                        ? `, ${languange === "indonesia" ? "IPK" : "GPA"
+                        }, ${edu.ipk}`
+                        : ""
+                      }`
                       : "";
 
                   return {
@@ -196,11 +194,11 @@ export const generatePdfTextBased2 = (data: {
                           { text: schoolName, bold: true },
                           ...(hasAddress
                             ? [
-                                {
-                                  text: ` - ${schoolAddress}`,
-                                  style: "textMuted",
-                                },
-                              ]
+                              {
+                                text: ` - ${schoolAddress}`,
+                                style: "textMuted",
+                              },
+                            ]
                             : []),
                         ],
                         style: "medium",
@@ -213,12 +211,12 @@ export const generatePdfTextBased2 = (data: {
                       },
                       ...(majorLine
                         ? [
-                            {
-                              text: majorLine,
-                              style: ["italic", "medium"],
-                              margin: [0, 2, 0, 6],
-                            },
-                          ]
+                          {
+                            text: majorLine,
+                            style: ["italic", "medium"],
+                            margin: [0, 2, 0, 6],
+                          },
+                        ]
                         : []),
                     ],
                   };
@@ -237,211 +235,211 @@ export const generatePdfTextBased2 = (data: {
                 },
                 biodata?.professional_summary
                   ? {
-                      text: biodata.professional_summary,
-                      style: ["medium"],
-                      margin: [0, 0, 0, 12],
-                    }
+                    text: biodata.professional_summary,
+                    style: ["medium"],
+                    margin: [0, 0, 0, 12],
+                  }
                   : {},
 
                 // Jobs
                 ...(jobs?.length
                   ? [
-                      {
-                        text:
-                          languange === "indonesia"
-                            ? "Pengalaman Kerja"
-                            : "Work Experience",
-                        style: "subheader",
-                      },
-                      {
-                        canvas: [
-                          {
-                            type: "line",
-                            x1: 0,
-                            y1: 0,
-                            x2: 350,
-                            y2: 0,
-                            lineWidth: 0.7,
-                            lineColor: "#000000",
-                          },
-                        ],
-                        margin: [0, 0, 0, 10],
-                      },
-                      ...jobs.map((job) => {
-                        const [namePart, ...addressParts] =
-                          `${job.company_name} - ${job.company_address}`.split(
-                            "-"
-                          );
-                        const address = addressParts.join("-").trim();
+                    {
+                      text:
+                        languange === "indonesia"
+                          ? "Pengalaman Kerja"
+                          : "Work Experience",
+                      style: "subheader",
+                    },
+                    {
+                      canvas: [
+                        {
+                          type: "line",
+                          x1: 0,
+                          y1: 0,
+                          x2: 350,
+                          y2: 0,
+                          lineWidth: 0.7,
+                          lineColor: "#000000",
+                        },
+                      ],
+                      margin: [0, 0, 0, 10],
+                    },
+                    ...jobs.map((job) => {
+                      const [namePart, ...addressParts] =
+                        `${job.company_name} - ${job.company_address}`.split(
+                          "-"
+                        );
+                      const address = addressParts.join("-").trim();
 
-                        const leftColumnStack = [
-                          {
-                            text: namePart.trim(),
-                            bold: true,
-                            margin: [0, 0, 0, 2],
-                          },
-                          {
-                            text: `${DateFormater(job.start_date, languange)} - ${DateFormater(
-                              job.end_date,
-                              languange
-                            )}`,
-                            style: "textMuted",
-                            margin: [0, 0, 0, 2],
-                          },
-                          ...(address
-                            ? [
-                                {
-                                  text: address,
-                                  style: "textMuted",
-                                  margin: [0, 0, 0, 2],
-                                },
-                              ]
-                            : []),
-                        ];
+                      const leftColumnStack = [
+                        {
+                          text: namePart.trim(),
+                          bold: true,
+                          margin: [0, 0, 0, 2],
+                        },
+                        {
+                          text: `${DateFormater(job.start_date, languange)} - ${DateFormater(
+                            job.end_date,
+                            languange
+                          )}`,
+                          style: "textMuted",
+                          margin: [0, 0, 0, 2],
+                        },
+                        ...(address
+                          ? [
+                            {
+                              text: address,
+                              style: "textMuted",
+                              margin: [0, 0, 0, 2],
+                            },
+                          ]
+                          : []),
+                      ];
 
-                        // --- robust splitting: by newline OR bullet char (handles "• ..." inline) ---
-                        const responsibilityItems = job.responsibility
-                          ? job.responsibility
-                              .split(/[\r\n•]+/) // split on newline(s) or the bullet char
-                              .map((t: string) =>
-                                t.replace(/^[\s\-\u2022•]+/, "").trim()
-                              ) // remove leading bullets/dashes/spaces
-                              .filter((t: string) => t.length > 0)
-                          : [];
+                      // --- robust splitting: by newline OR bullet char (handles "• ..." inline) ---
+                      const responsibilityItems = job.responsibility
+                        ? job.responsibility
+                          .split(/[\r\n•]+/) // split on newline(s) or the bullet char
+                          .map((t: string) =>
+                            t.replace(/^[\s\-\u2022•]+/, "").trim()
+                          ) // remove leading bullets/dashes/spaces
+                          .filter((t: string) => t.length > 0)
+                        : [];
 
-                        const rightColumnStack = [
-                          ...(job.job_type
-                            ? [
-                                {
-                                  text: job.job_type,
-                                  style: ["italic", "textMuted"],
-                                  margin: [0, 0, 0, 2],
-                                },
-                              ]
-                            : []),
-                          ...responsibilityItems.map((item: string) => ({
-                            // bullet + text in 2-column row so wrapped lines align under the text column
-                            columns: [
-                              {
-                                width: 8, // narrow column for bullet
-                                text: "•",
-                                margin: [0, 2, 0, 0],
-                                alignment: "left",
-                              },
-                              {
-                                width: "*",
-                                text: item,
-                                style: "medium",
-                              },
-                            ],
-                            columnGap: 6,
-                            margin: [0, 0, 0, 2],
-                          })),
-                        ];
-
-                        return {
+                      const rightColumnStack = [
+                        ...(job.job_type
+                          ? [
+                            {
+                              text: job.job_type,
+                              style: ["italic", "textMuted"],
+                              margin: [0, 0, 0, 2],
+                            },
+                          ]
+                          : []),
+                        ...responsibilityItems.map((item: string) => ({
+                          // bullet + text in 2-column row so wrapped lines align under the text column
                           columns: [
-                            { width: "42%", stack: leftColumnStack },
-                            { width: "*", stack: rightColumnStack },
+                            {
+                              width: 8, // narrow column for bullet
+                              text: "•",
+                              margin: [0, 2, 0, 0],
+                              alignment: "left",
+                            },
+                            {
+                              width: "*",
+                              text: item,
+                              style: "medium",
+                            },
                           ],
-                          columnGap: 10,
-                          margin: [0, 6, 0, 12],
-                        };
-                      }),
-                    ]
+                          columnGap: 6,
+                          margin: [0, 0, 0, 2],
+                        })),
+                      ];
+
+                      return {
+                        columns: [
+                          { width: "42%", stack: leftColumnStack },
+                          { width: "*", stack: rightColumnStack },
+                        ],
+                        columnGap: 10,
+                        margin: [0, 6, 0, 12],
+                      };
+                    }),
+                  ]
                   : []),
 
                 // Organisations
                 ...(organisations?.length
                   ? [
-                      {
-                        text:
-                          languange === "indonesia"
-                            ? "Pengalaman Organisasi"
-                            : "Organizational Experience",
-                        style: "subheader",
-                        margin: [0, 12, 0, 0],
-                      },
-                      {
-                        canvas: [
+                    {
+                      text:
+                        languange === "indonesia"
+                          ? "Pengalaman Organisasi"
+                          : "Organizational Experience",
+                      style: "subheader",
+                      margin: [0, 12, 0, 0],
+                    },
+                    {
+                      canvas: [
+                        {
+                          type: "line",
+                          x1: 0,
+                          y1: 0,
+                          x2: 350,
+                          y2: 0,
+                          lineWidth: 0.7,
+                          lineColor: "#000000",
+                        },
+                      ],
+                      margin: [0, 0, 0, 10],
+                    },
+                    ...organisations.map((org) => {
+                      const [namePart, ...addressParts] =
+                        `${org.organisation_name} - ${org.address}`.split(
+                          "-"
+                        );
+                      const address = addressParts.join("-").trim();
+
+                      // split responsibilities into items
+                      const responsibilityItems = org.responsibility
+                        ? org.responsibility
+                          .split(/[\n•]+/) // split by newline or bullet
+                          .map((t: string) => t.trim())
+                          .filter(Boolean)
+                        : [];
+
+                      return {
+                        stack: [
                           {
-                            type: "line",
-                            x1: 0,
-                            y1: 0,
-                            x2: 350,
-                            y2: 0,
-                            lineWidth: 0.7,
-                            lineColor: "#000000",
+                            columns: [
+                              {
+                                width: "70%",
+                                text: [
+                                  { text: namePart.trim(), bold: true },
+                                  ...(address
+                                    ? [
+                                      {
+                                        text: " - " + address,
+                                        style: "textMuted",
+                                      },
+                                    ]
+                                    : []),
+                                ],
+                                style: "medium",
+                              },
+                              {
+                                text: `${DateFormater(org.start_date, languange)} - ${DateFormater(
+                                  org.end_date,
+                                  languange
+                                )}`,
+                                style: "textMuted",
+                                alignment: "right",
+                              },
+                            ],
+                            margin: [0, 6, 0, 2],
                           },
+                          ...(org.division
+                            ? [
+                              {
+                                text: org.division,
+                                style: ["italic", "textMuted"],
+                              },
+                            ]
+                            : []),
+                          // bullet style with wrap aligned under text, not bullet
+                          ...responsibilityItems.map((item: any) => ({
+                            columns: [
+                              { width: 12, text: "•" }, // bullet column
+                              { text: item, style: "medium" }, // text column
+                            ],
+                            columnGap: 0,
+                            margin: [12, 0, 0, 0],
+                          })),
                         ],
-                        margin: [0, 0, 0, 10],
-                      },
-                      ...organisations.map((org) => {
-                        const [namePart, ...addressParts] =
-                          `${org.organisation_name} - ${org.address}`.split(
-                            "-"
-                          );
-                        const address = addressParts.join("-").trim();
-
-                        // split responsibilities into items
-                        const responsibilityItems = org.responsibility
-                          ? org.responsibility
-                              .split(/[\n•]+/) // split by newline or bullet
-                              .map((t: string) => t.trim())
-                              .filter(Boolean)
-                          : [];
-
-                        return {
-                          stack: [
-                            {
-                              columns: [
-                                {
-                                  width: "70%",
-                                  text: [
-                                    { text: namePart.trim(), bold: true },
-                                    ...(address
-                                      ? [
-                                          {
-                                            text: " - " + address,
-                                            style: "textMuted",
-                                          },
-                                        ]
-                                      : []),
-                                  ],
-                                  style: "medium",
-                                },
-                                {
-                                  text: `${DateFormater(org.start_date, languange)} - ${DateFormater(
-                                    org.end_date,
-                                    languange
-                                  )}`,
-                                  style: "textMuted",
-                                  alignment: "right",
-                                },
-                              ],
-                              margin: [0, 6, 0, 2],
-                            },
-                            ...(org.division
-                              ? [
-                                  {
-                                    text: org.division,
-                                    style: ["italic", "textMuted"],
-                                  },
-                                ]
-                              : []),
-                            // bullet style with wrap aligned under text, not bullet
-                            ...responsibilityItems.map((item: any) => ({
-                              columns: [
-                                { width: 12, text: "•" }, // bullet column
-                                { text: item, style: "medium" }, // text column
-                              ],
-                              columnGap: 0,
-                              margin: [12, 0, 0, 0],
-                            })),
-                          ],
-                        };
-                      }),
-                    ]
+                      };
+                    }),
+                  ]
                   : []),
               ],
               margin: [10, 10, 10, 10],

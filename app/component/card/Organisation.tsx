@@ -68,6 +68,8 @@ type OrganisationProps = {
   adding: boolean;
   onAddedChange: (val: boolean) => void;
   languange: string;
+  cvId: number;
+  personalId: number;
 };
 
 export default function Organisation({
@@ -77,6 +79,8 @@ export default function Organisation({
   onOrganisationChange,
   filtered,
   languange,
+  cvId,
+  personalId,
 }: OrganisationProps) {
   const [organisation, setOrganisation] = useState<OrganisationType>(theData);
   // Remove empty init, sync with SWR
@@ -84,7 +88,6 @@ export default function Organisation({
   const [filteredOrganisation, setFilteredOrganisation] = useState<any>({});
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
-  const [cvId, setCvId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [loadingGenerate, setLoadingGenerate] = useState(false);
   // We can derive userId from props or context but local state is fine if needed for other logic
@@ -94,7 +97,7 @@ export default function Organisation({
   const [modalIsOpen, setModalIsOpen] = useState(false);
 
   // SWR
-  const personalId = userId || 0;
+  // SWR
   const { cvData, mutate } = useCvData(cvId, personalId); // userId needed? usually hook needs cvId mainly for lists
   const [organisations, setOrganisations] = useState<any[]>([]);
 
@@ -144,8 +147,7 @@ export default function Organisation({
   };
 
   useEffect(() => {
-    const cvIdString = localStorage.getItem("cv_id");
-    if (cvIdString) setCvId(parseInt(cvIdString));
+    // Removed manual ID loading from localStorage, using props
   }, []);
 
   useEffect(() => {
@@ -214,11 +216,13 @@ export default function Organisation({
         if (res?.data?.data && cvData) {
           const newOrg = res.data.data;
           const currentList = cvData.organisations || [];
-          await mutate({ ...cvData, organisations: [...currentList, newOrg] }, false);
+          await mutate(
+            { ...cvData, organisations: [...currentList, newOrg] },
+            false
+          );
         } else {
           await mutate();
         }
-
 
         setAdded(!added);
         const newAdd = !added;
@@ -255,7 +259,7 @@ export default function Organisation({
   const deleteOnList = async (id: any, cv: any) => {
     // 1. Instant UI Feedback
     const currentList = [...organisations];
-    const newList = currentList.filter(e => e.id !== id);
+    const newList = currentList.filter((e) => e.id !== id);
     setOrganisations(newList);
 
     // 2. Sync SWR cache

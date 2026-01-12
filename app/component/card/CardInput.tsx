@@ -86,15 +86,24 @@ type SocialMediaType = {
 type CardInputProps = {
   onChangeStep: (val: number) => void;
   onDraftChange?: (val: any) => void;
+  cvId: number;
+  personalId: number;
+  onIdsChange: (cvId: number, personalId: number) => void;
 };
 
-export default function CardInput({ onChangeStep, onDraftChange }: CardInputProps) {
+export default function CardInput({
+  onChangeStep,
+  onDraftChange,
+  cvId: initialCvId,
+  personalId: initialPersonalId,
+  onIdsChange,
+}: CardInputProps) {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [loadingPrefious, setLoadingPrefious] = useState(false);
   const [isReady, setIsReady] = useState(false);
-  const [userId, setUserId] = useState(0);
-  const [cvId, setCvId] = useState(0);
+  const [userId, setUserId] = useState(initialPersonalId);
+  const [cvId, setCvId] = useState(initialCvId);
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
   const [languange, setLanguange] = useState("id");
@@ -109,7 +118,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
     cv_id: 0,
     myemail: "",
     no_hp: 0,
-    id: 0
+    id: 0,
   });
   const [filteredBiodata, setFilteredBiodata] = useState<any>({});
 
@@ -121,7 +130,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
     responsibility: "",
     start_date: new Date(),
     end_date: new Date(),
-    cv_id: 0
+    cv_id: 0,
   });
   const [filteredOrganisation, setFilteredOrganisation] = useState<any>({});
 
@@ -134,7 +143,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
     job_name: "",
     start_date: new Date(),
     end_date: new Date(),
-    cv_id: 0
+    cv_id: 0,
   });
   const [filteredJob, setFilteredJob] = useState<any>({});
 
@@ -146,14 +155,14 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
     school_address: "",
     start_date: new Date(),
     end_date: new Date(),
-    cv_id: 0
+    cv_id: 0,
   });
   const [filteredEducation, setFilteredEducation] = useState<any>({});
 
   const [socialMedia, setSocialMedia] = useState<SocialMediaType>({
     name: "",
     link_or_number: "",
-    personal_data_id: 0
+    personal_data_id: 0,
   });
 
   const [other, setOther] = useState<OtherType>({
@@ -161,7 +170,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
     name: "",
     year: "",
     cv_id: 0,
-    profider: ""
+    profider: "",
   });
 
   const refMyWork = useRef<HTMLDivElement>(null);
@@ -172,15 +181,17 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
       const storedStep = localStorage.getItem("step");
       if (storedStep) setStep(Number(storedStep));
 
-      const storedCvId = localStorage.getItem("cv_id");
-      if (storedCvId) setCvId(Number(storedCvId));
-
-      const storedUserId = localStorage.getItem("personal_id");
-      if (storedUserId) setUserId(Number(storedUserId));
-
       setIsReady(true);
     }
   }, []);
+
+  useEffect(() => {
+    setUserId(initialPersonalId);
+  }, [initialPersonalId]);
+
+  useEffect(() => {
+    setCvId(initialCvId);
+  }, [initialCvId]);
 
   useEffect(() => {
     if (cvData?.biodata) {
@@ -188,11 +199,10 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
         ...prev,
         ...cvData.biodata,
         id: cvData.biodata.id,
-        cv_id: cvData.biodata.cv_id
+        cv_id: cvData.biodata.cv_id,
       }));
     }
   }, [cvData]);
-
 
   // --- Handlers ---
 
@@ -228,7 +238,6 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
     }
   }, [step]);
 
-
   const handleButton = async () => {
     setLoading(true);
     try {
@@ -245,7 +254,9 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
           .map(([key]) => key);
 
         if (missingFields.length > 0) {
-          setFilteredBiodata(Object.fromEntries(missingFields.map((key) => [key, ""])));
+          setFilteredBiodata(
+            Object.fromEntries(missingFields.map((key) => [key, ""]))
+          );
           setRequired(true);
           setLoading(false);
           return;
@@ -253,16 +264,24 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
 
         try {
           if (biodata.id && biodata.id !== 0) {
-            await editPersonalData({ ...biodata, no_hp: Number(biodata.no_hp) });
+            await editPersonalData({
+              ...biodata,
+              no_hp: Number(biodata.no_hp),
+            });
             globalMutate([cvId, userId]);
             setStep((prev) => prev + 1);
             setStatus(true);
           } else {
-            const res = await addPersonalData({ ...biodata, cv_id: cvId, no_hp: Number(biodata.no_hp) });
+            const res = await addPersonalData({
+              ...biodata,
+              cv_id: cvId,
+              no_hp: Number(biodata.no_hp),
+            });
             if (res?.data?.data?.id) {
               const newUserId = res.data.data.id;
               setUserId(newUserId);
               localStorage.setItem("personal_id", newUserId.toString());
+              onIdsChange(cvId, newUserId);
 
               // Mutate SWR to update preview
               globalMutate([cvId, newUserId]);
@@ -271,22 +290,23 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
               setStatus(true);
             }
           }
-
         } catch (error) {
           console.error(error);
           // setStep((prev) => prev + 1); // Allow proceed on error?
         }
-      } else if (step === 2) { // Social Media
+      } else if (step === 2) {
+        // Social Media
         // Logic: Check if inputs are empty. If not empty, save. If empty but list has items, proceed.
         const isInputEmpty = !socialMedia.name && !socialMedia.link_or_number;
         // Note: socialMedia state might not reset after add, need to check specific implementation or just simpler check
 
-        const hasInputs = socialMedia.name !== "" || socialMedia.link_or_number !== "";
+        const hasInputs =
+          socialMedia.name !== "" || socialMedia.link_or_number !== "";
 
         if (hasInputs) {
           const res = await addSocialMedia(socialMedia, userId);
-          setSocialMedia(prev => ({ ...prev, name: "", link_or_number: "" })); // reset
-          if (res?.data?.socialMedia) {
+          setSocialMedia((prev) => ({ ...prev, name: "", link_or_number: "" })); // reset
+          if (res?.data?.socialMedia || res?.data?.data) {
             // SWR mutation would ideally verify the list is updated
             globalMutate([cvId, userId]);
             setStatus(true);
@@ -294,7 +314,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
         } else {
           // Check if we have existing items (from SWR data)
           const existingItems = cvData?.socialMedias || [];
-          if (existingItems.length >= 1) { // Rule: at least 1? or 2?
+          if (existingItems.length >= 1) {
             setStep((prev) => prev + 1);
             setStatus(true);
             setRequired(false);
@@ -302,25 +322,32 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
             setRequired(true);
           }
         }
-      } else if (step === 3) { // Skills / Other
+      } else if (step === 3) {
+        // Skills / Other
         setStep((prev) => prev + 1);
         setStatus(true);
-      } else if (step === 4) { // Job
+      } else if (step === 4) {
+        // Job
         const hasInputs = job.company_name !== "";
         if (hasInputs) {
           const res = await addJob({ ...job, cv_id: cvId });
-          setJob(prev => ({
+          setJob((prev) => ({
             ...prev,
             company_name: "",
             company_address: "",
             responsibility: "",
-            company_description: ""
+            company_description: "",
           }));
           globalMutate([cvId, userId]);
           setStatus(true);
         } else {
           const existingItems = cvData?.jobs || [];
-          if (existingItems.length > 0 || Object.keys(job).filter(k => job[k as keyof JobType] === "").length >= 5) { // Relaxed validation
+          if (
+            existingItems.length > 0 ||
+            Object.keys(job).filter((k) => job[k as keyof JobType] === "")
+              .length >= 5
+          ) {
+            // Relaxed validation
             setStep((prev) => prev + 1);
             setStatus(true);
             setRequired(false);
@@ -328,11 +355,12 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
             setRequired(true);
           }
         }
-      } else if (step === 5) { // Education
+      } else if (step === 5) {
+        // Education
         const hasInputs = education.school_name !== "";
         if (hasInputs) {
           const res = await addEducation(education);
-          setEducation(prev => ({ ...prev, school_name: "", major: "" }));
+          setEducation((prev) => ({ ...prev, school_name: "", major: "" }));
           globalMutate([cvId, userId]);
           setStatus(true);
         } else {
@@ -345,11 +373,16 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
             setRequired(true);
           }
         }
-      } else if (step === 6) { // Organisation
+      } else if (step === 6) {
+        // Organisation
         const hasInputs = organisation.organisation_name !== "";
         if (hasInputs) {
           const res = await addOrganisation(organisation);
-          setOrganisation(prev => ({ ...prev, organisation_name: "", responsibility: "" }));
+          setOrganisation((prev) => ({
+            ...prev,
+            organisation_name: "",
+            responsibility: "",
+          }));
           globalMutate([cvId, userId]);
           setStatus(true);
         } else {
@@ -368,6 +401,7 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
     }
   };
 
+  console.log(handleOrganisationChange, "ihhiy");
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -380,7 +414,6 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
   const before = () => {
     if (step !== 1) setStep(step - 1);
   };
-
 
   if (!isReady) return <Loading />;
 
@@ -403,6 +436,8 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
       )}
       {step === 6 && (
         <Organisation
+          cvId={cvId}
+          personalId={userId}
           adding={added}
           onAddedChange={setAdded}
           theData={organisation}
@@ -413,6 +448,8 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
       )}
       {step === 4 && (
         <Job
+          cvId={cvId}
+          personalId={userId}
           adding={added}
           onAddedChange={setAdded}
           theData={job}
@@ -423,6 +460,8 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
       )}
       {step === 5 && (
         <Education
+          cvId={cvId}
+          personalId={userId}
           adding={added}
           onAddedChange={setAdded}
           theData={education}
@@ -432,6 +471,8 @@ export default function CardInput({ onChangeStep, onDraftChange }: CardInputProp
       )}
       {step === 2 && (
         <SocialMedia
+          cvId={cvId}
+          personalId={userId}
           theData={socialMedia}
           onSocialMediaChange={handleSocialMedia}
           adding={added}

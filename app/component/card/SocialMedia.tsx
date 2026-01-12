@@ -34,23 +34,25 @@ type SocialMediaProps = {
   theData: SocialMediaType;
   adding: boolean;
   onSocialMediaChange: (updatedSocialMedia: SocialMediaType) => void;
+  cvId: number;
+  personalId: number;
 };
 
 export default function SocialMedia({
   onAddedChange,
   theData,
   onSocialMediaChange,
+  cvId,
+  personalId,
 }: SocialMediaProps) {
   const [socialMedia, setSocialMedia] = useState<SocialMediaType>(theData);
   const [added, setAdded] = useState(false);
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
-  const [userId, setUserId] = useState<number>();
-  const [cvId, setCvId] = useState<number>(0); // needed for hook
   const [loading, setLoading] = useState(false);
 
   // SWR Hook
-  const { cvData, mutate } = useCvData(cvId, userId || 0);
+  const { cvData, mutate } = useCvData(cvId, personalId || 0);
   const [socialMedias, setSocialMedias] = useState<any[]>([]);
 
   // Sync SWR data to local state for Drag & Drop
@@ -95,15 +97,7 @@ export default function SocialMedia({
     }
   };
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedId = localStorage.getItem("personal_id");
-      if (storedId) setUserId(parseInt(storedId));
-
-      const storedCvId = localStorage.getItem("cv_id");
-      if (storedCvId) setCvId(parseInt(storedCvId));
-    }
-  }, []);
+  // Removed manual ID loading from localStorage, using props
 
   useEffect(() => {
     if (theData) {
@@ -144,7 +138,7 @@ export default function SocialMedia({
 
     try {
       if (!hasMissingFields) {
-        const res = await addSocialMedia(socialMedia, userId);
+        const res = await addSocialMedia(socialMedia, personalId);
 
         // OPTIMIZED: Update SWR cache manually by appending
         if (res?.data?.data && cvData) {
@@ -214,7 +208,7 @@ export default function SocialMedia({
       const data = {
         id,
         cv,
-        personalId: userId,
+        personalId: personalId,
       };
       await deleteSocialMedia(data);
       // SUCCESS: Optimistic update is final. No mutate.

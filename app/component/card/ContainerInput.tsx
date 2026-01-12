@@ -1,12 +1,24 @@
 "use client";
 import FileDisplay from "../card/FileDisplay";
 import CardInput from "../card/CardInput";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CvProgressBar from "../loading/CvProgressBar";
 
 export default function ContainerInput() {
   const [step, setStep] = useState(1);
   const [draft, setDraft] = useState<any>(null);
+  const [cvId, setCvId] = useState<number>(0);
+  const [personalId, setPersonalId] = useState<number>(0);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const storedCvId = localStorage.getItem("cv_id");
+      if (storedCvId) setCvId(Number(storedCvId));
+
+      const storedPersonalId = localStorage.getItem("personal_id");
+      if (storedPersonalId) setPersonalId(Number(storedPersonalId));
+    }
+  }, []);
 
   const handleDraft = (data: any) => {
     setDraft(data);
@@ -14,6 +26,11 @@ export default function ContainerInput() {
 
   const handleStep = (val: number) => {
     setStep(val);
+  };
+
+  const handleIdsChange = (newCvId: number, newPersonalId: number) => {
+    if (newCvId) setCvId(newCvId);
+    if (newPersonalId) setPersonalId(newPersonalId);
   };
 
   return (
@@ -25,17 +42,23 @@ export default function ContainerInput() {
             }`}
         >
           <div>
-            <CardInput onChangeStep={handleStep} onDraftChange={handleDraft} />
+            <CardInput
+              cvId={cvId}
+              personalId={personalId}
+              onIdsChange={handleIdsChange}
+              onChangeStep={handleStep}
+              onDraftChange={handleDraft}
+            />
           </div>
           <div>
             <div className="md:flex hidden">
-              <FileDisplay step={step} draft={draft} />
+              <FileDisplay step={step} draft={draft} cvId={cvId} personalId={personalId} />
             </div>
           </div>
         </div>
       </div>
       <div className="md:hidden flex">
-        <FileDisplay step={step} draft={draft} />
+        <FileDisplay step={step} draft={draft} cvId={cvId} personalId={personalId} />
       </div>
     </div>
   );
