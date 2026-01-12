@@ -1,7 +1,8 @@
 import { DateFormater } from "../DateFormater";
 import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
+import { makeCircularBWImage } from "../imagePreprocessing";
 
-export const generatePdfTextBased4 = (data: {
+export const generatePdfTextBased4 = async (data: {
   biodata: any;
   socialMedia: any[];
   groupedSkills: any[]; // Changed to any[] to handle {title, items} objects
@@ -330,16 +331,21 @@ export const generatePdfTextBased4 = (data: {
                     ].filter(Boolean),
                     margin: [0, 0, 0, 20],
                   },
-
                   // PHOTO
-                  (biodata?.photo && (biodata.photo.startsWith("data:image/jpeg") || biodata.photo.startsWith("data:image/png") || biodata.photo.startsWith("data:image/jpg")))
+                  (biodata?.photo &&
+                    (biodata.photo.startsWith("data:image/jpeg") ||
+                      biodata.photo.startsWith("data:image/png") ||
+                      biodata.photo.startsWith("data:image/jpg")))
                     ? {
-                      image: biodata.photo,
-                      fit: [100, 100], // Reduced size
+                      image: await makeCircularBWImage(biodata.photo, 120, 4),
+                      width: 100,
                       alignment: "left",
                       margin: [0, 0, 0, 20],
                     }
-                    : null,
+                    : {
+                      text: "",
+                      margin: [0, 0, 0, 0],
+                    },
 
                   // EDUCATION
                   educations?.length && {

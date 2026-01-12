@@ -98,7 +98,7 @@ export default function Page() {
   }, []);
 
   return (
-    <div className="w-full flex flex-col items-center min-h-screen bg-white md:py-[6rem] py-[4rem] text-black">
+    <div className="w-full flex flex-col items-center pb-5 bg-white md:py-[6rem] py-[4rem] text-black">
       <div className="w-full rounded-lg p-6 space-y-[1rem]">
         <h1 className="font-medium text-[.9rem] mb-4">Monitor Loker</h1>
         <div className="w-full">
@@ -149,17 +149,16 @@ export default function Page() {
                             e.stopPropagation();
                             setOpenIndex(openIndex === index ? null : index);
                           }}
-                          className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] ${
-                            item.status === "dikirim"
-                              ? "bg-blue-200"
-                              : item.status === "interview"
-                                ? "bg-yellow-200"
-                                : item.status === "ditolak"
-                                  ? "bg-red-200"
-                                  : item.status === "digosting"
-                                    ? "bg-gray-200"
-                                    : "bg-secondary"
-                          }`}
+                          className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] ${item.status === "dikirim"
+                            ? "bg-blue-200"
+                            : item.status === "interview"
+                              ? "bg-yellow-200"
+                              : item.status === "ditolak"
+                                ? "bg-red-200"
+                                : item.status === "digosting"
+                                  ? "bg-gray-200"
+                                  : "bg-secondary"
+                            }`}
                         >
                           {loadingIdAction === item.id
                             ? "Loading..."
@@ -183,11 +182,10 @@ export default function Page() {
                                     setLoadingIdAction(item.id);
                                     setOpenIndex(null);
                                   }}
-                                  className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
-                                    statusOption === "Ditolak"
-                                      ? "text-red-600"
-                                      : "text-gray-700"
-                                  }`}
+                                  className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${statusOption === "Ditolak"
+                                    ? "text-red-600"
+                                    : "text-gray-700"
+                                    }`}
                                 >
                                   {statusOption}
                                 </button>
@@ -207,8 +205,8 @@ export default function Page() {
                         <p>
                           {item.created_at
                             ? new Date(item.created_at).toLocaleDateString(
-                                "id-ID"
-                              )
+                              "id-ID"
+                            )
                             : "-"}
                         </p>
                       </div>
@@ -233,9 +231,9 @@ export default function Page() {
             ) : (
               // Desktop view: table
               <div
-                className={`max-h-[300px]`} // set max-height so scroll can appear
+                className="w-full overflow-x-auto border border-gray-100 rounded-xl"
               >
-                <table className="min-w-full divide-y divide-gray-100 text-[.65rem] flex-1">
+                <table className="min-w-full divide-y divide-gray-100 text-[.65rem]">
                   <thead>
                     <tr>
                       <th className="px-3 py-2 text-left font-medium">
@@ -273,13 +271,13 @@ export default function Page() {
                         <td className="px-3 py-2 text-gray-500">
                           {item.created_at
                             ? new Date(item.created_at).toLocaleDateString(
-                                "id-ID"
-                              )
+                              "id-ID"
+                            )
                             : "-"}
                         </td>
                         <td className={`px-3 py-2 text-gray-500 `}>
                           <EditableDateJobs
-                            value={item.interview_date||""}
+                            value={item.interview_date || ""}
                             fieldKey="interview_date"
                             itemId={item.id}
                             cvId={item.cv_id}
@@ -321,11 +319,10 @@ export default function Page() {
                                       setLoadingIdAction(item.id);
                                       setOpenIndex(null);
                                     }}
-                                    className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${
-                                      statusOption === "Ditolak"
-                                        ? "text-red-600"
-                                        : "text-gray-700"
-                                    }`}
+                                    className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${statusOption === "Ditolak"
+                                      ? "text-red-600"
+                                      : "text-gray-700"
+                                      }`}
                                   >
                                     {statusOption}
                                   </button>

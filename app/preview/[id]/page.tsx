@@ -254,7 +254,7 @@ export default function Page(props: any) {
       }
 
       if (type === 3) {
-        generatePdfTextBased4({
+        await generatePdfTextBased4({
           biodata: { ...biodata },
           socialMedia,
           groupedSkills,

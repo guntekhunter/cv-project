@@ -126,7 +126,7 @@ export default function Page() {
       )}
 
       {/* Main Content Area */}
-      <div className="w-full max-w-7xl px-4 md:px-6 py-24 md:py-28 h-screen flex flex-col">
+      <div className="w-full max-w-7xl px-4 md:px-6 py-24 md:py-28 flex flex-col">
 
         {/* Header Actions */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
@@ -151,7 +151,7 @@ export default function Page() {
         </div>
 
         {/* Content */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:p-6 flex-1 overflow-y-auto">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:p-6 flex-1">
 
           {/* Mobile View */}
           <div className="md:hidden">

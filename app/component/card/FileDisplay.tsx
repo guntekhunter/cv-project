@@ -229,7 +229,7 @@ export default function Page(props: any) {
             type === 3 ? generatePdfTextBased4 : null;
 
     if (pdfGenerator) {
-      pdfGenerator({
+      await pdfGenerator({
         biodata: { ...biodata, photo: base64Image || "" },
         socialMedia,
         groupedSkills: [], // Legacy param, simpler to pass empty if not used by all

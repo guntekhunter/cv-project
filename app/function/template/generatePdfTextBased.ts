@@ -1,7 +1,6 @@
 import pdfMake from "pdfmake/build/pdfmake";
 import * as pdfFonts from "pdfmake/build/vfs_fonts";
 import { DateFormater } from "../DateFormater";
-import { vfs as openSansVfs } from "@/lib/combinedVfs";
 import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
 
 // Inject all the fonts into pdfMake vfs
