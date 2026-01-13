@@ -54,7 +54,11 @@ export default function AddCv(props: any) {
 
       const res = await addNewCv(cvPayload); // ✅ use cvPayload, not stale state
       const id = String(res?.data.cv_id);
+      const personalId = String(res?.data.personal_id);
+
       localStorage.setItem("cv_new_id", id);
+      localStorage.setItem("personal_id", personalId);
+      localStorage.setItem("cv_id", id);
       // route.push("/pilih-template");
     } catch (error) {
       console.log(error);

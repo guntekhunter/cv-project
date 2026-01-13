@@ -19,6 +19,7 @@ interface CvListProps {
     onDelete: (id: number) => void;
     onDownload: (id: number) => void;
     onRename: (id: number, newName: string) => void;
+    onDuplicate: (item: any) => void;
     loadingIdAction: number | null;
 }
 
@@ -29,9 +30,12 @@ export default function CvList({
     onDelete,
     onDownload,
     onRename,
+    onDuplicate,
     loadingIdAction
 }: CvListProps) {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const [hoveredImage, setHoveredImage] = useState<string | null>(null);
+    const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
 
     if (isLoading) {
         return (
@@ -54,22 +58,56 @@ export default function CvList({
                     key={item.id}
                     className="p-6 border border-gray-200 rounded-xl flex justify-between items-start bg-white shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                    <div>
-                        <div className="font-medium text-sm mb-1 text-gray-900">
-                            <EditableCvId
-                                initialId={item.cv_name}
-                                cvRowId={item.id}
-                                idCv={String(item.id)}
-                                onSuccess={(newId) => onRename(item.id, newId)}
-                            />
+                    <div className="flex gap-4 items-center">
+                        {item.preview_image ? (
+                            <div
+                                className="w-16 h-20 relative bg-gray-100 rounded border border-gray-100 overflow-hidden flex-shrink-0 cursor-zoom-in transition-transform hover:scale-105"
+                                onMouseEnter={(e) => {
+                                    const rect = e.currentTarget.getBoundingClientRect();
+                                    const isMobile = window.innerWidth < 768;
+                                    setHoveredImage(item.preview_image);
+                                    if (isMobile) {
+                                        // Center on screen for mobile
+                                        setHoverPos({
+                                            x: (window.innerWidth - 250) / 2,
+                                            y: (window.innerHeight - 350) / 2
+                                        });
+                                    } else {
+                                        setHoverPos({ x: rect.right + 10, y: rect.top - 50 });
+                                    }
+                                }}
+                                onMouseLeave={() => setHoveredImage(null)}
+                            >
+                                <Image
+                                    src={item.preview_image}
+                                    alt={item.cv_name || "Preview"}
+                                    fill
+                                    sizes="64px"
+                                    className="object-cover object-top"
+                                />
+                            </div>
+                        ) : (
+                            <div className="w-16 h-20 bg-gray-50 rounded border border-dashed border-gray-200 flex items-center justify-center flex-shrink-0">
+                                <svg className="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                        )}
+                        <div>
+                            <div className="font-medium text-sm mb-1 text-gray-900">
+                                <EditableCvId
+                                    initialId={item.cv_name}
+                                    cvRowId={item.id}
+                                    idCv={String(item.id)}
+                                    onSuccess={(newId) => onRename(item.id, newId)}
+                                />
+                            </div>
+                            <p className="text-xs text-gray-500">
+                                {new Date(item.createdAt).toLocaleDateString("id-ID", {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric'
+                                })}
+                            </p>
                         </div>
-                        <p className="text-xs text-gray-500">
-                            {new Date(item.createdAt).toLocaleDateString("id-ID", {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric'
-                            })}
-                        </p>
                     </div>
                     <div className="relative">
                         <button
@@ -106,6 +144,17 @@ export default function CvList({
 
                                     <button
                                         onClick={() => {
+                                            onDuplicate(item);
+                                            setOpenIndex(null);
+                                        }}
+                                        className="flex items-center gap-3 w-full text-left px-4 py-2.5 text-gray-700 hover:bg-gray-50 transition-colors"
+                                    >
+                                        <img src="/icons/plus.png" alt="" className="w-4 h-4 opacity-70" />
+                                        Duplikat
+                                    </button>
+
+                                    <button
+                                        onClick={() => {
                                             onDelete(item.id);
                                             setOpenIndex(null);
                                         }}
@@ -120,6 +169,27 @@ export default function CvList({
                     </div>
                 </div>
             ))}
+
+            {/* Hover Preview Overlay */}
+            {hoveredImage && (
+                <div
+                    className="fixed z-[100] w-[250px] h-[350px] bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden pointer-events-none transition-all duration-200 ease-out"
+                    style={{
+                        left: `${hoverPos.x}px`,
+                        top: `${hoverPos.y}px`,
+                        opacity: hoveredImage ? 1 : 0,
+                        transform: hoveredImage ? 'scale(1)' : 'scale(0.95)',
+                    }}
+                >
+                    <Image
+                        src={hoveredImage}
+                        alt="Zoomed Preview"
+                        fill
+                        className="object-cover object-top"
+                        unoptimized
+                    />
+                </div>
+            )}
         </div>
     );
 }

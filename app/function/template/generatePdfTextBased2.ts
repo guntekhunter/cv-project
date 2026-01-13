@@ -4,7 +4,7 @@ import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
 export const generatePdfTextBased2 = (data: {
   biodata: any;
   socialMedia: any[];
-  groupedSkills: string[];
+  groupedSkills: any[];
   jobs: any[];
   educations: any[];
   organisations: any[];
@@ -75,7 +75,7 @@ export const generatePdfTextBased2 = (data: {
               width: "30%",
               stack: [
                 // Left content (photo, address, etc)
-                (biodata?.photo && (biodata.photo.startsWith("data:image/jpeg") || biodata.photo.startsWith("data:image/png") || biodata.photo.startsWith("data:image/jpg")))
+                (biodata?.photo && biodata.photo.startsWith("data:image"))
                   ? {
                     image: biodata.photo,
                     width: 80,
@@ -135,15 +135,13 @@ export const generatePdfTextBased2 = (data: {
                     },
                     {
                       ul: groupedSkills.map((skill) => {
-                        const [boldPart, ...restParts] = skill.split(":");
-                        const rest = restParts.join(":").trim();
                         return {
                           text: [
                             {
-                              text: boldPart + (rest ? ": " : ""),
+                              text: skill.title + ": ",
                               bold: true,
                             },
-                            { text: rest },
+                            { text: skill.items },
                           ],
                           margin: [0, 2, 0, 2],
                         };

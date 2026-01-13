@@ -332,10 +332,7 @@ export const generatePdfTextBased4 = async (data: {
                     margin: [0, 0, 0, 20],
                   },
                   // PHOTO
-                  (biodata?.photo &&
-                    (biodata.photo.startsWith("data:image/jpeg") ||
-                      biodata.photo.startsWith("data:image/png") ||
-                      biodata.photo.startsWith("data:image/jpg")))
+                  (biodata?.photo && biodata.photo.startsWith("data:image"))
                     ? {
                       image: await makeCircularBWImage(biodata.photo, 120, 4),
                       width: 100,

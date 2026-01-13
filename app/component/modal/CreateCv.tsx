@@ -60,7 +60,10 @@ export default function CreateCv(props: any) {
       localStorage.removeItem("is_new");
       const res = await addNewCv(payload); // ← kirim langsung
       const id = String(res?.data.cv_id);
+      const personalId = String(res?.data.personal_id);
       localStorage.setItem("cv_new_id", id);
+      localStorage.setItem("personal_id", personalId);
+      localStorage.setItem("cv_id", id);
     } catch (error) {
       console.log(error);
     } finally {
@@ -93,11 +96,10 @@ export default function CreateCv(props: any) {
               <button
                 key={item.id}
                 className={`py-[1rem] px-[1rem] rounded-md transition-all border  text-[.6rem] md:text-[1rem]
-          ${
-            isActive
-              ? "bg-blue-100 border-green-600 text-green-500"
-              : "bg-white border-green-300 text-green-700 hover:bg-gray-100"
-          }`}
+          ${isActive
+                    ? "bg-blue-100 border-green-600 text-green-500"
+                    : "bg-white border-green-300 text-green-700 hover:bg-gray-100"
+                  }`}
                 onClick={() => addCv(item.id)}
               >
                 {item.cv_name ?? "Tanpa Nama"}

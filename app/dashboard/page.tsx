@@ -23,7 +23,7 @@ export default function Page() {
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] = useState(false);
-  const [modalIsOpenNew, setModalIsOpenNew] = useState(false);
+  // Remove modalIsOpenNew as we move it to per-item actions
 
   const [page, setPage] = useState(1);
   const route = useRouter();
@@ -53,7 +53,15 @@ export default function Page() {
 
   // Handlers
   const handleEdit = (id: number) => {
+    const selectedCv = cvs.find((item: any) => item.id === id);
+    const personalId = selectedCv?.PersonalData?.[0]?.id || selectedCv?.PersonalData?.id;
+
     localStorage.setItem("cv_id", String(id));
+    if (personalId) {
+      localStorage.setItem("personal_id", String(personalId));
+    } else {
+      localStorage.removeItem("personal_id"); // Clear if not found so it re-fetches
+    }
     route.push("/buat-cv");
   };
 
@@ -102,20 +110,55 @@ export default function Page() {
     );
   };
 
+  const handleDuplicate = async (item: any) => {
+    setLoadingIdAction(item.id);
+    try {
+      // Logic adapted from CreateCv.tsx
+      const social = item.PersonalData?.SocialMedia ?? [];
+      const cleanedSocialMedia = social.map(
+        ({ personal_data_id, ...rest }: any) => rest
+      );
+
+      const { SocialMedia, cv_id, id: personalId, ...personal } = item.PersonalData ?? {};
+
+      const payload = {
+        user_id: userId,
+        PersonalData: personal,
+        Education: item.Education || [],
+        Organisation: item.Organisation || [],
+        Other: item.Other || [],
+        WorkExperience: item.WorkExperience || [],
+        SocialMedia: cleanedSocialMedia,
+      };
+
+      const { addNewCv } = await import("@/app/fetch/add/fetch");
+
+      localStorage.setItem("step", "1");
+      localStorage.removeItem("is_new");
+
+      const res = await addNewCv(payload);
+      const newCvId = String(res?.data.cv_id);
+      const newPersonalId = String(res?.data.personal_id);
+
+      localStorage.setItem("cv_new_id", newCvId);
+      localStorage.setItem("personal_id", newPersonalId);
+      localStorage.setItem("cv_id", newCvId); // Set cv_id too just in case
+
+      route.push("/pilih-template");
+    } catch (error) {
+      console.error(error);
+      alert("Gagal menduplikasi CV");
+    } finally {
+      setLoadingIdAction(null);
+    }
+  };
+
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50">
       {/* Modals */}
       {modalIsOpen && userId && (
         <AddCv
           onClose={() => setModalIsOpen(false)}
-          cv={cvs}
-          setOpenModalSubsription={setModalSubscriptionUpgrade}
-          userId={userId}
-        />
-      )}
-      {modalIsOpenNew && userId && (
-        <CreateCv
-          onClose={() => setModalIsOpenNew(false)}
           cv={cvs}
           setOpenModalSubsription={setModalSubscriptionUpgrade}
           userId={userId}
@@ -134,18 +177,11 @@ export default function Page() {
 
           <div className="flex gap-3 w-full md:w-auto">
             <button
-              onClick={() => setModalIsOpenNew(true)}
-              className="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-secondary text-accent rounded-lg hover:bg-secondary/90 transition-all shadow-sm ring-1 ring-accent/20"
-            >
-              <img src="/icons/plus.png" alt="" className="w-3.5 h-3.5" />
-              <span className="text-xs font-semibold">Duplikat CV</span>
-            </button>
-            <button
               onClick={() => setModalIsOpen(true)}
-              className="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-secondary text-accent rounded-lg hover:bg-secondary/90 transition-all shadow-sm ring-1 ring-accent/20"
+              className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-secondary text-accent rounded-lg hover:bg-secondary/90 transition-all shadow-sm ring-1 ring-accent/20"
             >
               <img src="/icons/plus.png" alt="" className="w-3.5 h-3.5" />
-              <span className="text-xs font-semibold">CV Baru</span>
+              <span className="text-sm font-semibold">Buat CV Baru</span>
             </button>
           </div>
         </div>
@@ -162,6 +198,7 @@ export default function Page() {
               onDelete={handleDelete}
               onDownload={handleDownload}
               onRename={handleRename}
+              onDuplicate={handleDuplicate}
               loadingIdAction={loadingIdAction}
             />
           </div>
@@ -175,6 +212,7 @@ export default function Page() {
               onDelete={handleDelete}
               onDownload={handleDownload}
               onRename={handleRename}
+              onDuplicate={handleDuplicate}
               loadingIdAction={loadingIdAction}
             />
           </div>

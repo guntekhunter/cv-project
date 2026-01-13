@@ -4,7 +4,7 @@ import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
 export const generatePdfTextBased3 = (data: {
   biodata: any;
   socialMedia: any[];
-  groupedSkills: string[];
+  groupedSkills: any[];
   jobs: any[];
   educations: any[];
   organisations: any[];
@@ -140,13 +140,10 @@ export const generatePdfTextBased3 = (data: {
 
     docDefinition.content.push({
       ul: groupedSkills.map((skill) => {
-        const [boldPart, ...restParts] = skill.split(":");
-        const rest = restParts.join(":").trim();
-
         return {
           text: [
-            { text: boldPart + (rest ? ": " : ""), bold: true },
-            { text: rest },
+            { text: skill.title + ": ", bold: true },
+            { text: skill.items },
           ],
           margin: [0, 2, 0, 2],
         };
@@ -288,9 +285,8 @@ export const generatePdfTextBased3 = (data: {
 
       if (edu.education_type === "universitas") {
         docDefinition.content.push({
-          text: `${edu.major}, ${
-            languange === "indonesia" ? "IPK" : "GPA"
-          } ${edu.ipk}`,
+          text: `${edu.major}, ${languange === "indonesia" ? "IPK" : "GPA"
+            } ${edu.ipk}`,
           style: ["italic", "medium"],
         });
       }

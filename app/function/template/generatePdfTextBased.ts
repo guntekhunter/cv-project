@@ -19,7 +19,7 @@ import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
 export const generatePdfTextBased = (data: {
   biodata: any;
   socialMedia: any[];
-  groupedSkills: string[];
+  groupedSkills: any[];
   jobs: any[];
   educations: any[];
   organisations: any[];
@@ -66,7 +66,7 @@ export const generatePdfTextBased = (data: {
 
   // Header with Name and Image
   const headerColumns: any[] = [];
-  if (biodata?.photo && (biodata.photo.startsWith("data:image/jpeg") || biodata.photo.startsWith("data:image/png") || biodata.photo.startsWith("data:image/jpg"))) {
+  if (biodata?.photo && biodata.photo.startsWith("data:image")) {
     headerColumns.push({
       image: biodata.photo,
       width: 80,
@@ -118,24 +118,21 @@ export const generatePdfTextBased = (data: {
           type: "line",
           x1: 0,
           y1: 0,
-          x2: 515, // width of A4 page (approx) minus margins
+          x2: 515,
           y2: 0,
           lineWidth: 0.7,
-          lineColor: "#000000", // optional: Tailwind gray-300
+          lineColor: "#000000",
         },
       ],
-      margin: [0, 0, 0, 10], // space above and below line
+      margin: [0, 0, 0, 10],
     });
 
     docDefinition.content.push({
       ul: groupedSkills.map((skill) => {
-        const [boldPart, ...restParts] = skill.split(":");
-        const rest = restParts.join(":").trim();
-
         return {
           text: [
-            { text: boldPart + (rest ? ": " : ""), bold: true },
-            { text: rest },
+            { text: skill.title + ": ", bold: true },
+            { text: skill.items },
           ],
           margin: [0, 2, 0, 2],
         };

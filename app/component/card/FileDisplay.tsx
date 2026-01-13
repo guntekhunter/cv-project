@@ -14,7 +14,10 @@ import { generatePdfTextBased2 } from "@/app/function/template/generatePdfTextBa
 import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBased3";
 import { generatePdfTextBased4 } from "@/app/function/template/generatePdfTextBased4";
 import { getCv } from "@/app/fetch/get/fetch"; // Keep for manual specific checks if needed
+import { normalizeImage } from "../../function/imagePreprocessing";
 import { useCvData } from "@/hook/useCvData";
+import html2canvas from "html2canvas";
+import { updatePreviewImage } from "@/app/fetch/edit/fetch";
 
 export default function Page(props: any) {
   const step = props.step;
@@ -29,6 +32,7 @@ export default function Page(props: any) {
   const params = useParams(); // from `next/navigation`
   const userId = params.id;
   const pathname = usePathname();
+  const updateTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const storedToken = localStorage.getItem("token");
@@ -189,7 +193,7 @@ export default function Page(props: any) {
         .then((res) => {
           if (!res.ok) throw new Error(`Failed to fetch image`);
           const contentType = res.headers.get("content-type");
-          if (contentType && !["image/jpeg", "image/png", "image/jpg"].includes(contentType)) {
+          if (contentType && !contentType.startsWith("image/")) {
             throw new Error(`Unsupported image format: ${contentType}`);
           }
           return res.blob();
@@ -210,8 +214,8 @@ export default function Page(props: any) {
       try {
         const result = await getBase64FromUrl(image);
         // Additional double check for data:image
-        if (result.startsWith("data:image/jpeg") || result.startsWith("data:image/png") || result.startsWith("data:image/jpg")) {
-          base64Image = result;
+        if (result.startsWith("data:image")) {
+          base64Image = await normalizeImage(result);
         } else {
           console.warn("Skipping photo: invalid base64 format", result.substring(0, 30));
           base64Image = undefined;
@@ -232,7 +236,7 @@ export default function Page(props: any) {
       await pdfGenerator({
         biodata: { ...biodata, photo: base64Image || "" },
         socialMedia,
-        groupedSkills: [], // Legacy param, simpler to pass empty if not used by all
+        groupedSkills: groupedSkillsUi,
         jobs,
         educations,
         organisations,
@@ -244,6 +248,56 @@ export default function Page(props: any) {
     localStorage.setItem("id_cv", `${cvId}`);
     setLoading(false);
   };
+
+  // --- Automated Preview Update ---
+  useEffect(() => {
+    // Only run if we have a CV ID and we are in the editing flow (not just viewing)
+    if (!cvId || cvId === 0 || pathname.includes("/preview/")) return;
+
+    const captureAndUploadPreview = async () => {
+      if (!pdfRef.current) return;
+
+      try {
+        // Wait a bit for images and content to settle
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+
+        const canvas = await html2canvas(pdfRef.current, {
+          useCORS: true,
+          scale: 0.5, // Lower scale for preview to save space/bandwidth
+          logging: false,
+          backgroundColor: "#ffffff",
+        });
+
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+
+          const formData = new FormData();
+          formData.append("file", blob, `preview_${cvId}.png`);
+          formData.append("cvId", cvId.toString());
+
+          await updatePreviewImage(formData);
+          console.log("CV Preview updated");
+        }, "image/png");
+      } catch (error) {
+        console.error("Failed to capture CV preview:", error);
+      }
+    };
+
+    // Debounce the update
+    if (updateTimeoutRef.current) {
+      clearTimeout(updateTimeoutRef.current);
+    }
+
+    updateTimeoutRef.current = setTimeout(() => {
+      captureAndUploadPreview();
+    }, 3000); // 3 seconds delay after last change
+
+    return () => {
+      if (updateTimeoutRef.current) {
+        clearTimeout(updateTimeoutRef.current);
+      }
+    };
+  }, [cvId, step, cvData, props.draft]);
 
 
   return (

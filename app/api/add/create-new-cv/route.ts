@@ -119,6 +119,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     success: true,
     cv_id: cvId,
-    personal_id: personalDataWithId,
+    personal_id: personal.id, // Return actual ID
   });
 }
