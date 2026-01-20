@@ -60,7 +60,7 @@ export default function AuthLoginCallback() {
       // Redirect based on type if needed
 
       // router.replace("/dashboard");
-      window.location.href = "/dashboard";
+      window.location.href = "/pembayaran";
     };
 
     // Small delay to let Supabase session be ready

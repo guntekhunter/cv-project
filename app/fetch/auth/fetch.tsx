@@ -4,8 +4,9 @@ export const register = async (data: any) => {
   try {
     const res = await axios.post("/api/auth/register", data);
     return res;
-  } catch (error) {
+  } catch (error: any) {
     console.log(error);
+    return error?.response;
   }
 };
 

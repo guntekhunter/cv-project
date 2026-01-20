@@ -88,7 +88,7 @@ export const addUserEmail = async (data: { email: string }) => {
         : ""; // client-side
 
     const res = await axios.post(
-      `https://buatcv.id/api/add/create-new-user-email`,
+      `/api/add/create-new-user-email`,
       data
     );
     return res;

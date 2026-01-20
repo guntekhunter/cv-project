@@ -26,17 +26,42 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Optionally fetch your custom user data from your "user" table
-    const { data: customUser, error: userError } = await supabase
+    // 2. Fetch custom user data from your "user" table
+    let { data: customUser, error: userError } = await supabase
       .from("user")
       .select("*")
       .eq("auth_id", user.id)
-      .single();
+      .maybeSingle();
+
+    // Fallback: search by email if auth_id lookup fails
+    if (!customUser && !userError) {
+      const { data: userByEmail, error: emailError } = await supabase
+        .from("user")
+        .select("*")
+        .eq("email", email)
+        .maybeSingle();
+
+      if (userByEmail) {
+        customUser = userByEmail;
+        // Repair the link: update auth_id for this user
+        await supabase
+          .from("user")
+          .update({ auth_id: user.id })
+          .eq("id", userByEmail.id);
+      }
+    }
+
+    if (!customUser) {
+      return NextResponse.json(
+        { error: "Data profil pengguna tidak ditemukan. Silakan hubungi dukungan." },
+        { status: 404 }
+      );
+    }
 
     if (userError) {
       return NextResponse.json(
-        { error: "Akun tidak terhubung ke data pengguna" },
-        { status: 404 }
+        { error: "Terjadi kesalahan saat mengambil data profil: " + userError.message },
+        { status: 500 }
       );
     }
 

@@ -51,15 +51,18 @@ export default function Page() {
 
       if (res?.status === 200 && res?.data?.token && res?.data?.user) {
         const { token, user } = res.data;
+        const userType = user.type || "user";
 
         localStorage.setItem("token", token);
         localStorage.setItem("user", JSON.stringify(user.id));
-        Cookies.set("token", token, { path: "/", expires: 1 });
+        localStorage.setItem("userType", userType);
 
-        // route.push("/dashboard");
-        window.location.href = "/dashboard";
+        Cookies.set("token", token, { path: "/", expires: 1 });
+        Cookies.set("userType", userType, { path: "/", expires: 1 });
+
+        window.location.href = "/pembayaran";
       } else {
-        setError(res?.data.data || "Terjadi kesalahan saat login.");
+        setError(res?.data?.error || "Terjadi kesalahan saat login.");
       }
     } catch (err: any) {
       console.error(err);
@@ -125,6 +128,7 @@ export default function Page() {
             <InputField
               placeHolder="****wa1"
               name="password"
+              type="password"
               value={data.password}
               onChange={handleChange}
               onKeyDown={handleKeyDown}

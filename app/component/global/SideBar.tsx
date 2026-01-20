@@ -59,11 +59,10 @@ export default function SideBar() {
   // ✅ Reusable link class function
   const linkClass = (href: string) =>
     `flex items-center gap-2 text-[.8rem] font-medium rounded-md py-[.3rem] px-[1rem] cursor-pointer transition-colors duration-200
-     ${
-       pathname === href
-         ? "bg-gray-300 text-gray-900 shadow-sm"
-         : "text-accent hover:bg-gray-100 hover:text-gray-900"
-     }`;
+     ${pathname === href
+      ? "bg-gray-300 text-gray-900 shadow-sm"
+      : "text-accent hover:bg-gray-100 hover:text-gray-900"
+    }`;
 
   return (
     <>
@@ -94,7 +93,7 @@ export default function SideBar() {
               <Image src="/icons/paper.png" alt="Blog" width={16} height={16} />
               Blog
             </Link>
-            {user?.data.data.plan_id === 3 && (
+            {user?.data?.data?.plan_id === 3 && (
               <Link
                 href="/monitor-loker"
                 className={linkClass("/monitor-loker")}

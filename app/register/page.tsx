@@ -57,10 +57,10 @@ export default function Page() {
 
       const res = await register(payload);
 
-      if (!res?.data.error) {
+      if (res && res.status === 200 && !res.data?.error) {
         route.push("/login");
       } else {
-        setErrorEmail(res?.data.error);
+        setErrorEmail(res?.data?.error || "Gagal melakukan registrasi.");
       }
     } catch (error) {
       console.log(error);

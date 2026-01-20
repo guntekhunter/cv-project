@@ -31,17 +31,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Call your helper
-    const addEmailRes = await addUserEmail({ email });
-    // assuming addUserEmail returns an AxiosResponse
-    if (!addEmailRes || addEmailRes.status >= 400) {
-      return NextResponse.json(
-        { error: "Failed to add email" },
-        { status: 500 }
-      );
+    // 2. Call your helper (optional/non-blocking)
+    try {
+      const addEmailRes = await addUserEmail({ email });
+      if (!addEmailRes || addEmailRes.status >= 400) {
+        console.warn("Failed to add email to subscription list", addEmailRes?.data);
+      }
+    } catch (emailErr) {
+      console.error("Email subscription error:", emailErr);
     }
 
-    // 3. Create auth user
+    // 3. Create or link auth user
+    let auth_uid: string | undefined;
     const { data: authUser, error: authError } =
       await supabase.auth.admin.createUser({
         email,
@@ -49,12 +50,34 @@ export async function POST(req: NextRequest) {
         email_confirm: true,
       });
 
-    if (authError) throw authError;
+    if (authError) {
+      if (authError.message.includes("already be registered")) {
+        // User exists in Supabase Auth but not in our 'user' table (based on check in Step 1)
+        // We need to get their ID to link them
+        const { data: { users }, error: listError } = await supabase.auth.admin.listUsers();
+        if (listError) throw listError;
 
-    const auth_uid = authUser.user?.id;
+        const existingAuthUser = users.find((u) => u.email === email);
+        if (existingAuthUser) {
+          auth_uid = existingAuthUser.id;
+          // Update password so they can login manually even if they signed up via OAuth before
+          await supabase.auth.admin.updateUserById(auth_uid, {
+            password: password,
+            email_confirm: true,
+          });
+        } else {
+          throw authError;
+        }
+      } else {
+        throw authError;
+      }
+    } else {
+      auth_uid = authUser.user?.id;
+    }
+
     if (!auth_uid) {
       return NextResponse.json(
-        { error: "Gagal membuat akun auth" },
+        { error: "Gagal memproses akun auth" },
         { status: 500 }
       );
     }
@@ -69,13 +92,31 @@ export async function POST(req: NextRequest) {
 
       if (dbInsertError) throw dbInsertError;
 
-      // 5. Update CV
-      const { error: updateCvError } = await supabase
-        .from("Cv")
-        .update({ user_id: createdUser.id })
-        .eq("id", cv_id);
+      // 5. Initialize default subscription (Plan 1 - Free)
+      const expiredDate = new Date();
+      expiredDate.setDate(expiredDate.getDate() + 30);
+      await supabase.from("SubscriptionData").insert([
+        {
+          user_id: createdUser.id,
+          plan_id: 1,
+          expired_date: expiredDate.toISOString(),
+        },
+      ]);
 
-      if (updateCvError) throw updateCvError;
+      // 6. Update CV if cv_id is valid
+      if (cv_id && cv_id !== "null") {
+        const { error: updateCvError } = await supabase
+          .from("Cv")
+          .update({ user_id: createdUser.id })
+          .eq("id", cv_id);
+
+        if (updateCvError) {
+          console.error("CV Update error:", updateCvError);
+          // We don't necessarily want to fail registration if CV link fails, 
+          // but we'll throw for now as per original logic.
+          throw updateCvError;
+        }
+      }
 
       return NextResponse.json({ data: createdUser });
     } catch (err) {
