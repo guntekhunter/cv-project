@@ -45,6 +45,7 @@ export default function Page() {
       const payload = {
         email: data.email,
         password: data.password,
+        cv_id: cvId,
       };
 
       const res = await login(payload);

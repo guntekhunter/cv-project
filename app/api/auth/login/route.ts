@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase"; // adjust if needed
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password } = await req.json();
+    const { email, password, cv_id } = await req.json();
 
     // 1. Sign in with Supabase Auth
     const { data: authData, error: authError } =
@@ -63,6 +63,18 @@ export async function POST(req: NextRequest) {
         { error: "Terjadi kesalahan saat mengambil data profil: " + userError.message },
         { status: 500 }
       );
+    }
+
+    // 3. Link CV if cv_id is provided
+    if (cv_id && cv_id !== "null") {
+      const { error: updateCvError } = await supabase
+        .from("Cv")
+        .update({ user_id: customUser.id })
+        .eq("id", cv_id);
+
+      if (updateCvError) {
+        console.error("CV Update error:", updateCvError);
+      }
     }
 
     return NextResponse.json({
