@@ -7,8 +7,6 @@ image: https://res.cloudinary.com/unm/image/upload/v1758974190/artikel-buat-cv/G
 metadata: Apakah kamu perlu mencantumkan foto di CV? Simak kapan sebaiknya pakai atau tidak + tips praktis agar CV tetap profesional.
 ---
 
-## Paragraf Pembuka: Sebuah Kisah “CV dengan Foto atau Tanpa Foto?”
-
 Bayu menatap layar laptopnya. Dia baru saja menyelesaikan susunan CV-nya dengan rapi: latar belakang pendidikan, pengalaman kerja, skill, dan prestasi — semua sudah tertulis. Tapi lalu muncul pertanyaan kecil di kepalanya: _“Haruskah saya tambahkan foto di CV?”_
 
 Jiwa kreatifnya bilang, “Ya, supaya terlihat personal.”  
