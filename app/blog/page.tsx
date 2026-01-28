@@ -1,22 +1,17 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { getAllArticles } from "../fetch/get/fetch";
 import ArticleItemList from "../component/article/ArticleListItem";
 
-export default function Page() {
-  const [articles, setArticles] = useState([]);
-  useEffect(() => {
-    const fetchArticles = async () => {
-      try {
-        const res = await getAllArticles("agung");
-        setArticles(res?.data.data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    fetchArticles();
-  }, []);
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  let articles = [];
+  try {
+    const res = await getAllArticles("agung");
+    articles = res?.data?.data || [];
+  } catch (error) {
+    console.log(error);
+  }
+
   return (
     <div className="w-full flex justify-center md:py-[7rem] py-[5rem]">
       <div className="w-[80%]">

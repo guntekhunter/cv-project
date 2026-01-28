@@ -110,7 +110,13 @@ export const getTextCv = async (formData: FormData) => {
 };
 export const getAllArticles = async (payload: any) => {
   try {
-    const res = await axios.post("/api/get/get-articles", { payload });
+    const baseUrl =
+      typeof window === "undefined"
+        ? process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+        : "";
+    const res = await axios.post(`${baseUrl}/api/get/get-articles`, {
+      payload,
+    });
     return res;
   } catch (error) {
     console.log("Failed to fetch organisations", error);
