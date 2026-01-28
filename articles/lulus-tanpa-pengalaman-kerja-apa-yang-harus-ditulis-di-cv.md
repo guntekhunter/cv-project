@@ -4,7 +4,8 @@ date: 28-01-2026
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1769614382/artikel-buat-cv/Group_205_xkqg1z.webp
-metadata: Cari tahu cara cek CV online agar kamu tahu seberapa menarik CV-mu di mata HRD dengan tools dari buatcv.id.
+metadata: Bingung mengisi CV tanpa pengalaman kerja? Simak panduan lengkap CV fresh graduate, mulai dari magang, organisasi, sampai skill yang bisa kamu tulis agar dilirik HRD.
+
 ---
 
 Lulus kuliah harusnya jadi momen lega. Tapi kenyataannya, banyak fresh graduate malah langsung bingung saat mau melamar kerja.
