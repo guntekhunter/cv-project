@@ -77,26 +77,25 @@ export default function Page() {
         }
       } else {
         const intId = parseInt(idCv);
-        console.log(languange, "ini bahasanya");
         const data = {
           cv_id: intId,
           type: cv.type,
           languange: languange,
         };
 
-        const res = await editCv(data);
-        console.log(res, "ommaleka");
-        localStorage.setItem("cv_id", res?.data.data.id);
-        if (res?.data.data.cv_id !== null) {
-          router.push("/buat-cv");
-        } else {
-        }
+        // Optimistic Navigation: Don't await editCv
+        editCv(data).catch((err) => console.error("Edit CV failed", err));
+
+        localStorage.setItem("cv_id", intId.toString());
+        router.push("/buat-cv");
         localStorage.removeItem("cv_new_id");
       }
     } catch (err) {
       console.error("SelectTemplate error:", err);
     } finally {
-      setLoading(false);
+      // Keep loading true if redirecting, otherwise false
+      if (!idCv) setLoading(false);
+      // For edit case, we redirected, so components typically unmount.
     }
   };
 
@@ -155,14 +154,12 @@ export default function Page() {
               <div className={`flex w-full justify-center`}>
                 <button
                   onClick={handleLanguange}
-                  className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${
-                    enabled ? "bg-green-500" : "bg-gray-300"
-                  }`}
+                  className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${enabled ? "bg-green-500" : "bg-gray-300"
+                    }`}
                 >
                   <div
-                    className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${
-                      enabled ? "translate-x-6" : "translate-x-0"
-                    }`}
+                    className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${enabled ? "translate-x-6" : "translate-x-0"
+                      }`}
                   />
                 </button>
               </div>
@@ -177,9 +174,8 @@ export default function Page() {
               <button
                 onClick={() => select(i)}
                 key={i}
-                className={`rounded-[6px] border border-[#a1a1a123] shadow-md p-[1.5rem] ${
-                  selected === i ? "bg-green-200" : "bg-white"
-                }`}
+                className={`rounded-[6px] border border-[#a1a1a123] shadow-md p-[1.5rem] ${selected === i ? "bg-green-200" : "bg-white"
+                  }`}
               >
                 <div className="w-full">
                   <Image
