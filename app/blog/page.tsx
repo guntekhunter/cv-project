@@ -1,4 +1,4 @@
-import { getAllArticles } from "../fetch/get/fetch";
+import { getCategorisedArticles } from "@/lib/article";
 import ArticleItemList from "../component/article/ArticleListItem";
 
 export const revalidate = 3600; // revalidate every hour
@@ -6,8 +6,7 @@ export const revalidate = 3600; // revalidate every hour
 export default async function Page() {
   let articles: any = null;
   try {
-    const res = await getAllArticles("agung");
-    articles = res?.data?.data || null;
+    articles = getCategorisedArticles();
   } catch (error) {
     console.log(error);
   }

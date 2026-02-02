@@ -1,35 +1,35 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
 import { ArrowLeftIcon } from "@heroicons/react/24/solid";
-import { getArticles } from "../fetch/get/fetch";
+import { getArticleData, getSortedArticles } from "@/lib/article";
 import Image from "next/image";
+import { Metadata } from "next";
 
-type ArticleData = {
-  title: string;
-  date: string;
-  image: string;
-  constHtml: string;
-};
+export async function generateStaticParams() {
+  const articles = getSortedArticles();
+  return articles.map((article) => ({
+    slug: article.id,
+  }));
+}
 
-export default function Article() {
-  const { slug } = useParams();
-  const [articleData, setArticleData] = useState<ArticleData | null>(null);
-  const [loading, setLoading] = useState(true);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const articleData = await getArticleData(slug);
+  return {
+    title: articleData.title,
+    description: articleData.metadata,
+    openGraph: {
+      title: articleData.title,
+      description: articleData.metadata,
+      images: [articleData.image],
+    },
+  };
+}
 
-  useEffect(() => {
-    if (!slug) return;
-    const fetchData = async () => {
-      const res = await getArticles(slug);
-      setArticleData(res?.data.data);
-      setLoading(false);
-    };
-    fetchData();
-  }, [slug]);
+export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const articleData = await getArticleData(slug);
 
-  if (loading || !articleData) return <div className="p-10">Loading...</div>;
+  if (!articleData) return <div className="p-10">Article not found</div>;
 
   return (
     <section className="w-full flex justify-center md:py-[7rem] py-[5rem] bg-white">
@@ -48,10 +48,10 @@ export default function Article() {
         </h1>
         <Image
           className="w-full rounded-md"
-          src={articleData.image.replace("/upload/", "/upload/w_800,c_fill,f_auto,q_auto/")}
+          src={articleData.image.replace("/upload/", "/upload/w_1000,c_fill,f_auto,q_auto/")}
           alt={articleData.title}
-          width={800}
-          height={500}
+          width={1000}
+          height={600}
           priority
         />
         <p className="text-[.7rem] md:text-[.8rem] text-gray-500 italic">

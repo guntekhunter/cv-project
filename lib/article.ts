@@ -74,6 +74,8 @@ export const getArticleData = async (id: string) => {
     category: matterResult.data.category,
     metadata: matterResult.data.metadata,
     image: matterResult.data.image,
-    date: moment(matterResult.data.date, "DD/MM/YYYY").format("MMMMM Do YYYY"),
+    date: moment(matterResult.data.date, "DD-MM-YYYY").isValid()
+      ? moment(matterResult.data.date, "DD-MM-YYYY").format("MMMM Do YYYY")
+      : moment(matterResult.data.date).format("MMMM Do YYYY"),
   };
 };
