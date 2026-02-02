@@ -41,6 +41,8 @@ Tapi kalau:
 
 Menulis IPK di CV **bersifat opsional**, bukan kewajiban.
 
+Baca juga: [CV Fresh Graduate Tanpa IPK: Apakah Masih Aman?](https://www.buatcv.id/cv-ipk-fresh-graduate-tanpa-ipk-aman)
+
 ---
 
 Baca juga: [Apakah Sertifikat Online Perlu Dicantumkan di CV?](https://www.buatcv.id/contoh-cv-tanpa-pengalaman-kerja)

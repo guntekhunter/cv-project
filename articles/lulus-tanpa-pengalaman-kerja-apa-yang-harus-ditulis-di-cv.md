@@ -146,6 +146,10 @@ Bagian ini sangat membantu CV terlihat lebih terarah.
 ---
 Baca juga: [IPK Kecil di CV? Begini Cara Menyiasatinya Biar Tetap Dilirik HRD](https://www.buatcv.id/cara-menulis-ipk-di-cv)
 
+---
+
+Baca juga: [CV Fresh Graduate Tanpa IPK: Apakah Masih Aman?](https://www.buatcv.id/cv-ipk-fresh-graduate-tanpa-ipk-aman)
+
 ## Kesimpulan
 
 **CV tanpa pengalaman kerja bukan alasan untuk menyerah.**  

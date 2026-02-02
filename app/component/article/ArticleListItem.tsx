@@ -10,7 +10,6 @@ interface Props {
 const ArticleItemList = ({ category, articles }: Props) => {
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="font-cormorantGaramond text-[2rem]">Blog</h2>
       <div className="flex-col gap-[3rem] font-poppins text-[.8rem] grid md:grid-cols-3">
         {articles.map((article) => (
           <Link
@@ -18,17 +17,19 @@ const ArticleItemList = ({ category, articles }: Props) => {
             key={article.id}
             href={`/${article.id}`}
           >
-            <div className="w-full h-[150px] overflow-hidden rounded-md">
+            <div className="w-full h-[150px] overflow-hidden rounded-md bg-neutral-100">
               {article.image ? (
                 <Image
-                  src={article.image}
+                  src={article.image.replace("/upload/", "/upload/w_400,c_fill,f_auto,q_auto/")}
                   alt={article.title}
-                  width={1000}
-                  height={1000}
+                  width={400}
+                  height={250}
                   className="w-full h-full object-cover object-top"
+                  // unoptimized // removed to allow next.config settings to take over, but used cloudinary transform in src
+                  priority={articles.indexOf(article) < 3}
                 />
               ) : (
-                <div className="w-full h-full bg-neutral-100 flex items-center justify-center text-neutral-400">
+                <div className="w-full h-full flex items-center justify-center text-neutral-400">
                   No Image
                 </div>
               )}

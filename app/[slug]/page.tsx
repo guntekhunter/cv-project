@@ -47,12 +47,12 @@ export default function Article() {
           {articleData.title}
         </h1>
         <Image
-          className="w-full"
-          src={articleData.image}
-          alt="buatcv.id"
-          width={500}
+          className="w-full rounded-md"
+          src={articleData.image.replace("/upload/", "/upload/w_800,c_fill,f_auto,q_auto/")}
+          alt={articleData.title}
+          width={800}
           height={500}
-          unoptimized
+          priority
         />
         <p className="text-[.7rem] md:text-[.8rem] text-gray-500 italic">
           {articleData.date}

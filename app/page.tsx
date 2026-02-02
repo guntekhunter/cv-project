@@ -131,8 +131,8 @@ export default function Home() {
           <Image
             src="/stars.png"
             alt="star"
-            width={500}
-            height={500}
+            width={40}
+            height={40}
             data-aos="zoom-in"
             className="absolute md:top-[20%] top-[30%] left-[20%] md:w-[2.3rem] w-[1.5rem] md:flex hidden"
           />
@@ -140,16 +140,16 @@ export default function Home() {
           <Image
             src="/star.png"
             alt="star"
-            width={500}
-            height={500}
+            width={40}
+            height={40}
             data-aos="zoom-in"
             className="absolute md:top-[19%] top-[30%] md:left-1/2 left-[30%] -translate-x-1/2 w-[2rem] md:rotate-45"
           />
           <Image
             src="/star.png"
             alt="star"
-            width={500}
-            height={500}
+            width={30}
+            height={30}
             data-aos="zoom-in"
             className="absolute md:top-[19%] top-[18%] left-[90%] -translate-x-1/2 w-[1.3rem] rotate-45 md:hidden flex"
           />
@@ -157,8 +157,8 @@ export default function Home() {
           <Image
             src="/stars.png"
             alt="star"
-            width={500}
-            height={500}
+            width={40}
+            height={40}
             data-aos="zoom-in"
             className="absolute md:top-[25%] top-[30%] md:right-[10%] right-[5%] w-[1.9rem] md:w-[2.3rem] md:flex hidden"
           />
@@ -228,10 +228,11 @@ export default function Home() {
             <div className="w-[80%] bg-white md:p-[2rem] p-[1rem] rounded-[20px] border-[#E9E9E9] border-[1px] relative z-[10]">
               <Image
                 src="/hero.png"
-                alt=""
-                width={1000}
-                height={1000}
+                alt="BuatCV.id Hero"
+                width={800}
+                height={500}
                 className="w-full"
+                priority
               />
             </div>
           </div>
@@ -512,17 +513,15 @@ export default function Home() {
                           alt="Toggle Icon"
                           width={500}
                           height={500}
-                          className={`w-[1.5rem] transition-transform duration-300 ${
-                            isOpen ? "rotate-45" : "rotate-0"
-                          }`}
+                          className={`w-[1.5rem] transition-transform duration-300 ${isOpen ? "rotate-45" : "rotate-0"
+                            }`}
                         />
                       </div>
 
                       {/* Content */}
                       <div
-                        className={`transition-all duration-300 bg-transparent px-[2rem] md:text-sm text-[.8rem] text-gray-600 overflow-hidden ${
-                          isOpen ? "max-h-[200px] py-[1rem]" : "max-h-0 py-0"
-                        }`}
+                        className={`transition-all duration-300 bg-transparent px-[2rem] md:text-sm text-[.8rem] text-gray-600 overflow-hidden ${isOpen ? "max-h-[200px] py-[1rem]" : "max-h-0 py-0"
+                          }`}
                       >
                         {item.answer}
                       </div>
@@ -541,21 +540,21 @@ export default function Home() {
           <div className="w-[80%] space-y-[3rem]">
             {loadingArticles
               ? // Show 3 skeletons
-                [...Array(3)].map((_, i) => <ArticleSkeleton key={i} />)
+              [...Array(3)].map((_, i) => <ArticleSkeleton key={i} />)
               : articles &&
-                Object.keys(articles).map((category) => (
-                  <ArticleItemList
-                    category={category}
-                    articles={articles[category]
-                      .sort(
-                        (a, b) =>
-                          new Date(b.date).getTime() -
-                          new Date(a.date).getTime()
-                      )
-                      .slice(0, 3)}
-                    key={category}
-                  />
-                ))}
+              Object.keys(articles).map((category) => (
+                <ArticleItemList
+                  category={category}
+                  articles={articles[category]
+                    .sort(
+                      (a, b) =>
+                        new Date(b.date).getTime() -
+                        new Date(a.date).getTime()
+                    )
+                    .slice(0, 3)}
+                  key={category}
+                />
+              ))}
 
             <div className="w-full justify-center flex">
               <Button

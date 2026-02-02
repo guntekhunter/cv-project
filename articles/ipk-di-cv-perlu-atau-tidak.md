@@ -53,6 +53,10 @@ CV bukan tentang satu angka, tapi tentang **nilai yang kamu tawarkan**.
 
 Baca juga: [Kamu Nganggur Bukan Sepenuhnya Salahmu: Ini Alasannya](https://www.buatcv.id/bekerja-bukan-balapan-kenapa-sulit-dapat-kerja-di-luar-jakarta)
 
+---
+
+Baca juga: [CV Fresh Graduate Tanpa IPK: Apakah Masih Aman?](https://www.buatcv.id/cv-ipk-fresh-graduate-tanpa-ipk-aman)
+
 ## Cara Menulis IPK di CV yang Benar
 
 Banyak jobseeker keliru dalam **cara menulis ipk di cv**, padahal format yang rapi bisa membuat CV terlihat lebih profesional.
