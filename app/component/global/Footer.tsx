@@ -15,10 +15,11 @@ export default function Footer() {
         >
           <Image
             src="/logo.png"
-            alt=""
-            width={500}
-            height={500}
+            alt="Logo"
+            width={40}
+            height={40}
             className="w-[1.2rem]"
+            loading="lazy"
           />
           <p>BuatCv.Id</p>
         </div>

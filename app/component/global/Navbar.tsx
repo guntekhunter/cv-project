@@ -145,8 +145,8 @@ export default function Navbar() {
     <>
       <div
         className={`w-full md:justify-center justify-between flex ${isSticky
-            ? `fixed top-0 z-50 px-[1rem] py-[1rem]`
-            : `absolute z-[100] px-[2rem] ${token && tokeni ? "bg-white py-[1rem] border-b border-b-[#d4d4d4]" : "py-[1.9rem]"}`
+          ? `fixed top-0 z-50 px-[1rem] py-[1rem]`
+          : `absolute z-[100] px-[2rem] ${token && tokeni ? "bg-white py-[1rem] border-b border-b-[#d4d4d4]" : "py-[1.9rem]"}`
           }`}
       >
         <div
@@ -159,9 +159,9 @@ export default function Navbar() {
           >
             <Image
               src="/logo.png"
-              alt=""
-              width={500}
-              height={500}
+              alt="Logo"
+              width={40}
+              height={40}
               className="w-[1.2rem]"
             />
             <p>BuatCv.Id</p>
@@ -171,8 +171,8 @@ export default function Navbar() {
             {token && tokeni && (
               <div
                 className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/dashboard"
-                    ? "underline decoration-secondary decoration-2 underline-offset-4"
-                    : ""
+                  ? "underline decoration-secondary decoration-2 underline-offset-4"
+                  : ""
                   }`}
                 onClick={() => {
                   localStorage.removeItem("step");
@@ -184,8 +184,8 @@ export default function Navbar() {
             )}
             <div
               className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/blog"
-                  ? "underline decoration-secondary decoration-2 underline-offset-4"
-                  : ""
+                ? "underline decoration-secondary decoration-2 underline-offset-4"
+                : ""
                 }`}
               onClick={() => route.push("/blog")}
             >
@@ -194,8 +194,8 @@ export default function Navbar() {
             {!token && !tokeni && (
               <div
                 className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/skor-cv"
-                    ? "underline decoration-secondary decoration-2 underline-offset-4"
-                    : ""
+                  ? "underline decoration-secondary decoration-2 underline-offset-4"
+                  : ""
                   }`}
                 onClick={() => route.push("/skor-cv")}
               >
@@ -211,8 +211,8 @@ export default function Navbar() {
                 {token && tokeni && (
                   <div
                     className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/dashboard"
-                        ? "underline decoration-secondary decoration-2 underline-offset-4"
-                        : ""
+                      ? "underline decoration-secondary decoration-2 underline-offset-4"
+                      : ""
                       }`}
                     onClick={() => route.push("/dashboard")}
                   >
@@ -281,8 +281,8 @@ export default function Navbar() {
                 {token && tokeni && (
                   <div
                     className={`text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/dashboard"
-                        ? "underline decoration-secondary decoration-2 underline-offset-4"
-                        : ""
+                      ? "underline decoration-secondary decoration-2 underline-offset-4"
+                      : ""
                       }`}
                     onClick={() => {
                       setIsOpen(false);
@@ -295,8 +295,8 @@ export default function Navbar() {
 
                 <div
                   className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/blog"
-                      ? "underline decoration-secondary decoration-2 underline-offset-4"
-                      : ""
+                    ? "underline decoration-secondary decoration-2 underline-offset-4"
+                    : ""
                     }`}
                   onClick={() => {
                     setIsOpen(false);
@@ -308,8 +308,8 @@ export default function Navbar() {
 
                 <div
                   className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/skor-cv"
-                      ? "underline decoration-secondary decoration-2 underline-offset-4"
-                      : ""
+                    ? "underline decoration-secondary decoration-2 underline-offset-4"
+                    : ""
                     }`}
                   onClick={() => {
                     setIsOpen(false);
@@ -321,8 +321,8 @@ export default function Navbar() {
                 {user?.data.data.plan_id === 3 && (
                   <div
                     className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/monitor-loker"
-                        ? "underline decoration-secondary decoration-2 underline-offset-4"
-                        : ""
+                      ? "underline decoration-secondary decoration-2 underline-offset-4"
+                      : ""
                       }`}
                     onClick={() => {
                       setIsOpen(false);

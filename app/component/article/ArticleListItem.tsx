@@ -26,7 +26,7 @@ const ArticleItemList = ({ category, articles }: Props) => {
                   height={250}
                   className="w-full h-full object-cover object-top"
                   // unoptimized // removed to allow next.config settings to take over, but used cloudinary transform in src
-                  priority={articles.indexOf(article) < 3}
+                  loading="lazy"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-neutral-400">
