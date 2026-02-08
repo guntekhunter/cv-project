@@ -24,6 +24,7 @@ export default function ModalSubscriptionUpgrade({
   const [midtransToken, setMidtransToken] = useState("");
   const [isScor, setIsScore] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [loadingPlan, setLoadingPlan] = useState<number | null>(null);
 
   const route = useRouter();
   const searchParams = useSearchParams();
@@ -36,7 +37,7 @@ export default function ModalSubscriptionUpgrade({
   }, []);
 
   useEffect(() => {
-    const storedScore = localStorage.getItem("is_score");
+    const storedScore = localStorage.getItem("is_scor");
     if (storedScore) {
       setIsScore(true);
     }
@@ -51,7 +52,8 @@ export default function ModalSubscriptionUpgrade({
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        setUserId(userObj || null);
+        const id = typeof userObj === "object" ? userObj.id : userObj;
+        setUserId(Number(id) || null);
         setUserEmail(userObj?.email || null);
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
@@ -60,6 +62,7 @@ export default function ModalSubscriptionUpgrade({
   }, []);
 
   const subscribe = async (type: number, price: number) => {
+    setLoadingPlan(type);
     let subscriptionId = Number(localStorage.getItem("subscription_id") || 0);
 
     // 30 days from now
@@ -103,16 +106,25 @@ export default function ModalSubscriptionUpgrade({
           const res = await editSubscription(data);
           if (res?.data?.data?.id) {
             localStorage.setItem("subscription_id", res.data.data.id);
+            subscriptionId = res.data.data.id; // Update local variable for activation call
           }
         } catch (err) {
           console.error("Failed to update SubscriptionData:", err);
+          setLoadingPlan(null);
         }
       } else {
         console.warn("No subscription_id found in localStorage");
+        setLoadingPlan(null);
       }
 
       // Start payment flow
       const res = await getToken(payload); // Call backend → Midtrans API
+
+      if (!res?.data?.token) {
+        setLoadingPlan(null);
+        return;
+      }
+
       window.snap.pay(res?.data.token, {
         onSuccess: async () => {
           try {
@@ -130,14 +142,24 @@ export default function ModalSubscriptionUpgrade({
             route.replace(goTo);
           }
         },
-        onPending: (result: any) => console.log("waiting for payment", result),
-        onError: (error: any) => console.error("payment failed", error),
+        onPending: (result: any) => {
+          console.log("waiting for payment", result);
+          setLoadingPlan(null);
+        },
+        onError: (error: any) => {
+          console.error("payment failed", error);
+          setLoadingPlan(null);
+        },
+        onClose: () => {
+          console.log("customer closed the popup without finishing the payment");
+          setLoadingPlan(null);
+        },
       });
     }
   };
 
   useEffect(() => {
-    const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
+    const snapScript = "https://app.midtrans.com/snap/snap.js";
     const clientKey = process.env.NEXT_PUBLIC_CLIENT ?? "";
 
     const script = document.createElement("script");
@@ -231,7 +253,7 @@ export default function ModalSubscriptionUpgrade({
 
           {/* plans grid */}
           <div className="w-full grid md:grid-cols-2 gap-[1rem] items-stretch">
-            {/* plan 1 */}
+            {/* OPSI 2: BELI PER CV */}
             <div
               className="space-y-[2rem] px-[2rem] rounded-md bg-secondary z-[2] shadow-md py-[3rem] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
               style={{ boxShadow: "1px 1px 15px 1px rgba(0, 0, 0, 0.06)" }}
@@ -239,15 +261,19 @@ export default function ModalSubscriptionUpgrade({
               <div className="w-full flex justify-center">
                 <div className="space-y-[1rem]">
                   <p className="w-full text-center text-[.7rem] line-through font-bold text-white">
-                    Rp 20.000
+                    Rp 15.000
                   </p>
                   <h3 className="text-white w-full text-center font-semibold text-[1.5rem]">
-                    Rp. 10.000/bln
+                    Rp. 9.000/CV
                   </h3>
                 </div>
               </div>
-              <Button className="bg-white" onClick={() => subscribe(2, 10000)}>
-                Berlangganan
+              <Button
+                loading={loadingPlan === 2}
+                className="bg-white"
+                onClick={() => subscribe(2, 9000)}
+              >
+                Beli Sekarang
               </Button>
               <div className="text-[.8rem] space-y-[1rem] text-white">
                 <div className="flex space-x-[1rem] items-start">
@@ -260,7 +286,7 @@ export default function ModalSubscriptionUpgrade({
                       className="w-[1rem] flex-shrink-0"
                     />
                   </span>
-                  <p>Bikin CV sepuasnya (manual input)</p>
+                  <p>Tambah slot untuk 1 CV baru</p>
                 </div>
                 <div className="flex space-x-[1rem] items-start">
                   <span className="flex-shrink-0">
@@ -272,36 +298,12 @@ export default function ModalSubscriptionUpgrade({
                       className="w-[1rem] flex-shrink-0"
                     />
                   </span>
-                  <p>Unlimited generate konten otomatis (2 CV aktif)</p>
-                </div>
-                <div className="flex space-x-[1rem] items-start">
-                  <span className="flex-shrink-0">
-                    <Image
-                      src="/check-white.png"
-                      alt=""
-                      width={500}
-                      height={500}
-                      className="w-[1rem] flex-shrink-0"
-                    />
-                  </span>
-                  <p>15x cek skor CV per bulan</p>
-                </div>
-                <div className="flex space-x-[1rem] items-start">
-                  <span className="flex-shrink-0">
-                    <Image
-                      src="/check-white.png"
-                      alt=""
-                      width={500}
-                      height={500}
-                      className="w-[1rem] flex-shrink-0"
-                    />
-                  </span>
-                  <p>Update CV lama max 2x per bulan</p>
+                  <p>Akses edit selamanya</p>
                 </div>
               </div>
             </div>
 
-            {/* plan 2 */}
+            {/* OPSI 3: LIFETIME */}
             <div
               className="flex flex-col justify-between h-full space-y-[2rem] px-[2rem] rounded-md bg-white z-[2] shadow-md py-[3rem] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
               style={{ boxShadow: "1px 1px 15px 1px rgba(0, 0, 0, 0.06)" }}
@@ -310,15 +312,15 @@ export default function ModalSubscriptionUpgrade({
                 <div className="w-full flex justify-center">
                   <div className="space-y-[1rem]">
                     <p className="w-full text-center text-[.7rem] line-through font-bold">
-                      Rp 100.000
+                      Rp 150.000
                     </p>
                     <h3 className="text-accent w-full text-center font-semibold text-[1.5rem]">
-                      Rp. 19.000/bln
+                      Rp. 50.000 / LifeTime
                     </h3>
                   </div>
                 </div>
-                <Button onClick={() => subscribe(3, 19000)}>
-                  Berlangganan
+                <Button loading={loadingPlan === 3} onClick={() => subscribe(3, 50000)}>
+                  Beli Sekarang
                 </Button>
                 <div className="text-[.8rem] space-y-[1rem] text-gray-500">
                   <div className="flex space-x-[1rem] items-start">
@@ -331,9 +333,7 @@ export default function ModalSubscriptionUpgrade({
                         className="w-[1rem] flex-shrink-0"
                       />
                     </span>
-                    <p>
-                      Bikin & upload CV sepuasnya (manual + upload PDF/Word)
-                    </p>
+                    <p>Bikin CV sepuasnya seumur hidup</p>
                   </div>
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">
@@ -345,7 +345,7 @@ export default function ModalSubscriptionUpgrade({
                         className="w-[1rem] flex-shrink-0"
                       />
                     </span>
-                    <p>Unlimited generate konten otomatis untuk semua CV</p>
+                    <p>Unlock semua fitur premium</p>
                   </div>
                   <div className="flex space-x-[1rem] items-start">
                     <span className="flex-shrink-0">
@@ -358,18 +358,6 @@ export default function ModalSubscriptionUpgrade({
                       />
                     </span>
                     <p>Unlimited cek skor CV</p>
-                  </div>
-                  <div className="flex space-x-[1rem] items-start">
-                    <span className="flex-shrink-0">
-                      <Image
-                        src="/check.png"
-                        alt=""
-                        width={500}
-                        height={500}
-                        className="w-[1rem] flex-shrink-0"
-                      />
-                    </span>
-                    <p>Unlimited update CV</p>
                   </div>
                 </div>
               </div>
