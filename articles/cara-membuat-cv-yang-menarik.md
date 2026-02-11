@@ -7,7 +7,7 @@ image: https://res.cloudinary.com/unm/image/upload/v1762356262/artikel-buat-cv/G
 metadata: Panduan lengkap cara membuat CV yang menarik dan profesional agar dilirik HRD. Dilengkapi tips, contoh, dan template gratis yang bisa kamu download.
 ---
 
-Banyak pelamar kerja gagal bukan karena tidak punya kemampuan, tapi karena **CV mereka tidak menarik perhatian HRD**. Padahal, CV adalah kesan pertama yang menentukan apakah kamu akan dipanggil wawancara atau tidak.  
+Banyak pelamar kerja gagal bukan karena tidak punya kemampuan, tapi karena **CV mereka tidak [menarik perhatian HRD](https://www.buatcv.id/cv-yang-menarik-hrd)**. Padahal, CV adalah kesan pertama yang menentukan apakah kamu akan dipanggil wawancara atau tidak.  
 Yuk, pelajari (**cara membuat CV yang menarik**)[https://www.buatcv.id/cara-bikin-lamaran-kerja] agar peluangmu diterima kerja makin besar.
 
 ---
