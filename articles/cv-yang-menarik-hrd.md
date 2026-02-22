@@ -136,7 +136,7 @@ Ingat: simpel lebih powerful.
 
 Baca juga: [Baru Lulus Tapi Gap Year? Ini Cara Menuliskannya di CV dengan Aman](https://www.buatcv.id/cv-gap-year)
 
-> **Baca juga:** [Urutan Isi CV yang Benar Menurut HRD (Bukan Versi Template Lama)](/articles/urutan-isi-cv-menurut-hrd)
+> **Baca juga:** [Urutan Isi CV yang Benar Menurut HRD (Bukan Versi Template Lama)](https://www.buatcv.id/urutan-isi-cv-menurut-hrd)
 
 ## Kesimpulan
 

@@ -17,7 +17,7 @@ Ini kesalahanku dulu saat membuat CV yang sebenarnya sepele, tapi fatal dampakny
 
 Coba bayangkan posisi HRD. Di hadapanmu ada dua CV: satu rapi dengan font konsisten, satu lagi penuh warna mencolok, spasi acak. Mana yang lebih nyaman dibaca?
 
-Inilah salah satu **kesalahan membuat CV** paling umum:
+Inilah salah satu [**kesalahan membuat CV**](https://www.buatcv.id/kesalahan-membuat-cv-hrd-skip) paling umum:
 
 - Layout tidak konsisten (font, ukuran, spasi).
 - Warna dan grafis berlebihan sehingga poin penting malah tenggelam.
@@ -96,7 +96,7 @@ Sederhana tapi penting. Banyak lamaran bagus berhenti di sini hanya karena konta
 
 ## Ringkasan Singkat
 
-Dengan menghindari **kesalahan membuat CV** di atas—format rapi, ringkas, bebas typo, pencapaian jelas, ATS-friendly—peluangmu lolos screening HRD akan jauh lebih besar.
+Dengan menghindari [**kesalahan membuat CV**](https://www.buatcv.id/kesalahan-membuat-cv-hrd-skip) di atas—format rapi, ringkas, bebas typo, pencapaian jelas, ATS-friendly—peluangmu lolos screening HRD akan jauh lebih besar.
 
 ---
 
@@ -113,6 +113,6 @@ Dua artikel di atas akan membantumu menyusun CV yang lebih tepat sasaran dan pro
 
 ## Kesimpulan
 
-Hal-hal Diatas terkesan sederhana, tapi bisa jadi sangat berpengaruh. Dengan menghindari **kesalahan membuat CV** seperti di atas, peluangmu diterima HRD akan naik signifikan.
+Hal-hal Diatas terkesan sederhana, tapi bisa jadi sangat berpengaruh. Dengan menghindari [**kesalahan membuat CV**](https://www.buatcv.id/kesalahan-membuat-cv-hrd-skip) seperti di atas, peluangmu diterima HRD akan naik signifikan.
 
 Kalau kamu ingin cepat dan mudah perbaiki CV-mu, coba tools dari buatcv.id tinggal pilih template, isi data, dan CV profesionalmu siap dalam hitungan menit. Semoga sukses, ya!
