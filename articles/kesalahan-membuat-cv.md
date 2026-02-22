@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1757518249/artikel-buat-cv/Group_116_jz8bcg.png
 metadata: Hindari kesalahan membuat CV yang bikin HRD langsung skip lamaranmu—simak tips praktis dan contoh perbaikannya di sini!
 ---
+![Ilustrasi Kesalahan Fatal yang Bikin CV Ditolak HRD](https://res.cloudinary.com/unm/image/upload/v1757518249/artikel-buat-cv/Group_116_jz8bcg.png)
+
 
 Bayangkan ini: kamu sudah menghabiskan berjam-jam [menyusun CV](https://www.buatcv.id/). Dengan sedikit grogi, kamu kirimkan lamaran. Namun beberapa hari kemudian… kabar ditolak datang. Gelisah, kamu bertanya-tanya, apa yang salah?
 

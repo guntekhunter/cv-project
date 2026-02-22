@@ -6,6 +6,8 @@ id: checklist-sebelum-kirim-cv-ke-hrd
 image: https://res.cloudinary.com/unm/image/upload/v1758205112/Group_146_v0cr9w.png
 metadata: Panduan praktis checklist sebelum kirim CV ke HRD agar peluang diterima kerja makin besar.
 ---
+![Ilustrasi Checklist Sebelum Kirim CV ke HRD](https://res.cloudinary.com/unm/image/upload/v1758205112/Group_146_v0cr9w.png)
+
 
 # Checklist Sebelum Kirim CV ke HRD
 

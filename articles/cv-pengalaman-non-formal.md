@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1761834657/artikel-buat-cv/Group_163_yzf7cg.png
 metadata: Belum punya pengalaman kerja formal? Tenang, pengalaman non-formal kamu bisa jadi nilai plus di CV kalau ditulis dengan cara yang tepat!
 ---
+![Ilustrasi Cara Bikin Pengalaman Non-Formal Kamu Jadi Nilai di CV](https://res.cloudinary.com/unm/image/upload/v1761834657/artikel-buat-cv/Group_163_yzf7cg.png)
+
 
 ## Cara Bikin Pengalaman Non-Formal Kamu Jadi Nilai di CV
 

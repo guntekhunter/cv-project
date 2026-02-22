@@ -6,6 +6,8 @@ id: cv-fresh-graduate-tanpa-pengalaman
 image: https://res.cloudinary.com/unm/image/upload/v1756651615/artikel-buat-cv/Mask_group_10_nzkuvo.png
 metadata: Bingung bikin CV fresh graduate tanpa pengalaman kerja? Simak contoh, tips, dan cara membuat CV menarik agar HR tertarik membaca.
 ---
+![Ilustrasi Contoh CV Fresh Graduate Tanpa Pengalaman Kerja](https://res.cloudinary.com/unm/image/upload/v1756651615/artikel-buat-cv/Mask_group_10_nzkuvo.png)
+
 
 Bayangkan ini: kamu baru saja lulus kuliah, semangat masih membara, dan rasanya sudah siap terjun ke dunia kerja.  
 Tapi begitu buka laptop untuk melamar kerja, ada satu masalah besar—**“Aku belum punya pengalaman kerja, terus gimana bikin CV-nya?”**

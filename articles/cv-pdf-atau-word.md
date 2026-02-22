@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1759676164/artikel-buat-cv/Group_153_b3ryd3.png
 metadata: Panduan lengkap bagaimana cara agar CV terbaca ATS dan HRD dengan strategi keyword yang tepat, praktis, dan mudah dipahami.
 ---
+![Ilustrasi Kesalahan Format File CV (PDF vs. Word): Mana yang Harus Dipakai dan Kapan?](https://res.cloudinary.com/unm/image/upload/v1759676164/artikel-buat-cv/Group_153_b3ryd3.png)
+
 
 Bayangkan kamu sudah menghabiskan waktu berjam-jam membuat CV terbaikmu. Desain rapi, isi jelas, pengalaman kerja lengkap. Tapi… ketika dikirim ke HRD, file tidak bisa dibuka dengan baik atau malah berantakan. Penyebabnya sederhana: **kesalahan memilih format CV antara PDF atau Word**.
 

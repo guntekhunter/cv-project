@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1756301888/Group_112_1_ovob1c.png
 metadata: Bikin CV online gratis & praktis di 2025! Pilih template modern, isi data, download PDF, dan siap lamar kerja dalam hitungan menit.
 ---
+![Ilustrasi Cara Membuat CV Online Gratis dan Praktis (Update 2025)](https://res.cloudinary.com/unm/image/upload/v1756301888/Group_112_1_ovob1c.png)
+
 
 Lagi cari **cara bikin CV online gratis dan praktis** di 2025? Pas banget, kamu mampir ke sini!  
 Sekarang, **[bikin cv](https://buatcv.id)** tuh nggak ribet lagi kayak dulu yang harus buka Microsoft Word atau desain manual di aplikasi grafis kaya **[canva](https://www.canva.com/id_id/membuat/resume/)**. Tinggal klik-klik aja, data dimasukin, terus langsung jadi CV profesional yang siap dikirim ke perusahaan impian.

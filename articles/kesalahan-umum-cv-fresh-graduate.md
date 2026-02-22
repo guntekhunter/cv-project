@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1766589686/artikel-buat-cv/Group_192_mocjsv.webp
 metadata: Hindari kesalahan membuat CV yang bikin HRD langsung skip lamaranmu—simak tips praktis dan contoh perbaikannya di sini!
 ---
+![Ilustrasi Kesalahan Umum CV Fresh Graduate yang Sering Tidak Disadari](https://res.cloudinary.com/unm/image/upload/v1766589686/artikel-buat-cv/Group_192_mocjsv.webp)
+
 
 Sudah kirim **cv fresh graduate** ke banyak perusahaan tapi belum juga dipanggil interview?  
 Tenang, kebanyakan orang pernah ngalamin itu.

@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1770819386/artikel-buat-cv/Group_212_11zon_fvcgmd.webp
 metadata: HRD hanya punya waktu 10 detik untuk membaca CV. Pelajari bagian mana yang paling penting, bagaimana cara menonjolkan skill, dan contoh cv yang lolos screening ATS.
 ---
+![Ilustrasi CV yg Menarik HRD: HRD Cuma Baca 10 Detik, Ini Rahasianya](https://res.cloudinary.com/unm/image/upload/v1770819386/artikel-buat-cv/Group_212_11zon_fvcgmd.webp)
+
 
 Pernah [kirim puluhan lamaran kerja](https://www.buatcv.id/cara-bikin-lamaran-kerja) tapi tidak ada panggilan interview? Bisa jadi masalahnya bukan di pengalaman kamu — tapi di CV.
 

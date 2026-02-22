@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1754581689/artikel-buat-cv/Mask_group_1_ahet4k.png
 metadata: Halo sobat-sobat sekalian Menyusun deskripsi diri di CV itu ada caranya loh biar langsung dilirik HRD! Dalam dunia kerja, bagian ini sering disebut dengan nama kerennya Professional Summary.
 ---
+![Ilustrasi Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://res.cloudinary.com/unm/image/upload/v1754581689/artikel-buat-cv/Mask_group_1_ahet4k.png)
+
 
 Halo sobat-sobat sekalian! 🌟  
 Saat **[buat cv](https://buatcv.id)** Menyusun **deskripsi diri di CV** itu ada caranya loh biar langsung dilirik HRD! Dalam dunia kerja, bagian ini sering disebut dengan nama kerennya: **Professional Summary**.

@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1763905269/artikel-buat-cv/Group_176_swrlfe.webp
 metadata: Cari alternatif lebih praktis dari CV Canva? BuatCV.id memungkinkan kamu membuat CV cepat tanpa desain, cukup isi data atau upload CV lama lalu update.
 ---
+![Ilustrasi Membuat CV di Canva: Mudah, Tapi Ada Alternatif yang Lebih Praktis](https://res.cloudinary.com/unm/image/upload/v1763905269/artikel-buat-cv/Group_176_swrlfe.webp)
+
 
 Banyak pencari kerja yang memilih membuat **CV di Canva** karena tampilannya menarik, pilihan templatenya banyak, dan proses desainnya cukup fleksibel. Canva memang menjadi platform desain yang populer bagi siapa saja yang ingin membuat CV modern tanpa harus menguasai software desain profesional.
 

@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1764511119/artikel-buat-cv/Group_180_ehuoos.webp
 metadata: Merasa susah cari kerja? Simak alasan persaingan kerja yang makin ketat, fakta pengangguran terbaru Indonesia, dan tips realistis supaya kamu tetap semangat melamar pekerjaan.
 ---
+![Ilustrasi Kenapa sih Sekarang Makin Susah Cari Kerja?](https://res.cloudinary.com/unm/image/upload/v1764511119/artikel-buat-cv/Group_180_ehuoos.webp)
+
 
 Kalau kamu lagi ngerasain capeknya _apply_ sana-sini tapi nggak ada kabar, percayalah — kamu nggak sendirian. Banyak anak muda di Indonesia merasa **susah cari kerja** belakangan ini. Tapi… apa benar dunia kerja makin kejam? Atau ada alasan lain di balik itu?
 

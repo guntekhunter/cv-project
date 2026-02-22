@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1763039570/artikel-buat-cv/Group_170_n4asm6.webp
 metadata: Cari tahu cara cek CV online agar kamu tahu seberapa menarik CV-mu di mata HRD dengan tools dari buatcv.id.
 ---
+![Ilustrasi CV Online untuk Developer: Cara Cepat Membuat CV Relevan Sesuai Lowongan](https://res.cloudinary.com/unm/image/upload/v1763039570/artikel-buat-cv/Group_170_n4asm6.webp)
+
 
 Sebagai developer atau programmer, kemampuan teknismu di coding, framework, dan proyek open source adalah hal yang sangat penting. Tapi, bagaimana cara menunjukkan kemampuan itu ke perusahaan atau startup? Jawabannya: **CV yang tepat**.
 

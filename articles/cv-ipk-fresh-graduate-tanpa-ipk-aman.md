@@ -7,6 +7,8 @@ image: https://res.cloudinary.com/unm/image/upload/v1770046156/artikel-buat-cv/G
 metadata: Bikin cv ipk tapi ragu mau menulis IPK di CV? Simak kapan ipk di cv perlu dicantumkan, tips penulisan IPK di CV, dan cara bikin CV rapi di buatcv.id.
 
 ---
+![Ilustrasi CV Fresh Graduate Tanpa IPK: Apakah Masih Aman?](https://res.cloudinary.com/unm/image/upload/v1770046156/artikel-buat-cv/Group_207_teuwbu.webp)
+
 
 Banyak fresh graduate ngerasa overthinking waktu bikin CV, apalagi di bagian **IPK**.
 

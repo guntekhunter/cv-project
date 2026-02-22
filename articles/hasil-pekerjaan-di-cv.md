@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1761139997/artikel-buat-cv/Group_160_zdodut.png
 metadata: Mau CVmu lebih menarik di mata HRD? Pelajari cara menonjolkan hasil pekerjaan (achievements) agar terlihat kredibel dan menunjukkan dampak nyata dari pengalaman kerjamu.
 ---
+![Ilustrasi Cara Menonjolkan Hasil Pekerjaan (Achievements) di CV Biar Lebih Kredibel](https://res.cloudinary.com/unm/image/upload/v1761139997/artikel-buat-cv/Group_160_zdodut.png)
+
 
 Banyak pelamar kerja menulis CV hanya berisi daftar tugas — padahal yang dilihat recruiter bukan sekadar **apa yang kamu lakukan**, tapi **dampak dari pekerjaanmu**. Nah, di sinilah pentingnya menonjolkan **hasil kerja (achievements)** agar CV kamu terlihat lebih kredibel dan menarik.
 

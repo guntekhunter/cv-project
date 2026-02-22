@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1768753488/artikel-buat-cv/Group_202_zy5rya.webp
 metadata: Pelajari cara menyesuaikan CV dengan lowongan kerja yang dilamar agar lebih relevan dan dilirik HRD. Tips praktis dan mudah dipahami, cocok untuk fresh graduate dan Gen Z.
 ---
+![Ilustrasi Cara Menyesuaikan CV dengan Lowongan Kerja yang Dilamar](https://res.cloudinary.com/unm/image/upload/v1768753488/artikel-buat-cv/Group_202_zy5rya.webp)
+
 
 Pernah ngerasa sudah kirim banyak CV tapi jarang dipanggil? Bisa jadi masalahnya bukan di kemampuan kamu, tapi **CV kamu belum disesuaikan dengan lowongan kerja yang dilamar**.
 

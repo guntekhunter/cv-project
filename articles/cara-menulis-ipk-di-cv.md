@@ -6,6 +6,8 @@ id: foto-di-cv
 image: https://res.cloudinary.com/unm/image/upload/v1769349070/artikel-buat-cv/Group_204_1_whzdvx.webp
 metadata: IPK kecil di CV? Tenang. Simak cara menulis IPK di CV yang benar, penempatan yang aman, dan contoh CV dengan IPK kecil agar tetap dilirik HRD.
 ---
+![Ilustrasi IPK Kecil di CV? Begini Cara Menyiasatinya Biar Tetap Dilirik HRD](https://res.cloudinary.com/unm/image/upload/v1769349070/artikel-buat-cv/Group_204_1_whzdvx.webp)
+
 
 Punya IPK kecil sering bikin ragu pas mau melamar kerja.  
 Bingung harus jujur atau malah nggak usah ditulis sekalian?

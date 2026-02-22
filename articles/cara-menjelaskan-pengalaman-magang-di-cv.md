@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1766928769/artikel-buat-cv/Group_195_1_xzirpr.png
 metadata: Cara menjelaskan pengalaman magang di CV agar terlihat profesional dan dilirik HRD. Panduan mudah untuk fresh graduate dan Gen Z agar CV lebih menarik.
 ---
+![Ilustrasi Cara Menjelaskan Pengalaman Magang di CV biar Lebih Profesional](https://res.cloudinary.com/unm/image/upload/v1766928769/artikel-buat-cv/Group_195_1_xzirpr.png)
+
 
 Buat kamu yang fresh graduate atau mahasiswa tingkat akhir, **pengalaman magang di CV** sering jadi senjata utama saat melamar kerja.  
 Masalahnya, masih banyak yang bingung: _“Pengalaman magang aku sebenernya ngapain ya?”_ atau _“Kok kelihatannya biasa aja di CV?”_

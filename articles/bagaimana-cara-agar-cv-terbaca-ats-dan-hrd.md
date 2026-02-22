@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1759328196/artikel-buat-cv/Group_151-min_umngfn.png
 metadata: Panduan lengkap bagaimana cara agar CV terbaca ATS dan HRD dengan strategi keyword yang tepat, praktis, dan mudah dipahami.
 ---
+![Ilustrasi Trik Pakai Kata Kunci Biar CV Gampang Kebaca HRD & ATS](https://res.cloudinary.com/unm/image/upload/v1759328196/artikel-buat-cv/Group_151-min_umngfn.png)
+
 
 Pernahkah kamu bertanya-tanya **“kenapa lamaran kerja saya nggak ada balasan?”** Padahal CV sudah rapi, desain keren, bahkan pengalaman kerja pun mumpuni. Nah, bisa jadi masalahnya ada di **kata kunci (keyword)** yang kamu gunakan.
 

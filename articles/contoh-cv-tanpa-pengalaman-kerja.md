@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1767791244/artikel-buat-cv/Group_199_ffyf1n.png
 metadata: Bingung bikin CV tanpa pengalaman kerja? Simak contoh dan tips membuat cv tanpa pengalaman kerja yang tetap meyakinkan dan dilirik HRD. Cocok untuk fresh graduate dan Gen Z.
 ---
+![Ilustrasi Contoh CV Tanpa Pengalaman Kerja tapi Tetap Meyakinkan](https://res.cloudinary.com/unm/image/upload/v1767791244/artikel-buat-cv/Group_199_ffyf1n.png)
+
 
 Baru lulus tapi bingung karena **belum punya pengalaman kerja**?  
 Tenang, kamu **tidak sendirian**.

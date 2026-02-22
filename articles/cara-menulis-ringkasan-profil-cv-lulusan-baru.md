@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1767535804/artikel-buat-cv/Group_198_vxcxss.webp
 metadata: Pelajari cara mudah menyesuaikan dan update CV agar selalu cocok dengan setiap lowongan kerja tanpa harus menulis ulang dari awal. Hemat waktu, tetap profesional, dan tampil relevan di mata HRD.
 ---
+![Ilustrasi Cara Menulis Ringkasan Profil CV untuk Lulusan Baru](https://res.cloudinary.com/unm/image/upload/v1767535804/artikel-buat-cv/Group_198_vxcxss.webp)
+
 
 Banyak lulusan baru melakukan satu kesalahan yang sama saat membuat CV:  
 **asal menulis ringkasan profil, atau malah tidak menulis sama sekali.**

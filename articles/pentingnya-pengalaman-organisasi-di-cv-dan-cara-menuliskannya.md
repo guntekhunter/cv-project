@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1755767030/artikel-buat-cv/Group_109_xz9hci.png
 metadata: Pengalaman organisasi bisa jadi nilai tambah penting di CV, terutama untuk fresh graduate. Simak alasan kenapa harus ditulis, tips menuliskannya, dan contoh format pengalaman organisasi di CV.
 ---
+![Ilustrasi Pentingnya Pengalaman Organisasi di CV dan Cara Menuliskannya](https://res.cloudinary.com/unm/image/upload/v1755767030/artikel-buat-cv/Group_109_xz9hci.png)
+
 
 Buat kamu yang lagi mau **[buat cv](https://buatcv.id)**, mungkin sempat bingung: _“Perlu nggak ya masukin pengalaman organisasi?”_ Jawabannya: **perlu banget**, terutama kalau kamu masih fresh graduate atau belum punya banyak pengalaman kerja.
 

@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1768468569/artikel-buat-cv/Group_201_1_n9h1n6.webp
 metadata: Apakah sertifikat online perlu dicantumkan di CV? Pelajari pentingnya sertifikat di CV sebagai bukti kredibilitas skill dan cara menuliskannya dengan benar.
 ---
+![Ilustrasi Apakah Sertifikat Online Perlu Dicantumkan di CV? Ini Penjelasannya](https://res.cloudinary.com/unm/image/upload/v1768468569/artikel-buat-cv/Group_201_1_n9h1n6.webp)
+
 
 Di era belajar online seperti sekarang, sertifikat online makin mudah didapat. Mulai dari kursus gratis, kelas berbayar, webinar, sampai bootcamp intensif—semuanya menawarkan sertifikat. Tapi pertanyaannya: **apakah sertifikat online perlu dicantumkan di CV?**
 

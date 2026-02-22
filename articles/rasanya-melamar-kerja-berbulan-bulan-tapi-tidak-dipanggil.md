@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1765976630/artikel-buat-cv/Group_189_1_u7sqtq.webp
 metadata: Merasa melamar kerja berbulan-bulan tapi belum ada panggilan? Kamu tidak sendirian. Pahami penyebabnya dan langkah realistis agar peluangmu meningkat.
 ---
+![Ilustrasi Sudah Melamar Kerja Berbulan-bulan Tapi Belum Ada Panggilan?](https://res.cloudinary.com/unm/image/upload/v1765976630/artikel-buat-cv/Group_189_1_u7sqtq.webp)
+
 
 Melamar kerja selama berbulan-bulan tanpa satu pun panggilan wawancara itu **melelahkan, menyakitkan, dan sering kali membuatmu mempertanyakan harga diri sendiri**.
 

@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1757258238/artikel-buat-cv/Group_115_ufncto.png
 metadata: Panduan lengkap menulis CV ATS Friendly agar lolos screening otomatis HRD dan tidak terjebak sistem. Lengkap dengan tips & contoh.
 ---
+![Ilustrasi Cara Bikin CV Lamaran Kerja yang Menarik Perhatian HRD](https://res.cloudinary.com/unm/image/upload/v1757258238/artikel-buat-cv/Group_115_ufncto.png)
+
 
 Pernah nggak sih kamu merasa sudah bikin CV bagus, tapi tetap nggak ada kabar dari perusahaan? Bisa jadi masalahnya bukan di skill kamu, tapi di **CV yang belum ATS friendly**.
 

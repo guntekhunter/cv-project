@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1769009691/artikel-buat-cv/Group_203_1_m8qrik.webp
 metadata: Hal yang perlu dihapus dari CV agar tidak terlihat kurang profesional. Pelajari berbagai kesalahan membuat CV yang sering dilakukan dan cara memperbaikinya.
 ---
+![Ilustrasi Hal yang Perlu Dihapus dari CV agar Tidak Terlihat Kurang Profesional](https://res.cloudinary.com/unm/image/upload/v1769009691/artikel-buat-cv/Group_203_1_m8qrik.webp)
+
 
 Membuat CV terlihat sederhana, tapi faktanya banyak pelamar kerja gagal hanya karena **kesalahan membuat CV** yang sebenarnya sepele. Terutama buat Gen Z yang baru masuk dunia kerja, sering kali tidak sadar bahwa ada beberapa isi CV yang justru membuat kita terlihat kurang profesional.
 

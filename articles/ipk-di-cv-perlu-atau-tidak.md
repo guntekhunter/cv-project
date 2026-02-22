@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1767186593/artikel-buat-cv/Group_197_z7urms.png
 metadata: Perlukah mencantumkan IPK di CV? Simak pembahasan jujur tentang ipk di cv, cara menulis ipk di cv, contoh cv dengan ipk, serta tips agar siap saat interview.
 ---
+![Ilustrasi Perlukah Mencantumkan IPK di CV? Ini Pertimbangannya](https://res.cloudinary.com/unm/image/upload/v1767186593/artikel-buat-cv/Group_197_z7urms.png)
+
 
 Pertanyaan soal [ipk di cv](https://buatcv.id) adalah salah satu topik yang paling sering diperdebatkan oleh fresh graduate dan jobseeker awal karier.  
 Ada yang bilang IPK sudah tidak relevan.  

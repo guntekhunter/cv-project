@@ -6,6 +6,8 @@ id: tips-cv-bahasa-inggris-multinasional
 image: https://res.cloudinary.com/unm/image/upload/v1758464108/artikel-buat-cv/Mask_group_12_tbhe8s.png
 metadata: Panduan praktis menulis cv bahasa inggris agar menarik untuk perusahaan multinasional.
 ---
+![Ilustrasi Tips Menulis CV Bahasa Inggris untuk Apply ke Perusahaan Multinasional](https://res.cloudinary.com/unm/image/upload/v1758464108/artikel-buat-cv/Mask_group_12_tbhe8s.png)
+
 
 ## Tips Menulis CV Bahasa Inggris untuk Apply ke Perusahaan Multinasional
 

@@ -7,6 +7,8 @@ image: https://res.cloudinary.com/unm/image/upload/v1769614382/artikel-buat-cv/G
 metadata: Bingung mengisi CV tanpa pengalaman kerja? Simak panduan lengkap CV fresh graduate, mulai dari magang, organisasi, sampai skill yang bisa kamu tulis agar dilirik HRD.
 
 ---
+![Ilustrasi Lulus Tanpa Pengalaman Kerja: Apa yang Harus Ditulis di CV?](https://res.cloudinary.com/unm/image/upload/v1769614382/artikel-buat-cv/Group_205_xkqg1z.webp)
+
 
 Lulus kuliah harusnya jadi momen lega. Tapi kenyataannya, banyak fresh graduate malah langsung bingung saat mau melamar kerja.
 

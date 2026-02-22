@@ -6,6 +6,8 @@ id: perbedaan-cv-dan-resume
 image: https://res.cloudinary.com/unm/image/upload/v1756905787/artikel-buat-cv/Group_113_3_s8rnba.png
 metadata: Bingung bedanya CV dan resume? Simak penjelasan sederhana tentang perbedaan CV dan resume untuk lamaran kerja di Indonesia.
 ---
+![Ilustrasi Perbedaan CV dan Resume untuk Lamaran Kerja di Indonesia](https://res.cloudinary.com/unm/image/upload/v1756905787/artikel-buat-cv/Group_113_3_s8rnba.png)
+
 
 Pernah nggak kamu merasa bingung ketika baca lowongan kerja yang meminta **CV** atau **resume**?  
 Padahal di Indonesia, banyak orang menganggap keduanya sama saja. Akhirnya, sebagian pelamar kerja asal kirim dokumen tanpa benar-benar paham perbedaan CV dan resume.

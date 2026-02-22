@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1761488724/artikel-buat-cv/Group_162_ug9i7p.png
 metadata: Panduan lengkap menulis CV ATS Friendly agar lolos screening otomatis HRD dan tidak terjebak sistem. Lengkap dengan tips & contoh.
 ---
+![Ilustrasi Panduan Menyusun CV untuk Bidang Spesifik (IT, Marketing, Keuangan, dan Kreatif)](https://res.cloudinary.com/unm/image/upload/v1761488724/artikel-buat-cv/Group_162_ug9i7p.png)
+
 
 **Meta Deskripsi:**  
 Setiap bidang pekerjaan memiliki karakteristik dan ekspektasi berbeda dalam menilai CV. Pelajari cara menyusun CV yang tepat untuk bidang IT, Marketing, Keuangan, dan Kreatif agar lebih relevan dan menarik perhatian HR.

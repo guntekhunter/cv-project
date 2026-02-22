@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1764949291/artikel-buat-cv/Group_181_zyswmm.webp
 metadata: Bingung lamaran tidak dibalas HRD? Buat CV menarik dan lolos ATS di buatcv.id. Tingkatkan peluang dipanggil interview dan raih pekerjaan impianmu sekarang.
 ---
+![Ilustrasi Kenapa HRD Jarang Balas? Ini Penjelasan dari Sisi Mereka](https://res.cloudinary.com/unm/image/upload/v1764949291/artikel-buat-cv/Group_181_zyswmm.webp)
+
 
 Banyak pencari kerja mengalami hal yang sama: mengirim puluhan bahkan ratusan lamaran, berharap satu notifikasi email masuk, tetapi yang muncul justru kesunyian. Hari berganti hari tanpa kabar, dan akhirnya muncul pikiran: _“Apa aku tidak cukup baik? Apa ada yang salah dengan diriku?”_
 

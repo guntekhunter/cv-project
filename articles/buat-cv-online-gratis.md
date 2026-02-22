@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1763304445/artikel-buat-cv/Group_171_ui0yiz.webp
 metadata: Buat CV online gratis dengan mudah di BuatCV.id. Pilih template profesional, edit cepat, dan unduh PDF siap pakai untuk lamaran kerja Anda.
 ---
+![Ilustrasi Cara Buat CV Online Gratis yang Profesional dan Cepat](https://res.cloudinary.com/unm/image/upload/v1763304445/artikel-buat-cv/Group_171_ui0yiz.webp)
+
 
 Membuat CV (Curriculum Vitae) yang menarik dan profesional kini semakin mudah berkat teknologi. Tidak perlu lagi mengetik manual di Word atau menghabiskan waktu merancang desain yang rapi. Dengan **aplikasi buat CV online gratis**, Anda bisa membuat CV yang siap digunakan untuk melamar pekerjaan dalam hitungan menit.
 

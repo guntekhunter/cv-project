@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1764240878/artikel-buat-cv/Group_178_gj850n.webp
 metadata: Pelajari 12 hal penting ketika membuat CV agar dilirik HRD. Ikuti tips membuat CV profesional dan buat CV online dengan mudah di buatcv.id.
 ---
+![Ilustrasi 12 Hal Penting Ketika Membuat CV](https://res.cloudinary.com/unm/image/upload/v1764240878/artikel-buat-cv/Group_178_gj850n.webp)
+
 
 Membuat CV bukan sekadar menuliskan riwayat hidup. CV bisa jadi **alat marketing** untuk mejual kemampuan kita ke HRD. Dengan CV yang rapi dan profesional, peluang kamu dipanggil interview akan meningkat. Berikut adalah **12 hal penting ketika membuat CV** yang wajib diperhatikan, terutama bagi kamu yang ingin belajar [**cara membuat CV**](https://www.buatcv.id/cara-membuat-cv-online-gratis-dan-praktis-2025) yang efektif.
 

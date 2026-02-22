@@ -6,6 +6,8 @@ id: ringkasan-diri-cv
 image: https://res.cloudinary.com/unm/image/upload/v1760273641/artikel-buat-cv/Group_156_je5usk.png
 metadata: Masih bingung menulis ringkasan diri di CV meski belum punya pengalaman kerja? Pelajari cara menulis career summary yang natural, jujur, dan menunjukkan growth mindset agar kamu terlihat menonjol di mata recruiter. Coba langsung praktiknya di buatcv.id..
 ---
+![Ilustrasi Belum Dapat Kerja? Coba Ubah Cara Nulis Ringkasan Dirimu di CV!](https://res.cloudinary.com/unm/image/upload/v1760273641/artikel-buat-cv/Group_156_je5usk.png)
+
 
 Buat kamu yang baru lulus dan sedang aktif melamar kerja, bagian _ringkasan diri_ di CV mungkin terasa paling sulit ditulis.  
 Bagaimana tidak — belum punya pengalaman kerja, tapi disuruh menulis “ringkasan diri.” Akhirnya, banyak yang memilih jalan aman: pakai kalimat template seperti _“Saya pekerja keras, disiplin, dan mampu bekerja di bawah tekanan.”_

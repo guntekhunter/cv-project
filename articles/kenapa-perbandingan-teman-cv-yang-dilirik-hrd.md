@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1765109842/artikel-buat-cv/Group_182_s4m2y5.webp
 metadata: Kenapa membandingkan diri dengan teman saat cari kerja terasa menyakitkan, dan langkah praktis untuk meningkatkan peluang lewat CV yang dilirik HRD.
 ---
+![Ilustrasi Tertinggal dari Teman Saat Cari Kerja? Mulai dari CV yang Dilirik HRD](https://res.cloudinary.com/unm/image/upload/v1765109842/artikel-buat-cv/Group_182_s4m2y5.webp)
+
 
 Ada masa dalam hidup ketika membuka media sosial terasa seperti memukul diri sendiri. Teman seangkatan sudah upload foto ID card perusahaan. Ada yang update LinkedIn: _“First day at my new job!”_ Sementara kamu masih menunggu balasan email interview yang tak kunjung datang.
 

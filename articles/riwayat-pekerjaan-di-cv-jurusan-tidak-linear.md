@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1770214909/artikel-buat-cv/Group_209_1_1_kvnoak.webp
 metadata: Jurusan kuliah nggak sesuai kerjaan? Pelajari cara menulis riwayat pekerjaan di CV biar tetap relevan dan dilirik HRD. Tips lengkap untuk fresh graduate
 ---
+![Ilustrasi Cara Menulis Riwayat Pekerjaan di CV Beda Jurusan](https://res.cloudinary.com/unm/image/upload/v1770214909/artikel-buat-cv/Group_209_1_1_kvnoak.webp)
+
 
 Lulus kuliah tapi kerjaannya malah beda jalur?
 

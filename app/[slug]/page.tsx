@@ -46,17 +46,17 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
         <h1 className="font-bold md:text-[2rem] text-[1.6rem]">
           {articleData.title}
         </h1>
-        <Image
+        {/* <Image
           className="w-full rounded-md"
           src={articleData.image.replace("/upload/", "/upload/w_1000,c_fill,f_auto,q_auto/")}
           alt={articleData.title}
           width={1000}
           height={600}
           priority
-        />
-        <p className="text-[.7rem] md:text-[.8rem] text-gray-500 italic">
+        /> */}
+        {/* <p className="text-[.7rem] md:text-[.8rem] text-gray-500 italic">
           {articleData.date}
-        </p>
+        </p> */}
         <article
           className="prose prose-zinc prose-a:text-green-600 max-w-none text-[.7rem] md:text-[.8rem]"
           dangerouslySetInnerHTML={{ __html: articleData.constHtml }}

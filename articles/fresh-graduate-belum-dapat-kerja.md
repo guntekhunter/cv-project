@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1766325454/artikel-buat-cv/Group_190_whxma0.webp
 metadata: Fresh graduate tapi belum dapat kerja? Wajar kalau kamu capek. Artikel ini membahas realita cari kerja setelah lulus dengan tone ringan, ramah, dan memotivasi.
 ---
+![Ilustrasi Fresh Graduate Tapi Belum Dapat Kerja? Tenang, Artikel Ini Buat Kamu](https://res.cloudinary.com/unm/image/upload/v1766325454/artikel-buat-cv/Group_190_whxma0.webp)
+
 
 Lulus kuliah sering dianggap sebagai garis start menuju dunia kerja.  
 Tapi kenyataannya, banyak **fresh graduate belum dapat kerja** meski sudah kirim puluhan lamaran.

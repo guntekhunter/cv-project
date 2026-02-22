@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1760883145/artikel-buat-cv/Group_158_lioacr.png
 metadata: Cari tips menulis CV online untuk kerja remote atau freelance? Pelajari perbedaannya dengan CV kantor biasa dan cara bikin CV yang menarik di buatcv.id.
 ---
+![Ilustrasi Apa Bedanya CV Remote/Freelance dengan CV Kantoran Biasa?](https://res.cloudinary.com/unm/image/upload/v1760883145/artikel-buat-cv/Group_158_lioacr.png)
+
 
 Zaman sekarang kerja gak harus di kantor. Banyak banget perusahaan yang buka peluang **remote** atau **freelance**, tapi cara bikin CV-nya beda lho dari CV kantor biasa.  
 Nah, biar nggak salah, kita akan bahas perbedaan dan **tips menulis CV online** yang cocok buat kerja remote.

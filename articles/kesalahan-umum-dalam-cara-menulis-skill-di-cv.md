@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1755091251/artikel-buat-cv/Mask_group_2_pb2zni.png
 metadata: Pelajari cara menulis skill di CV yang benar agar tidak di-skip HRD. Hindari progress bar dan tampilkan lama pengalaman supaya CV lebih jelas dan ATS friendly.
 ---
+![Ilustrasi Kesalahan Umum dalam Cara Menulis Skill di CV](https://res.cloudinary.com/unm/image/upload/v1755091251/artikel-buat-cv/Mask_group_2_pb2zni.png)
+
 
 Pernah nggak sih kamu **[buat cv](https://buatcv.id)** dan menulis bagian skill pakai grafik atau progress bar?  
 Kalau aku sih pernah banget. Tapi tahukah kamu, cara ini sebenarnya salah satu alasan kenapa HRD bisa skip CVmu.  

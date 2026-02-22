@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1759069318/artikel-buat-cv/Group_150_fg08u7.png
 metadata: Cari tahu cara cek CV online agar kamu tahu seberapa menarik CV-mu di mata HRD dengan tools dari buatcv.id.
 ---
+![Ilustrasi Cek Efektivitas CV Online, Lihat Seberapa HRD Tertarik Sama Kamu](https://res.cloudinary.com/unm/image/upload/v1759069318/artikel-buat-cv/Group_150_fg08u7.png)
+
 
 ## 📖 Cerita Singkat: CV yang “Tak Pernah Dibalas”
 

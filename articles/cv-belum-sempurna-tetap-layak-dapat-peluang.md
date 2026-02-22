@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1765719951/artikel-buat-cv/Group_187_fyuhzv.webp
 metadata: CV belum sempurna? Kamu tetap punya peluang kerja. Simak alasan recruiter melihat potensi, attitude, dan tips melamar kerja dengan percaya diri.
 ---
+![Ilustrasi Kamu Layak Dapat Peluang Kerja, Walaupun CV Masih Belum Sempurna](https://res.cloudinary.com/unm/image/upload/v1765719951/artikel-buat-cv/Group_187_fyuhzv.webp)
+
 
 Banyak pencari kerja merasa ragu untuk melamar pekerjaan karena CV yang dimiliki belum terlihat ideal. Kurangnya pengalaman, skill yang masih terbatas, atau latar belakang pendidikan yang tidak sesuai sering menjadi alasan utama. Padahal, **CV yang belum sempurna bukan berarti kamu tidak layak mendapatkan peluang kerja**.
 

@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1759938738/artikel-buat-cv/Group_155_mtofqy.png
 metadata: Pelajari cara mudah menyesuaikan dan update CV agar selalu cocok dengan setiap lowongan kerja tanpa harus menulis ulang dari awal. Hemat waktu, tetap profesional, dan tampil relevan di mata HRD.
 ---
+![Ilustrasi Cara Menyesuaikan dan Update CV untuk Tiap Lowongan Tanpa Menulis Ulang dari Nol](https://res.cloudinary.com/unm/image/upload/v1759938738/artikel-buat-cv/Group_155_mtofqy.png)
+
 
 Kalau kamu sering melamar kerja, pasti tahu rasanya capek tiap kali harus ubah atau _update CV_ dari awal. Padahal, tiap lowongan biasanya butuh sedikit penyesuaian supaya lebih cocok dengan posisi yang kamu incar. Kabar baiknya, kamu bisa menyesuaikan dan update CV tanpa perlu menulis ulang semuanya dari nol. Caranya gampang banget.
 

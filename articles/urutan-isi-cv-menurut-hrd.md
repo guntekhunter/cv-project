@@ -6,6 +6,8 @@ id: foto-di-cv
 image: https://res.cloudinary.com/unm/image/upload/v1771512221/artikel-buat-cv/Group_214_11zon_jw7rnt.webp
 metadata: Pelajari urutan isi CV yang benar menurut HRD, bukan sekadar template cv lama. Sesuaikan struktur CV dengan pengalaman kerja agar cepat dilirik recruiter.
 ---
+![Ilustrasi Urutan Isi CV yang Benar Menurut HRD (Bukan Versi Template Lama)](https://res.cloudinary.com/unm/image/upload/v1771512221/artikel-buat-cv/Group_214_11zon_jw7rnt.webp)
+
 
 Banyak pencari kerja masih mengandalkan **[template cv](https://www.buatcv.id/buat-cv-online-gratis)** yang beredar gratis di internet. Masalahnya, sebagian besar template tersebut memakai pola lama: data diri → pendidikan → pengalaman → skill → lainnya.
 

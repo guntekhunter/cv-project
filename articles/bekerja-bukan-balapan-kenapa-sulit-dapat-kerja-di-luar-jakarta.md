@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1765455981/artikel-buat-cv/Group_186_honnb4.webp
 metadata: Belum dapat kerja bukan sepenuhnya salahmu. Data BEI menunjukkan persebaran perusahaan tidak merata, sehingga banyak orang mencari kerja di Jakarta. Pelajari cara meningkatkan peluang diterima kerja.
 ---
+![Ilustrasi Kamu Nganggur Bukan Sepenuhnya Salahmu: Kenapa? Simak Artikelnya](https://res.cloudinary.com/unm/image/upload/v1765455981/artikel-buat-cv/Group_186_honnb4.webp)
+
 
 Ada masa ketika mencari kerja terasa seperti lomba maraton yang tidak pernah selesai. Teman-teman sudah upload foto ID card kantor baru. Grup WA ramai ucapan selamat. LinkedIn penuh dengan postingan “First day at my new job!”.
 

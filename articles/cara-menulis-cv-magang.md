@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1757860138/artikel-buat-cv/Group_145_1_knkpnj.png
 metadata: Panduan lengkap menulis CV untuk magang agar HRD tertarik, meski tanpa pengalaman kerja. Contoh + tips dari buatcv.id.
 ---
+![Ilustrasi Cara Menulis CV untuk Melamar Magang / Internship](https://res.cloudinary.com/unm/image/upload/v1757860138/artikel-buat-cv/Group_145_1_knkpnj.png)
+
 
 ## Mengapa CV untuk Magang itu Penting?
 

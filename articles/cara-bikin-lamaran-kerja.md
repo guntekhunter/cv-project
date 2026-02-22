@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1756048006/artikel-buat-cv/Group_110_kpzy6d.png
 metadata: Cara bikin CV lamaran kerja yang menarik perhatian HRD dengan tips sederhana, kesalahan yang harus dihindari, serta contoh format CV. Bikin CV mudah dan cepat di buatcv.id.
 ---
+![Ilustrasi Cara Bikin CV Lamaran Kerja yang Menarik Perhatian HRD](https://res.cloudinary.com/unm/image/upload/v1756048006/artikel-buat-cv/Group_110_kpzy6d.png)
+
 
 Buat kamu yang lagi cari kerja, **[CV lamaran kerja](https://buatcv.id)** adalah senjata utama biar bisa dilirik sama HRD. Tapi, masih banyak banget yang bingung gimana cara bikin CV yang baik dan benar. Tenang, di artikel ini kita bakal bahas langkah-langkah simpel yang bisa kamu ikuti biar CV-mu jadi lebih menarik dan punya kesempatan lebih besar buat dipanggil interview.
 

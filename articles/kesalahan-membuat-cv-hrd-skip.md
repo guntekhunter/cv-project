@@ -6,6 +6,10 @@ id: foto-di-cv
 image: https://res.cloudinary.com/unm/image/upload/v1771774018/artikel-buat-cv/Group_215_11zon_frzv0n.webp
 metadata: Masih sering ditolak HRD? Hindari kesalahan membuat CV seperti desain terlalu ramai, skill di CV pakai persentase, hingga salah menampilkan IPK di CV. Pelajari cara buat CV yang profesional di sini.
 ---
+![Ilustrasi Kesalahan Umum Saat Bikin CV yang Bikin HRD Langsung Skip](https://res.cloudinary.com/unm/image/upload/v1771774018/artikel-buat-cv/Group_215_11zon_frzv0n.webp)
+
+
+![Ilustrasi Kesalahan Membuat CV](https://res.cloudinary.com/unm/image/upload/v1771774018/artikel-buat-cv/Group_215_11zon_frzv0n.webp)
 
 Masih belum dipanggil interview padahal sudah kirim puluhan lamaran?  
 Bisa jadi masalahnya bukan di pengalamanmu — tapi di CV yang kamu kirim.

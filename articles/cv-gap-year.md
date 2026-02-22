@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1770557393/artikel-buat-cv/Group_210_2_nz1o8p.webp
 metadata: Bingung cara menulis gap year di CV? Pelajari cara aman menyusun cv gap year agar tetap terlihat profesional, produktif, dan disukai HRD lengkap dengan contoh penulisan dan tips interview.
 ---
+![Ilustrasi Baru Lulus Tapi Gap Year? Ini Cara Menuliskannya di CV dengan Aman](https://res.cloudinary.com/unm/image/upload/v1770557393/artikel-buat-cv/Group_210_2_nz1o8p.webp)
+
 
 Baru lulus kuliah tapi belum langsung kerja?  
 Atau kamu memutuskan istirahat dulu setahun sebelum masuk dunia profesional?

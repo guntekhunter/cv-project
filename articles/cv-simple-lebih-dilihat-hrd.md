@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1763650951/artikel-buat-cv/Group_174_hjmgmd.webp
 metadata: Cari tahu cara cek CV online agar kamu tahu seberapa menarik CV-mu di mata HRD dengan tools dari buatcv.id.
 ---
+![Ilustrasi CV Simple: Kenapa Justru Lebih Dilirik HRD dan Lebih Mudah Lolos ATS?](https://res.cloudinary.com/unm/image/upload/v1763650951/artikel-buat-cv/Group_174_hjmgmd.webp)
+
 
 Banyak pelamar masih mengira bahwa CV harus dibuat penuh warna, grafik, dan dekorasi agar terlihat menarik. Padahal kenyataannya, HRD jauh lebih menyukai CV yang sederhana, rapi, dan mudah dibaca. Dalam proses screening yang sangat cepat—hanya beberapa detik—**cv simple** justru memberi peluang lebih besar untuk lolos.
 

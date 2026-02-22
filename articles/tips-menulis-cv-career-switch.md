@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1762088572/artikel-buat-cv/Group_165_xwxqyy.png
 metadata: Belum punya pengalaman kerja formal? Tenang, pengalaman non-formal kamu bisa jadi nilai plus di CV kalau ditulis dengan cara yang tepat!
 ---
+![Ilustrasi Tips Menulis CV saat Sedang Berkarier Lintas Industri (Career Switch)](https://res.cloudinary.com/unm/image/upload/v1762088572/artikel-buat-cv/Group_165_xwxqyy.png)
+
 
 Berpindah industri itu bukan hal aneh lagi. Sekarang makin banyak orang yang memilih **career switch** karena perubahan tren pekerjaan, teknologi baru, atau sekadar ingin cari suasana yang lebih cocok. Tapi satu hal yang sering bikin bingung adalah:
 

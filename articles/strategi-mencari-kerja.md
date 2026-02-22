@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1760536840/artikel-buat-cv/Group_157_1_k6rvnq.png
 metadata: Cari kerja bukan soal hoki, tapi strategi. Dengan pendekatan data driven, kamu bisa tahu berapa peluangmu dipanggil interview dan cara meningkatkannya. Yuk, ukur dan pantau lamaranmu dengan mudah lewat buatcv.id.
 ---
+![Ilustrasi Strategi Mencari Kerja: Kenapa Mencari Kerja Itu Harus Data Driven?](https://res.cloudinary.com/unm/image/upload/v1760536840/artikel-buat-cv/Group_157_1_k6rvnq.png)
+
 
 Kalau kamu lagi aktif cari kerja, pasti pernah ngerasa bingung kenapa udah daftar ke banyak loker tapi belum juga dapat panggilan interview.  
 Padahal CV udah bagus, surat lamaran juga rapi, tapi hasilnya tetap nihil.

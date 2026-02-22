@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1768141441/artikel-buat-cv/Group_200_dou8ey.webp
 metadata: Pelajari cara menyusun CV dengan urutan informasi yang tepat agar mudah dibaca HRD. Cocok untuk fresh graduate dan Gen Z pencari kerja.
 ---
+![Ilustrasi Cara Menyusun CV yang Mudah Dibaca HRD | Panduan Lengkap](https://res.cloudinary.com/unm/image/upload/v1768141441/artikel-buat-cv/Group_200_dou8ey.webp)
+
 
 Banyak pencari kerja—terutama Gen Z—sudah punya CV, tapi **tidak tahu apakah susunan informasinya sudah benar**.  
 Padahal, sebagus apa pun pengalaman atau skill kamu, **kalau urutan CV berantakan, HRD bisa langsung skip**.

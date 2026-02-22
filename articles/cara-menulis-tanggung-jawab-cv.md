@@ -6,6 +6,8 @@ id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1755423356/artikel-buat-cv/Mask_group_5_cn6atr.png
 metadata: Pelajari cara menulis tanggung jawab pekerjaan di CV agar terlihat profesional dan menarik perhatian HRD. Dapatkan tips, contoh, dan template siap pakai di buatcv.id.
 ---
+![Ilustrasi Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](https://res.cloudinary.com/unm/image/upload/v1755423356/artikel-buat-cv/Mask_group_5_cn6atr.png)
+
 
 Kalau lagi **[buat cv](https://buatcv.id)**, sering bingung nggak sih gimana cara menjelaskan
 tanggung jawab pekerjaan biar terlihat menarik?\
