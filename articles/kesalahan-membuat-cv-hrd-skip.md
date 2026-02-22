@@ -41,7 +41,7 @@ Ingat, CV itu dokumen profesional, bukan poster.
 
 ## 2. Skill di CV Pakai Progress Bar atau Persentase
 
-Banyak pelamar menulis **skill di CV** seperti ini:
+Banyak pelamar menulis [**skill di CV**](https://www.buatcv.id/contoh-skill-dalam-cv) seperti ini:
 
 - Excel – 80%  
 - Photoshop – 70%  
@@ -120,7 +120,7 @@ Selalu edit dan sesuaikan sebelum mengirim.
 
 ## 6. Belum Paham Cara Buat CV yang Profesional
 
-Kalau masih bingung **cara buat CV**, ingat prinsip utama ini:
+Kalau masih bingung [**cara buat CV**](https://www.buatcv.id/cara-membuat-cv-online-gratis-dan-praktis-2025), ingat prinsip utama ini:
 
 CV yang bagus itu:
 - Mudah dibaca  
