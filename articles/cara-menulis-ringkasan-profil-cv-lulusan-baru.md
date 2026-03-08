@@ -129,13 +129,14 @@ Baca juga: [Rasanya Melamar Kerja Berbulan-bulan Tapi Belum Ada Panggilan?](http
 
 ## Contoh Ringkasan Profil di CV untuk Lulusan Baru
 
-Berikut **contoh ringkasan profil di CV** yang bisa kamu jadikan referensi:
+Berikut **[contoh ringkasan profil di CV](https://www.buatcv.id/contoh-summary-cv-profesional)** yang bisa kamu jadikan referensi:
 
 > Lulusan Sistem Informasi dengan minat di bidang data dan analisis. Terbiasa menggunakan Excel dan SQL dasar untuk pengolahan data serta memiliki kemampuan analisis yang baik. Memiliki karakter disiplin, cepat belajar, dan mampu bekerja secara tim maupun mandiri. Tertarik untuk berkembang sebagai Data Analyst junior dan berkontribusi dalam pengambilan keputusan berbasis data.
 
 Contoh ini singkat, jelas, dan **mudah dipahami HRD**.
 
 ---
+
 
 ## Kesalahan Umum Saat Membuat Ringkasan Profil CV
 

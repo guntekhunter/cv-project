@@ -52,7 +52,7 @@ Tapi ringkasan yang padat, jelas, dan relevan dengan posisi yang dilamar.
 
 ---
 
-## Contoh Struktur Ringkasan Diri yang Efektif
+## [Contoh](https://www.buatcv.id/contoh-summary-cv-profesional) Struktur Ringkasan Diri yang Efektif
 
 Struktur sederhana yang bisa kamu gunakan:
 
