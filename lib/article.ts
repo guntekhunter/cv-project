@@ -10,7 +10,10 @@ import type { ArcticleItem } from "@/types";
 
 const articleDirectory = path.join(process.cwd(), "articles");
 
+let cachedArticles: ArcticleItem[] | null = null;
+
 export const getSortedArticles = (): ArcticleItem[] => {
+  if (cachedArticles) return cachedArticles;
   const fileNames = fs.readdirSync(articleDirectory);
 
   const allArticleData = fileNames.map((fileName) => {
@@ -31,12 +34,14 @@ export const getSortedArticles = (): ArcticleItem[] => {
     };
   });
 
-  return allArticleData.sort((a, b) => {
+  cachedArticles = allArticleData.sort((a, b) => {
     const format = "DD-MM-YYYY";
     const dateOne = moment(a.date, format);
     const dateTwo = moment(b.date, format);
     return dateTwo.diff(dateOne); // descending
   });
+
+  return cachedArticles;
 };
 
 export const getCategorisedArticles = (): Record<string, ArcticleItem[]> => {

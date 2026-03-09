@@ -6,6 +6,8 @@ import FAQSection from "./component/landing/FAQSection";
 import ArticleSection from "./component/landing/ArticleSection";
 import type { Metadata } from "next";
 
+export const revalidate = 3600; // revalidate every hour
+
 export const metadata: Metadata = {
   title: "Buat CV Profesional Gratis dalam 5 Menit | BuatCV.id",
   description:

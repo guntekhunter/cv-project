@@ -8,7 +8,6 @@ import { GeistMono } from "geist/font/mono";
 import Footer from "./component/global/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
-import TikTokPixel from "./component/global/TiktokPixel";
 import SideBar from "./component/global/SideBar";
 
 const openSans = Open_Sans({
@@ -53,7 +52,7 @@ export default function RootLayout({
         {/* Google Tag Manager Script */}
         <Script
           id="gtm-script"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -69,8 +68,6 @@ export default function RootLayout({
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-[#FBFBFB] font-sans relative selection:bg-[#6EE7B7] selection:text-white`}
       >
-        {/* tiktok pixels */}
-        <TikTokPixel />
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

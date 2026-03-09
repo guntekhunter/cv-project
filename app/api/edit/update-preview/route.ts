@@ -11,6 +11,15 @@ cloudinary.config({
 
 export async function POST(req: NextRequest) {
     try {
+        const contentType = req.headers.get("content-type") || "";
+        if (!contentType.includes("multipart/form-data")) {
+            console.error("Invalid content-type:", contentType);
+            return NextResponse.json({
+                msg: "Content-Type must be multipart/form-data",
+                statusCode: 400,
+            });
+        }
+
         const formData = await req.formData();
         const file = formData.get("file") as File | null;
         const cvId = formData.get("cvId") as string;

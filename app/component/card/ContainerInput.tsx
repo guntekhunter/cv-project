@@ -1,14 +1,20 @@
 "use client";
-import FileDisplay from "../card/FileDisplay";
 import CardInput from "../card/CardInput";
 import { useEffect, useState } from "react";
 import CvProgressBar from "../loading/CvProgressBar";
+import dynamic from "next/dynamic";
+
+const FileDisplay = dynamic(() => import("../card/FileDisplay"), {
+  ssr: false,
+  loading: () => <div className="w-full h-[500px] bg-gray-50 animate-pulse rounded-lg" />,
+});
 
 export default function ContainerInput() {
   const [step, setStep] = useState(1);
   const [draft, setDraft] = useState<any>(null);
   const [cvId, setCvId] = useState<number>(0);
   const [personalId, setPersonalId] = useState<number>(0);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -17,6 +23,12 @@ export default function ContainerInput() {
 
       const storedPersonalId = localStorage.getItem("personal_id");
       if (storedPersonalId) setPersonalId(Number(storedPersonalId));
+
+      // Handle responsive rendering
+      const handleResize = () => setIsDesktop(window.innerWidth >= 768);
+      handleResize();
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
     }
   }, []);
 
@@ -32,6 +44,10 @@ export default function ContainerInput() {
     if (newCvId) setCvId(newCvId);
     if (newPersonalId) setPersonalId(newPersonalId);
   };
+
+  const MemoizedFileDisplay = (
+    <FileDisplay step={step} draft={draft} cvId={cvId} personalId={personalId} />
+  );
 
   return (
     <div className="w-full md:flex justify-center md:items-center md:min-h-screen relative md:pt-[6rem] pt-[5rem] md:pb-[3.5rem]">
@@ -50,16 +66,20 @@ export default function ContainerInput() {
               onDraftChange={handleDraft}
             />
           </div>
-          <div>
-            <div className="md:flex hidden">
-              <FileDisplay step={step} draft={draft} cvId={cvId} personalId={personalId} />
+          {/* Main Display Area (Desktop or Step 7 Mobile) */}
+          {(isDesktop || step === 7) && (
+            <div className="w-full">
+              {MemoizedFileDisplay}
             </div>
-          </div>
+          )}
         </div>
       </div>
-      <div className="md:hidden flex">
-        <FileDisplay step={step} draft={draft} cvId={cvId} personalId={personalId} />
-      </div>
+      {/* Persistent Display on Mobile (unless step 7 where it's already shown above) */}
+      {(!isDesktop && step !== 7) && (
+        <div className="flex w-full">
+          {MemoizedFileDisplay}
+        </div>
+      )}
     </div>
   );
 }

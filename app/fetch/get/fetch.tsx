@@ -97,11 +97,7 @@ export const getCv = async (id: number) => {
 
 export const getTextCv = async (formData: FormData) => {
   try {
-    const res = await axios.post("/api/extract-text", formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    });
+    const res = await axios.post("/api/extract-text", formData);
     return res.data;
   } catch (error) {
     console.log("Failed to extract text", error);
