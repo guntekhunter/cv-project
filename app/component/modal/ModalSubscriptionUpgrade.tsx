@@ -92,6 +92,7 @@ export default function ModalSubscriptionUpgrade({
         subscriptionType: type,
         price,
         cv_id: cvId,
+        email: userEmail,
       };
 
       if (userId) {
