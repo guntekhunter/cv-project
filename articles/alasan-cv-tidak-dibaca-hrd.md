@@ -144,7 +144,7 @@ Baca juga: [Membuat CV di Canva: Mudah, Tapi Ada Alternatif yang Lebih Praktis](
 
 ## Kesimpulan
 
-Kalau kamu mau CV-mu **dilirik HRD, lolos sistem ATS, dan meningkatkan peluang dipanggil interview**, kamu bisa membuat CV profesional dalam hitungan menit di:
+Kalau kamu mau CV-mu [**dilirik HRD**](https://buatcv.id/penyebab-cv-tidak-dipanggil-hrd), lolos sistem ATS, dan meningkatkan peluang dipanggil interview, kamu bisa membuat CV profesional dalam hitungan menit di:
 
 👉 [**https://buatcv.id**](https://buatcv.id)
 

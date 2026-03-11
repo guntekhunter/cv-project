@@ -14,11 +14,11 @@ metadata: Masih sering ditolak HRD? Hindari kesalahan membuat CV seperti desain 
 Masih belum dipanggil interview padahal sudah kirim puluhan lamaran?  
 Bisa jadi masalahnya bukan di pengalamanmu — tapi di CV yang kamu kirim.
 
-Faktanya, HRD hanya butuh 6–10 detik untuk memutuskan apakah CV lanjut dibaca atau langsung di-skip. Dalam waktu sesingkat itu, [**kesalahan membuat CV**](https://www.buatcv.id/kesalahan-membuat-cv) sekecil apa pun bisa langsung menggugurkan peluangmu.
+Faktanya, HRD hanya butuh 6–10 detik untuk memutuskan apakah CV lanjut dibaca or langsung di-skip. Dalam waktu sesingkat itu, [**kesalahan membuat CV**](https://www.buatcv.id/kesalahan-membuat-cv) sekecil apa pun bisa langsung menggugurkan peluangmu.
 
 Banyak pelamar fokus bikin CV terlihat “keren”, padahal HRD lebih butuh CV yang rapi, jelas, dan cepat dipahami.
 
-Kalau kamu masih bingung **cara buat CV** yang benar, perhatikan beberapa kesalahan umum berikut ini.
+Kalau kamu masih bingung [**cara buat CV**](https://buatcv.id/penyebab-cv-tidak-dipanggil-hrd) yang benar, perhatikan beberapa kesalahan umum berikut ini.
 
 ---
 
@@ -65,7 +65,7 @@ Excel – 85%
 - Benar  
 Microsoft Excel (3 tahun pengalaman, Pivot Table, VLOOKUP, dashboard reporting)
 
-Atau:
+Or:
 
 Desain grafis (Adobe Photoshop & Illustrator sejak 2020)
 
@@ -124,7 +124,7 @@ Selalu edit dan sesuaikan sebelum mengirim.
 
 ## 6. Belum Paham Cara Buat CV yang Profesional
 
-Kalau masih bingung [**cara buat CV**](https://www.buatcv.id/cara-membuat-cv-online-gratis-dan-praktis-2025), ingat prinsip utama ini:
+Kalau masih bingung [**cara buat CV**](https://buatcv.id/penyebab-cv-tidak-dipanggil-hrd), ingat prinsip utama ini:
 
 CV yang bagus itu:
 - Mudah dibaca  
@@ -145,7 +145,7 @@ Struktur yang direkomendasikan:
 
 Dengan format ini, HRD bisa memahami profilmu dalam hitungan detik.
 
-baca juga: [Urutan Isi CV yang Benar Menurut HRD](https://www.buatcv.id/urutan-isi-cv-menurut-hrd)
+baca juga: [Urutan Isi CV yang Benar Menurut HRD](https://www.buatcv.id/urutan-isi-cv-menayar-hrd)
 
 ## Kesimpulan
 
