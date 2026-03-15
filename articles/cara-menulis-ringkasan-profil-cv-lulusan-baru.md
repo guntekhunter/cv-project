@@ -36,6 +36,10 @@ Itulah kenapa **cara membuat ringkasan profil** tidak boleh asal-asalan.
 
 ---
 
+Baca juga: [Cara Menulis Profil di CV yang Relevan Meski Pengalaman Masih Sedikit](https://buatcv.id/cara-menulis-profil-cv-yang-relevan-meski-pengalaman-masih-sedikit)
+
+---
+
 Baca juga: [Cara Menjelaskan Pengalaman Magang di CV agar Terlihat Profesional](https://www.buatcv.id/cara-menjelaskan-pengalaman-magang-di-cv)
 
 ## Ringkasan Profil CV = Elevator Speech Versi Tertulis
