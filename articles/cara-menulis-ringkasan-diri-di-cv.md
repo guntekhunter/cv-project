@@ -1,6 +1,6 @@
 ---
 title: Jangan Asal Copy–Paste! Ini Cara Menulis Ringkasan Diri di CV yang Meyakinkan
-date: 15-03-2026
+date: 19-03-2026
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1773919804/artikel-buat-cv/Group_225_11zon_zasoj4.webp
