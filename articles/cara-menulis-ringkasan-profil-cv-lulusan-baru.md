@@ -12,7 +12,7 @@ metadata: Pelajari cara mudah menyesuaikan dan update CV agar selalu cocok denga
 Banyak lulusan baru melakukan satu kesalahan yang sama saat membuat CV:  
 **asal menulis ringkasan profil, atau malah tidak menulis sama sekali.**
 
-Padahal, kalau kamu tahu **cara membuat ringkasan profil untuk melamar kerja** dengan benar, bagian ini justru bisa jadi **senjata paling kuat** di CV kamu.
+Padahal, kalau kamu tahu **[cara membuat ringkasan profil untuk melamar kerja](https://www.buatcv.id/cara-menulis-ringkasan-diri-di-cv)** dengan benar, bagian ini justru bisa jadi **senjata paling kuat** di CV kamu.
 
 Kenapa?  
 Karena inilah bagian pertama yang biasanya dibaca HRD saat mereka harus menyaring **puluhan bahkan ratusan CV** dalam waktu singkat.

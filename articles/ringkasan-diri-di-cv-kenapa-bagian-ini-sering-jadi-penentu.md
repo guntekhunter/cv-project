@@ -9,7 +9,7 @@ metadata: Ringkasan diri di CV sering menjadi penentu apakah kamu dipanggil inte
 ![Ringkasan Diri di CV: Kenapa Bagian Ini Sering Jadi Penentu](https://res.cloudinary.com/unm/image/upload/v1772551460/artikel-buat-cv/Group_219_11zon_btewhv.webp)
 
 
-Saat membuat CV, banyak orang fokus pada pengalaman kerja, pendidikan, atau desain yang menarik. Tapi sering kali ada satu bagian yang justru menentukan—dan malah diabaikan: **[ringkasan diri di CV](https://www.buatcv.id/cara-menulis-ringkasan-profil-cv-lulusan-baru)**.
+Saat membuat CV, banyak orang fokus pada pengalaman kerja, pendidikan, atau desain yang menarik. Tapi sering kali ada satu bagian yang justru menentukan—dan malah diabaikan: **[ringkasan diri di CV](https://www.buatcv.id/cara-menulis-ringkasan-diri-di-cv)**.
 
 Padahal, bagian inilah yang biasanya pertama kali dibaca oleh HRD sebelum mereka memutuskan apakah CV kamu layak dibaca lebih lanjut atau tidak.
 

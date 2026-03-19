@@ -11,7 +11,7 @@ metadata: Bingung cara menulis profil di CV karena pengalaman masih sedikit? Pel
 
 Bagi kamu yang membaca artikel ini, kemungkinan besar kamu sedang bingung **cara menulis profil di CV** karena merasa pengalaman kerja masih sedikit. Ini adalah masalah yang sangat umum, terutama bagi [fresh graduate](https://buatcv.id/cv-fresh-graduate-tanpa-pengalaman) atau orang yang baru mulai mencari pekerjaan.
 
-Banyak orang berpikir bahwa profil CV hanya bisa ditulis dengan baik jika sudah memiliki pengalaman kerja yang panjang. Padahal kenyataannya tidak selalu begitu. Bahkan dengan pengalaman yang terbatas, kamu tetap bisa membuat profil CV yang terlihat relevan dan menarik bagi HR.
+Banyak orang berpikir bahwa profil CV hanya b`isa ditulis dengan baik jika sudah memiliki pengalaman kerja yang panjang. Padahal kenyataannya tidak selalu begitu. Bahkan dengan pengalaman yang terbatas, kamu tetap bisa membuat profil CV yang terlihat relevan dan menarik bagi HR.
 
 Kuncinya adalah memahami **cara menulis profil di CV** dengan fokus pada pengalaman yang relevan dengan posisi yang kamu lamar.
 
@@ -98,7 +98,7 @@ Baca juga: [CV Sudah Bagus Tapi Tetap Sepi Panggilan? Mungkin Ini Masalahnya](ht
 
 ## Kesimpulan
 
-Memiliki pengalaman kerja yang sedikit bukan berarti kamu tidak bisa membuat CV yang menarik. Dengan memahami **cara menulis profil di CV**, kamu tetap bisa menunjukkan potensi yang kamu miliki kepada recruiter.
+Memiliki pengalaman kerja yang sedikit bukan berarti kamu tidak bisa membuat CV yang menarik. Dengan memahami **[cara menulis profil di CV](https://www.buatcv.id/cara-menulis-ringkasan-diri-di-cv)**, kamu tetap bisa menunjukkan potensi yang kamu miliki kepada recruiter.
 
 Beberapa hal penting yang perlu kamu ingat:
 
