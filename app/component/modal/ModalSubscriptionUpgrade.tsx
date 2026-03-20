@@ -20,6 +20,8 @@ export default function ModalSubscriptionUpgrade({
   const [userId, setUserId] = useState<number | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [userName, setUserName] = useState<string | null>(null);
+  const [userPhone, setUserPhone] = useState<string | null>(null);
   const [cvId, setCvId] = useState<number | null>(null);
   const [midtransToken, setMidtransToken] = useState("");
   const [isScor, setIsScore] = useState(false);
@@ -55,6 +57,8 @@ export default function ModalSubscriptionUpgrade({
         const id = typeof userObj === "object" ? userObj.id : userObj;
         setUserId(Number(id) || null);
         setUserEmail(userObj?.email || null);
+        setUserName(userObj?.name || userObj?.full_name || null);
+        setUserPhone(userObj?.phone || userObj?.no_hp || null);
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
       }
@@ -63,105 +67,115 @@ export default function ModalSubscriptionUpgrade({
 
   const subscribe = async (type: number, price: number) => {
     setLoadingPlan(type);
-    let subscriptionId = Number(localStorage.getItem("subscription_id") || 0);
+    try {
+      let subscriptionId = Number(localStorage.getItem("subscription_id") || 0);
 
-    // 30 days from now
-    const expiredDate = new Date();
-    expiredDate.setDate(expiredDate.getDate() + 30);
+      // 30 days from now
+      const expiredDate = new Date();
+      expiredDate.setDate(expiredDate.getDate() + 30);
 
-    if (type === 1) {
-      // PLAN 1 → immediate update/activate
-      const data: any = {
-        user_id: userId,
-        plan_id: 1,
-        expired_date: expiredDate.toISOString(),
-        ...(subscriptionId && { id: subscriptionId }),
-      };
+      if (type === 1) {
+        // PLAN 1 → immediate update/activate
+        const data: any = {
+          user_id: userId,
+          plan_id: 1,
+          expired_date: expiredDate.toISOString(),
+          ...(subscriptionId && { id: subscriptionId }),
+        };
 
-      const res = await editSubscription(data);
+        const res = await editSubscription(data);
 
-      if (res?.data?.data?.id) {
-        localStorage.setItem("subscription_id", res.data.data.id);
-      }
+        if (res?.data?.data?.id) {
+          localStorage.setItem("subscription_id", res.data.data.id);
+        }
 
-      route.push(cvId ? `/preview/${cvId}` : `/dashboard`);
-    } else {
-      // PLAN > 1 → handle payment
-      const payload = {
-        id: userId,
-        subscriptionType: type,
-        price,
-        cv_id: cvId,
-        email: userEmail,
-      };
+        route.push(cvId ? `/preview/${cvId}` : `/dashboard`);
+      } else {
+        // PLAN > 1 → handle payment
+        const payload = {
+          id: userId,
+          subscriptionType: type,
+          price,
+          cv_id: cvId,
+          email: userEmail,
+          name: userName,
+          phone: userPhone,
+        };
 
-      if (userId) {
-        try {
+        if (userId) {
           const data: any = {
             user_id: userId,
-            plan_id: type,
-            expired_date: expiredDate.toISOString(),
             ...(subscriptionId && { id: subscriptionId }),
           };
 
           const res = await editSubscription(data);
           if (res?.data?.data?.id) {
             localStorage.setItem("subscription_id", res.data.data.id);
-            subscriptionId = res.data.data.id; // Update local variable for activation call
+            subscriptionId = res.data.data.id;
           }
-        } catch (err) {
-          console.error("Failed to update SubscriptionData:", err);
+        }
+
+        // Start payment flow
+        const res = await getToken(payload);
+        console.log("getToken response:", res);
+
+        if (!res?.data?.token) {
+          throw new Error("No token returned from getToken");
+        }
+
+        console.log("Initiating Snap with token:", res.data.token);
+
+        if (typeof window !== "undefined" && window.snap) {
+          window.snap.pay(res?.data.token, {
+            onSuccess: async () => {
+              try {
+                await fetch("/api/payment/activate", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ 
+                    userId, 
+                    plan_id: type, 
+                    subscriptionId,
+                    expired_date: expiredDate.toISOString()
+                  }),
+                });
+              } catch (error) {
+                console.error("Activation failed:", error);
+              } finally {
+                const cvIdFinal = localStorage.getItem("cv_id");
+                const fromCvFinal = localStorage.getItem("is_scor");
+                const goToFinal = fromCvFinal ? "/skor-cv" : `/preview/${cvIdFinal}`;
+                route.replace(goToFinal);
+              }
+            },
+            onPending: (result: any) => {
+              console.log("waiting for payment", result);
+              setLoadingPlan(null);
+            },
+            onError: (error: any) => {
+              console.error("payment failed", error);
+              setLoadingPlan(null);
+            },
+            onClose: () => {
+              console.log("customer closed the popup");
+              setLoadingPlan(null);
+            },
+          });
+        } else {
+          console.error("Midtrans Snap script not loaded yet");
+          alert("Sistem pembayaran sedang bersiap, silahkan coba lagi.");
           setLoadingPlan(null);
         }
-      } else {
-        console.warn("No subscription_id found in localStorage");
-        setLoadingPlan(null);
       }
-
-      // Start payment flow
-      const res = await getToken(payload); // Call backend → Midtrans API
-
-      if (!res?.data?.token) {
-        setLoadingPlan(null);
-        return;
-      }
-
-      window.snap.pay(res?.data.token, {
-        onSuccess: async () => {
-          try {
-            await fetch("/api/payment/activate", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ userId, plan_id: type, subscriptionId }),
-            });
-          } catch (error) {
-            console.log(error);
-          } finally {
-            const cvId = localStorage.getItem("cv_id");
-            const fromCv = localStorage.getItem("is_scor");
-            const goTo = fromCv ? "/skor-cv" : `/preview/${cvId}`;
-            route.replace(goTo);
-          }
-        },
-        onPending: (result: any) => {
-          console.log("waiting for payment", result);
-          setLoadingPlan(null);
-        },
-        onError: (error: any) => {
-          console.error("payment failed", error);
-          setLoadingPlan(null);
-        },
-        onClose: () => {
-          console.log("customer closed the popup without finishing the payment");
-          setLoadingPlan(null);
-        },
-      });
+    } catch (err) {
+      console.error("Subscription process error:", err);
+      setLoadingPlan(null);
     }
   };
 
   useEffect(() => {
     const snapScript = "https://app.midtrans.com/snap/snap.js";
-    const clientKey = process.env.NEXT_PUBLIC_CLIENT ?? "";
+    const clientKey = process.env.NEXT_PUBLIC_CLIENT?.trim() ?? "";
 
     const script = document.createElement("script");
     script.src = snapScript;

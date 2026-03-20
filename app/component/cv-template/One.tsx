@@ -13,7 +13,7 @@ export default function One(props: any) {
         <div className="md:w-[20%]">
           {props.step === 7 ? (
             <>
-              {props.image && (
+              {props.image && typeof props.image === 'string' && props.image.startsWith('http') && (
                 <div
                   className="relative z-0 photo-target md:w-[113.39px] md:h-[151.18px] overflow-hidden 
              sm:w-[113.39px] sm:h-[151.18px] 
@@ -30,7 +30,7 @@ export default function One(props: any) {
             </>
           ) : (
             <>
-              {props.image && (
+              {props.image && typeof props.image === 'string' && props.image.startsWith('http') && (
                 <div
                   className="relative z-0 photo-target md:w-[80.39px] md:h-[100.18px] overflow-hidden 
              sm:w-[113.39px] sm:h-[151.18px] 

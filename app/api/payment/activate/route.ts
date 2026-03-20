@@ -4,7 +4,7 @@ import { supabase } from "@/lib/supabase"; // adjust path if needed
 export async function POST(req: NextRequest) {
   try {
     const reqBody = await req.json();
-    const { userId, plan_id, subscriptionId } = reqBody; // userId = INT, plan = "basic" | "pro" | "premium"
+    const { userId, plan_id, subscriptionId, expired_date } = reqBody; // userId = INT, plan = "basic" | "pro" | "premium"
 
     if (!userId || !plan_id) {
       return NextResponse.json({
@@ -54,10 +54,14 @@ export async function POST(req: NextRequest) {
           .eq("id", subscriptionId);
       }
     } else {
-      // For Plan 1 (Free) or 3 (Lifetime), just update the plan_id
+      // For Plan 1 (Free) or 3 (Lifetime), just update the plan_id (and expired_date if provided)
+      const updatePayload: any = { plan_id: plan_id };
+      if (expired_date) {
+        updatePayload.expired_date = expired_date;
+      }
       await supabase
         .from("SubscriptionData")
-        .update({ plan_id: plan_id })
+        .update(updatePayload)
         .eq("id", subscriptionId);
     }
 

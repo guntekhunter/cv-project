@@ -48,6 +48,8 @@ export default function SideBar() {
     "/monitor-loker",
     "/create-new-job",
     "/monitor-loker/detail",
+    "/pembayaran",
+    "/price",
   ];
 
   const shouldShow =
@@ -92,6 +94,10 @@ export default function SideBar() {
             <Link href="/blog" className={linkClass("/blog")}>
               <Image src="/icons/paper.png" alt="Blog" width={16} height={16} />
               Blog
+            </Link>
+            <Link href="/pembayaran" className={linkClass("/pembayaran")}>
+              <Image src="/bag.png" alt="Pembayaran" width={16} height={16} />
+              Pembayaran
             </Link>
             {user?.data?.data?.plan_id === 3 && (
               <Link
