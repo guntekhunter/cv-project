@@ -39,7 +39,9 @@ Dari situ kelihatan apakah sebanding, kurang, atau bahkan lebih hebat dari yang 
 
 ---
 
-Baca juga: **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](https://buatcv.id/cara-menulis-tanggung-jawab-cv)**
+Baca juga: **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](/artikel/cara-menulis-tanggung-jawab-cv)**
+
+Baca juga: **[Skill dalam CV yang Mulai Ditinggalkan HRD (Dan Penggantinya)](/artikel/skill-dalam-cv-yang-ditinggalkan-hrd)**
 
 ## Pentingnya Jujur Saat Menulis Skill di CV
 

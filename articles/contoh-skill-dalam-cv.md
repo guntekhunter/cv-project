@@ -9,7 +9,7 @@ metadata: Temukan contoh skill dalam CV yang paling dicari di 2026–2027, serta
 ![Ilustrasi Contoh Skill dalam CV yang Akan Banyak Dicari di 2026–2027 dan Cara Memilihnya](https://res.cloudinary.com/unm/image/upload/v1762689584/artikel-buat-cv/Group_169_exgte8.webp)
 
 
-Menulis **contoh skill dalam CV** bukan hanya soal menumpuk daftar kemampuan. Di era digital dan AI seperti sekarang, recruiter tidak hanya mencari orang yang bisa _bekerja_, tapi juga yang bisa _beradaptasi_ dan _belajar cepat_.  
+Menulis **contoh skill dalam CV** bukan hanya soal menumpuk daftar kemampuan, apalagi kalau kamu masih menggunakan [skill yang sudah mulai ditinggalkan HRD](/artikel/skill-dalam-cv-yang-ditinggalkan-hrd). Di era digital dan AI seperti sekarang, recruiter tidak hanya mencari orang yang bisa _bekerja_, tapi juga yang bisa _beradaptasi_ dan _belajar cepat_.  
 Kalau kamu ingin CV-mu tetap relevan hingga 2027, kamu perlu tahu **skill apa saja yang akan paling dicari** — dan bagaimana memilih **6–8 skill terbaik** untuk dicantumkan.
 
 ---
