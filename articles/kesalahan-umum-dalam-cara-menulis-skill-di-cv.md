@@ -18,7 +18,7 @@ Dulu, bagian skill di CV-ku penuh dengan progress bar yang nggak jelas nilainya.
 
 Masalahnya, HRD nggak bisa benar-benar mengukur kemampuan kamu hanya dari progress bar atau persentase.  
 Soalnya, “80%” versimu bisa jadi berbeda banget dengan “80%” versi orang lain.  
-Makanya, kalau bicara soal **cara menulis skill di CV**, saran mimin: tinggalkan metode ini sekarang juga.
+Makanya, kalau bicara soal **[cara menulis skill di CV yang menarik dan ATS friendly](/artikel/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)**, saran mimin: tinggalkan metode ini sekarang juga.
 
 ---
 

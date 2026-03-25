@@ -97,7 +97,7 @@ Fokus pada kemampuan manajemen kerja, bukan istilah umum.
 
 ## Cara Menulis Skill dalam CV yang Lebih Disukai HRD
 
-Agar **skill dalam CV** kamu lebih menarik, gunakan format berikut:
+Agar **[cara menulis skill di CV](/artikel/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)** kamu lebih menarik dan ATS-friendly, gunakan format berikut:
 
 **[Skill] + [Apa yang dilakukan] + [Hasil]**
 

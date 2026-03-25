@@ -177,7 +177,7 @@ Gunakan daftar ini untuk memeriksa CV kamu:
 
 ## 🚀 Buat CV Profesionalmu Sekarang di [**buatcv.id**](https://buatcv.id)
 
-Bingung cara menulis skill agar terlihat profesional dan lolos ATS?  
+Bingung **[cara menulis skill di CV yang menarik dan ATS friendly](/artikel/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)**?  
 Gunakan **[buatcv.id](https://buatcv.id)** — platform pembuat CV online berbahasa Indonesia yang membantu kamu menampilkan skill dan pengalaman dengan format profesional.
 
 ✨ Pilih template, isi data, dan unduh CV-mu dalam hitungan menit.  
