@@ -135,18 +135,34 @@ export default function ModalSubscription() {
           }
         }
 
-        // Start payment flow
-        const res = await getToken(payload);
-        console.log("getToken response:", res);
+        // Check for cached token first to prevent multiple unique orders (Midtrans fraud prevention)
+        const cacheKey = `midtrans_token_${userId}_${type}`;
+        let snapToken = sessionStorage.getItem(cacheKey);
 
-        if (!res?.data?.token) {
-          throw new Error("No token returned from getToken");
+        if (!snapToken) {
+          console.log("No cached token found, fetching new one...");
+          const res = await getToken(payload);
+          console.log("getToken response:", res);
+
+          if (!res?.data?.token) {
+            throw new Error("No token returned from getToken");
+          }
+          snapToken = res.data.token;
+          sessionStorage.setItem(cacheKey, snapToken as string);
+        } else {
+          console.log("Reusing cached Midtrans token:", snapToken);
         }
 
-        console.log("Initiating Snap with token:", res.data.token);
+        if (!snapToken) {
+          console.error("Failed to acquire Midtrans token.");
+          setLoadingPlan(null);
+          return;
+        }
+
+        console.log("Initiating Snap with token:", snapToken);
 
         if (typeof window !== "undefined" && window.snap) {
-          window.snap.pay(res?.data.token, {
+          window.snap.pay(snapToken as string, {
             onSuccess: async () => {
               try {
                 await fetch("/api/payment/activate", {

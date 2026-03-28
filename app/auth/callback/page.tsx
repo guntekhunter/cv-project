@@ -22,7 +22,8 @@ export default function AuthCallbackPage() {
     const { data: subscription } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (event === "SIGNED_IN" && session?.user?.email) {
-          const { email } = session.user;
+          const { email, user_metadata } = session.user;
+          const name = user_metadata?.full_name || user_metadata?.name || "";
           const token = session.access_token;
 
           // store email to your backend if needed
@@ -47,7 +48,7 @@ export default function AuthCallbackPage() {
           if (!userId) {
             const { data: newUser, error: insertError } = await supabase
               .from("user")
-              .insert([{ email, auth_id: session.user.id }])
+              .insert([{ email, name, auth_id: session.user.id }])
               .select("id, type")
               .single();
 
@@ -59,32 +60,45 @@ export default function AuthCallbackPage() {
             userType = newUser.type;
           }
 
-          // // update CV table if needed
-          // const getCvId = localStorage.getItem("cv_id");
-          // if (getCvId && userId) {
-          //   const cvId = parseInt(getCvId, 10);
-          //   const { error: updateCvError } = await supabase
-          //     .from("Cv")
-          //     .update({ user_id: userId })
-          //     .eq("id", cvId);
+          // update CV table if needed
+          const getCvId = localStorage.getItem("cv_id");
+          const getSubscriptionId = localStorage.getItem("subscription_id");
 
-          //   if (updateCvError) {
-          //     console.error("CV Update error:", updateCvError);
-          //   } else {
-          //     console.log(`Cv ${cvId} linked to user ${userId}`);
-          //   }
-          // } else {
-          //   console.warn("No cv_id found in localStorage");
-          // }
+          if (userId) {
+            if (getCvId) {
+              const cvId = parseInt(getCvId, 10);
+              await supabase
+                .from("Cv")
+                .update({ user_id: userId })
+                .eq("id", cvId);
+              
+              console.log(`Cv ${cvId} linked to user ${userId}`);
+            }
 
-          // // store token and user id
+            if (getSubscriptionId) {
+              const subId = parseInt(getSubscriptionId, 10);
+              await supabase
+                .from("SubscriptionData")
+                .update({ user_id: userId })
+                .eq("id", subId);
+              
+              console.log(`Subscription ${subId} linked to user ${userId}`);
+            }
+          }
+
+          // store token and user id
           localStorage.setItem("token", token);
           localStorage.setItem("user", JSON.stringify(userId));
+          localStorage.setItem("userType", userType);
           Cookies.set("token", token, { path: "/", expires: 1 });
           Cookies.set("userType", userType, { path: "/", expires: 1 });
 
-          // // redirect to pembayaran
-          router.push("/pembayaran");
+          // redirect logic: if they have a cv_id, they likely just created it and need to pay
+          if (getCvId) {
+            router.push("/pembayaran");
+          } else {
+            router.push("/dashboard");
+          }
         }
       }
     );

@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     // Parameter transaksi sesuai dokumentasi Midtrans
     const parameter = {
       transaction_details: {
-        order_id: `order-TRANSAKSI-${id}-${Date.now()}`,
+        order_id: `CV-${id}-${subscriptionType}-${Math.floor(Date.now() / 3600000)}`,
         gross_amount: Math.floor(Number(price)),
       },
       item_details: [
