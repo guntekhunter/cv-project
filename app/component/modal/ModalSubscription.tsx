@@ -6,6 +6,7 @@ import { getToken } from "@/app/fetch/payment/fetch";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase, supabase as supabaseClient } from "@/lib/supabase-client";
 import { editSubscription } from "@/app/fetch/edit/fetch";
+import { getUser } from "@/app/fetch/get/fetch";
 
 export default function ModalSubscription() {
   const [userId, setUserId] = useState<number | null>(null);
@@ -48,14 +49,31 @@ export default function ModalSubscription() {
         const userObj = JSON.parse(storedUser);
         const id = typeof userObj === "object" ? userObj.id : userObj;
         setUserId(Number(id) || null);
-        setUserEmail(userObj?.email || null);
-        setUserName(userObj?.name || userObj?.full_name || null);
-        setUserPhone(userObj?.phone || userObj?.no_hp || null);
+        // We'll fetch the full profile in the next useEffect once userId is set
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
       }
     }
   }, []);
+
+  useEffect(() => {
+    const fetchUserInfo = async () => {
+      if (!userId) return;
+      try {
+        const res: any = await getUser(userId);
+        const userData = res?.data?.user || res?.user;
+        if (userData) {
+          setUserEmail(userData.email || null);
+          setUserName(userData.name || userData.full_name || null);
+          setUserPhone(userData.phone || userData.no_hp || null);
+        }
+      } catch (error) {
+        console.error("Failed to fetch full user info:", error);
+      }
+    };
+
+    fetchUserInfo();
+  }, [userId]);
 
   const subscribe = async (type: number, price: number) => {
     setLoadingPlan(type);
@@ -111,6 +129,10 @@ export default function ModalSubscription() {
         }
         route.replace(goTo); // redirect immediately
       } else {
+        // Guard against multiple clicks
+        if (loadingPlan !== null) return;
+        setLoadingPlan(type);
+
         // PLAN > 1 → handle payment
         const payload = {
           id: userId,
@@ -121,6 +143,8 @@ export default function ModalSubscription() {
           name: userName,
           phone: userPhone,
         };
+
+        console.log("Frontend Midtrans Payload:", payload);
 
         if (userId) {
           const data: any = {
@@ -135,23 +159,14 @@ export default function ModalSubscription() {
           }
         }
 
-        // Check for cached token first to prevent multiple unique orders (Midtrans fraud prevention)
-        const cacheKey = `midtrans_token_${userId}_${type}`;
-        let snapToken = sessionStorage.getItem(cacheKey);
+        console.log("Fetching new Midtrans token...");
+        const res = await getToken(payload);
+        console.log("getToken response:", res);
 
-        if (!snapToken) {
-          console.log("No cached token found, fetching new one...");
-          const res = await getToken(payload);
-          console.log("getToken response:", res);
-
-          if (!res?.data?.token) {
-            throw new Error("No token returned from getToken");
-          }
-          snapToken = res.data.token;
-          sessionStorage.setItem(cacheKey, snapToken as string);
-        } else {
-          console.log("Reusing cached Midtrans token:", snapToken);
+        if (!res?.data?.token) {
+          throw new Error("No token returned from getToken");
         }
+        const snapToken = res.data.token;
 
         if (!snapToken) {
           console.error("Failed to acquire Midtrans token.");

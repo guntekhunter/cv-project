@@ -25,6 +25,7 @@ export default function Navbar() {
   const pathname = usePathname(); // this changes when route changes
 
   const fetchUser = async (id: number) => {
+    if (!id) return;
     try {
       const res = await getUser(id);
       setUserEmail(res?.data.user.email);
@@ -34,21 +35,29 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const tokenCookes = getCookie("token");
-    if (tokenCookes) {
-      setTokeni(tokenCookes);
+    const tokenCookies = getCookie("token");
+    if (tokenCookies) {
+      setTokeni(tokenCookies);
     }
     const storedToken = localStorage.getItem("token");
     const storedUser = localStorage.getItem("user");
 
-    if (storedToken && tokenCookes) setToken(storedToken);
+    if (storedToken && tokenCookies) setToken(storedToken);
 
     if (storedUser) {
       try {
-        const userObj = JSON.parse(storedUser);
-        setUserId(userObj?.id || null);
-        fetchUser(parseInt(storedUser));
-        setUserEmail(userObj?.email || null);
+        const parsed = JSON.parse(storedUser);
+        const id = typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
+        const email = typeof parsed === "object" && parsed !== null ? parsed.email : null;
+
+        if (id) {
+          const numericId = Number(id);
+          setUserId(numericId);
+          fetchUser(numericId);
+        }
+        if (email) {
+          setUserEmail(email);
+        }
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
       }
@@ -125,21 +134,25 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const fetchUser = async () => {
-      const storedUserId = localStorage.getItem("user");
-      if (!storedUserId) return;
+    const fetchSubscription = async () => {
+      const storedUser = localStorage.getItem("user");
+      if (!storedUser) return;
 
       try {
-        const userId = parseInt(storedUserId, 10);
-        const res = await getSubscription({ user_id: userId });
-        setUser(res);
+        const parsed = JSON.parse(storedUser);
+        const userId = typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
+        
+        if (userId) {
+          const res = await getSubscription({ user_id: Number(userId) });
+          setUser(res);
+        }
       } catch (error) {
-        console.error("Failed to fetch user:", error);
+        console.error("Failed to fetch subscription:", error);
       }
     };
 
-    fetchUser();
-  }, []);
+    fetchSubscription();
+  }, [pathname]);
 
   return shouldHideNavbar ? null : (
     <>
@@ -318,7 +331,7 @@ export default function Navbar() {
                 >
                   Skor CV
                 </div>
-                {user?.data.data.plan_id === 3 && (
+                {user?.data?.data?.plan_id === 3 && (
                   <div
                     className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/monitor-loker"
                       ? "underline decoration-secondary decoration-2 underline-offset-4"

@@ -5,7 +5,29 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     console.log("Tokenizer Request Body:", JSON.stringify(body, null, 2));
+
     const { id, subscriptionType, price, cv_id, email, name, phone } = body;
+
+    const userId = id || "0";
+    const timestamp = Date.now();
+    const orderId = `ORDER-${userId}-${timestamp}`;
+
+    // Fallback logic for name and phone
+    const fallbackName = email 
+      ? email.split("@")[0].replace(/[^a-zA-Z0-9]/g, "") 
+      : `User${userId}`;
+    const finalName = name || fallbackName;
+
+    const finalPhone = phone && /^\d+$/.test(phone) && phone.startsWith("62")
+      ? phone 
+      : `62811${userId.toString().padStart(8, "0")}`;
+
+    console.log("Generating transaction for:", {
+      email: email || "N/A",
+      name: finalName,
+      phone: finalPhone,
+      order_id: orderId
+    });
 
     let snap = new Midtrans.Snap({
       isProduction: true,
@@ -18,7 +40,7 @@ export async function POST(req: NextRequest) {
     // Parameter transaksi sesuai dokumentasi Midtrans
     const parameter = {
       transaction_details: {
-        order_id: `CV-${id}-${subscriptionType}-${Math.floor(Date.now() / 3600000)}`,
+        order_id: orderId,
         gross_amount: Math.floor(Number(price)),
       },
       item_details: [
@@ -30,27 +52,16 @@ export async function POST(req: NextRequest) {
         },
       ],
       customer_details: {
-        first_name: name || "Customer",
-        last_name: "CV",
+        first_name: finalName,
         email: email || "customer@buatcv.id",
-        phone: phone || "081234567890",
-        billing_address: {
-          first_name: name || "Customer",
-          last_name: "CV",
-          email: email || "customer@buatcv.id",
-          phone: phone || "081234567890",
-          address: "Jl. Sudirman No. 1",
-          city: "Jakarta",
-          postal_code: "10220",
-          country_code: "IDN",
-        },
+        phone: finalPhone,
       },
       credit_card: {
         secure: true,
       },
     };
 
-    console.log("Midtrans Parameter:", JSON.stringify(parameter, null, 2));
+    console.log("Midtrans Payload:", JSON.stringify(parameter, null, 2));
 
     // Panggil fungsi createTransaction (pakai tanda kurung!)
     const transaction = await snap.createTransaction(parameter);

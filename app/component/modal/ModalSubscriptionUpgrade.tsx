@@ -6,6 +6,7 @@ import { getToken } from "@/app/fetch/payment/fetch";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase as supabaseClient } from "@/lib/supabase-client";
 import { editSubscription } from "@/app/fetch/edit/fetch";
+import { getUser } from "@/app/fetch/get/fetch";
 
 interface GetInsightProps {
   step?: number;
@@ -56,14 +57,31 @@ export default function ModalSubscriptionUpgrade({
         const userObj = JSON.parse(storedUser);
         const id = typeof userObj === "object" ? userObj.id : userObj;
         setUserId(Number(id) || null);
-        setUserEmail(userObj?.email || null);
-        setUserName(userObj?.name || userObj?.full_name || null);
-        setUserPhone(userObj?.phone || userObj?.no_hp || null);
+        // We'll fetch the full profile in the next useEffect once userId is set
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
       }
     }
   }, []);
+
+  useEffect(() => {
+    const fetchUserInfo = async () => {
+      if (!userId) return;
+      try {
+        const res: any = await getUser(userId);
+        const userData = res?.data?.user || res?.user;
+        if (userData) {
+          setUserEmail(userData.email || null);
+          setUserName(userData.name || userData.full_name || null);
+          setUserPhone(userData.phone || userData.no_hp || null);
+        }
+      } catch (error) {
+        console.error("Failed to fetch full user info:", error);
+      }
+    };
+
+    fetchUserInfo();
+  }, [userId]);
 
   const subscribe = async (type: number, price: number) => {
     setLoadingPlan(type);
@@ -91,6 +109,10 @@ export default function ModalSubscriptionUpgrade({
 
         route.push(cvId ? `/preview/${cvId}` : `/dashboard`);
       } else {
+        // Guard against multiple clicks
+        if (loadingPlan !== null) return;
+        setLoadingPlan(type);
+
         // PLAN > 1 → handle payment
         const payload = {
           id: userId,
@@ -101,6 +123,8 @@ export default function ModalSubscriptionUpgrade({
           name: userName,
           phone: userPhone,
         };
+
+        console.log("Frontend Midtrans Payload (Upgrade):", payload);
 
         if (userId) {
           const data: any = {
@@ -116,8 +140,9 @@ export default function ModalSubscriptionUpgrade({
         }
 
         // Start payment flow
+        console.log("Fetching new Midtrans token (Upgrade)...");
         const res = await getToken(payload);
-        console.log("getToken response:", res);
+        console.log("getToken response (Upgrade):", res);
 
         if (!res?.data?.token) {
           throw new Error("No token returned from getToken");
@@ -174,6 +199,10 @@ export default function ModalSubscriptionUpgrade({
   };
 
   useEffect(() => {
+    // sandbox
+    // const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
+
+    // productions
     const snapScript = "https://app.midtrans.com/snap/snap.js";
     const clientKey = process.env.NEXT_PUBLIC_CLIENT?.trim() ?? "";
 

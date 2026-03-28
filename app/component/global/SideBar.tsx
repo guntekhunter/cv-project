@@ -20,25 +20,29 @@ export default function SideBar() {
 
     const storedToken = localStorage.getItem("token");
     if (storedToken && tokenCookies) setToken(storedToken);
-  }, []);
+  }, [pathname]);
 
   // ✅ Fetch user once when mounted
   useEffect(() => {
     const fetchUser = async () => {
-      const storedUserId = localStorage.getItem("user");
-      if (!storedUserId) return;
+      const storedUser = localStorage.getItem("user");
+      if (!storedUser) return;
 
       try {
-        const userId = parseInt(storedUserId, 10);
-        const res = await getSubscription({ user_id: userId });
-        setUser(res);
+        const parsed = JSON.parse(storedUser);
+        const userId = typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
+        
+        if (userId) {
+          const res = await getSubscription({ user_id: Number(userId) });
+          setUser(res);
+        }
       } catch (error) {
         console.error("Failed to fetch user:", error);
       }
     };
 
     fetchUser();
-  }, []);
+  }, [pathname]);
 
   // ✅ Page visibility logic (safe to place after hooks)
   const showOnPages = [
