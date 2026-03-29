@@ -9,7 +9,7 @@ metadata: Temukan contoh skill dalam CV yang paling dicari di 2026–2027, serta
 ![Ilustrasi Contoh Skill dalam CV yang Akan Banyak Dicari di 2026–2027 dan Cara Memilihnya](https://res.cloudinary.com/unm/image/upload/v1762689584/artikel-buat-cv/Group_169_exgte8.webp)
 
 
-Menulis **contoh skill dalam CV** bukan hanya soal menumpuk daftar kemampuan, apalagi kalau kamu masih menggunakan [skill yang sudah mulai ditinggalkan HRD](/artikel/skill-dalam-cv-yang-ditinggalkan-hrd). Di era digital dan AI seperti sekarang, recruiter tidak hanya mencari orang yang bisa _bekerja_, tapi juga yang bisa _beradaptasi_ dan _belajar cepat_.  
+Menulis **contoh skill dalam CV** bukan hanya soal menumpuk daftar kemampuan, apalagi kalau kamu masih menggunakan [skill yang sudah mulai ditinggalkan HRD](https://www.buatcv.id/skill-dalam-cv-yang-ditinggalkan-hrd). Di era digital dan AI seperti sekarang, recruiter tidak hanya mencari orang yang bisa _bekerja_, tapi juga yang bisa _beradaptasi_ dan _belajar cepat_.  
 Kalau kamu ingin CV-mu tetap relevan hingga 2027, kamu perlu tahu **skill apa saja yang akan paling dicari** — dan bagaimana memilih **6–8 skill terbaik** untuk dicantumkan.
 
 ---
@@ -116,7 +116,7 @@ Contoh:
 - **Hard skill:** Microsoft Excel, SQL, React, Copywriting
 - **Soft skill:** Communication, Teamwork, Problem Solving, Leadership
 
-💡 Perbandingan ideal = 60% hard skill + 40% soft skill.
+💡 Perbandingan ideal = 60% hard skill + 40% soft skill. Memahami perbedaan [soft skill vs hard skill](https://www.buatcv.id/soft-skill-vs-hard-skill-di-cv) sangat penting agar kamu bisa menempatkan keduanya secara proporsional.
 
 ---
 
@@ -156,7 +156,7 @@ Skill: Data Analysis, Project Management, Adaptability, Communication, Excel, Po
 ## 🔍 Kesimpulan
 
 Menulis **contoh skill dalam CV** yang relevan dengan tren 2026–2027 bisa meningkatkan peluangmu dilirik recruiter hingga dua kali lipat.  
-Kuncinya: **pilih 6–8 skill paling relevan**, seimbangkan hard & soft skill, dan tunjukkan bukti nyata penggunaannya.
+Kuncinya: **pilih 6–8 skill paling relevan**, seimbangkan hard & soft skill, dan tunjukkan bukti nyata penggunaannya. Pelajari lebih lanjut tentang [mana yang lebih penting antara soft skill vs hard skill](https://www.buatcv.id/soft-skill-vs-hard-skill-di-cv) di era sekarang.
 
 Dengan begitu, CV kamu bukan sekadar daftar kemampuan — tapi **cermin dari kesiapanmu menghadapi masa depan dunia kerja.**
 
@@ -177,7 +177,7 @@ Gunakan daftar ini untuk memeriksa CV kamu:
 
 ## 🚀 Buat CV Profesionalmu Sekarang di [**buatcv.id**](https://buatcv.id)
 
-Bingung **[cara menulis skill di CV yang menarik dan ATS friendly](/artikel/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)**?  
+Bingung **[cara menulis skill di CV yang menarik dan ATS friendly](https://www.buatcv.id/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)**?  
 Gunakan **[buatcv.id](https://buatcv.id)** — platform pembuat CV online berbahasa Indonesia yang membantu kamu menampilkan skill dan pengalaman dengan format profesional.
 
 ✨ Pilih template, isi data, dan unduh CV-mu dalam hitungan menit.  

@@ -10,9 +10,9 @@ metadata: Skill dalam CV yang umum ternyata sudah tidak dilirik HRD. Pelajari sk
 ![Skill dalam CV yang Mulai Ditinggalkan HRD (Dan Penggantinya)](https://res.cloudinary.com/unm/image/upload/v1774183212/artikel-buat-cv/Group_227_11zon_hcpyja.webp)
 
 
-Dalam proses rekrutmen modern, **skill dalam CV** bukan lagi sekadar formalitas. HRD kini semakin selektif dalam membaca CV karena jumlah pelamar yang tinggi dan penggunaan [sistem ATS (Applicant Tracking System)](/artikel/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd).
+Dalam proses rekrutmen modern, **skill dalam CV** bukan lagi sekadar formalitas. HRD kini semakin selektif dalam membaca CV karena jumlah pelamar yang tinggi dan penggunaan [sistem ATS (Applicant Tracking System)](https://www.buatcv.id/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd).
 
-Masalahnya, masih banyak pencari kerja yang menggunakan **skill dalam CV yang sudah usang** (terlalu banyak menulis [kesalahan umum dalam cara menulis skill di cv](/artikel/kesalahan-umum-dalam-cara-menulis-skill-di-cv)), seperti “hard worker” atau “team player” tanpa penjelasan yang jelas. Akibatnya, CV menjadi kurang menarik dan [mudah dilewatkan](/artikel/alasan-cv-tidak-dibaca-hrd).
+Masalahnya, masih banyak pencari kerja yang menggunakan **skill dalam CV yang sudah usang** (terlalu banyak menulis [kesalahan umum dalam cara menulis skill di cv](https://www.buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv)), seperti “hard worker” atau “team player” tanpa penjelasan yang jelas. Akibatnya, CV menjadi kurang menarik dan [mudah dilewatkan](https://www.buatcv.id/alasan-cv-tidak-dibaca-hrd).
 
 Lalu, **skill dalam CV seperti apa yang sebenarnya masih relevan di mata HRD?** Berikut penjelasan lengkapnya.
 
@@ -97,7 +97,7 @@ Fokus pada kemampuan manajemen kerja, bukan istilah umum.
 
 ## Cara Menulis Skill dalam CV yang Lebih Disukai HRD
 
-Agar **[cara menulis skill di CV](/artikel/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)** kamu lebih menarik dan ATS-friendly, gunakan format berikut:
+Agar **[cara menulis skill di CV](https://www.buatcv.id/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)** kamu lebih menarik dan ATS-friendly, gunakan format berikut:
 
 **[Skill] + [Apa yang dilakukan] + [Hasil]**
 
@@ -111,7 +111,7 @@ Dengan cara ini, **skill dalam CV menjadi lebih jelas, spesifik, dan bernilai.**
 
 ## Contoh Skill dalam CV yang Lebih Modern
 
-Berikut beberapa [contoh skill dalam CV](/artikel/contoh-skill-dalam-cv) yang lebih relevan saat ini:
+Berikut beberapa [contoh skill dalam CV](https://www.buatcv.id/contoh-skill-dalam-cv) yang lebih relevan saat ini:
 
 - Data analysis (Excel, Google Sheets)
 - Digital tools (Figma, Notion, Canva)
@@ -125,7 +125,7 @@ Skill seperti ini lebih disukai karena **langsung menunjukkan kemampuan yang bis
 
 ## Tips Mengoptimalkan Skill dalam CV agar Lolos ATS
 
-Selain menulis skill dengan baik, kamu juga perlu memastikan **skill dalam CV [bisa terbaca sistem ATS](/artikel/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd)**:
+Selain menulis skill dengan baik, kamu juga perlu memastikan **skill dalam CV [bisa terbaca sistem ATS](https://www.buatcv.id/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd)**:
 
 - Gunakan keyword sesuai posisi yang dilamar  
 - Hindari istilah terlalu umum  
@@ -134,7 +134,7 @@ Selain menulis skill dengan baik, kamu juga perlu memastikan **skill dalam CV [b
 
 ---
 
-**Baca juga: [Semakin Dilirik HRD: Cara Menulis Ringkasan Diri di CV (Plus Contoh)](/artikel/cara-menulis-ringkasan-diri-di-cv)**
+**Baca juga: [Semakin Dilirik HRD: Cara Menulis Ringkasan Diri di CV (Plus Contoh)](https://www.buatcv.id/cara-menulis-ringkasan-diri-di-cv)**
 
 ---
 
@@ -142,10 +142,10 @@ Selain menulis skill dengan baik, kamu juga perlu memastikan **skill dalam CV [b
 
 Di era sekarang, **skill dalam CV harus lebih dari sekadar kata-kata umum**. HRD tidak lagi mencari “hard worker” atau “team player”, tetapi mencari bukti nyata dari kemampuan yang kamu miliki.
 
-Jika kamu masih menggunakan format lama, sekarang saatnya mengubah **skill dalam CV** menjadi lebih spesifik, terukur, dan relevan.
+Jika kamu masih menggunakan format lama, sekarang saatnya mengubah **skill dalam CV** menjadi lebih spesifik, terukur, dan relevan. Jangan lupa untuk menyeimbangkan antara [soft skill vs hard skill](https://www.buatcv.id/soft-skill-vs-hard-skill-di-cv) agar HRD bisa melihat potensi kamu secara keseluruhan.
 
 ---
 
 ## Butuh Bantuan Membuat CV yang Lebih Menarik?
 
-Jika kamu masih bingung menyusun **skill dalam CV** yang sesuai standar HRD, kamu bisa menggunakan platform seperti **[buatcv.id](/artikel/buat-cv-online-gratis)** untuk membuat CV yang lebih terstruktur, profesional, dan siap dilirik recruiter.
+Jika kamu masih bingung menyusun **skill dalam CV** yang sesuai standar HRD, kamu bisa menggunakan platform seperti **[buatcv.id](https://www.buatcv.id/buat-cv-online-gratis)** untuk membuat CV yang lebih terstruktur, profesional, dan siap dilirik recruiter.

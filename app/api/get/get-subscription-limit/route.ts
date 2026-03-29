@@ -58,45 +58,64 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 3. Build limits
+    // 3. Build limits with core logic overrides
+    const planId = currentSubscription.plan_id ?? plan.id;
+    
+    let maxCv = plan.cv_limit;
+    let maxScore = plan.score_limit;
+    let maxUpdate = plan.update_limit;
+
+    if (planId === 1) {
+      maxCv = 1;
+      maxScore = 1;
+    } else if (planId === 2) {
+      maxCv = 2; // 1 initial + 1 extra
+      maxScore = 3;
+      maxUpdate = Infinity; // can edit every time
+    } else if (planId === 3) {
+      maxCv = Infinity;
+      maxScore = Infinity;
+      maxUpdate = Infinity;
+    }
+
     let limits = {
       cv_limit: {
-        used: currentSubscription.cv_limit,
-        max: plan.cv_limit,
-        exceeded: currentSubscription.cv_limit >= plan.cv_limit,
-        needUpgrade: currentSubscription.cv_limit >= plan.cv_limit,
+        used: currentSubscription.cv_limit || 0,
+        max: maxCv,
+        exceeded: (currentSubscription.cv_limit || 0) >= maxCv,
+        needUpgrade: (currentSubscription.cv_limit || 0) >= maxCv,
       },
       score_limit: {
-        used: currentSubscription.score_limit,
-        max: plan.score_limit,
-        exceeded: currentSubscription.score_limit >= plan.score_limit,
-        needUpgrade: currentSubscription.score_limit >= plan.score_limit,
+        used: currentSubscription.score_limit || 0,
+        max: maxScore,
+        exceeded: (currentSubscription.score_limit || 0) >= maxScore,
+        needUpgrade: (currentSubscription.score_limit || 0) >= maxScore,
       },
       update_limit: {
-        used: currentSubscription.update_limit,
-        max: plan.update_limit,
-        exceeded: currentSubscription.update_limit >= plan.update_limit,
-        needUpgrade: currentSubscription.update_limit >= plan.update_limit,
+        used: currentSubscription.update_limit || 0,
+        max: maxUpdate,
+        exceeded: (currentSubscription.update_limit || 0) >= maxUpdate,
+        needUpgrade: (currentSubscription.update_limit || 0) >= maxUpdate,
       },
     };
 
-    // If plan is 3 (unlimited), override limits + needUpgrade
-    if (currentSubscription.plan_id === 3 || plan.id === 3) {
+    // If plan is 3 (unlimited), override limits + needUpgrade (redundant but safe)
+    if (planId === 3) {
       limits = {
         cv_limit: {
-          used: currentSubscription.cv_limit,
+          used: currentSubscription.cv_limit || 0,
           max: Infinity,
           exceeded: false,
           needUpgrade: false,
         },
         score_limit: {
-          used: currentSubscription.score_limit,
+          used: currentSubscription.score_limit || 0,
           max: Infinity,
           exceeded: false,
           needUpgrade: false,
         },
         update_limit: {
-          used: currentSubscription.update_limit,
+          used: currentSubscription.update_limit || 0,
           max: Infinity,
           exceeded: false,
           needUpgrade: false,

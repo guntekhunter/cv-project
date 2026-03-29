@@ -18,7 +18,7 @@ Faktanya, HRD hanya butuh 6–10 detik untuk memutuskan apakah CV lanjut dibaca 
 
 Banyak pelamar fokus bikin CV terlihat “keren”, padahal HRD lebih butuh CV yang rapi, jelas, dan cepat dipahami.
 
-Kalau kamu masih bingung [**cara buat CV**](https://buatcv.id/penyebab-cv-tidak-dipanggil-hrd) yang benar, perhatikan beberapa kesalahan umum berikut ini.
+Kalau kamu masih bingung [**cara buat CV**](https://www.buatcv.id/penyebab-cv-tidak-dipanggil-hrd) yang benar, perhatikan beberapa kesalahan umum berikut ini.
 
 ---
 
@@ -124,7 +124,7 @@ Selalu edit dan sesuaikan sebelum mengirim.
 
 ## 6. Belum Paham Cara Buat CV yang Profesional
 
-Kalau masih bingung [**cara buat CV**](https://buatcv.id/penyebab-cv-tidak-dipanggil-hrd), ingat prinsip utama ini:
+Kalau masih bingung [**cara buat CV**](https://www.buatcv.id/penyebab-cv-tidak-dipanggil-hrd), ingat prinsip utama ini:
 
 CV yang bagus itu:
 - Mudah dibaca  

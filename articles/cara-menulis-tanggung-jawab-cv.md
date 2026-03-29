@@ -104,4 +104,4 @@ isi data, CV rapi dan profesional langsung jadi. ✨
 
 Oh iya, jangan lupa baca juga artikel ini biar makin lengkap:\
 👉 [Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar
-Dilirik HRD](https://buatcv.id/cara-menyusun-deskripsi-diri)
+Dilirik HRD](https://www.buatcv.id/cara-menyusun-deskripsi-diri)

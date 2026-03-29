@@ -128,8 +128,8 @@ Yang paling utama: pastikan CV-mu menonjol karena kualitas isi (pengalaman, keah
 
 Kalau kamu tertarik memperkuat bagian lainnya dari CV, kami punya dua artikel menarik untuk dibaca:
 
-- [Tips Menulis CV Bahasa Inggris untuk Apply ke Perusahaan Multinasional](https://buatcv.id/tips-menulis-cv-bahasa-inggris)
-- [Contoh CV Kreatif dan Desain Menarik yang Disukai HRD](https://buatcv.id/contoh-cv-kreatif-dan-desain-menarik)
+- [Tips Menulis CV Bahasa Inggris untuk Apply ke Perusahaan Multinasional](https://www.buatcv.id/tips-menulis-cv-bahasa-inggris)
+- [Contoh CV Kreatif dan Desain Menarik yang Disukai HRD](https://www.buatcv.id/contoh-cv-kreatif-dan-desain-menarik)
 
 Kamu bisa klik link tersebut untuk memperbaiki bagian bahasa atau tampilan visual CV-mu.
 

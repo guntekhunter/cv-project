@@ -42,14 +42,44 @@ export async function POST(req: NextRequest) {
 
       subscriptionId = newSubscription.id;
       newCv = cvData;
+    // logged-in user
     } else {
-      // logged-in user
+      const userId = reqBody.user_id;
+
+      // 1. Check current usage
+      const { data: existingSub, error: subError } = await supabase
+        .from("SubscriptionData")
+        .select("*")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+      if (subError) throw subError;
+
+      const planId = existingSub?.plan_id || 1;
+      const usedCv = existingSub?.cv_limit || 0;
+
+      let maxCv = 1; // default for Plan 1
+      if (planId === 2) maxCv = 2;
+      if (planId === 3) maxCv = Infinity;
+
+      if (usedCv >= maxCv) {
+        return NextResponse.json(
+          { 
+            status: false, 
+            error: "CV limit reached", 
+            message: `Your current plan (Plan ${planId}) allows only ${maxCv} CVs. Please upgrade to create more.` 
+          },
+          { status: 403 }
+        );
+      }
+
+      // 2. Create CV
       const { data: cvData, error: cvError } = await supabase
         .from("Cv")
         .insert([
           {
             type: reqBody.type,
-            user_id: reqBody.user_id,
+            user_id: userId,
             languange: reqBody.languange,
           },
         ])
@@ -57,22 +87,12 @@ export async function POST(req: NextRequest) {
         .single();
       if (cvError) throw cvError;
 
-      // Check if subscription already exists for this user
-      const { data: existingSub, error: subError } = await supabase
-        .from("SubscriptionData")
-        .select("*")
-        .eq("user_id", reqBody.user_id)
-        .maybeSingle(); // returns null if not found
-
-      if (subError) throw subError;
-
+      // 3. Update or create subscription entry
       if (existingSub) {
-        // update the subscription (for example increment cv_limit)
         const { data: updatedSub, error: updateErr } = await supabase
           .from("SubscriptionData")
           .update({
-            cv_limit: existingSub.cv_limit + 1, // increment
-            // updated_at: new Date().toISOString(),
+            cv_limit: usedCv + 1,
           })
           .eq("id", existingSub.id)
           .select("id")
@@ -80,14 +100,13 @@ export async function POST(req: NextRequest) {
         if (updateErr) throw updateErr;
         subscriptionId = updatedSub.id;
       } else {
-        // create a new subscription
         const { data: newSub, error: insertErr } = await supabase
           .from("SubscriptionData")
           .insert([
             {
               created_at: new Date().toISOString(),
               cv_limit: 1,
-              user_id: reqBody.user_id,
+              user_id: userId,
             },
           ])
           .select("id")

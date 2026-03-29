@@ -32,7 +32,7 @@ Jadi, penting untuk memahami **cara menulis skill di CV** yang benar dan efektif
 
 ## Kesalahan Umum Saat Menulis Skill di CV
 
-Sebelum membahas cara yang benar, berikut [kesalahan umum dalam cara menulis skill di cv](/artikel/kesalahan-umum-dalam-cara-menulis-skill-di-cv):
+Sebelum membahas cara yang benar, berikut [kesalahan umum dalam cara menulis skill di cv](https://www.buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv):
 
 ### 1. Hanya Menulis Skill Tanpa Penjelasan
 Contoh:
@@ -148,7 +148,7 @@ Contoh:
 
 ## Contoh Penulisan Skill yang Lebih Profesional
 
-Perbandingan berikut dapat membantu memahami perbedaannya (cek juga [contoh skill dalam CV](/artikel/contoh-skill-dalam-cv) lainnya):
+Perbandingan berikut dapat membantu memahami perbedaannya (cek juga [contoh skill dalam CV](https://www.buatcv.id/contoh-skill-dalam-cv) lainnya):
 
 ### Versi Umum
 - Communication  
@@ -182,7 +182,7 @@ Di buatcv.id, kamu bisa:
 
 ---
 
-**Baca juga: [Skill dalam CV yang Mulai Ditinggalkan HRD (Dan Penggantinya)](/artikel/skill-dalam-cv-yang-ditinggalkan-hrd)**
+**Baca juga: [Skill dalam CV yang Mulai Ditinggalkan HRD (Dan Penggantinya)](https://www.buatcv.id/skill-dalam-cv-yang-ditinggalkan-hrd)**
 
 ---
 
@@ -197,4 +197,4 @@ Mulai sekarang:
 - Sertakan bukti atau hasil  
 - Gunakan format yang jelas dan relevan  
 
-Dengan menerapkan **cara menulis skill di CV** yang tepat, peluang kamu untuk dipanggil interview akan semakin besar.
+Dengan menerapkan **cara menulis skill di CV** yang tepat, peluang kamu untuk dipanggil interview akan semakin besar. Selain itu, pastikan kamu juga memahami perbedaan [soft skill vs hard skill](https://www.buatcv.id/soft-skill-vs-hard-skill-di-cv) agar CV kamu semakin seimbang.

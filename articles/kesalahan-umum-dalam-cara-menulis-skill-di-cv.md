@@ -18,7 +18,7 @@ Dulu, bagian skill di CV-ku penuh dengan progress bar yang nggak jelas nilainya.
 
 Masalahnya, HRD nggak bisa benar-benar mengukur kemampuan kamu hanya dari progress bar atau persentase.  
 Soalnya, “80%” versimu bisa jadi berbeda banget dengan “80%” versi orang lain.  
-Makanya, kalau bicara soal **[cara menulis skill di CV yang menarik dan ATS friendly](/artikel/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)**, saran mimin: tinggalkan metode ini sekarang juga.
+Makanya, kalau bicara soal **[cara menulis skill di CV yang menarik dan ATS friendly](https://www.buatcv.id/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly)**, saran mimin: tinggalkan metode ini sekarang juga.
 
 ---
 
@@ -39,9 +39,9 @@ Dari situ kelihatan apakah sebanding, kurang, atau bahkan lebih hebat dari yang 
 
 ---
 
-Baca juga: **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](/artikel/cara-menulis-tanggung-jawab-cv)**
+Baca juga: **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](https://www.buatcv.id/cara-menulis-tanggung-jawab-cv)**
 
-Baca juga: **[Skill dalam CV yang Mulai Ditinggalkan HRD (Dan Penggantinya)](/artikel/skill-dalam-cv-yang-ditinggalkan-hrd)**
+Baca juga: **[Skill dalam CV yang Mulai Ditinggalkan HRD (Dan Penggantinya)](https://www.buatcv.id/skill-dalam-cv-yang-ditinggalkan-hrd)**
 
 ## Pentingnya Jujur Saat Menulis Skill di CV
 
@@ -54,5 +54,5 @@ Tinggal isi informasi yang diminta, dan jadilah CV yang rapi, jelas, dan meningk
 
 ## Tips Lanjutan
 
-Mau tips lain? Cek juga artikel **[Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://buatcv.id/cara-menyusun-deskripsi-diri)**.  
+Mau tips lain? Cek juga artikel **[Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://www.buatcv.id/cara-menyusun-deskripsi-diri)**.  
 Semoga bermanfaat dan cepat dapat kerja guuys. 🚀

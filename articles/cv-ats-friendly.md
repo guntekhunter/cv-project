@@ -48,7 +48,7 @@ Berikut langkah-langkah praktis yang bisa kamu terapkan:
 ATS suka yang clean dan rapi. Hindari desain penuh warna, grafik, atau tabel berlapis.  
 Pakai font standar seperti Arial, Calibri, atau Times New Roman.
 
-Kalau kamu mau tahu cara bikin CV yang tetap menarik meski sederhana, kamu bisa baca artikel kami sebelumnya: [Cara Bikin CV Lamaran Kerja yang Menarik Perhatian HRD](https://buatcv.id/blog/cara-bikin-cv-lamaran-kerja-yang-menarik).
+Kalau kamu mau tahu cara bikin CV yang tetap menarik meski sederhana, kamu bisa baca artikel kami sebelumnya: [Cara Bikin CV Lamaran Kerja yang Menarik Perhatian HRD](https://www.buatcv.id/blog/cara-bikin-cv-lamaran-kerja-yang-menarik).
 
 ---
 
@@ -70,7 +70,7 @@ Contoh:
 - Mengelola kampanye iklan Facebook dengan budget Rp50 juta/bulan.
 - Meningkatkan traffic website sebesar 120% dalam 6 bulan.
 
-Kalau kamu butuh inspirasi menulis **deskripsi diri yang menarik**, bisa cek artikel: [Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://buatcv.id/blog/cara-menyusun-deskripsi-diri-di-cv).
+Kalau kamu butuh inspirasi menulis **deskripsi diri yang menarik**, bisa cek artikel: [Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://www.buatcv.id/blog/cara-menyusun-deskripsi-diri-di-cv).
 
 ---
 
@@ -84,7 +84,7 @@ Gunakan file **.docx** atau **PDF teks** (bukan hasil scan).
 ### 5. Sertakan Pengalaman Organisasi
 
 Banyak orang meremehkan pengalaman organisasi, padahal ATS bisa mengenali kata kunci seperti _"ketua," "anggota," atau "koordinator"_.  
-Artikel kami tentang ini bisa membantu: [Pentingnya Pengalaman Organisasi di CV dan Cara Menuliskannya](https://buatcv.id/blog/pentingnya-pengalaman-organisasi-di-cv).
+Artikel kami tentang ini bisa membantu: [Pentingnya Pengalaman Organisasi di CV dan Cara Menuliskannya](https://www.buatcv.id/blog/pentingnya-pengalaman-organisasi-di-cv).
 
 ---
 
@@ -105,7 +105,7 @@ Struktur ini paling mudah dipahami oleh ATS dan HRD.
 ### 7. Jangan Salah Kaprah antara CV dan Resume
 
 Di Indonesia, banyak yang masih bingung soal perbedaan **CV** dan **resume**. Padahal, pemahaman ini bisa membantu kamu menyesuaikan format.  
-Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Lebih Tepat untuk Lamaran Kerja di Indonesia](https://buatcv.id/blog/perbedaan-cv-dan-resume).
+Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Lebih Tepat untuk Lamaran Kerja di Indonesia](https://www.buatcv.id/blog/perbedaan-cv-dan-resume).
 
 ---
 
@@ -131,6 +131,6 @@ Kalau kamu ingin lebih paham soal **CV ATS friendly**, bisa cek artikel dari [Bi
 
 Membuat **CV ATS friendly** sebenarnya nggak sulit. Kuncinya ada di format sederhana, kata kunci yang tepat, dan struktur yang rapi.
 
-Kalau kamu masih bingung atau nggak mau repot, kamu bisa coba tools dari **[buatcv.id](https://buatcv.id/)**. Dengan sekali klik, CV kamu sudah otomatis dibuat sesuai standar ATS, rapi, dan siap dilirik HRD.
+Kalau kamu masih bingung atau nggak mau repot, kamu bisa coba tools dari **[buatcv.id](https://www.buatcv.id/)**. Dengan sekali klik, CV kamu sudah otomatis dibuat sesuai standar ATS, rapi, dan siap dilirik HRD.
 
 Jadi, jangan biarkan sistem menghalangi kesempatanmu. Saatnya upgrade CV kamu biar bisa lolos screening otomatis dan melangkah ke tahap interview!

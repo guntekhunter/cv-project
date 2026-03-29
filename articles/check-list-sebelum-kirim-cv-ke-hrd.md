@@ -51,7 +51,7 @@ Tips:
 - Gunakan satu atau dua warna saja supaya tetap profesional.
 - Simpan file dalam format PDF agar tata letak tidak berubah saat dibuka HRD.
 
-Kalau kamu butuh inspirasi format CV, kamu bisa baca artikel kami: [Kesalahan Fatal yang Bikin CV Ditolak HRD](https://buatcv.id/kesalahan-membuat-cv).
+Kalau kamu butuh inspirasi format CV, kamu bisa baca artikel kami: [Kesalahan Fatal yang Bikin CV Ditolak HRD](https://www.buatcv.id/kesalahan-membuat-cv).
 
 ---
 
@@ -66,7 +66,7 @@ Checklist:
 - Gunakan kata kunci yang sesuai dengan job description.
 
 Misalnya, kalau kamu melamar sebagai Digital Marketing, tonjolkan pengalaman kampanye online, bukan pengalaman magang yang nggak ada hubungannya.  
-Kalau kamu masih mahasiswa atau fresh graduate, panduan ini bisa membantumu: [Cara Menulis CV untuk Melamar Magang / Internship](https://buatcv.id/cara-menulis-cv-magang).
+Kalau kamu masih mahasiswa atau fresh graduate, panduan ini bisa membantumu: [Cara Menulis CV untuk Melamar Magang / Internship](https://www.buatcv.id/cara-menulis-cv-magang).
 
 ---
 
@@ -119,7 +119,7 @@ Kalau diminta kirim lewat email, cek lagi lampirannya sebelum klik tombol **kiri
 
 Sekarang banyak tools online yang bisa bantu kamu membuat CV profesional dengan cepat. Dengan tools seperti ini, kamu bisa fokus pada isi, bukan repot dengan format.
 
-Misalnya, kamu bisa baca panduan: [Cara Membuat CV Online Gratis dan Praktis (Update 2025)](https://buatcv.id/cara-membuat-cv-online-gratis-dan-praktis-2025) agar lebih mudah membuat CV yang siap kirim.
+Misalnya, kamu bisa baca panduan: [Cara Membuat CV Online Gratis dan Praktis (Update 2025)](https://www.buatcv.id/cara-membuat-cv-online-gratis-dan-praktis-2025) agar lebih mudah membuat CV yang siap kirim.
 
 ---
 

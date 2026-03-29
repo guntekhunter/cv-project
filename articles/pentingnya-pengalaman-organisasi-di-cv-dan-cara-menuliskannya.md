@@ -91,7 +91,7 @@ Pengalaman organisasi bisa jadi senjata ampuh di CV, apalagi buat kamu yang masi
 
 Kuncinya, jangan cuma tulis “anggota organisasi”, tapi jelaskan juga apa yang kamu kerjakan dan capai. Dengan begitu, HR bisa lebih yakin kalau kamu memang punya kemampuan yang dibutuhkan.
 
-👉 Selain pengalaman organisasi, jangan lupa juga menulis skill di CV dengan benar. Kamu bisa baca panduannya di artikel ini: **[Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://buatcv.id/cara-menyusun-deskripsi-diri)**.
+👉 Selain pengalaman organisasi, jangan lupa juga menulis skill di CV dengan benar. Kamu bisa baca panduannya di artikel ini: **[Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://www.buatcv.id/cara-menyusun-deskripsi-diri)**.
 
 ---
 

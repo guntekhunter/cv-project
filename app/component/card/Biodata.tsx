@@ -138,11 +138,10 @@ export default function Biodata({
       await new Promise((r) => setTimeout(r, 0));
       setModalIsOpen(true);
     } else {
-      if (res?.data.limits.score_limit.needUpgrade) {
+      if (res?.data.limits.update_limit.needUpgrade) {
         setModalIsOpen(true);
         return;
       }
-
       setLoadingGenerate(true);
       const personal = biodata.professional_summary;
       const requirenment = localStorage.getItem("requirenment") || "";

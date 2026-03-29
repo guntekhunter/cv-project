@@ -229,7 +229,7 @@ export default function ModalSubscription() {
     // const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
 
     // productions
-    const snapScript = "https://app.midtrans.com/snap/snap.js";
+    const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
     const clientKey = process.env.NEXT_PUBLIC_CLIENT?.trim() ?? "";
 
     const script = document.createElement("script");

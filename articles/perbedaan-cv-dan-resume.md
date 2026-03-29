@@ -103,7 +103,7 @@ Makanya, bikinlah CV yang padat, jelas, dan menonjolkan poin penting. Kalau bing
 
 ## Hubungkan dengan Kondisi Kamu
 
-Kalau kamu fresh graduate, jangan minder karena pengalaman terbatas. Kamu bisa menonjolkan skill, pendidikan, atau magang. Cek artikel sebelumnya: [Contoh CV Fresh Graduate Tanpa Pengalaman Kerja](https://buatcv.id/blog/cv-fresh-graduate-tanpa-pengalaman).
+Kalau kamu fresh graduate, jangan minder karena pengalaman terbatas. Kamu bisa menonjolkan skill, pendidikan, atau magang. Cek artikel sebelumnya: [Contoh CV Fresh Graduate Tanpa Pengalaman Kerja](https://www.buatcv.id/blog/cv-fresh-graduate-tanpa-pengalaman).
 
 Kalau kamu sudah berpengalaman, pilih pengalaman kerja yang paling relevan dengan posisi. Nggak usah masukkan semua, cukup highlight yang penting.
 

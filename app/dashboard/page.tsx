@@ -113,6 +113,15 @@ export default function Page() {
   const handleDuplicate = async (item: any) => {
     setLoadingIdAction(item.id);
     try {
+      const { getSubscriptionLimit } = await import("@/app/fetch/get/fetch");
+      const subRes = await getSubscriptionLimit({ user_id: userId });
+      
+      if (subRes?.data?.limits?.cv_limit?.needUpgrade) {
+        setModalSubscriptionUpgrade(true);
+        setLoadingIdAction(null);
+        return;
+      }
+
       // Logic adapted from CreateCv.tsx
       const social = item.PersonalData?.SocialMedia ?? [];
       const cleanedSocialMedia = social.map(

@@ -51,7 +51,7 @@ Cerita singkat siapa kamu, latar belakang pendidikan, dan apa yang kamu cari dal
 
 Kalau kamu belum yakin dengan objective, observasi dulu deskripsi magang yang ditawarkan, lalu sesuaikan profilmu agar 'nyambung'.
 
-Baca juga: [Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://buatcv.id/blog/cara-menyusun-deskripsi-diri-di-cv).
+Baca juga: [Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://www.buatcv.id/blog/cara-menyusun-deskripsi-diri-di-cv).
 
 ### 3. Pendidikan
 
@@ -68,7 +68,7 @@ Walau belum pernah kerja formal, kamu bisa tampil menonjol lewat:
 
 Gunakan **action verbs** dan deskripsi hasilnya. Misalnya bukan hanya “ikut organisasi”, tapi: “Menjadi ketua divisi event organisasi mahasiswa, berhasil menyelenggarakan workshop dengan 200 peserta.”
 
-Untuk bagian tanggung jawab dan kontribusi kamu dalam posisi sebelumnya, lihat juga artikel **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](https://buatcv.id/cara-menulis-tanggung-jawab-cv)** agar tulisanmu makin mengena.
+Untuk bagian tanggung jawab dan kontribusi kamu dalam posisi sebelumnya, lihat juga artikel **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](https://www.buatcv.id/cara-menulis-tanggung-jawab-cv)** agar tulisanmu makin mengena.
 
 ### 5. Keterampilan (Skills)
 
@@ -101,7 +101,7 @@ Kalau kamu seorang mahasiswa atau fresh graduate yang belum pernah magang atau k
 - Kegiatan sukarela
 - Tugas-tugas kecil yang dilakukan mandiri
 
-Untuk ide format dan contoh nyata, bisa lihat **[Contoh CV Fresh Graduate Tanpa Pengalaman Kerja](https://buatcv.id/cv-fresh-graduate-tanpa-pengalaman)** agar kamu punya gambaran bagaimana menata konten tetap menarik meskipun pengalaman minim.
+Untuk ide format dan contoh nyata, bisa lihat **[Contoh CV Fresh Graduate Tanpa Pengalaman Kerja](https://www.buatcv.id/cv-fresh-graduate-tanpa-pengalaman)** agar kamu punya gambaran bagaimana menata konten tetap menarik meskipun pengalaman minim.
 
 ---
 
@@ -114,7 +114,7 @@ Beberapa jebakan yang sering membuat **CV untuk magang** ditolak HRD:
 - Tidak ada bukti konkrit (misal bilang “aktif organisasi” tapi nggak jelaskan apa yang kamu lakukan)
 - CV terlalu umum, tidak disesuaikan ke posisi magang yang dilamar
 
-Untuk menghindari hal-hal ini, pelajari juga artikel kami tentang **[Kesalahan Fatal yang Bikin CV Ditolak HRD](https://buatcv.id/kesalahan-membuat-cv.md)** — supaya CV kamu makin siap saji.
+Untuk menghindari hal-hal ini, pelajari juga artikel kami tentang **[Kesalahan Fatal yang Bikin CV Ditolak HRD](https://www.buatcv.id/kesalahan-membuat-cv.md)** — supaya CV kamu makin siap saji.
 
 ---
 

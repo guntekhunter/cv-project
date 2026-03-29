@@ -26,6 +26,7 @@ import { deleteJob } from "@/app/fetch/delete/fetch";
 import {
   generateJobDescription,
   getSubscription,
+  getSubscriptionLimit,
 } from "@/app/fetch/get/fetch"; // getJobs removed
 import { addJob } from "@/app/fetch/add/fetch";
 import SortableItemJob from "./sortable/SortableItemJob";
@@ -323,6 +324,11 @@ export default function Job({
       await new Promise((r) => setTimeout(r, 0));
       setModalIsOpen(true);
     } else {
+      const res = await getSubscriptionLimit({ user_id: userId });
+      if (res?.data.limits.update_limit.needUpgrade) {
+        setModalIsOpen(true);
+        return;
+      }
       setLoadingGenerate(true);
       const jobTitle = job.job_name || "";
       const company = job.company_name || "";

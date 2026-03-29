@@ -15,7 +15,7 @@ Buat kamu yang lagi cari kerja, **[CV lamaran kerja](https://buatcv.id)** adalah
 
 CV atau Curriculum Vitae adalah dokumen yang nunjukin siapa dirimu, pengalaman, skill, dan kenapa kamu cocok buat posisi yang kamu lamar. Bisa dibilang, CV itu adalah “first impression” HRD ke kamu. Jadi, kalau CV kamu asal-asalan, ya peluang buat lanjut ke tahap interview bisa kecil.
 
-Kalau kamu mau tahu lebih dalam soal penulisan bagian pengalaman organisasi di CV, bisa baca artikel: **[Pentingnya Pengalaman Organisasi di CV dan Cara Menuliskannya](https://buatcv.id/pentingnya-pengalaman-organisasi-di-cv-dan-cara-menuliskannya)**.
+Kalau kamu mau tahu lebih dalam soal penulisan bagian pengalaman organisasi di CV, bisa baca artikel: **[Pentingnya Pengalaman Organisasi di CV dan Cara Menuliskannya](https://www.buatcv.id/pentingnya-pengalaman-organisasi-di-cv-dan-cara-menuliskannya)**.
 
 ## Langkah-langkah Cara Bikin CV Lamaran Kerja
 
@@ -27,7 +27,7 @@ Pilih desain yang bersih dan gampang dibaca. Hindari penggunaan font yang aneh-a
 
 ### 2. Tulis Deskripsi Diri (Professional Summary)
 
-Di bagian atas CV, tulis ringkasan singkat tentang siapa kamu, pengalaman kerja, dan tujuan karier. Ini bisa jadi magnet utama HRD buat terus baca. Kalau bingung nulisnya, cek artikel ini: **[Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://buatcv.id/cara-menyusun-deskripsi-diri)**.
+Di bagian atas CV, tulis ringkasan singkat tentang siapa kamu, pengalaman kerja, dan tujuan karier. Ini bisa jadi magnet utama HRD buat terus baca. Kalau bingung nulisnya, cek artikel ini: **[Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD](https://www.buatcv.id/cara-menyusun-deskripsi-diri)**.
 
 ### 3. Cantumkan Pengalaman Kerja dan Tanggung Jawab
 
@@ -36,11 +36,11 @@ Tuliskan pengalaman kerja mulai dari yang terbaru. Jangan cuma sebut posisi dan 
 - Mengelola tim marketing 5 orang
 - Berhasil meningkatkan penjualan hingga 30% dalam 6 bulan
 
-Kalau masih bingung gimana cara nulisnya, kamu bisa baca artikel: **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](https://buatcv.id/cara-menulis-tanggung-jawab-cv)**.
+Kalau masih bingung gimana cara nulisnya, kamu bisa baca artikel: **[Cara Menulis Tanggung Jawab Pekerjaan di CV Biar HRD Tertarik](https://www.buatcv.id/cara-menulis-tanggung-jawab-cv)**.
 
 ### 4. Tulis Skill yang Relevan
 
-Jangan asal nulis semua skill yang kamu punya. Fokus aja ke skill yang relevan sama posisi yang dilamar. Misalnya kalau mau apply di bidang desain grafis, ya skill yang ditonjolkan adalah Photoshop, Illustrator, atau Figma. Hindari kesalahan yang sering dilakukan orang, baca selengkapnya di artikel: **[Kesalahan Umum dalam Cara Menulis Skill di CV](https://buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv)**.
+Jangan asal nulis semua skill yang kamu punya. Fokus aja ke skill yang relevan sama posisi yang dilamar. Misalnya kalau mau apply di bidang desain grafis, ya skill yang ditonjolkan adalah Photoshop, Illustrator, atau Figma. Hindari kesalahan yang sering dilakukan orang, baca selengkapnya di artikel: **[Kesalahan Umum dalam Cara Menulis Skill di CV](https://www.buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv)**.
 
 ### 5. Tambahkan Pengalaman Organisasi (Kalau Ada)
 

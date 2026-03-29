@@ -321,7 +321,7 @@ export default function Organisation({
       await new Promise((r) => setTimeout(r, 0)); // flush event loop
       setModalIsOpen(true);
     } else {
-      if (res?.data.limits.score_limit.needUpgrade) {
+      if (res?.data.limits.update_limit.needUpgrade) {
         setModalIsOpen(true);
         return;
       }

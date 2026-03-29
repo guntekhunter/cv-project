@@ -9,7 +9,7 @@ metadata: Bingung cara menulis profil di CV karena pengalaman masih sedikit? Pel
 ![Cara Menulis Profil di CV yang Relevan Meski Pengalaman Masih Sedikit](https://res.cloudinary.com/unm/image/upload/v1773558859/artikel-buat-cv/Group_224_11zon_izxkmo.webp)
 
 
-Bagi kamu yang membaca artikel ini, kemungkinan besar kamu sedang bingung **cara menulis profil di CV** karena merasa pengalaman kerja masih sedikit. Ini adalah masalah yang sangat umum, terutama bagi [fresh graduate](https://buatcv.id/cv-fresh-graduate-tanpa-pengalaman) atau orang yang baru mulai mencari pekerjaan.
+Bagi kamu yang membaca artikel ini, kemungkinan besar kamu sedang bingung **cara menulis profil di CV** karena merasa pengalaman kerja masih sedikit. Ini adalah masalah yang sangat umum, terutama bagi [fresh graduate](https://www.buatcv.id/cv-fresh-graduate-tanpa-pengalaman) atau orang yang baru mulai mencari pekerjaan.
 
 Banyak orang berpikir bahwa profil CV hanya b`isa ditulis dengan baik jika sudah memiliki pengalaman kerja yang panjang. Padahal kenyataannya tidak selalu begitu. Bahkan dengan pengalaman yang terbatas, kamu tetap bisa membuat profil CV yang terlihat relevan dan menarik bagi HR.
 
@@ -23,7 +23,7 @@ Karena HR biasanya hanya membaca CV selama beberapa detik, profil CV menjadi bag
 
 Jika kamu masih belajar **cara menulis profil di CV**, ingat bahwa bagian ini bukan sekadar perkenalan, tetapi juga strategi untuk menunjukkan bahwa kamu cocok dengan posisi yang dilamar.
 
-Sebelum menulis profil, pastikan kamu sudah memahami struktur dasar dalam **[buat cv](https://buatcv.id/buat-cv-online-gratis)** agar seluruh isi CV terlihat rapi dan mudah dipahami oleh recruiter.
+Sebelum menulis profil, pastikan kamu sudah memahami struktur dasar dalam **[buat cv](https://www.buatcv.id/buat-cv-online-gratis)** agar seluruh isi CV terlihat rapi dan mudah dipahami oleh recruiter.
 
 ## Fokus pada Pengalaman yang Relevan
 
@@ -56,7 +56,7 @@ Setelah menemukan skill yang dibutuhkan, hubungkan skill tersebut dengan pengala
 
 Misalnya jika lowongan membutuhkan kemampuan komunikasi, kamu bisa menulis bahwa kamu pernah menjadi koordinator kegiatan atau aktif dalam organisasi.
 
-Agar CV lebih kuat, kamu juga perlu menuliskan bagian **[kemampuan di cv](https://buatcv.id/contoh-skill-dalam-cv)** secara jelas sehingga HR dapat melihat keahlian yang kamu miliki.
+Agar CV lebih kuat, kamu juga perlu menuliskan bagian **[kemampuan di cv](https://www.buatcv.id/contoh-skill-dalam-cv)** secara jelas sehingga HR dapat melihat keahlian yang kamu miliki.
 
 ## Mengubah Pengalaman Agar Terlihat Relevan
 
@@ -72,7 +72,7 @@ Pengalaman ini sebenarnya memiliki nilai yang bisa digunakan untuk banyak posisi
 
 Di sinilah pentingnya memahami **cara menulis profil di CV** dengan pendekatan yang strategis, yaitu menonjolkan bagian pengalaman yang memiliki hubungan dengan pekerjaan yang kamu tuju.
 
-Jika kamu memiliki beberapa keterampilan khusus dari pengalaman tersebut, kamu juga bisa menjelaskannya di bagian **[keahlian di CV](https://buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv)** agar recruiter lebih mudah memahami kemampuanmu.
+Jika kamu memiliki beberapa keterampilan khusus dari pengalaman tersebut, kamu juga bisa menjelaskannya di bagian **[keahlian di CV](https://www.buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv)** agar recruiter lebih mudah memahami kemampuanmu.
 
 ## Contoh Profil CV untuk Pengalaman yang Masih Sedikit
 
@@ -88,11 +88,11 @@ Selain pengalaman dan skill, informasi akademik juga bisa membantu memperkuat CV
 
 Pastikan kamu menuliskan pendidikan dan nilai akademik dengan benar. Banyak orang masih salah dalam menuliskan IPK, padahal ini juga bisa menjadi pertimbangan HR.
 
-Jika kamu masih ragu, kamu bisa mempelajari panduan **[penulisan ipk yang benar di cv](https://buatcv.id/cara-menulis-ipk-di-cv)** agar bagian pendidikan terlihat lebih profesional.
+Jika kamu masih ragu, kamu bisa mempelajari panduan **[penulisan ipk yang benar di cv](https://www.buatcv.id/cara-menulis-ipk-di-cv)** agar bagian pendidikan terlihat lebih profesional.
 
 ---
 
-Baca juga: [CV Sudah Bagus Tapi Tetap Sepi Panggilan? Mungkin Ini Masalahnya](https://buatcv.id/penyebab-cv-tidak-dipanggil-hrd)
+Baca juga: [CV Sudah Bagus Tapi Tetap Sepi Panggilan? Mungkin Ini Masalahnya](https://www.buatcv.id/penyebab-cv-tidak-dipanggil-hrd)
 
 ---
 

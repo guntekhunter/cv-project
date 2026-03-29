@@ -36,7 +36,7 @@ Itulah kenapa **cara membuat ringkasan profil** tidak boleh asal-asalan.
 
 ---
 
-Baca juga: [Cara Menulis Profil di CV yang Relevan Meski Pengalaman Masih Sedikit](https://buatcv.id/cara-menulis-profil-cv-yang-relevan-meski-pengalaman-masih-sedikit)
+Baca juga: [Cara Menulis Profil di CV yang Relevan Meski Pengalaman Masih Sedikit](https://www.buatcv.id/cara-menulis-profil-cv-yang-relevan-meski-pengalaman-masih-sedikit)
 
 ---
 

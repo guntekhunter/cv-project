@@ -19,7 +19,7 @@ Artikel ini akan membahas **penyebab CV tidak dipanggil HRD**, miskonsepsi yang 
 
 ## 1. Gunakan Format yang Jelas dan Rapi
 
-Pilih [desain](https://buatcv.id/cara-membuat-cv-yang-menarik) yang bersih dan gampang dibaca. Hindari penggunaan font yang aneh-aneh atau terlalu rame. Format sederhana justru bikin HRD lebih cepat ngerti isi CV kamu.
+Pilih [desain](https://www.buatcv.id/cara-membuat-cv-yang-menarik) yang bersih dan gampang dibaca. Hindari penggunaan font yang aneh-aneh atau terlalu rame. Format sederhana justru bikin HRD lebih cepat ngerti isi CV kamu.
 
 Banyak orang menghabiskan waktu memilih template CV yang terlihat keren, penuh warna, atau banyak ikon. Padahal bagi HRD, yang paling penting bukan desainnya, tetapi **isi CV tersebut**.
 
@@ -139,11 +139,11 @@ Ini juga bisa menjadi pembeda antara kamu dan kandidat lain.
 
 ## 7. Cek Ulang Sebelum Kirim
 
-Jangan sampai ada [typo](https://buatcv.id/bagian-bagian-cv-yang-wajib-dicek) atau salah format. Ini kesannya kamu kurang serius. Jadi, cek lagi semua isi CV sebelum dikirim.
+Jangan sampai ada [typo](https://www.buatcv.id/bagian-bagian-cv-yang-wajib-dicek) atau salah format. Ini kesannya kamu kurang serius. Jadi, cek lagi semua isi CV sebelum dikirim.
 
 ---
 
-Baca juga: [Contoh Ringkasan Diri CV yang Terlihat Profesional (Bukan Lebay)](https://buatcv.id/contoh-summary-cv-profesional)
+Baca juga: [Contoh Ringkasan Diri CV yang Terlihat Profesional (Bukan Lebay)](https://www.buatcv.id/contoh-summary-cv-profesional)
 
 ---
 
