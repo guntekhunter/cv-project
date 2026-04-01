@@ -52,7 +52,7 @@ Coba baca kembali deskripsi pekerjaan pada lowongan yang kamu lamar. Biasanya pe
 - kemampuan analisis data  
 - kemampuan kerja tim  
 
-Setelah menemukan skill yang dibutuhkan, hubungkan skill tersebut dengan pengalaman yang pernah kamu lakukan.
+Setelah menemukan skill yang dibutuhkan, hubungkan skill tersebut dengan pengalaman yang pernah kamu lakukan. Kamu bisa cek referensi lengkap [skill yang dibutuhkan di dunia kerja sesuai posisi](https://www.buatcv.id/skill-yang-dibutuhkan-di-dunia-kerja-untuk-cv) untuk memastikan CV-mu relevan.
 
 Misalnya jika lowongan membutuhkan kemampuan komunikasi, kamu bisa menulis bahwa kamu pernah menjadi koordinator kegiatan atau aktif dalam organisasi.
 

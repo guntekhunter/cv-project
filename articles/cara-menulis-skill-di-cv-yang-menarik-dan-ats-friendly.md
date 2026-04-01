@@ -26,6 +26,8 @@ Dalam satu lowongan, bisa ada ratusan bahkan ribuan CV masuk. Kalau bagian skill
 - Langsung di-skip oleh HRD
 - Tidak lolos sistem ATS (Applicant Tracking System)
 
+Sebelum itu, pastikan kamu tahu [skill apa yang dibutuhkan di dunia kerja](https://www.buatcv.id/skill-yang-dibutuhkan-di-dunia-kerja-untuk-cv) berdasarkan posisi yang kamu lamar.
+
 Jadi, penting untuk memahami **cara menulis skill di CV** yang benar dan efektif.
 
 ---

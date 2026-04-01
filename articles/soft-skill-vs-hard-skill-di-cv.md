@@ -13,7 +13,7 @@ Saat membuat [CV](https://www.buatcv.id/cara-membuat-cv-yang-menarik), banyak ka
 
 Pertanyaan ini cukup wajar, apalagi sekarang persaingan kerja semakin ketat. Banyak orang fokus hanya pada hard skill karena dianggap sebagai kemampuan utama dalam bekerja. Di sisi lain, ada juga yang terlalu umum dalam menuliskan soft skill tanpa bukti yang jelas.
 
-Padahal, kenyataannya tidak sesederhana memilih salah satu.
+Padahal, kenyataannya tidak sesederhana memilih salah satu. Untuk tahu lebih lengkap [skill apa saja yang dibutuhkan di dunia kerja](https://www.buatcv.id/skill-yang-dibutuhkan-di-dunia-kerja-untuk-cv), kamu bisa membaca panduan lengkapnya.
 
 ## Hard Skill Masih Jadi Fondasi Utama
 

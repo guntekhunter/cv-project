@@ -14,7 +14,7 @@ Dalam proses rekrutmen modern, **skill dalam CV** bukan lagi sekadar formalitas.
 
 Masalahnya, masih banyak pencari kerja yang menggunakan **skill dalam CV yang sudah usang** (terlalu banyak menulis [kesalahan umum dalam cara menulis skill di cv](https://www.buatcv.id/kesalahan-umum-dalam-cara-menulis-skill-di-cv)), seperti “hard worker” atau “team player” tanpa penjelasan yang jelas. Akibatnya, CV menjadi kurang menarik dan [mudah dilewatkan](https://www.buatcv.id/alasan-cv-tidak-dibaca-hrd).
 
-Lalu, **skill dalam CV seperti apa yang sebenarnya masih relevan di mata HRD?** Berikut penjelasan lengkapnya.
+Lalu, **skill dalam CV seperti apa yang sebenarnya masih relevan di mata HRD?** Sebelum lanjut, kamu juga perlu tahu [skill apa yang dibutuhkan di dunia kerja digital saat ini](https://www.buatcv.id/skill-yang-dibutuhkan-di-dunia-kerja-untuk-cv). Berikut penjelasan lengkapnya.
 
 ---
 
