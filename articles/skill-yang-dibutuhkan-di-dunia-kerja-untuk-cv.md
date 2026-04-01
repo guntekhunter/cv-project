@@ -8,7 +8,6 @@ metadata: 'Skill yang dibutuhkan di dunia kerja agar lolos interview! Simak daft
 ---
 ![Skill yang Wajib Masuk CV Kalau Ingin Bertahan di Dunia Kerja Digital](https://res.cloudinary.com/unm/image/upload/v1775055116/artikel-buat-cv/Group_232_11zon_telcew.webp)
 
-
 Di era serba digital seperti sekarang, persaingan kerja semakin ketat. Bukan cuma soal ijazah, tapi juga **skill yang dibutuhkan di dunia kerja** yang benar-benar menentukan apakah kamu dipanggil interview atau tidak.
 
 Banyak kandidat gagal bukan karena tidak mampu, tapi karena **CV mereka tidak menunjukkan skill yang relevan dengan kebutuhan industri saat ini**.
@@ -160,15 +159,15 @@ High demand, tapi juga high skill.
 
 Banyak orang salah di sini. Mereka hanya menulis skill tanpa konteks. Pelajari juga [cara menulis skill di CV yang menarik dan ATS-friendly](https://www.buatcv.id/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly) agar CV kamu tidak terlihat generik.
 
-### ❌ Salah:
+### Salah:
 - Microsoft Excel
 - Communication
 
-### ✅ Benar:
+### Benar:
 - Microsoft Excel (Pivot Table, VLOOKUP, data reporting)
 - Communication (handling 50+ customer chats per day)
 
-👉 HR lebih tertarik dengan **skill yang dibutuhkan di dunia kerja yang dibuktikan dengan konteks nyata**. Hindari juga [skill dalam CV yang sudah mulai ditinggalkan HRD](https://www.buatcv.id/skill-dalam-cv-yang-ditinggalkan-hrd) agar kamu tidak ketinggalan.
+HR lebih tertarik dengan **skill yang dibutuhkan di dunia kerja yang dibuktikan dengan konteks nyata**. Hindari juga [skill dalam CV yang sudah mulai ditinggalkan HRD](https://www.buatcv.id/skill-dalam-cv-yang-ditinggalkan-hrd) agar kamu tidak ketinggalan.
 
 ---
 
