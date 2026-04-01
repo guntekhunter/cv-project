@@ -14,9 +14,7 @@ Di era serba digital seperti sekarang, persaingan kerja semakin ketat. Bukan cum
 Banyak kandidat gagal bukan karena tidak mampu, tapi karena **CV mereka tidak menunjukkan skill yang relevan dengan kebutuhan industri saat ini**.
 
 Nah, kalau kamu ingin tetap relevan dan dilirik HR, artikel ini akan membantu kamu memahami skill apa saja yang wajib masuk ke [CV](https://www.buatcv.id/cara-membuat-cv-yang-menarik)—baik skill umum maupun skill spesifik berdasarkan posisi yang paling banyak dilamar di Indonesia.
-
 ---
-
 ## Kenapa Skill di CV Itu Sangat Penting?
 
 [CV](https://www.buatcv.id/cara-membuat-cv-yang-menarik) bukan sekadar daftar pengalaman. CV adalah **alat jualan diri**.
