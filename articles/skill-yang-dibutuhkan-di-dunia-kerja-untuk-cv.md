@@ -3,10 +3,10 @@ title: "Skill yang Wajib Masuk CV Kalau Ingin Bertahan di Dunia Kerja Digital"
 date: 01-04-2026
 category: tips
 id: tips
-image: https://res.cloudinary.com/unm/image/upload/v1774765428/Group_230_11zon_hmcpri.webp
+image: https://res.cloudinary.com/unm/image/upload/v1775055116/artikel-buat-cv/Group_232_11zon_telcew.webp
 metadata: 'Skill yang dibutuhkan di dunia kerja agar lolos interview! Simak daftar skill wajib di CV untuk admin, marketing, hingga digital marketing di sini.'
 ---
-![Soft Skill vs Hard Skill: Mana yang Lebih Penting di CV Sekarang?](https://res.cloudinary.com/unm/image/upload/v1774765428/Group_230_11zon_hmcpri.webp)
+![Skill yang Wajib Masuk CV Kalau Ingin Bertahan di Dunia Kerja Digital](https://res.cloudinary.com/unm/image/upload/v1775055116/artikel-buat-cv/Group_232_11zon_telcew.webp)
 
 
 Di era serba digital seperti sekarang, persaingan kerja semakin ketat. Bukan cuma soal ijazah, tapi juga **skill yang dibutuhkan di dunia kerja** yang benar-benar menentukan apakah kamu dipanggil interview atau tidak.
