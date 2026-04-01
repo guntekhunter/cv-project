@@ -45,7 +45,7 @@ Minimal kamu paham tools seperti:
 - Microsoft Office
 - Platform komunikasi (Zoom, Slack, dll)
 
-👉 Ini termasuk **skill yang dibutuhkan di dunia kerja** yang paling basic tapi sering diabaikan. Pastikan kamu juga memahami [perbedaan soft skill vs hard skill](https://www.buatcv.id/soft-skill-vs-hard-skill-di-cv) agar kamu bisa menyeimbangkan keduanya di CV.
+Ini termasuk **skill yang dibutuhkan di dunia kerja** yang paling basic tapi sering diabaikan. Pastikan kamu juga memahami [perbedaan soft skill vs hard skill](https://www.buatcv.id/soft-skill-vs-hard-skill-di-cv) agar kamu bisa menyeimbangkan keduanya di CV.
 
 ---
 
@@ -70,7 +70,7 @@ Posisi ini sangat banyak dilamar, tapi juga sangat kompetitif.
 - Google Sheets
 - Basic accounting
 
-👉 Untuk posisi admin, **skill yang dibutuhkan di dunia kerja** lebih ke ketelitian dan efisiensi.
+Untuk posisi admin, **skill yang dibutuhkan di dunia kerja** lebih ke ketelitian dan efisiensi.
 
 ---
 
@@ -104,7 +104,7 @@ Salah satu bidang dengan pertumbuhan cepat.
 - SEO (Search Engine Optimization)
 - Data analytics
 
-👉 Ini adalah contoh nyata bagaimana **skill yang dibutuhkan di dunia kerja** terus berkembang mengikuti tren digital.
+Ini adalah contoh nyata bagaimana **skill yang dibutuhkan di dunia kerja** terus berkembang mengikuti tren digital.
 
 ---
 
