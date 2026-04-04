@@ -73,7 +73,7 @@ export default function AddCv(props: any) {
 
     // Plan 3 = unlimited, never block
     const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || res?.data?.needUpgrade === false && Number(res?.data?.plan?.id) === 3;
-    if (!isUnlimited && res?.data.limits.cv_limit.needUpgrade) {
+    if (!isUnlimited && res?.data?.limits?.cv_limit?.needUpgrade) {
       props.setOpenModalSubsription(true);
     } else {
       localStorage.setItem("clicked", "ai");
@@ -90,7 +90,7 @@ export default function AddCv(props: any) {
 
     // Plan 3 = unlimited, never block
     const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || res?.data?.needUpgrade === false && Number(res?.data?.plan?.id) === 3;
-    if (!isUnlimited && res?.data.limits.cv_limit.needUpgrade) {
+    if (!isUnlimited && res?.data?.limits?.cv_limit?.needUpgrade) {
       props.setOpenModalSubsription(true);
     } else {
       localStorage.setItem("clicked", "baru");
