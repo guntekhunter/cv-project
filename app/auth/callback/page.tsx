@@ -48,7 +48,7 @@ export default function AuthCallbackPage() {
           if (!userId) {
             const { data: newUser, error: insertError } = await supabase
               .from("user")
-              .insert([{ email, name, auth_id: session.user.id }])
+              .insert([{ email, auth_id: session.user.id }])
               .select("id, type")
               .single();
 
@@ -58,6 +58,18 @@ export default function AuthCallbackPage() {
             }
             userId = newUser.id;
             userType = newUser.type;
+
+            // 3. New User initialization: Create default subscription
+            const expiredDate = new Date();
+            expiredDate.setDate(expiredDate.getDate() + 30);
+            await supabase.from("SubscriptionData").insert([
+              {
+                user_id: userId,
+                plan_id: 1,
+                expired_date: expiredDate.toISOString(),
+              },
+            ]);
+            console.log(`Default subscription created for new Google user ${userId}`);
           }
 
           // update CV table if needed

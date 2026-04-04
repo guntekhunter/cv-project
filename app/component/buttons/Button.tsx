@@ -27,7 +27,7 @@ export default function Button({
         loading || disabled ? "opacity-50 cursor-not-allowed" : ""
       } ${className}`}
     >
-      {loading ? "Loading..." : children}
+      {loading ? "Memuat..." : children}
     </button>
   );
 }

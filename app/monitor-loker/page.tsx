@@ -161,7 +161,7 @@ export default function Page() {
                             }`}
                         >
                           {loadingIdAction === item.id
-                            ? "Loading..."
+                            ? "Memuat..."
                             : item.status || "Pilih Status"}
                         </button>
 
@@ -298,7 +298,7 @@ export default function Page() {
   `}
                           >
                             {loadingIdAction === item.id
-                              ? "Loading ..."
+                              ? "Memuat..."
                               : item.status || "Pilih Status"}
                           </button>
 

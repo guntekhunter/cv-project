@@ -238,7 +238,7 @@ export default function Page() {
               <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
             </button>
             <span className="text-xs font-medium text-gray-600">
-              Page {page} of {totalPages}
+              Halaman {page} dari {totalPages}
             </span>
             <button
               className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-30 disabled:hover:bg-white transition-colors"

@@ -36,6 +36,7 @@ import {
 import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
 import LoginModal from "../modal/LoginModal";
+import ModalSubscriptionUpgrade from "../modal/ModalSubscriptionUpgrade";
 import getCookie from "@/app/function/GetCookies";
 import { useCvData } from "@/hook/useCvData";
 
@@ -95,6 +96,7 @@ export default function Organisation({
 
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] = useState(false);
 
   // SWR
   // SWR
@@ -321,8 +323,13 @@ export default function Organisation({
       await new Promise((r) => setTimeout(r, 0)); // flush event loop
       setModalIsOpen(true);
     } else {
-      if (res?.data.limits.update_limit.needUpgrade) {
-        setModalIsOpen(true);
+      const res = await getSubscriptionLimit({ user_id: userId });
+      const isUnlimited =
+        Number(res?.data?.subscription?.plan_id) === 3 ||
+        Number(res?.data?.plan?.id) === 3;
+
+      if (res?.data?.status && !isUnlimited && res.data.limits?.update_limit?.needUpgrade) {
+        setModalSubscriptionUpgrade(true);
         return;
       }
       // Ambil data dari state organisation
@@ -388,6 +395,9 @@ export default function Organisation({
   return (
     <div className="space-y-[1rem]">
       {modalIsOpen && <LoginModal />}
+      {modalSubscriptionUpgrade && (
+        <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
+      )}
       <SuccessAdd success={status}>Riwayat Organisasi Ditambahkan</SuccessAdd>
       <UploadRequired type={3} show={required} />
       <h1 className="font-bold md:text-[1.5rem] w-full md:text-left text-center">

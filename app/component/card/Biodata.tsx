@@ -61,6 +61,7 @@ export default function Biodata({
   const [loadingGenerate, setLoadingGenerate] = useState(false);
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] = useState(false);
   const [userId, setUserId] = useState<number | null>(null);
 
   const dataRef = useRef(biodata);
@@ -138,8 +139,12 @@ export default function Biodata({
       await new Promise((r) => setTimeout(r, 0));
       setModalIsOpen(true);
     } else {
-      if (res?.data.limits.update_limit.needUpgrade) {
-        setModalIsOpen(true);
+      const isUnlimited =
+        Number(res?.data?.subscription?.plan_id) === 3 ||
+        Number(res?.data?.plan?.id) === 3;
+
+      if (res?.data?.status && !isUnlimited && res.data.limits?.update_limit?.needUpgrade) {
+        setModalSubscriptionUpgrade(true);
         return;
       }
       setLoadingGenerate(true);
@@ -188,6 +193,9 @@ export default function Biodata({
   return (
     <div className="space-y-[1rem]">
       {modalIsOpen && <LoginModal />}
+      {modalSubscriptionUpgrade && (
+        <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
+      )}
       <h1 className="font-bold md:text-[1.5rem] text-[1rem]">Isi Biodata</h1>
       <div className="md:py-[2rem] md:text-[.9rem] text-[.6rem] space-y-[1rem]">
         {type !== 2 && (

@@ -22,7 +22,7 @@ export default function ButtonSubmited({
       type="submit"
       disabled={loading || disabled}
     >
-      {loading ? "Loading..." : children}
+      {loading ? "Memuat..." : children}
     </button>
   );
 }

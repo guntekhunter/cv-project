@@ -71,9 +71,14 @@ export default function AddCv(props: any) {
     // find the subscription data, and check if the plan is not over the limit
     const res = await getSubscriptionLimit({ user_id: props.userId });
 
-    // Plan 3 = unlimited, never block
-    const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || res?.data?.needUpgrade === false && Number(res?.data?.plan?.id) === 3;
-    if (!isUnlimited && res?.data?.limits?.cv_limit?.needUpgrade) {
+    const isUnlimited =
+      Number(res?.data?.subscription?.plan_id) === 3 ||
+      Number(res?.data?.plan?.id) === 3;
+    if (
+      res?.data?.status &&
+      !isUnlimited &&
+      res?.data?.limits?.cv_limit?.needUpgrade
+    ) {
       props.setOpenModalSubsription(true);
     } else {
       localStorage.setItem("clicked", "ai");
@@ -88,9 +93,14 @@ export default function AddCv(props: any) {
     // find out the plan is reach the plan or not
     const res = await getSubscriptionLimit({ user_id: props.userId });
 
-    // Plan 3 = unlimited, never block
-    const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || res?.data?.needUpgrade === false && Number(res?.data?.plan?.id) === 3;
-    if (!isUnlimited && res?.data?.limits?.cv_limit?.needUpgrade) {
+    const isUnlimited =
+      Number(res?.data?.subscription?.plan_id) === 3 ||
+      Number(res?.data?.plan?.id) === 3;
+    if (
+      res?.data?.status &&
+      !isUnlimited &&
+      res?.data?.limits?.cv_limit?.needUpgrade
+    ) {
       props.setOpenModalSubsription(true);
     } else {
       localStorage.setItem("clicked", "baru");
@@ -129,7 +139,7 @@ export default function AddCv(props: any) {
             className="mt-[1.5rem] bg-secondary px-[1rem]"
             onClick={goToTemplate}
           >
-            Upload CV
+            Buat dengan AI
           </Button>
         </div>
       </div>

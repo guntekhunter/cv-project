@@ -144,13 +144,15 @@ export default function Page() {
   }, [isScoreLimit]);
   const handleSkor = async () => {
     const res = await getSubscriptionLimit({ user_id: userId });
-    if (!token && isScoreLimit) {
+    const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || Number(res?.data?.plan?.id) === 3;
+
+    if (!isUnlimited && !token && isScoreLimit) {
       // already used, block access
       setOpenModal(true);
       return;
     }
 
-    if (res?.data?.limits?.score_limit?.needUpgrade) {
+    if (!isUnlimited && res?.data?.limits?.score_limit?.needUpgrade) {
       setModalSubscriptionUpgrade(true);
       return;
     }

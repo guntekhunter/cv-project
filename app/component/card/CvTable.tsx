@@ -8,7 +8,7 @@ const EditableCvId = dynamic(
     () => import("../input/EditableCvId"),
     {
         ssr: false,
-        loading: () => <p className="text-xs text-gray-300">Loading...</p>,
+        loading: () => <p className="text-xs text-gray-300">Memuat...</p>,
     }
 );
 

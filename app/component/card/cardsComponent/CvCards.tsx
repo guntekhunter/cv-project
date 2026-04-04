@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 
 const EditableCvId = dynamic(() => import("../../input/EditableCvId"), {
   ssr: false,
-  loading: () => <p className="text-sm text-gray-300">Loading...</p>,
+  loading: () => <p className="text-sm text-gray-300">Memuat...</p>,
 });
 
 export default function CvCards(props: any) {

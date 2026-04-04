@@ -124,7 +124,7 @@ export default function Page() {
     if (!existingUser) {
       const { data: insertedUser, error: insertError } = await supabaseClient
         .from("user")
-        .insert([{ email, name, auth_id: user.id }])
+        .insert([{ email, auth_id: user.id }])
         .select("id")
         .single();
 
@@ -134,6 +134,18 @@ export default function Page() {
       }
 
       userId = insertedUser.id;
+
+      // New User subscription initialization
+      const expiredDate = new Date();
+      expiredDate.setDate(expiredDate.getDate() + 30);
+      await supabaseClient.from("SubscriptionData").insert([
+        {
+          user_id: userId,
+          plan_id: 1,
+          expired_date: expiredDate.toISOString(),
+        },
+      ]);
+      console.log(`Default subscription created for newly registered user ${userId}`);
     } else {
       userId = existingUser.id;
     }

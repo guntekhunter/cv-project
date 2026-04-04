@@ -35,6 +35,7 @@ import SuccessAdd from "../modal/SuccessAdd";
 import Image from "next/image";
 import getCookie from "@/app/function/GetCookies";
 import LoginModal from "../modal/LoginModal";
+import ModalSubscriptionUpgrade from "../modal/ModalSubscriptionUpgrade";
 import { useCvData } from "@/hook/useCvData";
 
 type JobType = {
@@ -94,6 +95,7 @@ export default function Job({
 
   const [token, setToken] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] = useState(false);
   const [userId, setUserId] = useState<number | null>(null);
 
   // SWR
@@ -325,8 +327,12 @@ export default function Job({
       setModalIsOpen(true);
     } else {
       const res = await getSubscriptionLimit({ user_id: userId });
-      if (res?.data.limits.update_limit.needUpgrade) {
-        setModalIsOpen(true);
+      const isUnlimited =
+        Number(res?.data?.subscription?.plan_id) === 3 ||
+        Number(res?.data?.plan?.id) === 3;
+
+      if (res?.data?.status && !isUnlimited && res.data.limits?.update_limit?.needUpgrade) {
+        setModalSubscriptionUpgrade(true);
         return;
       }
       setLoadingGenerate(true);
@@ -387,6 +393,9 @@ export default function Job({
   return (
     <div className="space-y-[1rem]">
       {modalIsOpen && <LoginModal />}
+      {modalSubscriptionUpgrade && (
+        <ModalSubscriptionUpgrade setOpenModal={setModalSubscriptionUpgrade} />
+      )}
       <SuccessAdd success={status}>Pekerjaan Berhasil Ditambahkan</SuccessAdd>
       <h1 className="font-bold md:text-[1.5rem] w-full md:text-left text-center">
         Riwayat Pekerjaan

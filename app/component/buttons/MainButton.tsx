@@ -28,7 +28,7 @@ export default function MainButton({
       type={type}
       disabled={loading || disabled}
     >
-      {loading ? "Loading..." : children}
+      {loading ? "Memuat..." : children}
     </button>
   );
 }
