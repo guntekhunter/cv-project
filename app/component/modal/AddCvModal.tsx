@@ -71,7 +71,9 @@ export default function AddCv(props: any) {
     // find the subscription data, and check if the plan is not over the limit
     const res = await getSubscriptionLimit({ user_id: props.userId });
 
-    if (res?.data.limits.cv_limit.needUpgrade) {
+    // Plan 3 = unlimited, never block
+    const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || res?.data?.needUpgrade === false && Number(res?.data?.plan?.id) === 3;
+    if (!isUnlimited && res?.data.limits.cv_limit.needUpgrade) {
       props.setOpenModalSubsription(true);
     } else {
       localStorage.setItem("clicked", "ai");
@@ -85,7 +87,10 @@ export default function AddCv(props: any) {
   const updateCv = async () => {
     // find out the plan is reach the plan or not
     const res = await getSubscriptionLimit({ user_id: props.userId });
-    if (res?.data.limits.cv_limit.needUpgrade) {
+
+    // Plan 3 = unlimited, never block
+    const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || res?.data?.needUpgrade === false && Number(res?.data?.plan?.id) === 3;
+    if (!isUnlimited && res?.data.limits.cv_limit.needUpgrade) {
       props.setOpenModalSubsription(true);
     } else {
       localStorage.setItem("clicked", "baru");

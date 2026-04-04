@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Build limits with core logic overrides
-    const planId = currentSubscription.plan_id ?? plan.id;
+    const planId = Number(currentSubscription.plan_id ?? plan.id);
     
     let maxCv = plan.cv_limit;
     let maxScore = plan.score_limit;
@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
 
     // needUpgrade false if plan 3
     const needUpgrade =
-      currentSubscription.plan_id === 3 || plan.id === 3
+      Number(currentSubscription.plan_id) === 3 || Number(plan.id) === 3
         ? false
         : expired ||
           Object.values(limits).some((l: any) => l.exceeded === true);

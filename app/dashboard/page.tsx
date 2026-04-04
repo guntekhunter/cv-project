@@ -115,8 +115,10 @@ export default function Page() {
     try {
       const { getSubscriptionLimit } = await import("@/app/fetch/get/fetch");
       const subRes = await getSubscriptionLimit({ user_id: userId });
-      
-      if (subRes?.data?.limits?.cv_limit?.needUpgrade) {
+
+      // Plan 3 = unlimited, never block
+      const isUnlimited = Number(subRes?.data?.subscription?.plan_id) === 3 || Number(subRes?.data?.plan?.id) === 3;
+      if (!isUnlimited && subRes?.data?.limits?.cv_limit?.needUpgrade) {
         setModalSubscriptionUpgrade(true);
         setLoadingIdAction(null);
         return;
