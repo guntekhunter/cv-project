@@ -8,7 +8,7 @@ metadata: 'Skill yang dibutuhkan di dunia kerja agar lolos interview! Simak daft
 ---
 ![Skill yang Wajib Masuk CV Kalau Ingin Bertahan di Dunia Kerja Digital](https://res.cloudinary.com/unm/image/upload/v1775055116/artikel-buat-cv/Group_232_11zon_telcew.webp)
 
-Di era serba digital seperti sekarang, persaingan kerja semakin ketat. Bukan cuma soal ijazah, tapi juga **skill yang dibutuhkan di dunia kerja** yang benar-benar menentukan apakah kamu dipanggil interview atau tidak.
+Di era serba digital seperti sekarang, persaingan kerja semakin ketat. Bukan cuma soal ijazah, tapi juga **[skill yang dibutuhkan di dunia kerja](https://www.buatcv.id/skill-yang-dibutuhkan-di-dunia-kerja)** yang benar-benar menentukan apakah kamu dipanggil interview atau tidak.
 
 Banyak kandidat gagal bukan karena tidak mampu, tapi karena **CV mereka tidak menunjukkan skill yang relevan dengan kebutuhan industri saat ini**.
 
