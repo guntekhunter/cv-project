@@ -41,15 +41,17 @@ Misalnya kamu pindah dari jurnalis ke digital marketing — kemampuan storytelli
 
 ## Fokus ke _Transferable Skills_
 
-Career switch bukan soal “aku belum pernah kerja di situ,” tapi lebih ke “aku punya kemampuan yang bisa dipakai di situ.”  
+Career switch bukan soal "aku belum pernah kerja di situ," tapi lebih ke "aku punya kemampuan yang bisa dipakai di situ."  
 Tulis pencapaianmu dengan fokus ke **hasil**, bukan sekadar tugas.
 
 Contoh:
 
-- ❌ _“Menulis artikel harian untuk media online.”_
-- ✅ _“Menghasilkan konten yang menjangkau 200K pembaca dan meningkatkan engagement 40%.”_
+- ❌ _"Menulis artikel harian untuk media online."_
+- ✅ _"Menghasilkan konten yang menjangkau 200K pembaca dan meningkatkan engagement 40%."_
 
 Skill seperti komunikasi, leadership, problem solving, dan project management hampir selalu bisa diterapkan di berbagai industri. Gunakan itu sebagai fondasi utama CV-mu.
+
+Baca juga: [Pindah Karier Tapi CV Masih Terlihat Relevan? Ini Caranya](https://www.buatcv.id/pindah-karir-cv-tetap-relevan)
 
 ---
 

@@ -138,6 +138,8 @@ Kalau banyak jawabannya “belum”, berarti saatnya upgrade.
 
 **Baca juga: [Skill yang Wajib Masuk CV Kalau Ingin Bertahan di Dunia Kerja Digital](https://www.buatcv.id/skill-yang-dibutuhkan-di-dunia-kerja-untuk-cv)**
 
+**Baca juga: [Pindah Karier Tapi CV Masih Terlihat Relevan? Ini Caranya](https://www.buatcv.id/pindah-karir-cv-tetap-relevan)**
+
 ---
 
 ## Penutup

@@ -31,7 +31,7 @@ Faktanya, masih banyak pencari kerja yang tidak mencantumkan sertifikat di CV. B
 Padahal, di banyak kasus, **sertifikat di CV justru bisa menjadi pembeda**, terutama ketika:
 
 - Pengalaman kerja masih minim
-- Sedang pindah bidang (career switch)
+- Sedang [pindah bidang (career switch)](https://www.buatcv.id/pindah-karir-cv-tetap-relevan)
 - Melamar posisi berbasis skill
 
 ---
