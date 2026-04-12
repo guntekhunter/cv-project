@@ -34,7 +34,7 @@ CV bukan riwayat hidup penuh, tapi ringkasan nilai yang paling penting untuk pos
 
 Kesalahan yang sering terjadi:
 
-- Memasukkan pengalaman yang tidak relevan dengan posisi.
+- Memasukkan [pengalaman yang tidak relevan](https://www.buatcv.id/cara-menulis-pengalaman-kerja-yang-tidak-relevan-di-cv) dengan posisi.
 - Menulis cerita terlalu panjang hingga HRD kehilangan fokus.
 
 **Solusi**: fokus pada pengalaman, skill, dan pencapaian yang relevan dengan posisi yang kamu lamar.

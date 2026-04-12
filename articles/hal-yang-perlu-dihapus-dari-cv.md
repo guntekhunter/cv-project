@@ -74,7 +74,7 @@ Idealnya:
 
 ## 5. Pengalaman yang Tidak Relevan
 
-Pernah kerja part-time di tempat yang tidak ada hubungannya dengan posisi yang dilamar? Boleh dicantumkan, tapi kalau terlalu banyak, ini bisa jadi **kesalahan membuat CV**.
+Pernah [kerja part-time di tempat yang tidak ada hubungannya dengan posisi yang dilamar](https://www.buatcv.id/cara-menulis-pengalaman-kerja-yang-tidak-relevan-di-cv)? Boleh dicantumkan, tapi kalau terlalu banyak, ini bisa jadi **kesalahan membuat CV**.
 
 Tips:
 
