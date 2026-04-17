@@ -26,7 +26,7 @@ Misalnya:
 - Admin → data entry, reporting, coordination  
 - Tech → debugging, development, system  
 
-Kalau kamu lagi **pindah karir**, pastikan CV kamu mengandung [kata kunci](https://www.buatcv.id/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd) dari bidang yang kamu tuju.
+Kalau kamu lagi **pindah karir**, pastikan CV kamu mengandung [kata kunci](https://www.buatcv.id/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd) dari bidang yang kamu tuju. Kamu juga bisa baca panduan lengkap [cara menyusun lamaran kerja dari admin ke data, digital, atau creative](https://www.buatcv.id/cara-menyusun-lamaran-kerja-dari-admin-ke-data-digital-creative) untuk contoh nyatanya.
 
 **Contoh:**
 

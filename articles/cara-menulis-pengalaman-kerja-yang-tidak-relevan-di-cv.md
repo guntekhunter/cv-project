@@ -132,6 +132,10 @@ Dan di situlah peluang kamu terbuka.
 
 ---
 
+**Baca juga: [Cara Menyusun Lamaran Kerja dari Admin ke Data, Digital & Creative](https://www.buatcv.id/cara-menyusun-lamaran-kerja-dari-admin-ke-data-digital-creative)**
+
+---
+
 **Baca juga: [Pindah Karier Tapi CV Masih Terlihat Relevan? Ini Caranya](https://www.buatcv.id/pindah-karir-cv-tetap-relevan)**
 
 ---
