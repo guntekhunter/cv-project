@@ -1,5 +1,5 @@
 ---
-title: Dari Admin ke Data / Digital / Creative: Cara Menyusun CV-nya
+title: "Dari Admin ke Data / Digital / Creative: Cara Menyusun CV-nya"
 date: 17-04-2026
 category: tips
 id: tips

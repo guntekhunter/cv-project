@@ -1,6 +1,6 @@
 ---
 title: "Tertinggal dari Teman Saat Cari Kerja? Mulai dari CV yang Dilirik HRD"
-date: 7-12-2025
+date: 07-12-2025
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1765109842/artikel-buat-cv/Group_182_s4m2y5.webp

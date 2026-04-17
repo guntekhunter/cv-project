@@ -1,6 +1,6 @@
 ---
 title: Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilirik HRD
-date: 7-08-2025
+date: 07-08-2025
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1754581689/artikel-buat-cv/Mask_group_1_ahet4k.png

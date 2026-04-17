@@ -1,6 +1,6 @@
 ---
 title: Contoh CV Tanpa Pengalaman Kerja tapi Tetap Meyakinkan
-date: 7-01-2026
+date: 07-01-2026
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1767791244/artikel-buat-cv/Group_199_ffyf1n.png

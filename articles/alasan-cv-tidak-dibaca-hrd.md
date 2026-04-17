@@ -1,6 +1,6 @@
 ---
 title: Kenapa HRD Jarang Balas? Ini Penjelasan dari Sisi Mereka
-date: 5-12-2025
+date: 05-12-2025
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1764949291/artikel-buat-cv/Group_181_zyswmm.webp
