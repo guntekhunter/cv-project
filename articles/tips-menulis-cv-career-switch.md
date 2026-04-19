@@ -11,7 +11,7 @@ metadata: Belum punya pengalaman kerja formal? Tenang, pengalaman non-formal kam
 
 Berpindah industri itu bukan hal aneh lagi. Sekarang makin banyak orang yang memilih **career switch** karena perubahan tren pekerjaan, teknologi baru, atau sekadar ingin cari suasana yang lebih cocok. Tapi satu hal yang sering bikin bingung adalah:
 
-> “Gimana cara bikin CV biar tetap terlihat relevan di industri baru?”
+> "Gimana cara bikin CV biar tetap terlihat relevan di industri baru?"
 
 Yup, itu tantangan klasik. Tapi tenang, kamu bisa menyiasatinya dengan cara yang tepat. Yuk bahas satu per satu.
 
@@ -23,7 +23,7 @@ Baca juga: [Cara Menyusun Deskripsi Diri (Professional Summary) di CV Biar Dilir
 
 Dulu, pindah industri dianggap langkah berisiko. Sekarang, justru banyak yang melakukannya demi kesempatan baru — entah karena ingin belajar hal baru, merasa stuck di pekerjaan lama, atau ingin menyesuaikan passion dengan karier.
 
-Masalahnya, pengalaman di industri lama sering kali nggak terlihat nyambung di atas kertas. Nah, di sinilah **CV** berperan penting sebagai alat buat “menceritakan ulang” perjalanan kariermu dari sudut pandang baru.
+Masalahnya, pengalaman di industri lama sering kali nggak terlihat nyambung di atas kertas. Nah, di sinilah **CV** berperan penting sebagai alat buat "menceritakan ulang" perjalanan kariermu dari sudut pandang baru.
 
 ---
 
@@ -74,6 +74,8 @@ Format ini membantu kamu menonjolkan kemampuan dan pencapaian di bagian atas, ba
 
 Kamu juga bisa menambahkan bagian **Career Summary** di awal untuk menjelaskan alasan berpindah industri dan apa nilai tambah yang kamu bawa.
 
+Baca juga: [Takut HRD Nolak Career Switch? 12 Tips Perbaiki CV dari Sini](https://www.buatcv.id/cara-perbaiki-cv-untuk-switch-karir)
+
 ---
 
 ## Tambahkan Pengalaman Pendukung
@@ -84,7 +86,7 @@ Belum punya pengalaman langsung di industri baru? No problem. Kamu bisa mulai da
 - Kerjakan proyek freelance atau volunteer.
 - Buat proyek pribadi yang relevan (misal: desain portofolio, kelola akun media sosial, bangun website kecil, dll).
 
-Masukkan semua itu di bagian **“Proyek Relevan”** di CV-mu. Ini bukti konkret kalau kamu serius dan sudah mulai beradaptasi.
+Masukkan semua itu di bagian **"Proyek Relevan"** di CV-mu. Ini bukti konkret kalau kamu serius dan sudah mulai beradaptasi.
 
 ---
 
@@ -92,14 +94,14 @@ Baca juga: [Kesalahan Fatal yang Bikin CV Ditolak HRD](https://www.buatcv.id/kes
 
 ## Gunakan Bahasa dan Kata Kunci Industri Baru
 
-Banyak perusahaan sekarang pakai sistem ATS (_Applicant Tracking System_), jadi CV kamu perlu “ramah mesin.”  
+Banyak perusahaan sekarang pakai sistem ATS (_Applicant Tracking System_), jadi CV kamu perlu "ramah mesin."  
 Caranya? Gunakan kata kunci yang relevan dari lowongan pekerjaan yang kamu incar.
 
 Contoh:
 
-- “Laporan penjualan” → “Growth report”
-- “Pelanggan” → “Klien”
-- “Strategi pemasaran” → “Marketing campaign planning”
+- "Laporan penjualan" → "Growth report"
+- "Pelanggan" → "Klien"
+- "Strategi pemasaran" → "Marketing campaign planning"
 
 Gunakan istilah yang biasa dipakai di industri baru agar CV-mu bisa lolos screening otomatis.
 

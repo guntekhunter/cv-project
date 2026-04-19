@@ -131,6 +131,10 @@ Jadi kalau kamu lagi **pindah karir**, itu bukan kelemahan—justru bisa jadi ni
 
 ---
 
+**Baca juga: [Takut HRD Nolak Career Switch? 12 Tips Perbaiki CV dari Sini](https://www.buatcv.id/cara-perbaiki-cv-untuk-switch-karir)**
+
+---
+
 ## Penutup
 
 **Pindah karir** bukan berarti harus mulai dari nol. Kamu tetap membawa pengalaman, skill, dan value yang bisa diterapkan di bidang baru.

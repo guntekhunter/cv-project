@@ -140,6 +140,10 @@ Dan di situlah peluang kamu terbuka.
 
 ---
 
+**Baca juga: [Takut HRD Nolak Career Switch? 12 Tips Perbaiki CV dari Sini](https://www.buatcv.id/cara-perbaiki-cv-untuk-switch-karir)**
+
+---
+
 ## Kesimpulan
 
 Pengalaman kerja yang tidak nyambung bukan berarti tidak berguna.

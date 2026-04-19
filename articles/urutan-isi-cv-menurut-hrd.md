@@ -25,7 +25,7 @@ Artikel ini membahas urutan isi CV yang benar menurut cara kerja **[HRD](https:/
 
 ## Kenapa Template CV Lama Kurang Efektif?
 
-Kebanyakan **[template cv](https://www.buatcv.id/buat-cv-online-gratis)** di internet dibuat dengan pola “satu format untuk semua orang”.
+Kebanyakan **[template cv](https://www.buatcv.id/buat-cv-online-gratis)** di internet dibuat dengan pola "satu format untuk semua orang".
 
 Padahal:
 
@@ -131,7 +131,7 @@ Kalau kamu pindah bidang, pengalaman lama belum tentu relevan.
 4. Pengalaman kerja lama (pendukung)
 5. Pendidikan
 
-Fokus pada **bukti kemampuan**, bukan format kaku ala template umum.
+Fokus pada **bukti kemampuan**, bukan format kaku ala template umum. Pelajari juga [cara memperbaiki CV khusus untuk switch karir](https://www.buatcv.id/cara-perbaiki-cv-untuk-switch-karir) agar HRD tidak langsung melewati lamaranmu.
 
 ---
 
