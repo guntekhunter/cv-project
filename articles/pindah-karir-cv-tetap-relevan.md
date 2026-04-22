@@ -135,6 +135,10 @@ Jadi kalau kamu lagi **pindah karir**, itu bukan kelemahan—justru bisa jadi ni
 
 ---
 
+**Baca juga: [Career Switch Tanpa Pengalaman Langsung: Apa yang Bisa Ditulis di CV?](https://www.buatcv.id/career-switch-tanpa-pengalaman-di-cv)**
+
+---
+
 ## Penutup
 
 **Pindah karir** bukan berarti harus mulai dari nol. Kamu tetap membawa pengalaman, skill, dan value yang bisa diterapkan di bidang baru.

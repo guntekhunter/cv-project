@@ -146,6 +146,10 @@ Yang dinilai bukan cuma sertifikatnya, tapi:
 
 Baca juga: [Cara Menyusun Urutan Informasi CV yang Mudah Dibaca HRD](https://www.buatcv.id/cara-menyusun-cv-yang-mudah-dibaca-hrd)
 
+**Baca juga: [Career Switch Tanpa Pengalaman Langsung: Apa yang Bisa Ditulis di CV?](https://www.buatcv.id/career-switch-tanpa-pengalaman-di-cv)**
+
+---
+
 ## Kesimpulan
 
 Jadi, **apakah sertifikat online perlu dicantumkan di CV?**

@@ -144,6 +144,10 @@ Dan di situlah peluang kamu terbuka.
 
 ---
 
+**Baca juga: [Career Switch Tanpa Pengalaman Langsung: Apa yang Bisa Ditulis di CV?](https://www.buatcv.id/career-switch-tanpa-pengalaman-di-cv)**
+
+---
+
 ## Kesimpulan
 
 Pengalaman kerja yang tidak nyambung bukan berarti tidak berguna.

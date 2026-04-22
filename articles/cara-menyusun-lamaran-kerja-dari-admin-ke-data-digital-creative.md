@@ -174,6 +174,10 @@ Jika ingin berhasil switch career, maka **cara menyusun lamaran kerja** harus di
 
 ---
 
+**Baca juga: [Career Switch Tanpa Pengalaman Langsung: Apa yang Bisa Ditulis di CV?](https://www.buatcv.id/career-switch-tanpa-pengalaman-di-cv)**
+
+---
+
 ## Penutup
 
 Pindah dari admin ke data, digital, atau creative bukan soal keberuntungan, tapi soal positioning.
