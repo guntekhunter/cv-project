@@ -136,7 +136,7 @@ Portfolio akan meningkatkan peluang kamu dibanding hanya CV biasa.
 
 ### 6. Gunakan Kata Kunci yang Tepat
 
-CV juga perlu keyword agar [lolos sistem ATS](https://www.buatcv.id/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd).
+CV juga perlu keyword agar [lolos sistem ATS](https://www.buatcv.id/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd). Perlu kamu ketahui juga [alasan kenapa CV yang sama bisa lolos di satu lowongan tapi gagal di lainnya](https://www.buatcv.id/alasan-cv-tidak-lolos-di-setiap-lowongan) — seringkali penyebabnya justru keyword yang tidak cocok.
 
 Contoh keyword:
 - Data reporting  

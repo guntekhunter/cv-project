@@ -60,7 +60,7 @@ Masalahnya, **banyak CV tereliminasi sebelum sampai ke HRD**, hanya karena:
 
 Skill kamu bisa sangat relevan, tetapi **kalau CV tidak lolos ATS, HRD bahkan tidak pernah melihatnya**.
 
-ATS bukan musuh — tapi kamu perlu memahami cara kerjanya.
+ATS bukan musuh — tapi kamu perlu memahami cara kerjanya. Ini juga menjadi salah satu [alasan kenapa CV yang sama bisa lolos di satu lowongan tapi gagal di lainnya](https://www.buatcv.id/alasan-cv-tidak-lolos-di-setiap-lowongan).
 
 ---
 

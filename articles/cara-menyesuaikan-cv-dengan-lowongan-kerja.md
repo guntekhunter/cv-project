@@ -93,6 +93,8 @@ Nggak perlu bikin dari nol, cukup:
 - Urutkan ulang pengalaman
 - Sesuaikan skill
 
+Ketahui lebih lanjut [kenapa CV yang sama bisa lolos di satu lowongan tapi gagal di lainnya](https://www.buatcv.id/alasan-cv-tidak-lolos-di-setiap-lowongan) agar kamu paham pentingnya menyesuaikan CV setiap kali melamar.
+
 ---
 
 Baca juga: [Perlukah Mencantumkan IPK di CV? Ini Pertimbangannya](https://www.buatcv.id/ipk-di-cv-perlu-atau-tidak)

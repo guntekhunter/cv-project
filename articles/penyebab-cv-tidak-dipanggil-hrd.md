@@ -78,7 +78,7 @@ Jika kamu melamar posisi seperti:
 
 HRD akan mencari kata kunci yang berbeda di CV kamu.
 
-Jika CV tidak relevan dengan posisi yang dilamar, kemungkinan besar HRD akan langsung melewatinya. Inilah salah satu alasan **kenapa lamaran kerja tidak dipanggil interview**.
+Jika CV tidak relevan dengan posisi yang dilamar, kemungkinan besar HRD akan langsung melewatinya. Inilah salah satu alasan **kenapa lamaran kerja tidak dipanggil interview**. Pahami lebih dalam [alasan kenapa CV yang sama bisa lolos di satu lowongan tapi gagal di lainnya](https://www.buatcv.id/alasan-cv-tidak-lolos-di-setiap-lowongan).
 
 ---
 

@@ -8,8 +8,7 @@ metadata: Panduan lengkap bagaimana cara agar CV terbaca ATS dan HRD dengan stra
 ---
 ![Ilustrasi Trik Pakai Kata Kunci Biar CV Gampang Kebaca HRD & ATS](https://res.cloudinary.com/unm/image/upload/v1759328196/artikel-buat-cv/Group_151-min_umngfn.png)
 
-
-Pernahkah kamu bertanya-tanya **“kenapa lamaran kerja saya nggak ada balasan?”** Padahal CV sudah rapi, desain keren, bahkan pengalaman kerja pun mumpuni. Nah, bisa jadi masalahnya ada di **kata kunci (keyword)** yang kamu gunakan.
+Pernahkah kamu bertanya-tanya **"kenapa lamaran kerja saya nggak ada balasan?"** Padahal CV sudah rapi, desain keren, bahkan pengalaman kerja pun mumpuni. Nah, bisa jadi masalahnya ada di **kata kunci (keyword)** yang kamu gunakan.
 
 Bayangkan CV seperti profil media sosial. Kalau kata kuncinya nggak sesuai, algoritma **ATS (Applicant Tracking System)** dan juga HRD tidak akan menemukan kamu. Di artikel ini, kita akan bahas **bagaimana cara agar CV terbaca ATS dan HRD** dengan penggunaan keyword yang tepat, tanpa ribet.
 
@@ -17,26 +16,27 @@ Baca juga: [Cek Efektivitas CV Online, Lihat Seberapa HRD Tertarik Sama Kamu](ht
 
 ## Kenapa Keyword Itu Penting di CV?
 
-Bayangkan kamu HRD yang lagi cari **“Digital Marketing Specialist”**. Kamu buka ratusan CV, tentu kamu akan pakai **filter keyword** seperti _SEO, Google Ads, Content Marketing_. Nah, kalau di CV kamu nggak ada kata-kata itu, otomatis CV kamu bisa “tersaring” sebelum sempat dibaca manusia.
+Bayangkan kamu HRD yang lagi cari **"Digital Marketing Specialist"**. Kamu buka ratusan CV, tentu kamu akan pakai **filter keyword** seperti _SEO, Google Ads, Content Marketing_. Nah, kalau di CV kamu nggak ada kata-kata itu, otomatis CV kamu bisa "tersaring" sebelum sempat dibaca manusia.
 
-Itulah sebabnya, memahami **bagaimana cara agar CV terbaca ATS dan HRD** lewat keyword adalah kunci agar peluang lolos semakin besar.
+Itulah sebabnya, memahami **bagaimana cara agar CV terbaca ATS dan HRD** lewat keyword adalah kunci agar peluang lolos semakin besar. Pahami juga [kenapa CV yang sama bisa lolos di satu lowongan tapi gagal di lainnya](https://www.buatcv.id/alasan-cv-tidak-lolos-di-setiap-lowongan) — seringkali penyebabnya ada di keyword yang tidak tepat.
 
 ---
 
 ## Bagaimana ATS Membaca CV?
 
-ATS itu ibarat mesin pencari. Sama seperti Google, dia “membaca” teks dalam CV untuk menemukan kecocokan dengan deskripsi pekerjaan.  
+ATS itu ibarat mesin pencari. Sama seperti Google, dia "membaca" teks dalam CV untuk menemukan kecocokan dengan deskripsi pekerjaan.  
 Kalau lowongan menulis:
 
-- “Menguasai SEO”
-- “Mampu menjalankan kampanye Google Ads”
-- “Pengalaman minimal 2 tahun di Digital Marketing”
+- "Menguasai SEO"
+- "Mampu menjalankan kampanye Google Ads"
+- "Pengalaman minimal 2 tahun di Digital Marketing"
 
-Maka ATS akan mencari CV yang mengandung keyword tersebut. Kalau tidak ada? CV kamu bisa langsung “menghilang” dari radar HRD.
+Maka ATS akan mencari CV yang mengandung keyword tersebut. Kalau tidak ada? CV kamu bisa langsung "menghilang" dari radar HRD.
 
 Baca juga: [Perlukah Foto di CV? Kapan Harus Pakai dan Kapan Tidak](https://www.buatcv.id/foto-di-cv)
 
 ---
+
 
 ## Tips Menentukan Keyword untuk CV
 
