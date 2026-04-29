@@ -158,7 +158,7 @@ Baca juga: [Cara Menonjolkan Hasil Pekerjaan (Achievements) di CV Biar Lebih Kre
 
 Menyusun CV yang relevan dengan bidang pekerjaan adalah langkah penting agar rekruter langsung melihat potensi kamu. Dengan menampilkan skill, pengalaman, dan gaya yang sesuai bidang — CV kamu tidak hanya menarik perhatian, tapi juga menunjukkan bahwa kamu **memahami kebutuhan industri tersebut**.
 
-Sudah tahu cara menyesuaikan CV untuk bidang yang kamu tuju?  
+Sudah tahu [cara menyesuaikan CV dengan deskripsi lowongan](https://www.buatcv.id/format-cv-ats-cara-menyesuaikan-dengan-deskripsi-lowongan) untuk bidang yang kamu tuju?  
 Sekarang waktunya **praktek langsung!**
 
 Kunjungi **[buatcv.id](https://buatcv.id)** dan gunakan template modern yang bisa kamu sesuaikan untuk IT, Marketing, Keuangan, maupun bidang Kreatif.  

@@ -155,7 +155,7 @@ Beberapa **kesalahan dalam membuat CV** yang paling sering terjadi antara lain:
 
 - Terlalu fokus pada desain  
 - Tidak menunjukkan pencapaian  
-- Tidak menyesuaikan CV dengan posisi yang dilamar  
+- Tidak [menyesuaikan CV dengan posisi yang dilamar](https://www.buatcv.id/format-cv-ats-cara-menyesuaikan-dengan-deskripsi-lowongan)  
 - Tidak ramah ATS  
 - Terlalu banyak informasi tidak relevan  
 - Tidak menyertakan portofolio  

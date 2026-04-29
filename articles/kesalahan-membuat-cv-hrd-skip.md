@@ -105,7 +105,7 @@ Menampilkan IPK tanpa strategi juga termasuk [**kesalahan membuat CV**](https://
 
 ---
 
-## 5. Tidak Menyesuaikan CV dengan Posisi yang Dilamar
+## 5. Tidak [Menyesuaikan CV dengan Posisi yang Dilamar](https://www.buatcv.id/format-cv-ats-cara-menyesuaikan-dengan-deskripsi-lowongan)
 
 Mengirim satu CV untuk semua lowongan adalah kesalahan fatal.
 
