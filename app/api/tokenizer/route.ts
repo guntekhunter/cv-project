@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     });
 
     let snap = new Midtrans.Snap({
-      isProduction: false,
+      isProduction: true,
       serverKey: (process.env.SECRET || "").trim(),
       clientKey: (process.env.NEXT_PUBLIC_CLIENT || "").trim(),
     });
