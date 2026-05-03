@@ -95,8 +95,11 @@ export default function ModalSubscription() {
 
         const res = await editSubscription(data);
 
-        if (res?.data?.data?.id) {
-          localStorage.setItem("subscription_id", res.data.data.id);
+        const responseData = res?.data?.data;
+        const newSubscriptionId = Array.isArray(responseData) ? responseData[0]?.id : responseData?.id;
+
+        if (newSubscriptionId) {
+          localStorage.setItem("subscription_id", newSubscriptionId);
         }
 
         // read flags here instead of waiting for settlement
@@ -129,10 +132,6 @@ export default function ModalSubscription() {
         }
         route.replace(goTo); // redirect immediately
       } else {
-        // Guard against multiple clicks
-        if (loadingPlan !== null) return;
-        setLoadingPlan(type);
-
         // PLAN > 1 → handle payment
         const payload = {
           id: userId,
@@ -153,9 +152,12 @@ export default function ModalSubscription() {
           };
 
           const res = await editSubscription(data);
-          if (res?.data?.data?.id) {
-            localStorage.setItem("subscription_id", res.data.data.id);
-            subscriptionId = res.data.data.id;
+          const responseData = res?.data?.data;
+          const newSubscriptionId = Array.isArray(responseData) ? responseData[0]?.id : responseData?.id;
+
+          if (newSubscriptionId) {
+            localStorage.setItem("subscription_id", newSubscriptionId);
+            subscriptionId = newSubscriptionId;
           }
         }
 
@@ -225,22 +227,22 @@ export default function ModalSubscription() {
   };
 
   useEffect(() => {
-    // sandbox
-    // const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
-
     // productions
     const snapScript = "https://app.sandbox.midtrans.com/snap/snap.js";
     const clientKey = process.env.NEXT_PUBLIC_CLIENT?.trim() ?? "";
 
-    const script = document.createElement("script");
-    script.src = snapScript;
-    script.setAttribute("data-client-key", clientKey);
-    script.async = true;
+    let script = document.querySelector(`script[src="${snapScript}"]`) as HTMLScriptElement;
 
-    document.body.appendChild(script);
+    if (!script) {
+      script = document.createElement("script");
+      script.src = snapScript;
+      script.setAttribute("data-client-key", clientKey);
+      script.async = true;
+      document.body.appendChild(script);
+    }
 
     return () => {
-      document.body.removeChild(script);
+      // Do not remove the script to prevent cancelling the download during re-renders
     };
   }, []);
 
