@@ -147,6 +147,8 @@ Hindari file scan atau PDF dari gambar.
 
 Baca juga: [Apa Bedanya CV Remote/Freelance dengan CV Kantoran Biasa?](https://www.buatcv.id/cv-remote-vs-kantoran)
 
+Baca juga: [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](https://www.buatcv.id/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)
+
 ## **Penutup**
 
 Tujuan utama dari sebuah CV adalah menyampaikan informasi secara jelas dan cepat. Karena itu, **cv simple** memberikan banyak keuntungan: lebih cepat dibaca HRD, lebih mudah lolos ATS, dan tetap terlihat profesional tanpa harus memakai desain berlebihan.

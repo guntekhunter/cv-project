@@ -68,8 +68,8 @@ Bikin CV aja belum cukup. Kamu juga perlu trik biar CV dilirik HRD:
 - Gunakan bahasa profesional tapi tetap mudah dipahami.
 - Sesuaikan isi CV dengan posisi yang kamu lamar (jangan pakai satu CV buat semua lowongan).
 - Tulis pencapaian, bukan cuma deskripsi kerja. Contoh:  
-  ✔ “Berhasil meningkatkan penjualan 30% dalam 6 bulan”  
-  ❌ “Bertanggung jawab atas penjualan”
+  ✔ "Berhasil meningkatkan penjualan 30% dalam 6 bulan"  
+  ❌ "Bertanggung jawab atas penjualan"
 - Selalu cek typo & format sebelum download.
 
 ---
@@ -95,4 +95,5 @@ Bikin CV di 2025 tuh gampang banget. Dengan **platform CV online gratis**, kamu 
 Kalau penasaran, langsung aja cobain **[buatcv.id](https://buatcv.id)** dan buat CV online gratismu sekarang juga! 🚀
 
 📌 Jangan lupa baca juga:  
+👉 [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](https://www.buatcv.id/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)
 👉 [Cara Bikin CV Lamaran Kerja yang Menarik Perhatian HRD](#)

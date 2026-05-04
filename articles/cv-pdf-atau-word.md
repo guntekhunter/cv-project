@@ -51,6 +51,8 @@ Meski PDF populer, **CV Word** masih sering diminta. Beberapa HRD lebih suka Wor
 - Kalau tidak disebutkan, aman pilih PDF.
 - Simpan dua versi CV: PDF dan Word, jadi bisa fleksibel sesuai kebutuhan.
 
+👉 Baca juga: [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](https://www.buatcv.id/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)
+
 👉 Baca juga: [Panduan Lengkap Menggunakan Kata Kunci (Keyword) agar CV Lebih Mudah Terdeteksi HRD & ATS](https://www.buatcv.id/bagaimana-cara-agar-cv-terbaca-ats-dan-hrd)
 
 ## Rekomendasi Sumber Tambahan

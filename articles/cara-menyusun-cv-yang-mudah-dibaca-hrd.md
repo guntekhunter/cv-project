@@ -175,6 +175,8 @@ Kalau kamu sudah paham **cara menyusun CV yang benar**, peluang dipanggil interv
 
 Baca juga: [Perlukah Mencantumkan IPK di CV? Ini Pertimbangannya](https://www.buatcv.id/ipk-di-cv-perlu-atau-tidak)
 
+Baca juga: [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](https://www.buatcv.id/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)
+
 ## Kesimpulan
 
 Cara menyusun CV bukan soal desain yang keren saja, tapi **alur informasi yang jelas dan logis**.  

@@ -38,6 +38,8 @@ Baca juga: [Kesalahan Umum dalam Cara Menulis Skill di CV](https://www.buatcv.id
 5. **Mudah Dibagikan**  
    CV online bisa langsung diunduh dalam format PDF atau dibagikan melalui email, LinkedIn, atau platform lamaran kerja lainnya.
 
+Baca juga: [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](https://www.buatcv.id/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)
+
 Baca juga: [Perlukah Foto di CV? Kapan Harus Pakai dan Kapan Tidak](https://www.buatcv.id/foto-di-cv)
 
 ## Tips Membuat CV Online yang Menarik
