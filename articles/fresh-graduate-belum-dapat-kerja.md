@@ -139,4 +139,4 @@ Baca juga: [Panduan Menyusun CV untuk Bidang Spesifik (IT, Marketing, Keuangan, 
 
 ## Catatan Tambahan
 
-Kalau kamu sedang memperbaiki CV dan ingin tampil lebih rapi serta ATS-friendly, pastikan CV-mu benar-benar mencerminkan kemampuanmu — bukan sekadar formalitas.
+Kalau kamu sedang [memperbaiki CV](/articles/cara-memperbaiki-cv-yang-sepi-interview) dan ingin tampil lebih rapi serta ATS-friendly, pastikan CV-mu benar-benar mencerminkan kemampuanmu — bukan sekadar formalitas.

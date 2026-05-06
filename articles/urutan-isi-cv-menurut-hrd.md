@@ -131,7 +131,7 @@ Kalau kamu pindah bidang, pengalaman lama belum tentu relevan.
 4. Pengalaman kerja lama (pendukung)
 5. Pendidikan
 
-Fokus pada **bukti kemampuan**, bukan format kaku ala template umum. Pelajari juga [cara memperbaiki CV khusus untuk switch karir](https://www.buatcv.id/cara-perbaiki-cv-untuk-switch-karir) agar HRD tidak langsung melewati lamaranmu.
+Fokus pada **bukti kemampuan**, bukan format kaku ala template umum. Pelajari juga [cara memperbaiki CV agar lebih relevan](/articles/cara-memperbaiki-cv-yang-sepi-interview) agar HRD tidak langsung melewati lamaranmu.
 
 ---
 
