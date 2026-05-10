@@ -1,6 +1,6 @@
 ---
 title: "Sudah Kirim Banyak CV Tapi Sepi? Coba Audit CV-mu"
-date: 05-06-2026
+date: 06-05-2026
 category: tips
 id: tips
 image: https://res.cloudinary.com/unm/image/upload/v1778074758/artikel-buat-cv/Group_247_11zon_dxb2mo.webp
