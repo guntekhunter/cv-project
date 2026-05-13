@@ -198,6 +198,8 @@ Mulai sekarang, ubah pendekatan kamu:
 
 Dengan menerapkan **cara memperbaiki CV** di atas, peluang kamu untuk dipanggil interview akan jauh lebih besar.
 
+Dan setelah CV siap, jangan lupa lakukan [ceklist sebelum kirim CV ke HRD](/articles/ceklist-sebelum-kirim-cv-ke-hrd) supaya tidak ada detail penting yang terlewat sebelum apply.
+
 ---
 
 **Baca juga: [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](/articles/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)**

@@ -176,4 +176,6 @@ Kalau CV kamu terasa “biasa”, jangan langsung menyalahkan pengalaman atau ke
 
 Perbaikan kecil di **bagian dari CV** yang tepat bisa membuat perbedaan besar dalam peluang dipanggil interview.
 
+Setelah semua bagian sudah rapi, jangan lupa lakukan juga [ceklist sebelum kirim CV ke HRD](/articles/ceklist-sebelum-kirim-cv-ke-hrd) agar kamu tidak melewatkan detail penting sebelum apply.
+
 Mulai evaluasi sekarang, rapikan setiap **bagian bagian CV**, dan pastikan semuanya benar-benar bekerja untuk “menjual” kemampuan kamu.

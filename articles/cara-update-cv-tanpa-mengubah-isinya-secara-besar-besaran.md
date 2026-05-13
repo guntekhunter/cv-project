@@ -108,3 +108,5 @@ Padahal dengan sedikit penyesuaian:
 Memahami **cara update CV** dengan benar bisa meningkatkan peluang dipanggil interview tanpa harus repot membuat CV baru terus-menerus.
 
 Kalau kamu sedang aktif mencari kerja, mulai biasakan menyesuaikan CV berdasarkan posisi yang dilamar. Perubahan kecil bisa memberi perbedaan besar pada hasil lamaranmu.
+
+Setelah CV siap, pastikan juga kamu melakukan [ceklist sebelum kirim CV ke HRD](/articles/ceklist-sebelum-kirim-cv-ke-hrd) agar tidak ada hal kecil yang terlewat sebelum apply.
