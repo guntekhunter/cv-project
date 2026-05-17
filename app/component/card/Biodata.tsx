@@ -202,17 +202,32 @@ export default function Biodata({
           <div className="space-y-[.5rem]">
             <Label name="Foto" />
             {biodata.photo ? (
-              <div>
+              <div className="relative group w-40 h-40 md:w-56 md:h-56">
                 <button
-                  className="w-[1rem] transition-transform duration-300 hover:scale-110"
+                  type="button"
+                  className="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white rounded-full p-2 shadow-lg transition-all duration-300 z-10 hover:scale-110 flex items-center justify-center"
                   onClick={cancelImage}
+                  title="Hapus Foto"
                 >
-                  <img src="/close.png" alt="" className="w-1rem" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2.5}
+                    stroke="currentColor"
+                    className="w-3.5 h-3.5"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
                 </button>
                 <img
                   src={biodata.photo}
                   alt="Uploaded preview"
-                  className="md:w-64 md:h-64 w-full h-50 object-cover rounded-lg"
+                  className="w-full h-full object-cover rounded-2xl shadow-md border border-gray-100 group-hover:shadow-lg transition-all duration-300"
                 />
               </div>
             ) : (
@@ -226,8 +241,11 @@ export default function Biodata({
                     setInternetDisconnected={setInternetDisconnected}
                   />
                 ) : (
-                  <div className="md:w-[30%] md:h-[10rem] w-full h-[10rem] rounded-[1rem] border-[1px] flex items-center justify-center relative">
-                    <div className="w-8 h-8 border-4 border-t-transparent border-secondary rounded-full animate-spin"></div>
+                  <div className="md:w-[35%] md:h-[12rem] w-full h-[10rem] rounded-[1rem] border-2 border-dashed border-gray-200 flex flex-col items-center justify-center relative bg-gray-50/30">
+                    <div className="flex flex-col items-center gap-3">
+                      <div className="w-10 h-10 border-4 border-t-transparent border-secondary rounded-full animate-spin"></div>
+                      <p className="text-xs text-gray-500 font-medium">Mengunggah & Memproses...</p>
+                    </div>
                   </div>
                 )}
               </>
