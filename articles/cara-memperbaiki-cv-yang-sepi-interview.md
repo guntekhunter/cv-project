@@ -94,7 +94,7 @@ Misalnya:
 - Bukan cuma “mengelola media sosial”
 - Tapi: “meningkatkan engagement 120% dalam 3 bulan”
 
-Ini jauh lebih kuat.
+Ini jauh lebih kuat. Kalau kamu ingin tahu lebih lanjut tanda-tanda CV yang kurang optimal, cek juga artikel tentang [tanda-tanda CV yang kurang menjual di mata HRD](/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd).
 
 ---
 

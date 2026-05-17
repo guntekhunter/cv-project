@@ -15,6 +15,8 @@ Bisa jadi masalahnya bukan di pengalaman kerja kamu, tapi di detail kecil yang s
 
 Banyak pelamar langsung buru-buru apply tanpa benar-benar melakukan **ceklist sebelum kirim CV ke HRD**. Padahal, HRD sering menilai kandidat hanya dalam hitungan detik. Kalau CV terlihat kurang rapi, terlalu random, atau susah dibaca, peluangmu bisa langsung lewat begitu saja.
 
+Sebelum itu, pastikan kamu juga sudah tahu [tanda-tanda CV yang kurang menjual di mata HRD](/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd) agar tidak ada bagian penting yang terlewat.
+
 Nah, supaya CV kamu lebih siap dan punya peluang lebih besar dilirik recruiter, coba cek dulu 7 hal penting berikut ini.
 
 ---

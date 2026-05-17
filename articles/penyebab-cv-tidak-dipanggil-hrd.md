@@ -13,7 +13,7 @@ Banyak pencari kerja merasa CV mereka sudah bagus. Desain rapi, pengalaman kerja
 
 Kalau kamu mengalami hal yang sama, kemungkinan ada beberapa **kesalahan dalam membuat CV** yang sering tidak disadari. Hal-hal kecil ini bisa membuat CV kamu tidak dilirik HRD, bahkan tidak pernah sampai dibaca manusia karena gagal melewati sistem seleksi.
 
-Artikel ini akan membahas **penyebab CV tidak dipanggil HRD**, miskonsepsi yang sering terjadi, dan [cara memperbaiki CV agar dipanggil interview](/articles/cara-memperbaiki-cv-yang-sepi-interview).
+Artikel ini akan membahas **penyebab CV tidak dipanggil HRD**, miskonsepsi yang sering terjadi, dan [cara memperbaiki CV agar dipanggil interview](/articles/cara-memperbaiki-cv-yang-sepi-interview). Kamu juga bisa cek [tanda-tanda CV yang kurang menjual di mata HRD](/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd) untuk evaluasi lebih menyeluruh.
 
 ---
 

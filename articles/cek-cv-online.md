@@ -8,9 +8,6 @@ metadata: Cari tahu cara cek CV online agar kamu tahu seberapa menarik CV-mu di 
 ---
 ![Ilustrasi Cek Efektivitas CV Online, Lihat Seberapa HRD Tertarik Sama Kamu](https://res.cloudinary.com/unm/image/upload/v1759069318/artikel-buat-cv/Group_150_fg08u7.png)
 
-
-## 📖 Cerita Singkat: CV yang “Tak Pernah Dibalas”
-
 Bayangkan kamu seperti Rina. Sudah kirim CV ke banyak perusahaan, tapi belum ada panggilan interview. Rina sempat berpikir, “Apa CV-ku kurang menarik?”
 
 Kenyataannya, banyak pelamar seperti Rina. Mereka mengirim CV, tapi tidak pernah tahu apakah CV-nya efektif atau tidak. Padahal sekarang ada cara cepat untuk cek CV online dan tahu seberapa besar peluang CV kita dibaca HRD.
