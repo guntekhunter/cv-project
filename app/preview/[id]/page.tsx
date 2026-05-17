@@ -79,6 +79,29 @@ export default function Page(props: any) {
 
         const res = await getAllData(cvId, personalId);
 
+        if (res && res.data && res.data.cvData) {
+          const cvOwnerId = res.data.cvData.user_id;
+
+          if (cvOwnerId) {
+            const storedUser = localStorage.getItem("user");
+            let currentUserId = null;
+            if (storedUser) {
+              try {
+                const userObj = JSON.parse(storedUser);
+                currentUserId = typeof userObj === "object" ? userObj.id : userObj;
+              } catch (e) {
+                console.error("Invalid user data in localStorage:", e);
+              }
+            }
+
+            if (!currentUserId || Number(currentUserId) !== Number(cvOwnerId)) {
+              alert("Anda tidak memiliki akses ke CV ini.");
+              window.location.href = "/dashboard";
+              return;
+            }
+          }
+        }
+
         setType(res?.data.cvData.type);
 
         if (res?.data?.biodata?.photo) {
