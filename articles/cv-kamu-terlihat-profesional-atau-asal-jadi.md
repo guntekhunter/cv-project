@@ -1,13 +1,13 @@
 ---
 title: 'CV Kamu Terlihat Profesional atau Asal Jadi? Ini Pembeda Utamanya'
-date: 05-20-2026
+date: 16-05-2026
 category: tips
 id: tips
-image: https://res.cloudinary.com/unm/image/upload/v1760536840/artikel-buat-cv/Group_157_1_k6rvnq.png
+image: https://res.cloudinary.com/unm/image/upload/v1779287009/artikel-buat-cv/Group_253_11zon_uvjhtk.webp
 metadata: Masih bikin CV asal jadi? Pelajari perbedaan CV profesional dan CV biasa, termasuk cara menggunakan AI dengan benar agar CV lebih menarik di mata HRD.
 
 ---
-![CV Kamu Terlihat Profesional atau Asal Jadi? Ini Pembeda Utamanya](https://res.cloudinary.com/unm/image/upload/v1760536840/artikel-buat-cv/Group_157_1_k6rvnq.png)
+![CV Kamu Terlihat Profesional atau Asal Jadi? Ini Pembeda Utamanya](https://res.cloudinary.com/unm/image/upload/v1779287009/artikel-buat-cv/Group_253_11zon_uvjhtk.webp)
 
 
 Banyak orang merasa sudah punya CV yang “bagus” hanya karena desainnya keren atau warnanya estetik. Padahal di mata HRD, CV bukan soal siapa yang paling ramai desainnya, tapi siapa yang paling jelas menunjukkan value dirinya.
