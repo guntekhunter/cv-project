@@ -9,7 +9,7 @@ metadata: Pelajari cara update CV tanpa harus membuat ulang dari awal. Optimalka
 ![Cara Update CV Tanpa Mengubah Isinya Secara Besar-Besaran](https://res.cloudinary.com/unm/image/upload/v1778417822/artikel-buat-cv/Group_248_11zon_c6wo83.webp)
 
 
-Mencari kerja sekarang bukan cuma soal kirim CV sebanyak-banyaknya. Banyak perusahaan sudah memakai [sistem ATS (Applicant Tracking System)](/articles/cv-ats-friendly) untuk menyaring kandidat sebelum CV dibaca HRD secara langsung. Karena itu, penting untuk memahami **cara update CV** tanpa harus membuat ulang semuanya dari nol setiap kali ingin [melamar pekerjaan](/articles/strategi-mencari-kerja).
+Mencari kerja sekarang bukan cuma soal kirim CV sebanyak-banyaknya. Banyak perusahaan sudah memakai [sistem ATS (Applicant Tracking System)](https://www.buatcv.id/articles/cv-ats-friendly) untuk menyaring kandidat sebelum CV dibaca HRD secara langsung. Karena itu, penting untuk memahami **cara update CV** tanpa harus membuat ulang semuanya dari nol setiap kali ingin [melamar pekerjaan](https://www.buatcv.id/articles/strategi-mencari-kerja).
 
 Masalahnya, kalau kamu melamar ke banyak perusahaan sekaligus, mengubah seluruh isi CV satu per satu tentu melelahkan. Belum lagi kalau posisi yang dilamar berbeda-beda. Akibatnya, banyak pelamar akhirnya memakai satu CV yang sama untuk semua lowongan, padahal kebutuhan setiap perusahaan bisa berbeda.
 
@@ -34,7 +34,7 @@ Agar proses melamar pekerjaan lebih cepat, kamu hanya perlu mengedit bagian tert
 
 ### 1. Ubah Ringkasan Profil
 
-Bagian profil atau [deskripsi singkat](/articles/cara-menulis-ringkasan-diri-di-cv) di atas CV sangat penting karena sering menjadi bagian pertama yang dibaca ATS maupun HRD.
+Bagian profil atau [deskripsi singkat](https://www.buatcv.id/articles/cara-menulis-ringkasan-diri-di-cv) di atas CV sangat penting karena sering menjadi bagian pertama yang dibaca ATS maupun HRD.
 
 Contoh:
 
@@ -48,7 +48,7 @@ Perubahan kecil seperti ini membuat CV terasa lebih nyambung dengan lowongan yan
 
 ## 2. Sesuaikan Kata Kunci Skill
 
-Tidak perlu menambah [skill](/articles/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly) palsu. Cukup gunakan istilah yang memang relevan dan sesuai pengalamanmu.
+Tidak perlu menambah [skill](https://www.buatcv.id/articles/cara-menulis-skill-di-cv-yang-menarik-dan-ats-friendly) palsu. Cukup gunakan istilah yang memang relevan dan sesuai pengalamanmu.
 
 Contohnya:
 - “Editing Video” bisa diubah menjadi “Video Editing untuk Konten Sosial Media”
@@ -58,7 +58,7 @@ Cara ini membantu ATS memahami kemampuanmu lebih baik.
 
 ## 3. Fokuskan Pengalaman yang Relevan
 
-Kalau kamu punya banyak [pengalaman organisasi](/articles/pentingnya-pengalaman-organisasi-di-cv-dan-cara-menuliskannya), [magang](/articles/cara-menjelaskan-pengalaman-magang-di-cv), atau freelance, tampilkan yang paling berhubungan dengan posisi yang dilamar.
+Kalau kamu punya banyak [pengalaman organisasi](https://www.buatcv.id/articles/pentingnya-pengalaman-organisasi-di-cv-dan-cara-menuliskannya), [magang](https://www.buatcv.id/articles/cara-menjelaskan-pengalaman-magang-di-cv), atau freelance, tampilkan yang paling berhubungan dengan posisi yang dilamar.
 
 HRD biasanya lebih tertarik pada pengalaman yang terasa relevan dibanding daftar panjang aktivitas yang tidak berkaitan.
 
@@ -72,7 +72,7 @@ Padahal CV yang efektif justru:
 - Mudah dipahami
 - Mengandung kata kunci yang relevan
 
-Ini penting terutama untuk **[cv fresh graduate](/articles/cv-fresh-graduate-tanpa-pengalaman)** yang belum memiliki banyak pengalaman kerja.
+Ini penting terutama untuk **[cv fresh graduate](https://www.buatcv.id/articles/cv-fresh-graduate-tanpa-pengalaman)** yang belum memiliki banyak pengalaman kerja.
 
 ## Cara Praktis Update CV untuk Banyak Perusahaan
 
@@ -92,7 +92,7 @@ Kamu cukup memasukkan informasi lowongan kerja, lalu AI akan membantu menyusun C
 
 ---
 
-**Baca juga: [Sudah Kirim Banyak CV Tapi Sepi? Coba Audit CV-mu](/articles/cara-memperbaiki-cv-yang-sepi-interview)**
+**Baca juga: [Sudah Kirim Banyak CV Tapi Sepi? Coba Audit CV-mu](https://www.buatcv.id/articles/cara-memperbaiki-cv-yang-sepi-interview)**
 
 ---
 
@@ -109,4 +109,4 @@ Memahami **cara update CV** dengan benar bisa meningkatkan peluang dipanggil int
 
 Kalau kamu sedang aktif mencari kerja, mulai biasakan menyesuaikan CV berdasarkan posisi yang dilamar. Perubahan kecil bisa memberi perbedaan besar pada hasil lamaranmu.
 
-Setelah CV siap, pastikan juga kamu melakukan [ceklist sebelum kirim CV ke HRD](/articles/ceklist-sebelum-kirim-cv-ke-hrd) agar tidak ada hal kecil yang terlewat sebelum apply.
+Setelah CV siap, pastikan juga kamu melakukan [ceklist sebelum kirim CV ke HRD](https://www.buatcv.id/articles/ceklist-sebelum-kirim-cv-ke-hrd) agar tidak ada hal kecil yang terlewat sebelum apply.

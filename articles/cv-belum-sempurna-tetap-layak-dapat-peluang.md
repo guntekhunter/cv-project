@@ -102,4 +102,4 @@ Baca juga: [12-hal-penting-ketika-membuat-cv](https://www.buatcv.id/12-hal-penti
 
 Jangan menunda langkah hanya karena merasa kurang. Kesempatan sering datang kepada mereka yang berani melangkah lebih dulu.
 
-Kalau belum punya CV atau mau [update cv](/articles/cara-update-cv-tanpa-mengubah-isinya-secara-besar-besaran) coba buat di [buatcv.id](https://www.buatcv.id)
+Kalau belum punya CV atau mau [update cv](https://www.buatcv.id/articles/cara-update-cv-tanpa-mengubah-isinya-secara-besar-besaran) coba buat di [buatcv.id](https://www.buatcv.id)

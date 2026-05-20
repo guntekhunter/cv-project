@@ -11,7 +11,7 @@ metadata: Hindari kesalahan membuat CV yang bikin HRD langsung skip lamaranmu—
 
 Bayangkan ini: kamu sudah menghabiskan berjam-jam [menyusun CV](https://www.buatcv.id/). Dengan sedikit grogi, kamu kirimkan lamaran. Namun beberapa hari kemudian… kabar ditolak datang. Gelisah, kamu bertanya-tanya, apa yang salah?
 
-Ini kesalahanku dulu saat membuat CV yang sebenarnya sepele, tapi fatal dampaknya. Mari kita bahas dengan ringan supaya kamu bisa [memperbaiki CV-mu sebelum terlambat](/articles/cara-memperbaiki-cv-yang-sepi-interview).
+Ini kesalahanku dulu saat membuat CV yang sebenarnya sepele, tapi fatal dampaknya. Mari kita bahas dengan ringan supaya kamu bisa [memperbaiki CV-mu sebelum terlambat](https://www.buatcv.id/articles/cara-memperbaiki-cv-yang-sepi-interview).
 
 ---
 

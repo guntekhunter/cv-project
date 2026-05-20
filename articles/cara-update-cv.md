@@ -9,7 +9,7 @@ metadata: Pelajari cara mudah menyesuaikan dan update CV agar selalu cocok denga
 ![Ilustrasi Cara Menyesuaikan dan Update CV untuk Tiap Lowongan Tanpa Menulis Ulang dari Nol](https://res.cloudinary.com/unm/image/upload/v1759938738/artikel-buat-cv/Group_155_mtofqy.png)
 
 
-Kalau kamu sering melamar kerja, pasti tahu rasanya capek tiap kali harus ubah atau _update CV_ dari awal. Padahal, tiap lowongan biasanya butuh sedikit penyesuaian supaya lebih cocok dengan posisi yang kamu incar. Kabar baiknya, kamu bisa [menyesuaikan dan update CV tanpa perlu menulis ulang semuanya dari nol](/articles/cara-update-cv-tanpa-mengubah-isinya-secara-besar-besaran). Caranya gampang banget.
+Kalau kamu sering melamar kerja, pasti tahu rasanya capek tiap kali harus ubah atau _update CV_ dari awal. Padahal, tiap lowongan biasanya butuh sedikit penyesuaian supaya lebih cocok dengan posisi yang kamu incar. Kabar baiknya, kamu bisa [menyesuaikan dan update CV tanpa perlu menulis ulang semuanya dari nol](https://www.buatcv.id/articles/cara-update-cv-tanpa-mengubah-isinya-secara-besar-besaran). Caranya gampang banget.
 
 Baca juga:[Kesalahan Format File CV (PDF vs. Word): Mana yang Harus Dipakai dan Kapan?](https://www.buatcv.id/cv-pdf-atau-word)
 

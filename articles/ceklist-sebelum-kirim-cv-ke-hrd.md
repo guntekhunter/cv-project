@@ -15,7 +15,7 @@ Bisa jadi masalahnya bukan di pengalaman kerja kamu, tapi di detail kecil yang s
 
 Banyak pelamar langsung buru-buru apply tanpa benar-benar melakukan **ceklist sebelum kirim CV ke HRD**. Padahal, HRD sering menilai kandidat hanya dalam hitungan detik. Kalau CV terlihat kurang rapi, terlalu random, atau susah dibaca, peluangmu bisa langsung lewat begitu saja.
 
-Sebelum itu, pastikan kamu juga sudah tahu [tanda-tanda CV yang kurang menjual di mata HRD](/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd) agar tidak ada bagian penting yang terlewat.
+Sebelum itu, pastikan kamu juga sudah tahu [tanda-tanda CV yang kurang menjual di mata HRD](https://www.buatcv.id/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd) agar tidak ada bagian penting yang terlewat.
 
 Nah, supaya CV kamu lebih siap dan punya peluang lebih besar dilirik recruiter, coba cek dulu 7 hal penting berikut ini.
 
@@ -33,9 +33,9 @@ Sebelum kirim CV, coba cek lagi:
 
 - Apakah skill yang ditampilkan relevan?
 - Apakah pengalaman kerja mendukung posisi tersebut?
-- Apakah [deskripsi diri](/articles/cara-menyusun-deskripsi-diri) sesuai dengan pekerjaan yang dilamar?
+- Apakah [deskripsi diri](https://www.buatcv.id/articles/cara-menyusun-deskripsi-diri) sesuai dengan pekerjaan yang dilamar?
 
-Ini jadi salah satu **[cara agar CV dilirik HRD](/articles/cv-yang-menarik-hrd)** karena recruiter merasa CV kamu memang dibuat untuk posisi itu, bukan asal apply massal.
+Ini jadi salah satu **[cara agar CV dilirik HRD](https://www.buatcv.id/articles/cv-yang-menarik-hrd)** karena recruiter merasa CV kamu memang dibuat untuk posisi itu, bukan asal apply massal.
 
 ---
 
@@ -66,7 +66,7 @@ Ini membuat file lebih mudah dicari dan memberi kesan rapi sejak awal.
 
 Recruiter biasanya hanya scanning cepat di awal.
 
-Karena itu, salah satu **[tips membuat CV](/articles/cara-membuat-cv-yang-menarik)** yang penting adalah memastikan informasi utama langsung terlihat tanpa harus dicari-cari.
+Karena itu, salah satu **[tips membuat CV](https://www.buatcv.id/articles/cara-membuat-cv-yang-menarik)** yang penting adalah memastikan informasi utama langsung terlihat tanpa harus dicari-cari.
 
 Coba buka CV kamu lalu lihat sekilas selama 10 detik.
 
@@ -80,7 +80,7 @@ Apakah bagian ini langsung terlihat?
 
 Kalau semuanya masih terlihat penuh, terlalu padat, atau berantakan, kemungkinan HRD juga akan malas membaca lebih lanjut.
 
-Gunakan [layout yang simpel](/articles/cara-menyusun-cv-yang-mudah-dibaca-hrd) dan fokus pada informasi penting saja.
+Gunakan [layout yang simpel](https://www.buatcv.id/articles/cara-menyusun-cv-yang-mudah-dibaca-hrd) dan fokus pada informasi penting saja.
 
 ---
 
@@ -90,7 +90,7 @@ Sekarang banyak perusahaan memakai sistem ATS (Applicant Tracking System) untuk 
 
 Kalau format CV terlalu rumit, ada kemungkinan isi CV kamu tidak terbaca sistem.
 
-Ciri **[CV ATS Friendly](/articles/cv-ats-friendly)** biasanya:
+Ciri **[CV ATS Friendly](https://www.buatcv.id/articles/cv-ats-friendly)** biasanya:
 
 - Tidak terlalu banyak elemen dekoratif
 - Font mudah dibaca
@@ -122,7 +122,7 @@ Contoh:
 - Membalas lebih dari 50 chat customer setiap hari
 - Membuat desain promosi untuk kebutuhan marketplace
 
-Semakin jelas [hasil kerja](/articles/hasil-pekerjaan-di-cv) kamu, semakin mudah HRD memahami value yang kamu punya.
+Semakin jelas [hasil kerja](https://www.buatcv.id/articles/hasil-pekerjaan-di-cv) kamu, semakin mudah HRD memahami value yang kamu punya.
 
 ---
 
@@ -164,7 +164,7 @@ Langkah kecil ini sering dilupakan, padahal bisa membantu memastikan CV tetap te
 
 ---
 
-Baca juga: [Cara Update CV Tanpa Mengubah Isinya Secara Besar-Besaran](/articles/cara-update-cv-tanpa-mengubah-isinya-secara-besar-besaran)
+Baca juga: [Cara Update CV Tanpa Mengubah Isinya Secara Besar-Besaran](https://www.buatcv.id/articles/cara-update-cv-tanpa-mengubah-isinya-secara-besar-besaran)
 
 ---
 
@@ -174,6 +174,6 @@ Kadang yang membuat CV lebih menarik bukan desain berlebihan, tapi isi yang jela
 
 Dengan melakukan **ceklist sebelum kirim CV ke HRD**, peluang CV kamu untuk lolos screening awal bisa jauh lebih besar.
 
-Kalau kamu masih bingung mulai dari mana, kamu juga bisa melihat berbagai **[contoh CV lamaran kerja](/articles/contoh-cv-berbagai-bidang)** dan template yang lebih modern agar proses membuat CV jadi lebih gampang.
+Kalau kamu masih bingung mulai dari mana, kamu juga bisa melihat berbagai **[contoh CV lamaran kerja](https://www.buatcv.id/articles/contoh-cv-berbagai-bidang)** dan template yang lebih modern agar proses membuat CV jadi lebih gampang.
 
 Di [buatcv.id](https://www.buatcv.id), kamu bisa menemukan template CV yang lebih simpel, ATS friendly, dan tetap cocok untuk kebutuhan fresh graduate maupun profesional muda Gen Z yang ingin tampil lebih profesional tanpa terlihat kaku.

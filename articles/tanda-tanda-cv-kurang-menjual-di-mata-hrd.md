@@ -11,7 +11,7 @@ metadata: Cari tahu tanda-tanda CV kamu kurang menjual di mata HRD dan pelajari 
 
 Cari kerja sekarang bukan cuma soal punya pengalaman atau nilai bagus. Banyak kandidat sebenarnya punya skill oke, tapi gagal lanjut interview karena CV mereka kurang “menjual” di mata HRD.
 
-Masalahnya, masih banyak orang yang bikin CV asal jadi. Bahkan ada yang baru sadar CV-nya berantakan setelah lamaran dikirim ke puluhan perusahaan tapi nggak pernah dipanggil.
+Masalahnya, masih banyak orang yang bikin [CV asal jadi](https://www.buatcv.id/articles/cv-kamu-terlihat-profesional-atau-asal-jadi). Bahkan ada yang baru sadar CV-nya berantakan setelah lamaran dikirim ke puluhan perusahaan tapi nggak pernah dipanggil.
 
 Kalau kamu merasa sudah apply ke banyak lowongan tapi hasilnya masih zonk, bisa jadi masalahnya ada di CV kamu.
 
@@ -19,7 +19,7 @@ Nah, sebelum terlambat, coba cek beberapa tanda berikut. Siapa tahu tanpa sadar 
 
 ## 1. CV Terlalu Penuh dan Susah Dibaca
 
-HRD biasanya cuma butuh beberapa detik untuk scan CV pertama kali. Kalau isi CV terlalu padat, font kecil, atau [layout berantakan](/articles/cara-menyusun-cv-yang-mudah-dibaca-hrd), kemungkinan besar langsung dilewati.
+HRD biasanya cuma butuh beberapa detik untuk scan CV pertama kali. Kalau isi CV terlalu padat, font kecil, atau [layout berantakan](https://www.buatcv.id/articles/cara-menyusun-cv-yang-mudah-dibaca-hrd), kemungkinan besar langsung dilewati.
 
 Kesalahan yang sering terjadi:
 - Semua informasi dimasukin sekaligus
@@ -43,7 +43,7 @@ Contoh yang lebih menjual:
 
 HRD lebih tertarik melihat impact dibanding sekadar daftar tugas.
 
-Jadi, coba ubah isi CV kamu dari yang cuma menjelaskan aktivitas menjadi [hasil nyata yang pernah kamu capai](/articles/hasil-pekerjaan-di-cv).
+Jadi, coba ubah isi CV kamu dari yang cuma menjelaskan aktivitas menjadi [hasil nyata yang pernah kamu capai](https://www.buatcv.id/articles/hasil-pekerjaan-di-cv).
 
 ## 3. Deskripsi Diri Terlalu Generic
 
@@ -56,7 +56,7 @@ Kalimat seperti:
 
 Masalahnya, semua orang menulis hal yang sama.
 
-Coba bikin [deskripsi diri](/articles/cara-menyusun-deskripsi-diri) yang lebih personal dan relevan dengan posisi yang dilamar. Misalnya:
+Coba bikin [deskripsi diri](https://www.buatcv.id/articles/cara-menyusun-deskripsi-diri) yang lebih personal dan relevan dengan posisi yang dilamar. Misalnya:
 
 > “Tertarik di bidang digital marketing dan terbiasa mengelola konten media sosial untuk meningkatkan interaksi audiens.”
 
@@ -70,7 +70,7 @@ Padahal setiap posisi punya kebutuhan berbeda.
 
 Kalau melamar sebagai admin, tonjolkan kemampuan administrasi dan ketelitian. Kalau melamar desain grafis, tampilkan skill desain dan portofolio.
 
-[Menyesuaikan CV dengan posisi yang dituju](/articles/cara-menyesuaikan-cv-dengan-lowongan-kerja) bikin HRD merasa kamu benar-benar serius melamar pekerjaan tersebut.
+[Menyesuaikan CV dengan posisi yang dituju](https://www.buatcv.id/articles/cara-menyesuaikan-cv-dengan-lowongan-kerja) bikin HRD merasa kamu benar-benar serius melamar pekerjaan tersebut.
 
 ## 5. Email dan Informasi Kontak Kurang Profesional
 
@@ -90,7 +90,7 @@ Selain itu, pastikan nomor WhatsApp aktif supaya recruiter mudah menghubungi kam
 
 ## 6. Terlalu Banyak Informasi yang Tidak Relevan
 
-[Tidak semua hal harus dimasukkan ke dalam CV](/articles/hal-yang-perlu-dihapus-dari-cv).
+[Tidak semua hal harus dimasukkan ke dalam CV](https://www.buatcv.id/articles/hal-yang-perlu-dihapus-dari-cv).
 
 Misalnya:
 - Tinggi badan
@@ -108,7 +108,7 @@ Tampilan CV juga berpengaruh.
 
 Bukan berarti harus penuh grafis atau super kreatif, tapi minimal terlihat rapi dan modern.
 
-Sekarang banyak recruiter lebih suka desain clean karena lebih nyaman dibaca, apalagi saat membuka CV lewat laptop atau HP. Cek juga apakah CV kamu sudah [ATS-friendly](/articles/cv-ats-friendly) supaya tidak gugur di tahap seleksi otomatis.
+Sekarang banyak recruiter lebih suka desain clean karena lebih nyaman dibaca, apalagi saat membuka CV lewat laptop atau HP. Cek juga apakah CV kamu sudah [ATS-friendly](https://www.buatcv.id/articles/cv-ats-friendly) supaya tidak gugur di tahap seleksi otomatis.
 
 Kabar baiknya, sekarang proses **cara buat CV lamaran kerja di HP** sudah jauh lebih praktis karena tersedia template ATS-friendly yang tinggal edit tanpa harus jago desain.
 
@@ -118,7 +118,7 @@ Ini salah satu red flag terbesar.
 
 Typo kecil memang terlihat sepele, tapi buat HRD itu bisa menunjukkan kurang teliti.
 
-[Sebelum kirim CV](/articles/ceklist-sebelum-kirim-cv-ke-hrd):
+[Sebelum kirim CV](https://www.buatcv.id/articles/ceklist-sebelum-kirim-cv-ke-hrd):
 - Baca ulang isi CV
 - Cek nama perusahaan
 - Pastikan format tanggal konsisten
@@ -133,15 +133,15 @@ CV adalah “kesan pertama” sebelum recruiter mengenal kamu lebih jauh.
 Walaupun skill kamu bagus, kalau CV tidak bisa menyampaikan value dengan baik, HRD mungkin tidak pernah sampai tahap interview.
 
 Karena itu, penting banget memahami:
-- [cara menyusun CV yang rapi](/articles/cara-menyusun-cv-yang-mudah-dibaca-hrd)
+- [cara menyusun CV yang rapi](https://www.buatcv.id/articles/cara-menyusun-cv-yang-mudah-dibaca-hrd)
 - cara menonjolkan pengalaman
-- [cara membuat CV yang relevan dengan pekerjaan](/articles/cara-memperbaiki-cv-yang-sepi-interview)
+- [cara membuat CV yang relevan dengan pekerjaan](https://www.buatcv.id/articles/cara-memperbaiki-cv-yang-sepi-interview)
 
 Bahkan sekarang banyak pencari kerja mulai belajar **cara buat CV lamaran kerja di HP** karena prosesnya lebih cepat, fleksibel, dan bisa dilakukan kapan saja.
 
 ---
 
-Baca juga: [Apakah CV Kamu Sudah Siap Dikirim ke HRD? Cek Dulu 7 Hal Ini](/articles/ceklist-sebelum-kirim-cv-ke-hrd)
+Baca juga: [Apakah CV Kamu Sudah Siap Dikirim ke HRD? Cek Dulu 7 Hal Ini](https://www.buatcv.id/articles/ceklist-sebelum-kirim-cv-ke-hrd)
 
 ---
 

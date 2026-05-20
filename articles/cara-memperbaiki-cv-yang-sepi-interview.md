@@ -13,7 +13,7 @@ Pernah merasa sudah kirim puluhan bahkan ratusan CV, tapi nggak ada panggilan in
 
 Kalau iya, kemungkinan besar masalahnya bukan di jumlah CV yang kamu kirim… tapi di kualitas dan strategi CV itu sendiri.
 
-Di artikel ini, kita bakal bahas **cara memperbaiki CV** supaya lebih relevan, [dilirik HRD](/articles/cv-yang-menarik-hrd), dan punya peluang lebih besar untuk dipanggil interview.
+Di artikel ini, kita bakal bahas **cara memperbaiki CV** supaya lebih relevan, [dilirik HRD](https://www.buatcv.id/articles/cv-yang-menarik-hrd), dan punya peluang lebih besar untuk dipanggil interview.
 
 ---
 
@@ -60,7 +60,7 @@ Dalam pembuatan CV, **tidak disarankan mengirim satu CV ke banyak perusahaan**.
 
 Karena:
 - Setiap perusahaan punya kebutuhan orang yang berbeda-beda  
-- [Skill yang dicari](/articles/skill-yang-dibutuhkan-di-dunia-kerja-untuk-cv) juga berbeda  
+- [Skill yang dicari](https://www.buatcv.id/articles/skill-yang-dibutuhkan-di-dunia-kerja-untuk-cv) juga berbeda  
 - Pengalaman yang relevan bisa beda tergantung posisi  
 
 Kalau kamu pukul rata satu CV ke semua perusahaan, kamu justru:
@@ -73,7 +73,7 @@ CV yang terlalu general tanpa spesifikasi skill dan pengalaman sesuai kebutuhan 
 
 ### 3. Tidak Lolos Screening ATS
 
-Banyak perusahaan sekarang pakai [sistem ATS (Applicant Tracking System)](/articles/cv-ats-friendly).
+Banyak perusahaan sekarang pakai [sistem ATS (Applicant Tracking System)](https://www.buatcv.id/articles/cv-ats-friendly).
 
 Kalau CV kamu:
 - Tidak mengandung keyword yang sesuai  
@@ -94,7 +94,7 @@ Misalnya:
 - Bukan cuma “mengelola media sosial”
 - Tapi: “meningkatkan engagement 120% dalam 3 bulan”
 
-Ini jauh lebih kuat. Kalau kamu ingin tahu lebih lanjut tanda-tanda CV yang kurang optimal, cek juga artikel tentang [tanda-tanda CV yang kurang menjual di mata HRD](/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd).
+Ini jauh lebih kuat. Kalau kamu ingin tahu lebih lanjut tanda-tanda CV yang kurang optimal, cek juga artikel tentang [tanda-tanda CV yang kurang menjual di mata HRD](https://www.buatcv.id/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd).
 
 ---
 
@@ -136,7 +136,7 @@ Pastikan kata-kata itu benar-benar muncul di CV kamu (kalau memang kamu punya sk
 
 ### 3. Fokus ke Hasil, Bukan Tugas
 
-Ubah [cara penulisan pengalaman kerja](/articles/cara-menulis-pengalaman-kerja-yang-tidak-relevan-di-cv).
+Ubah [cara penulisan pengalaman kerja](https://www.buatcv.id/articles/cara-menulis-pengalaman-kerja-yang-tidak-relevan-di-cv).
 
 ❌ Salah:
 - Bertanggung jawab atas penjualan
@@ -198,11 +198,11 @@ Mulai sekarang, ubah pendekatan kamu:
 
 Dengan menerapkan **cara memperbaiki CV** di atas, peluang kamu untuk dipanggil interview akan jauh lebih besar.
 
-Dan setelah CV siap, jangan lupa lakukan [ceklist sebelum kirim CV ke HRD](/articles/ceklist-sebelum-kirim-cv-ke-hrd) supaya tidak ada detail penting yang terlewat sebelum apply.
+Dan setelah CV siap, jangan lupa lakukan [ceklist sebelum kirim CV ke HRD](https://www.buatcv.id/articles/ceklist-sebelum-kirim-cv-ke-hrd) supaya tidak ada detail penting yang terlewat sebelum apply.
 
 ---
 
-**Baca juga: [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](/articles/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)**
+**Baca juga: [CV Online vs CV PDF: Mana yang Lebih Disukai HRD?](https://www.buatcv.id/articles/cv-online-vs-cv-pdf-mana-yang-lebih-disukai-hrd)**
 
 ---
 
