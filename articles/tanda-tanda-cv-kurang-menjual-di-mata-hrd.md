@@ -128,7 +128,7 @@ Kalau perlu, minta teman ikut mengecek sebelum dikirim.
 
 ## Kenapa CV yang Menjual Itu Penting?
 
-CV adalah “kesan pertama” sebelum recruiter mengenal kamu lebih jauh.
+CV adalah “kesan pertama” sebelum recruiter mengenal kamu lebih jauh. Faktanya, [cara lolos screening HRD](https://buatcv.id/hrd-bisa-tebak-kualitas-kandidat-dari-cv) sangat ditentukan dari seberapa baik CV tersebut mendeskripsikan diri kamu, karena recruiter bisa langsung menebak kualitas kandidat.
 
 Walaupun skill kamu bagus, kalau CV tidak bisa menyampaikan value dengan baik, HRD mungkin tidak pernah sampai tahap interview.
 

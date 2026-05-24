@@ -21,7 +21,7 @@ Banyak [fresh graduate](https://www.buatcv.id/cv-fresh-graduate-tanpa-pengalaman
 
 Jawabannya sederhana: **jangan disembunyikan, tulis dengan benar.**
 
-Kalau kamu tahu cara menyusun **cv gap year** dengan rapi dan strategis, jeda ini justru bisa jadi nilai tambah, bukan kelemahan.
+Kalau kamu tahu cara menyusun **cv gap year** dengan rapi dan strategis, jeda ini justru bisa jadi nilai tambah. Ingat, [cara lolos screening HRD](https://buatcv.id/hrd-bisa-tebak-kualitas-kandidat-dari-cv) berawal dari CV yang jujur dan meyakinkan, bukan sekadar menutupi kelemahan.
 
 ---
 

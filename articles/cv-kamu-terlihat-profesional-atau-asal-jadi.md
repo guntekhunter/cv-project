@@ -16,7 +16,7 @@ Faktanya, masih banyak pelamar yang membuat CV secara asal jadi. Mulai dari isi 
 
 Kalau kamu sedang proses cari kerja, penting banget untuk tahu perbedaan antara CV profesional dan CV yang terlihat dibuat seadanya.
 
-Dan ya, ini bisa jadi penentu apakah HRD lanjut baca CV kamu… atau langsung skip dalam beberapa detik.
+Dan ya, ini bisa jadi penentu apakah HRD lanjut baca CV kamu… atau langsung skip dalam beberapa detik. Menghindari [kesalahan CV yang bikin HRD ilfeel](https://buatcv.id/hrd-bisa-tebak-kualitas-kandidat-dari-cv) adalah langkah pertama yang wajib kamu pahami.
 
 ---
 
