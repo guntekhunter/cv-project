@@ -51,7 +51,7 @@ Baca juga: [Perlukah Foto di CV? Kapan Harus Pakai dan Kapan Tidak](https://www.
 
 ## Contoh CV Online Gratis yang Bisa Dicoba
 
-Banyak aplikasi menyediakan **template CV siap pakai**, mulai dari yang minimalis hingga desain kreatif. Anda bisa menyesuaikan semua bagian sesuai kebutuhan sehingga CV terlihat **profesional dan unik**.
+Banyak aplikasi menyediakan **template CV siap pakai**, mulai dari yang minimalis hingga desain kreatif. Anda bisa menyesuaikan semua bagian sesuai kebutuhan sehingga CV terlihat **profesional dan unik**. Untuk hasil terbaik, bandingkan template pilihanmu dengan [contoh riwayat hidup lamaran kerja](https://buatcv.id/contoh-riwayat-hidup-lamaran-kerja) yang biasa dipakai oleh para profesional agar formatnya tetap sesuai harapan HRD.
 
 Baca juga: [Cara Bikin Pengalaman Non-Formal Kamu Jadi Nilai di CV](https://www.buatcv.id/cara-bikin-lamaran-kerja)
 

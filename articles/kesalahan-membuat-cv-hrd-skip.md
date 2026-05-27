@@ -143,7 +143,7 @@ Struktur yang direkomendasikan:
 5. Skill  
 6. Sertifikat atau proyek  
 
-Dengan format ini, HRD bisa memahami profilmu dalam hitungan detik.
+Dengan format ini, HRD bisa memahami profilmu dalam hitungan detik. Jika masih kesulitan, jangan ragu untuk meniru format dari [contoh riwayat hidup lamaran kerja](https://buatcv.id/contoh-riwayat-hidup-lamaran-kerja) yang sudah lolos screening perusahaan.
 
 baca juga: [Urutan Isi CV yang Benar Menurut HRD](https://www.buatcv.id/urutan-isi-cv-menayar-hrd)
 

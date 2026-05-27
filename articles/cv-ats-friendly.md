@@ -48,7 +48,7 @@ Berikut langkah-langkah praktis yang bisa kamu terapkan:
 ATS suka yang clean dan rapi. Hindari desain penuh warna, grafik, atau tabel berlapis.  
 Pakai font standar seperti Arial, Calibri, atau Times New Roman.
 
-Kalau kamu mau tahu cara bikin CV yang tetap menarik meski sederhana, kamu bisa baca artikel kami sebelumnya: [Cara Bikin CV Lamaran Kerja yang Menarik Perhatian HRD](https://www.buatcv.id/blog/cara-bikin-cv-lamaran-kerja-yang-menarik).
+Kalau kamu mau tahu cara bikin CV yang tetap menarik meski sederhana, kamu bisa baca artikel kami sebelumnya: [Cara Bikin CV Lamaran Kerja yang Menarik Perhatian HRD](https://www.buatcv.id/blog/cara-bikin-cv-lamaran-kerja-yang-menarik). Kamu juga bisa mencari [contoh riwayat hidup lamaran kerja](https://buatcv.id/contoh-riwayat-hidup-lamaran-kerja) yang strukturnya bersih dan terbukti disukai perekrut.
 
 ---
 
