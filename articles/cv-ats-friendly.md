@@ -105,7 +105,7 @@ Struktur ini paling mudah dipahami oleh ATS dan HRD.
 ### 7. Jangan Salah Kaprah antara CV dan Resume
 
 Di Indonesia, banyak yang masih bingung soal perbedaan **CV** dan **resume**. Padahal, pemahaman ini bisa membantu kamu menyesuaikan format.  
-Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Lebih Tepat untuk Lamaran Kerja di Indonesia](https://www.buatcv.id/blog/perbedaan-cv-dan-resume).
+Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Lebih Tepat untuk Lamaran Kerja di Indonesia](https://www.buatcv.id/blog/perbedaan-cv-dan-resume). Selain itu, tidak sedikit juga pelamar kerja yang masih keliru menyamakan kedua dokumen ini dengan riwayat hidup biasa. Untuk itu, mengetahui [perbedaan CV dan daftar riwayat hidup](https://buatcv.id/perbedaan-cv-dan-daftar-riwayat-hidup) sangat krusial agar kamu tidak salah membuat dokumen persyaratan untuk perusahaan impianmu.
 
 ---
 

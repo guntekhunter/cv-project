@@ -37,7 +37,7 @@ Walaupun istilahnya berbeda-beda, tujuan utamanya tetap sama, yaitu memperkenalk
 
 ## Perbedaan CV dan Daftar Riwayat Hidup
 
-Masih banyak yang menganggap keduanya berbeda total, padahal sebenarnya cukup mirip.
+Masih banyak yang menganggap keduanya berbeda total, padahal sebenarnya cukup mirip. Jika kamu butuh penjelasan lebih detail mengenai penggunaannya, kamu bisa cek langsung artikel mengenai [perbedaan CV dan daftar riwayat hidup](https://buatcv.id/perbedaan-cv-dan-daftar-riwayat-hidup) biar nggak bingung lagi saat menyiapkan berkas lamaran.
 
 ### CV (Curriculum Vitae)
 
@@ -309,6 +309,7 @@ Dengan template yang tepat, proses membuat CV bisa selesai hanya dalam beberapa 
 
 - [Cara Menyusun CV yang Mudah Dibaca HRD](https://buatcv.id/cara-menyusun-cv-yang-mudah-dibaca-hrd)
 - [HRD Bisa Tebak Kualitas Kandidat dari CV — Ini Alasannya](https://buatcv.id/hrd-bisa-tebak-kualitas-kandidat-dari-cv)
+- [Perbedaan Daftar Riwayat Hidup dan CV — Banyak yang Masih Salah Paham](https://buatcv.id/perbedaan-cv-dan-daftar-riwayat-hidup)
 
 ---
 
