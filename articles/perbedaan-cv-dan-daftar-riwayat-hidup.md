@@ -31,7 +31,7 @@ Daftar Riwayat Hidup adalah dokumen yang berisi informasi lengkap mengenai seseo
 
 Karena sifatnya yang lengkap, Daftar Riwayat Hidup sering digunakan untuk keperluan administrasi tertentu yang membutuhkan informasi menyeluruh tentang seseorang.
 
-Dengan kata lain, Daftar Riwayat Hidup berfungsi sebagai catatan perjalanan pendidikan dan karier secara lengkap.
+Dengan kata lain, Daftar Riwayat Hidup berfungsi sebagai catatan perjalanan pendidikan dan karier secara lengkap. Biar lebih ada bayangan, kamu bisa cek [contoh daftar riwayat hidup](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026) yang rapi dan profesional.
 
 ## Apa Itu CV?
 
@@ -122,6 +122,8 @@ Perubahan cara berpikir sederhana ini dapat membuat CV menjadi jauh lebih fokus 
 ## Baca Juga
 
 - [Contoh Riwayat Hidup Lamaran Kerja Tulis Tangan dan Digital](https://buatcv.id/contoh-riwayat-hidup-lamaran-kerja)
+
+baca juga: [Format Riwayat Hidup yang Masih Disukai HRD di 2026](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026)
 
 ## Kesimpulan
 

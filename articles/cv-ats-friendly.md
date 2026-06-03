@@ -117,7 +117,7 @@ Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Le
 - Tidak mencantumkan kata kunci sesuai lowongan.
 - Menulis dengan paragraf panjang tanpa bullet point.
 
-Kalau CV kamu masih ada yang seperti ini, sebaiknya segera revisi.
+Kalau CV kamu masih ada yang seperti ini, sebaiknya segera revisi. Pastikan juga kamu update dengan [format riwayat hidup yang masih disukai HRD](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026) supaya nggak ketinggalan zaman.
 
 ---
 
@@ -126,6 +126,8 @@ Kalau CV kamu masih ada yang seperti ini, sebaiknya segera revisi.
 Kalau kamu ingin lebih paham soal **CV ATS friendly**, bisa cek artikel dari [Binar Academy](https://www.binar.co.id/blog/applicant-tracking-system#:~:text=Cara%20kerja%20ATS%20yaitu%20dengan,perusahaan%2C%20maka%20kandidat%20akan%20lolos.) yang membahas detail tentang bagaimana sistem ATS bekerja.
 
 ---
+
+baca juga: [Format Riwayat Hidup yang Masih Disukai HRD di 2026](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026)
 
 ## Penutup: Yuk, Buat CV ATS Friendly Sekarang
 
