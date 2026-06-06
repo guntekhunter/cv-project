@@ -65,9 +65,9 @@ export async function POST(req: NextRequest) {
     let maxScore = plan.score_limit;
     let maxUpdate = plan.update_limit;
 
-    if (planId === 1) {
+    if (planId === 1 || !planId) {
       maxCv = 1;
-      maxScore = 1;
+      maxScore = 2;
     } else if (planId === 2) {
       maxCv = 2; // 1 initial + 1 extra
       maxScore = 3;

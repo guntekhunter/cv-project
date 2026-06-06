@@ -77,7 +77,8 @@ export default function Page() {
   const [openModal, setOpenModal] = useState(false);
   const [redirect, setRedirect] = useState("");
   const [userId, setUserId] = useState<number | null>(null);
-  const [isScoreLimit, setIsScoreLimit] = useState(false);
+  const [scoreUsageCount, setScoreUsageCount] = useState(0);
+  const [limitsInfo, setLimitsInfo] = useState<{ used: number; max: number } | null>(null);
 
   const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] =
     useState(false);
@@ -132,21 +133,26 @@ export default function Page() {
   };
 
   useEffect(() => {
-    const saved = localStorage.getItem("limit");
-    if (saved !== null) {
-      setIsScoreLimit(JSON.parse(saved));
+    const savedCount = localStorage.getItem("scoreUsageCount");
+    if (savedCount !== null) {
+      setScoreUsageCount(Number(savedCount));
+    } else {
+      const savedLimit = localStorage.getItem("limit");
+      if (savedLimit === "true") {
+        setScoreUsageCount(1);
+      }
     }
   }, []);
 
   // 2. Sync whenever state changes
   useEffect(() => {
-    localStorage.setItem("limit", JSON.stringify(isScoreLimit));
-  }, [isScoreLimit]);
+    localStorage.setItem("scoreUsageCount", String(scoreUsageCount));
+  }, [scoreUsageCount]);
   const handleSkor = async () => {
     const res = await getSubscriptionLimit({ user_id: userId });
     const isUnlimited = Number(res?.data?.subscription?.plan_id) === 3 || Number(res?.data?.plan?.id) === 3;
 
-    if (!isUnlimited && !token && isScoreLimit) {
+    if (!isUnlimited && !token && scoreUsageCount >= 2) {
       // already used, block access
       setOpenModal(true);
       return;
@@ -203,10 +209,26 @@ export default function Page() {
 
           await editSubscription(data);
         }
+
+        // fetch updated limit to display to user
+        if (token) {
+           const updatedRes = await getSubscriptionLimit({ user_id: userId });
+           if (updatedRes?.data?.limits?.score_limit) {
+               setLimitsInfo({
+                   used: updatedRes.data.limits.score_limit.used,
+                   max: updatedRes.data.limits.score_limit.max
+               });
+           }
+        } else {
+           setLimitsInfo({
+               used: scoreUsageCount + 1,
+               max: 2
+           });
+        }
       } catch (err) {
         console.error("Error scoring CV:", err);
       } finally {
-        setIsScoreLimit(true); // ✅ not direct localStorage.setItem
+        setScoreUsageCount((prev) => prev + 1); // ✅ not direct localStorage.setItem
         setLoadingStep(null);
       }
     }
@@ -297,6 +319,13 @@ export default function Page() {
           {/* Results Section */}
           {results.length > 0 && (
             <div className="mt-6">
+              {/* ✅ Subscription Update */}
+              {limitsInfo && (
+                <div className="mb-4 text-center text-sm font-medium text-blue-700 bg-blue-50 py-3 rounded-lg border border-blue-200">
+                  Update Langganan: Kamu telah menggunakan <span className="font-bold">{limitsInfo.used}</span> dari <span className="font-bold">{limitsInfo.max}</span> kuota Cek CV.
+                </div>
+              )}
+
               {/* ✅ Gauge */}
               <div className="flex justify-center mb-8">
                 <Gauge score={totalScore} />
