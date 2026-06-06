@@ -59,13 +59,13 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Build limits with core logic overrides
-    const planId = Number(currentSubscription.plan_id ?? plan.id);
+    const planId = currentSubscription.plan_id === null ? 1 : Number(currentSubscription.plan_id ?? plan.id);
     
     let maxCv = plan.cv_limit;
     let maxScore = plan.score_limit;
     let maxUpdate = plan.update_limit;
 
-    if (planId === 1 || !planId) {
+    if (planId === 1) {
       maxCv = 1;
       maxScore = 2;
     } else if (planId === 2) {

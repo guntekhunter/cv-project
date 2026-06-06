@@ -60,27 +60,31 @@ export const getCategorisedArticles = (): Record<string, ArcticleItem[]> => {
 };
 
 export const getArticleData = async (id: string) => {
-  const fullPath = path.join(articleDirectory, `${id}.md`);
+  try {
+    const fullPath = path.join(articleDirectory, `${id}.md`);
 
-  const fileContents = fs.readFileSync(fullPath, "utf-8");
+    const fileContents = fs.readFileSync(fullPath, "utf-8");
 
-  const matterResult = matter(fileContents);
+    const matterResult = matter(fileContents);
 
-  const processedContent = await remark()
-    .use(html)
-    .process(matterResult.content);
+    const processedContent = await remark()
+      .use(html)
+      .process(matterResult.content);
 
-  const constHtml = processedContent.toString();
+    const constHtml = processedContent.toString();
 
-  return {
-    id,
-    constHtml,
-    title: matterResult.data.title,
-    category: matterResult.data.category,
-    metadata: matterResult.data.metadata,
-    image: matterResult.data.image,
-    date: moment(matterResult.data.date, "DD-MM-YYYY").isValid()
-      ? moment(matterResult.data.date, "DD-MM-YYYY").format("MMMM Do YYYY")
-      : moment(matterResult.data.date).format("MMMM Do YYYY"),
-  };
+    return {
+      id,
+      constHtml,
+      title: matterResult.data.title,
+      category: matterResult.data.category,
+      metadata: matterResult.data.metadata,
+      image: matterResult.data.image,
+      date: moment(matterResult.data.date, "DD-MM-YYYY").isValid()
+        ? moment(matterResult.data.date, "DD-MM-YYYY").format("MMMM Do YYYY")
+        : moment(matterResult.data.date).format("MMMM Do YYYY"),
+    };
+  } catch (error) {
+    return null;
+  }
 };

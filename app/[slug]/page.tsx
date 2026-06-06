@@ -14,6 +14,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const articleData = await getArticleData(slug);
+  
+  if (!articleData) {
+    return {
+      title: "Article Not Found",
+      description: "The requested article could not be found.",
+    };
+  }
+
   return {
     title: articleData.title,
     description: articleData.metadata,
