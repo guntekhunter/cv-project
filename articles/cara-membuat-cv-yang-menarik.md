@@ -93,7 +93,7 @@ Hindari hal-hal berikut agar CV kamu tetap terlihat profesional:
 - Banyak typo atau ejaan salah
 - Menulis semua pengalaman tanpa relevansi
 - Desain terlalu ramai
-- Tidak memperbarui data kontak
+- Tidak memperbarui data kontak. Terutama di portal lowongan, pelajari [cara update resume di JobStreet](https://buatcv.id/cara-update-resume-di-jobstreet) supaya kamu gampang dicari HRD.
 
 ---
 
@@ -119,6 +119,8 @@ Kamu bisa menggunakan template gratis yang bisa diedit di Word atau Canva, lalu 
 _(Tambahkan link ke halaman internal berisi contoh template PDF kamu.)_
 
 ---
+
+baca juga: [Cara Update Resume di JobStreet agar Lebih Mudah Dilirik Recruiter](https://buatcv.id/cara-update-resume-di-jobstreet)
 
 ## Penutup
 

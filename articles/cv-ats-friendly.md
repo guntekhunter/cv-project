@@ -105,7 +105,7 @@ Struktur ini paling mudah dipahami oleh ATS dan HRD.
 ### 7. Jangan Salah Kaprah antara CV dan Resume
 
 Di Indonesia, banyak yang masih bingung soal perbedaan **CV** dan **resume**. Padahal, pemahaman ini bisa membantu kamu menyesuaikan format.  
-Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Lebih Tepat untuk Lamaran Kerja di Indonesia](https://www.buatcv.id/blog/perbedaan-cv-dan-resume). Selain itu, tidak sedikit juga pelamar kerja yang masih keliru menyamakan kedua dokumen ini dengan riwayat hidup biasa. Untuk itu, mengetahui [perbedaan CV dan daftar riwayat hidup](https://buatcv.id/perbedaan-cv-dan-daftar-riwayat-hidup) sangat krusial agar kamu tidak salah membuat dokumen persyaratan untuk perusahaan impianmu.
+Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Lebih Tepat untuk Lamaran Kerja di Indonesia](https://www.buatcv.id/blog/perbedaan-cv-dan-resume). Selain itu, pastikan juga kamu rajin memperbarui profilmu, seperti mempraktikkan [cara update resume di JobStreet](https://buatcv.id/cara-update-resume-di-jobstreet) agar mudah dilirik perekrut.
 
 ---
 
@@ -128,6 +128,8 @@ Kalau kamu ingin lebih paham soal **CV ATS friendly**, bisa cek artikel dari [Bi
 ---
 
 baca juga: [Format Riwayat Hidup yang Masih Disukai HRD di 2026](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026)
+
+baca juga: [Cara Update Resume di JobStreet agar Lebih Mudah Dilirik Recruiter](https://buatcv.id/cara-update-resume-di-jobstreet)
 
 ## Penutup: Yuk, Buat CV ATS Friendly Sekarang
 

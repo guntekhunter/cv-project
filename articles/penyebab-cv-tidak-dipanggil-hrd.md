@@ -139,13 +139,15 @@ Ini juga bisa menjadi pembeda antara kamu dan kandidat lain.
 
 ## 7. Cek Ulang Sebelum Kirim
 
-Jangan sampai ada [typo](https://www.buatcv.id/bagian-bagian-cv-yang-wajib-dicek) atau salah format. Ini kesannya kamu kurang serius. Jadi, cek lagi semua isi CV sebelum dikirim.
+Jangan sampai ada [typo](https://www.buatcv.id/bagian-bagian-cv-yang-wajib-dicek) atau salah format. Ini kesannya kamu kurang serius. Jadi, cek lagi semua isi CV sebelum dikirim. Selain itu, jangan lupa terapkan [cara update resume di JobStreet](https://buatcv.id/cara-update-resume-di-jobstreet) jika kamu melamar melalui portal tersebut agar profilmu selalu segar.
 
 ---
 
 Baca juga: [Contoh Ringkasan Diri CV yang Terlihat Profesional (Bukan Lebay)](https://www.buatcv.id/contoh-summary-cv-profesional)
 
 ---
+
+baca juga: [Cara Update Resume di JobStreet agar Lebih Mudah Dilirik Recruiter](https://buatcv.id/cara-update-resume-di-jobstreet)
 
 ## Kesimpulan
 
