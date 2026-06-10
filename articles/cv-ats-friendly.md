@@ -77,7 +77,7 @@ Kalau kamu butuh inspirasi menulis **deskripsi diri yang menarik**, bisa cek art
 ### 4. Hindari File Gambar
 
 ATS membaca teks, bukan gambar. Jadi jangan masukkan foto, ikon, atau file scan.  
-Gunakan file **.docx** atau **PDF teks** (bukan hasil scan).
+Gunakan file **.docx** atau **PDF teks** (bukan hasil scan). Jika kamu melamar lewat portal karir, pastikan untuk selalu [memperbarui CV Jobstreet](https://buatcv.id/cara-perbarui-cv-jobstreet) dengan file teks terbaru ini.
 
 ---
 
@@ -130,6 +130,8 @@ Kalau kamu ingin lebih paham soal **CV ATS friendly**, bisa cek artikel dari [Bi
 baca juga: [Format Riwayat Hidup yang Masih Disukai HRD di 2026](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026)
 
 baca juga: [Cara Update Resume di JobStreet agar Lebih Mudah Dilirik Recruiter](https://buatcv.id/cara-update-resume-di-jobstreet)
+
+baca juga: [Cara Update CV di JobStreet Tanpa Harus Buat Akun Baru](https://buatcv.id/cara-perbarui-cv-jobstreet)
 
 ## Penutup: Yuk, Buat CV ATS Friendly Sekarang
 

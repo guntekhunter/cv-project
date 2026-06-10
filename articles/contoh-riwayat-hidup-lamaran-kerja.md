@@ -145,7 +145,7 @@ Sekarang kebanyakan perusahaan menerima lamaran via:
 - Indeed
 - WhatsApp HRD
 
-Karena itu, CV digital jadi pilihan paling praktis.
+Karena itu, CV digital jadi pilihan paling praktis. Kalau kamu sering melamar lewat portal karir, pastikan selalu menerapkan [cara update CV di JobStreet](https://buatcv.id/cara-perbarui-cv-jobstreet) agar datamu tetap relevan.
 
 ## Contoh Format Digital Simpel
 
@@ -310,6 +310,7 @@ Dengan template yang tepat, proses membuat CV bisa selesai hanya dalam beberapa 
 - [Cara Menyusun CV yang Mudah Dibaca HRD](https://buatcv.id/cara-menyusun-cv-yang-mudah-dibaca-hrd)
 - [HRD Bisa Tebak Kualitas Kandidat dari CV — Ini Alasannya](https://buatcv.id/hrd-bisa-tebak-kualitas-kandidat-dari-cv)
 - [Perbedaan Daftar Riwayat Hidup dan CV — Banyak yang Masih Salah Paham](https://buatcv.id/perbedaan-cv-dan-daftar-riwayat-hidup)
+- [Cara Update CV di JobStreet Tanpa Harus Buat Akun Baru](https://buatcv.id/cara-perbarui-cv-jobstreet)
 
 ---
 

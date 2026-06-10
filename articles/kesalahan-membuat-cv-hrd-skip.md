@@ -118,7 +118,7 @@ Contoh:
 
 CV yang relevan terasa lebih “kena” di mata HRD.
 
-Selalu edit dan sesuaikan sebelum mengirim.
+Selalu edit dan sesuaikan sebelum mengirim. Jika kamu melamar lewat portal seperti JobStreet, jangan lupa untuk menerapkan [cara update CV di JobStreet](https://buatcv.id/cara-perbarui-cv-jobstreet) agar pengalaman barumu selalu tersimpan.
 
 ---
 
@@ -148,6 +148,8 @@ Dengan format ini, HRD bisa memahami profilmu dalam hitungan detik. Jika masih k
 baca juga: [Urutan Isi CV yang Benar Menurut HRD](https://www.buatcv.id/urutan-isi-cv-menayar-hrd)
 
 baca juga: [Format Riwayat Hidup yang Masih Disukai HRD di 2026](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026)
+
+baca juga: [Cara Update CV di JobStreet Tanpa Harus Buat Akun Baru](https://buatcv.id/cara-perbarui-cv-jobstreet)
 
 ## Kesimpulan
 
