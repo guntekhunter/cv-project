@@ -90,13 +90,24 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
         );
       }
       // Nested RenderNode[] for inline mixed styles
-      return (
-        <span key={key} style={toCssStyle(node.styles)}>
-          {(node.text as RenderNode[]).map((child, i) =>
-            renderHtmlNode(child, i)
-          )}
-        </span>
-      );
+      if (Array.isArray(node.text)) {
+        return (
+          <span key={key} style={toCssStyle(node.styles)}>
+            {(node.text as RenderNode[]).map((child, i) =>
+              renderHtmlNode(child, i)
+            )}
+          </span>
+        );
+      }
+      // Fallback: coerce to string (handles numbers, booleans, etc.)
+      if (node.text != null) {
+        return (
+          <span key={key} style={toCssStyle(node.styles)}>
+            {String(node.text)}
+          </span>
+        );
+      }
+      return null;
     }
 
     case "line": {

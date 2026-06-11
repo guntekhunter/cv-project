@@ -10,39 +10,38 @@ export async function POST(req: NextRequest) {
     let newCv;
     let subscriptionId;
 
-    // guest
-    if (!reqBody.user_id) {
-      // Insert CV with temp token
-      const { data: cvData, error: cvError } = await supabase
-        .from("Cv")
-        .insert([
-          {
-            type: reqBody.type,
-            temp_token: sessionId,
-            languange: reqBody.languange,
-          },
-        ])
-        .select()
-        .single();
-      if (cvError) throw cvError;
+    // ── Helper: insert a row and return it safely (avoids .single() throwing) ──
+    const insertAndReturn = async (table: string, payload: object) => {
+      const { data, error } = await supabase.from(table).insert([payload]).select();
+      if (error) throw new Error(`[${table}] insert error: ${error.message} (code: ${error.code})`);
+      if (!data || data.length === 0) throw new Error(`[${table}] insert returned no rows. Possible RLS block or constraint violation.`);
+      return data[0];
+    };
 
-      // Insert new subscription row for guest
-      const { data: newSubscription, error: insertErr } = await supabase
-        .from("SubscriptionData")
-        .insert([
-          {
-            created_at: new Date().toISOString(),
-            cv_limit: 1,
-            // temp_token: sessionId, // optional: link it to guest
-          },
-        ])
-        .select("id")
-        .single();
-      if (insertErr) throw insertErr;
+    const updateAndReturn = async (table: string, update: object, matchCol: string, matchVal: any) => {
+      const { data, error } = await supabase.from(table).update(update).eq(matchCol, matchVal).select("id");
+      if (error) throw new Error(`[${table}] update error: ${error.message} (code: ${error.code})`);
+      if (!data || data.length === 0) throw new Error(`[${table}] update returned no rows. Row may not exist or RLS blocked it.`);
+      return data[0];
+    };
+
+    // ── Guest (no user_id) ────────────────────────────────────────────────────
+    if (!reqBody.user_id) {
+      const cvData = await insertAndReturn("Cv", {
+        type: reqBody.type,
+        temp_token: sessionId,
+        languange: reqBody.languange,
+      });
+
+      const newSubscription = await insertAndReturn("SubscriptionData", {
+        created_at: new Date().toISOString(),
+        cv_limit: 1,
+      });
 
       subscriptionId = newSubscription.id;
       newCv = cvData;
-    // logged-in user
+
+    // ── Logged-in user ────────────────────────────────────────────────────────
     } else {
       const userId = reqBody.user_id;
 
@@ -53,65 +52,43 @@ export async function POST(req: NextRequest) {
         .eq("user_id", userId)
         .maybeSingle();
 
-      if (subError) throw subError;
+      if (subError) throw new Error(`[SubscriptionData] fetch error: ${subError.message}`);
 
       const planId = existingSub?.plan_id || 1;
       const usedCv = existingSub?.cv_limit || 0;
 
-      let maxCv = 1; // default for Plan 1
+      let maxCv = 1;
       if (planId === 2) maxCv = 2;
       if (planId === 3) maxCv = Infinity;
 
       if (usedCv >= maxCv) {
         return NextResponse.json(
-          { 
-            status: false, 
-            error: "CV limit reached", 
-            message: `Your current plan (Plan ${planId}) allows only ${maxCv} CVs. Please upgrade to create more.` 
+          {
+            status: false,
+            error: "CV limit reached",
+            message: `Your current plan (Plan ${planId}) allows only ${maxCv} CVs. Please upgrade to create more.`,
           },
           { status: 403 }
         );
       }
 
       // 2. Create CV
-      const { data: cvData, error: cvError } = await supabase
-        .from("Cv")
-        .insert([
-          {
-            type: reqBody.type,
-            user_id: userId,
-            languange: reqBody.languange,
-          },
-        ])
-        .select()
-        .single();
-      if (cvError) throw cvError;
+      const cvData = await insertAndReturn("Cv", {
+        type: reqBody.type,
+        user_id: userId,
+        languange: reqBody.languange,
+      });
 
-      // 3. Update or create subscription entry
+      // 3. Update or create subscription
       if (existingSub) {
-        const { data: updatedSub, error: updateErr } = await supabase
-          .from("SubscriptionData")
-          .update({
-            cv_limit: usedCv + 1,
-          })
-          .eq("id", existingSub.id)
-          .select("id")
-          .single();
-        if (updateErr) throw updateErr;
+        const updatedSub = await updateAndReturn("SubscriptionData", { cv_limit: usedCv + 1 }, "id", existingSub.id);
         subscriptionId = updatedSub.id;
       } else {
-        const { data: newSub, error: insertErr } = await supabase
-          .from("SubscriptionData")
-          .insert([
-            {
-              created_at: new Date().toISOString(),
-              cv_limit: 1,
-              user_id: userId,
-            },
-          ])
-          .select("id")
-          .single();
-        if (insertErr) throw insertErr;
+        const newSub = await insertAndReturn("SubscriptionData", {
+          created_at: new Date().toISOString(),
+          cv_limit: 1,
+          user_id: userId,
+        });
         subscriptionId = newSub.id;
       }
 
@@ -123,6 +100,7 @@ export async function POST(req: NextRequest) {
       data: newCv,
       subscription_id: subscriptionId,
     });
+
   } catch (err: any) {
     console.error("Failed to create CV:", err.message);
     return NextResponse.json(

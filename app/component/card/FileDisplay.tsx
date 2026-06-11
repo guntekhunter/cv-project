@@ -78,10 +78,21 @@ export default function Page(props: any) {
   // Dynamic template config state (for new engine)
   const [dynamicTemplateConfig, setDynamicTemplateConfig] = useState<TemplateConfig | null>(null);
 
-  // Fetch dynamic template config when type is a UUID string
+  // Fetch dynamic template config when type is a UUID string OR sentinel 99
   useEffect(() => {
-    if (type && typeof type === "string" && type.includes("-")) {
-      getTemplateById(type).then((res) => {
+    if (!type) return;
+    // Sentinel value 99 = custom dynamic template; UUID is stored in localStorage
+    const isCustomSentinel = type === 99 || type === "99";
+    const isUuidType = typeof type === "string" && type.includes("-");
+
+    if (isCustomSentinel || isUuidType) {
+      const templateId = isCustomSentinel
+        ? (typeof window !== "undefined" ? localStorage.getItem("custom_template_id") : null)
+        : (type as string);
+
+      if (!templateId) return;
+
+      getTemplateById(templateId).then((res) => {
         if (res?.data?.template?.config) {
           setDynamicTemplateConfig(res.data.template.config as TemplateConfig);
         }

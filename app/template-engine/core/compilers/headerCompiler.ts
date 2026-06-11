@@ -80,7 +80,7 @@ export const headerContactCompiler = (
       type: "text",
       text: [
         { type: "text", text: "M  ", styles: { bold: true, textColor: styles.primaryColor || "#111827" } },
-        { type: "text", text: biodata.no_hp },
+        { type: "text", text: String(biodata.no_hp) },
       ],
     });
   }
