@@ -28,7 +28,17 @@ export default function Navbar() {
     if (!id) return;
     try {
       const res = await getUser(id);
-      setUserEmail(res?.data.user.email);
+      if (res?.data?.user) {
+        setUserEmail(res.data.user.email);
+        
+        const dbUserType = res.data.user.type || "user";
+        const currentCachedType = localStorage.getItem("userType") || getCookie("userType");
+        
+        if (dbUserType !== currentCachedType) {
+          localStorage.setItem("userType", dbUserType);
+          Cookies.set("userType", dbUserType, { path: "/", expires: 1 });
+        }
+      }
     } catch (error) {
       console.log(error);
     }

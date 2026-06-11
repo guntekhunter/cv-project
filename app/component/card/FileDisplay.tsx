@@ -18,6 +18,12 @@ import { normalizeImage } from "../../function/imagePreprocessing";
 import { useCvData } from "@/hook/useCvData";
 import html2canvas from "html2canvas";
 import { updatePreviewImage } from "@/app/fetch/edit/fetch";
+// ─── New JSON-Driven Template Engine ──────────────────────────────────────
+import TemplateRenderer from "@/app/template-engine/TemplateRenderer";
+import { generatePdfFromConfig } from "@/app/template-engine/PDFRenderer";
+import { getTemplateById } from "@/app/fetch/template/fetch";
+import { TemplateConfig } from "@/types/template";
+import { CVData } from "@/types/cv-data";
 
 export default function Page(props: any) {
   const step = props.step;
@@ -27,7 +33,7 @@ export default function Page(props: any) {
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [token, setToken] = useState<string | null>(null);
-  const [type, setType] = useState(0 || null);
+  const [type, setType] = useState<string | number | null>(null);
   const [languange, setLanguange] = useState("");
   const params = useParams(); // from `next/navigation`
   const userId = params.id;
@@ -68,6 +74,20 @@ export default function Page(props: any) {
   let educations = cvData?.educations || [];
   let organisations = cvData?.organisations || [];
   const image = biodata?.photo || null;
+
+  // Dynamic template config state (for new engine)
+  const [dynamicTemplateConfig, setDynamicTemplateConfig] = useState<TemplateConfig | null>(null);
+
+  // Fetch dynamic template config when type is a UUID string
+  useEffect(() => {
+    if (type && typeof type === "string" && type.includes("-")) {
+      getTemplateById(type).then((res) => {
+        if (res?.data?.template?.config) {
+          setDynamicTemplateConfig(res.data.template.config as TemplateConfig);
+        }
+      });
+    }
+  }, [type]);
 
   // --- Realtime Draft Merging ---
   // If draft data exists, we overlay/append it for preview
@@ -375,6 +395,21 @@ export default function Page(props: any) {
             educations={educations}
             organisations={organisations}
             languange={languange}
+          />
+        ) : dynamicTemplateConfig ? (
+          // ─── New JSON-Driven Template Engine ──────────────────────────
+          <TemplateRenderer
+            config={dynamicTemplateConfig}
+            data={{
+              biodata,
+              socialMedias: socialMedia,
+              others: skills,
+              jobs,
+              educationHistory: educations,
+              organisations,
+            } as CVData}
+            languange={languange}
+            image={image}
           />
         ) : (
           <ResumeSkeleton />
