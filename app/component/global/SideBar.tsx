@@ -11,6 +11,7 @@ export default function SideBar() {
   const [tokeni, setTokeni] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<any>(null); // more specific type than []
+  const [userType, setUserType] = useState<string | null>(null);
   const pathname = usePathname();
 
   // ✅ Only run once on mount (fixed missing [])
@@ -20,6 +21,9 @@ export default function SideBar() {
 
     const storedToken = localStorage.getItem("token");
     if (storedToken && tokenCookies) setToken(storedToken);
+
+    const storedUserType = localStorage.getItem("userType") || getCookie("userType");
+    if (storedUserType) setUserType(storedUserType);
   }, [pathname]);
 
   // ✅ Fetch user once when mounted
@@ -49,6 +53,7 @@ export default function SideBar() {
     "/dashboard",
     "/skor-cv",
     "/admin",
+    "/admin/create-template",
     "/monitor-loker",
     "/create-new-job",
     "/monitor-loker/detail",
@@ -115,6 +120,20 @@ export default function SideBar() {
                   height={16}
                 />
                 Monitor Loker
+              </Link>
+            )}
+            {userType === "admin" && (
+              <Link
+                href="/admin/create-template"
+                className={linkClass("/admin/create-template")}
+              >
+                <Image
+                  src="/icons/plus.png"
+                  alt="Create Template"
+                  width={16}
+                  height={16}
+                />
+                Create Template
               </Link>
             )}
           </nav>
