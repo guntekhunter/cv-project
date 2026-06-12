@@ -607,10 +607,17 @@ export default function CreateTemplatePage() {
 
         {/* Right column: Interactive Preview Panel */}
         <section className="flex-1 bg-[#F3F4F6] p-8 flex justify-center items-start overflow-y-auto">
-          <div className="w-[210mm] min-h-[297mm] bg-white shadow-lg border border-gray-300 rounded p-10 relative">
+          <div 
+            className="w-[210mm] min-h-[297mm] bg-white shadow-lg border border-gray-300 rounded p-10 relative outline-none"
+            contentEditable={true}
+            suppressContentEditableWarning={true}
+          >
             {/* Page header tag */}
-            <div className="absolute top-2 right-2 text-[0.6rem] bg-gray-100 text-gray-400 border border-gray-200 px-1.5 py-0.5 rounded font-mono select-none">
-              A4 PREVIEW SHEET
+            <div 
+              contentEditable={false} 
+              className="absolute top-2 right-2 text-[0.6rem] bg-gray-100 text-gray-400 border border-gray-200 px-1.5 py-0.5 rounded font-mono select-none"
+            >
+              A4 PREVIEW SHEET (EDITABLE)
             </div>
             
             {/* Render the engine component */}
