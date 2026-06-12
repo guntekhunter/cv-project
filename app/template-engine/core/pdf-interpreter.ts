@@ -29,20 +29,78 @@ function toPdfStyle(styles?: ElementStyles): PdfContent {
   return out;
 }
 
+function wrapInPdfTable(styles: ElementStyles, innerContent: PdfContent): PdfContent {
+  const hasBorder = styles.borderWidth && styles.borderWidth.some(w => w > 0);
+  const hasPadding = styles.padding && styles.padding.some(p => p > 0);
+  const hasBg = !!styles.backgroundColor;
+
+  if (!hasBorder && !hasPadding && !hasBg) {
+    return innerContent;
+  }
+
+  const borderW = styles.borderWidth || [0, 0, 0, 0];
+  const borderColor = styles.borderColor || "#000000";
+  const padding = styles.padding || [0, 0, 0, 0];
+
+  const tableCell: PdfContent = {
+    ...innerContent,
+  };
+
+  if (hasBg) {
+    tableCell.fillColor = styles.backgroundColor;
+  }
+
+  const tableObj: PdfContent = {
+    table: {
+      widths: ["*"],
+      body: [[tableCell]]
+    },
+    layout: {
+      hLineWidth: (i: number) => {
+        if (i === 0) return borderW[0];
+        if (i === 1) return borderW[2];
+        return 0;
+      },
+      vLineWidth: (i: number) => {
+        if (i === 0) return borderW[3];
+        if (i === 1) return borderW[1];
+        return 0;
+      },
+      hLineColor: () => borderColor,
+      vLineColor: () => borderColor,
+      paddingTop: () => padding[0],
+      paddingRight: () => padding[1],
+      paddingBottom: () => padding[2],
+      paddingLeft: () => padding[3],
+    },
+  };
+
+  if (styles.margin) {
+    const [t, r, b, l] = styles.margin;
+    tableObj.margin = [l, t, r, b];
+    delete tableCell.margin;
+  }
+
+  return tableObj;
+}
+
 // ─── Node Converter ─────────────────────────────────────────────────────────
 
 export function renderPdfNode(node: RenderNode): PdfContent {
+  let content: PdfContent;
+
   switch (node.type) {
     case "stack": {
-      return {
+      content = {
         stack: node.children.map(renderPdfNode),
         ...toPdfStyle(node.styles),
       };
+      break;
     }
 
     case "row": {
       const widths = node.widths || node.children.map(() => "*");
-      return {
+      content = {
         columns: node.children.map((child, i) => ({
           width: widths[i] ?? "*",
           ...renderPdfNode(child),
@@ -50,60 +108,71 @@ export function renderPdfNode(node: RenderNode): PdfContent {
         columnGap: node.columnGap ?? 0,
         ...toPdfStyle(node.styles),
       };
+      break;
     }
 
     case "text": {
       if (typeof node.text === "string") {
-        return {
+        content = {
           text: node.text,
           ...toPdfStyle(node.styles),
         };
+      } else {
+        content = {
+          text: (node.text as RenderNode[]).map(renderPdfNode),
+          ...toPdfStyle(node.styles),
+        };
       }
-      // Inline mixed text nodes (array of RenderNodes with their own styles)
-      return {
-        text: (node.text as RenderNode[]).map(renderPdfNode),
-        ...toPdfStyle(node.styles),
-      };
+      break;
     }
 
     case "line": {
       const margin = node.margin ?? [4, 0, 4, 0];
-      return {
+      content = {
         canvas: [
           {
             type: "line",
             x1: 0,
             y1: 0,
-            x2: 515, // standard A4 content width minus margins
+            x2: 515,
             y2: 0,
             lineWidth: node.thickness ?? 1,
             lineColor: node.color ?? "#D1D5DB",
           },
         ],
-        margin: [margin[3], margin[0], margin[1], margin[2]], // [left, top, right, bottom]
+        margin: [margin[3], margin[0], margin[1], margin[2]],
       };
+      break;
     }
 
     case "list": {
       const itemsKey = node.listType === "ordered" ? "ol" : "ul";
-      return {
+      content = {
         [itemsKey]: node.items.map((item) =>
           typeof item === "string" ? item : renderPdfNode(item)
         ),
         ...toPdfStyle(node.styles),
       };
+      break;
     }
 
     case "image": {
-      return {
+      content = {
         image: node.src,
         width: node.width ?? 80,
         height: node.height ?? 80,
         ...toPdfStyle(node.styles),
       };
+      break;
     }
 
     default:
-      return {};
+      content = {};
   }
+
+  if (node.styles) {
+    content = wrapInPdfTable(node.styles, content);
+  }
+
+  return content;
 }

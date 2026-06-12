@@ -66,31 +66,28 @@ export const headerContactCompiler = (
           width: 96,
           height: 96,
           borderRadius: 9999,
-          styles: { alignment: styles.alignment || "right" },
+          styles: { alignment: styles.alignment || "left" },
         },
       ],
     });
   }
 
-  const contactTextNodes: RenderNode[] = [];
+  const parts: RenderNode[] = [];
 
   // Phone number
   if (biodata?.no_hp) {
-    contactTextNodes.push({
+    parts.push({
       type: "text",
-      text: [
-        { type: "text", text: "M  ", styles: { bold: true, textColor: styles.primaryColor || "#111827" } },
-        { type: "text", text: String(biodata.no_hp) },
-      ],
+      text: String(biodata.no_hp),
     });
   }
 
   // Email
   if (biodata?.myemail) {
-    contactTextNodes.push({
+    parts.push({
       type: "text",
       text: [
-        { type: "text", text: "@  ", styles: { bold: true, textColor: styles.primaryColor || "#111827" } },
+        { type: "text", text: "@ ", styles: { bold: true, textColor: styles.primaryColor || "#111827" } },
         { type: "text", text: biodata.myemail },
       ],
     });
@@ -99,19 +96,16 @@ export const headerContactCompiler = (
   // Social Medias
   socialMedias.forEach((sm) => {
     if (sm.link_or_number) {
-      contactTextNodes.push({
+      parts.push({
         type: "text",
-        text: [
-          { type: "text", text: "W  ", styles: { bold: true, textColor: styles.primaryColor || "#111827" } },
-          { type: "text", text: sm.link_or_number },
-        ],
+        text: sm.link_or_number,
       });
     }
   });
 
   // Address
   if (biodata?.address) {
-    contactTextNodes.push({
+    parts.push({
       type: "text",
       text: [
         { type: "text", text: "📍 ", styles: { bold: true, textColor: styles.primaryColor || "#111827" } },
@@ -120,14 +114,26 @@ export const headerContactCompiler = (
     });
   }
 
+  // Join parts with commas
+  const joinedTextNodes: RenderNode[] = [];
+  parts.forEach((part, index) => {
+    joinedTextNodes.push(part);
+    if (index < parts.length - 1) {
+      joinedTextNodes.push({
+        type: "text",
+        text: ", ",
+      });
+    }
+  });
+
   items.push({
-    type: "stack",
+    type: "text",
+    text: joinedTextNodes,
     styles: {
       lineHeight: 1.4,
       fontSize: styles.fontSize ? styles.fontSize * 0.75 : 8,
       textColor: styles.textColor || "#4B5563",
     },
-    children: contactTextNodes,
   });
 
   return {

@@ -273,6 +273,21 @@ export default function Page(props: any) {
         organisations,
         languange: props.languange,
       });
+    } else if (dynamicTemplateConfig) {
+      await generatePdfFromConfig({
+        config: dynamicTemplateConfig,
+        data: {
+          biodata,
+          socialMedias: socialMedia,
+          others: skills,
+          jobs,
+          educationHistory: educations,
+          organisations,
+        } as CVData,
+        languange,
+        image: base64Image || null,
+        fileName: `${biodata?.name || "cv"}.pdf`,
+      });
     }
 
     localStorage.setItem("create_cv", "true");
@@ -349,13 +364,15 @@ export default function Page(props: any) {
       <LoginModal step={step} isOpen={openModal} setOpenModal={setOpenModal} />
 
       <div
-        className="w-full md:mx-[1rem] md:my-[1rem] bg-white space-y-[1rem]"
+        className="w-full md:mx-[1rem] md:my-[1rem] bg-white space-y-[1rem] outline-none"
         style={{
           minHeight: "100vh",
           height: "auto",
           overflow: "visible",
         }}
         ref={pdfRef}
+        contentEditable={true}
+        suppressContentEditableWarning={true}
       >
         {isLoading && !biodata ? (
           <ResumeSkeleton />

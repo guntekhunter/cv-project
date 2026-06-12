@@ -4,6 +4,7 @@ import { RenderNode } from "@/types/render-model";
 import { variantRegistry } from "./registry/VariantRegistry";
 import { renderPdfNode } from "./core/pdf-interpreter";
 import { createPdfMakeInstance } from "@/lib/createPdfMakeInstance";
+import { makeCircularColorImage } from "@/app/function/imagePreprocessing";
 
 // ─── Import compilers so they self-register into the VariantRegistry ────────
 import "./core/compilers/headerCompiler";
@@ -47,6 +48,25 @@ export async function generatePdfFromConfig({
     );
     return { position: section.position, order: section.order, node };
   });
+
+  // Traverse AST and crop images to circle if borderRadius is specified
+  const preprocessPdfNodes = async (node: RenderNode) => {
+    if (node.type === "image" && node.borderRadius && node.borderRadius > 0) {
+      if (node.src && node.src.startsWith("data:image")) {
+        node.src = await makeCircularColorImage(node.src, node.width || 120);
+      }
+    }
+
+    if ("children" in node && Array.isArray(node.children)) {
+      for (const child of node.children) {
+        await preprocessPdfNodes(child);
+      }
+    }
+  };
+
+  for (const item of compiledSections) {
+    await preprocessPdfNodes(item.node);
+  }
 
   const leftSections = compiledSections.filter((s) => s.position === "left");
   const rightSections = compiledSections.filter((s) => s.position === "right");
