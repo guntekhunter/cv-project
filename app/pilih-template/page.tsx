@@ -94,6 +94,11 @@ export default function Page() {
         };
 
         const res = await addCv(data);
+        if (res?.status === 403) {
+          alert(res.data?.message || "Batas pembuatan CV telah tercapai. Silakan upgrade plan Anda.");
+          setLoading(false);
+          return;
+        }
         if (!res?.data?.data?.id) {
           console.error("Failed to create CV", res);
           setLoading(false);

@@ -19,6 +19,7 @@ interface TemplateRendererProps {
   data: CVData;
   languange?: string;
   image?: string | null;
+  step?: number;
 }
 
 export default function TemplateRenderer({
@@ -26,9 +27,31 @@ export default function TemplateRenderer({
   data,
   languange,
   image,
+  step,
 }: TemplateRendererProps) {
   // Attach image to data so compilers can access it
   const dataWithImage: CVData = { ...data, image: image ?? null };
+
+  const [scale, setScale] = React.useState(1);
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleResize = () => {
+      const currentStep = step !== undefined ? step : 7;
+      const baseScale = currentStep !== 7 ? 0.55 : 1.0;
+      const isMobile = window.innerWidth < 768;
+      if (isMobile) {
+        setScale(currentStep !== 7 ? 0.38 : 0.65);
+      } else {
+        setScale(baseScale);
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [step]);
 
   const visibleSections = config.sections
     .filter((s) => s.visible)
@@ -55,32 +78,34 @@ export default function TemplateRenderer({
     <div
       style={{
         fontFamily: config.globalStyles.fontFamily ?? "sans-serif",
-        fontSize: `${config.globalStyles.fontSize ?? 10}pt`,
+        fontSize: `${(config.globalStyles.fontSize ?? 10) * scale}pt`,
         color: config.globalStyles.textColor ?? "#111827",
         backgroundColor: config.globalStyles.backgroundColor ?? "#ffffff",
         lineHeight: config.globalStyles.lineHeight ?? 1.3,
         width: "100%",
         minHeight: "100%",
+        padding: `${40 * scale}pt`,
+        boxSizing: "border-box",
       }}
     >
       {/* Full-width sections first (e.g. headers spanning both columns) */}
-      {fullSections.map(({ node }, i) => renderHtmlNode(node, i))}
+      {fullSections.map(({ node }, i) => renderHtmlNode(node, i, scale))}
 
       {/* Two-column or single-column body */}
       {isTwoColumn ? (
-        <div style={{ display: "flex", gap: `${gap}px` }}>
+        <div style={{ display: "flex", gap: `${gap * scale}px` }}>
           <div style={{ width: `${leftPct}%`, flexShrink: 0 }}>
-            {leftSections.map(({ node }, i) => renderHtmlNode(node, i))}
+            {leftSections.map(({ node }, i) => renderHtmlNode(node, i, scale))}
           </div>
           <div style={{ width: `${rightPct}%`, flexShrink: 0 }}>
-            {rightSections.map(({ node }, i) => renderHtmlNode(node, i))}
+            {rightSections.map(({ node }, i) => renderHtmlNode(node, i, scale))}
           </div>
         </div>
       ) : (
         <div>
           {[...leftSections, ...rightSections]
             .sort((a, b) => a.order - b.order)
-            .map(({ node }, i) => renderHtmlNode(node, i))}
+            .map(({ node }, i) => renderHtmlNode(node, i, scale))}
         </div>
       )}
     </div>

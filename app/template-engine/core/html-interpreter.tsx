@@ -5,35 +5,35 @@ import { ElementStyles } from "@/types/template";
 
 // ─── Style Conversion Helpers ────────────────────────────────────────────────
 
-function toCssStyle(styles?: ElementStyles): React.CSSProperties {
+function toCssStyle(styles?: ElementStyles, scale: number = 1): React.CSSProperties {
   if (!styles) return {};
   const css: React.CSSProperties = {};
 
   if (styles.textColor) css.color = styles.textColor;
   if (styles.backgroundColor) css.backgroundColor = styles.backgroundColor;
   if (styles.fontFamily) css.fontFamily = styles.fontFamily;
-  if (styles.fontSize) css.fontSize = `${styles.fontSize}pt`;
+  if (styles.fontSize) css.fontSize = `${styles.fontSize * scale}pt`;
   if (styles.bold) css.fontWeight = "bold";
   if (styles.italics) css.fontStyle = "italic";
   if (styles.alignment) css.textAlign = styles.alignment;
   if (styles.lineHeight) css.lineHeight = styles.lineHeight;
-  if (styles.letterSpacing) css.letterSpacing = `${styles.letterSpacing}px`;
-  if (styles.borderRadius) css.borderRadius = `${styles.borderRadius}px`;
+  if (styles.letterSpacing) css.letterSpacing = `${styles.letterSpacing * scale}px`;
+  if (styles.borderRadius) css.borderRadius = `${styles.borderRadius * scale}px`;
 
   if (styles.margin) {
     const [t, r, b, l] = styles.margin;
-    css.margin = `${t}px ${r}px ${b}px ${l}px`;
+    css.margin = `${t * scale}px ${r * scale}px ${b * scale}px ${l * scale}px`;
   }
   if (styles.padding) {
     const [t, r, b, l] = styles.padding;
-    css.padding = `${t}px ${r}px ${b}px ${l}px`;
+    css.padding = `${t * scale}px ${r * scale}px ${b * scale}px ${l * scale}px`;
   }
   if (styles.borderWidth) {
     const [t, r, b, l] = styles.borderWidth;
     const color = styles.borderColor || "#000000";
     css.borderStyle = "solid";
     css.borderColor = color;
-    css.borderWidth = `${t}px ${r}px ${b}px ${l}px`;
+    css.borderWidth = `${t * scale}px ${r * scale}px ${b * scale}px ${l * scale}px`;
   }
 
   return css;
@@ -41,12 +41,12 @@ function toCssStyle(styles?: ElementStyles): React.CSSProperties {
 
 // ─── Node Renderer ─────────────────────────────────────────────────────────
 
-export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode {
+export function renderHtmlNode(node: RenderNode, key?: number, scale: number = 1): React.ReactNode {
   switch (node.type) {
     case "stack": {
       return (
-        <div key={key} style={toCssStyle(node.styles)}>
-          {node.children.map((child, i) => renderHtmlNode(child, i))}
+        <div key={key} style={toCssStyle(node.styles, scale)}>
+          {node.children.map((child, i) => renderHtmlNode(child, i, scale))}
         </div>
       );
     }
@@ -58,8 +58,8 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
           key={key}
           style={{
             display: "flex",
-            gap: node.columnGap ? `${node.columnGap}px` : undefined,
-            ...toCssStyle(node.styles),
+            gap: node.columnGap ? `${node.columnGap * scale}px` : undefined,
+            ...toCssStyle(node.styles, scale),
           }}
         >
           {node.children.map((child, i) => (
@@ -69,12 +69,12 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
                 flexShrink: 0,
                 width: widths[i]
                   ? typeof widths[i] === "number"
-                    ? `${widths[i]}px`
+                    ? `${(widths[i] as number) * scale}px`
                     : widths[i]
                   : "auto",
               }}
             >
-              {renderHtmlNode(child, i)}
+              {renderHtmlNode(child, i, scale)}
             </div>
           ))}
         </div>
@@ -84,7 +84,7 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
     case "text": {
       if (typeof node.text === "string") {
         return (
-          <span key={key} style={toCssStyle(node.styles)}>
+          <span key={key} style={toCssStyle(node.styles, scale)}>
             {node.text}
           </span>
         );
@@ -92,9 +92,9 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
       // Nested RenderNode[] for inline mixed styles
       if (Array.isArray(node.text)) {
         return (
-          <span key={key} style={toCssStyle(node.styles)}>
+          <span key={key} style={toCssStyle(node.styles, scale)}>
             {(node.text as RenderNode[]).map((child, i) =>
-              renderHtmlNode(child, i)
+              renderHtmlNode(child, i, scale)
             )}
           </span>
         );
@@ -102,7 +102,7 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
       // Fallback: coerce to string (handles numbers, booleans, etc.)
       if (node.text != null) {
         return (
-          <span key={key} style={toCssStyle(node.styles)}>
+          <span key={key} style={toCssStyle(node.styles, scale)}>
             {String(node.text)}
           </span>
         );
@@ -116,11 +116,11 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
           key={key}
           style={{
             borderColor: node.color || "#D1D5DB",
-            borderWidth: node.thickness ? `${node.thickness}px` : "1px",
+            borderWidth: node.thickness ? `${node.thickness * scale}px` : "1px",
             borderStyle: "solid",
             margin: node.margin
-              ? `${node.margin[0]}px ${node.margin[1]}px ${node.margin[2]}px ${node.margin[3]}px`
-              : "4px 0",
+              ? `${node.margin[0] * scale}px ${node.margin[1] * scale}px ${node.margin[2] * scale}px ${node.margin[3] * scale}px`
+              : `${4 * scale}px 0`,
           }}
         />
       );
@@ -131,13 +131,13 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
       return (
         <Tag
           key={key}
-          style={{ paddingLeft: "1.25rem", ...toCssStyle(node.styles) }}
+          style={{ paddingLeft: `${1.25 * 16 * scale}px`, ...toCssStyle(node.styles, scale) }}
         >
           {node.items.map((item, i) =>
             typeof item === "string" ? (
               <li key={i}>{item}</li>
             ) : (
-              <li key={i}>{renderHtmlNode(item, i)}</li>
+              <li key={i}>{renderHtmlNode(item, i, scale)}</li>
             )
           )}
         </Tag>
@@ -152,11 +152,11 @@ export function renderHtmlNode(node: RenderNode, key?: number): React.ReactNode 
           src={node.src}
           alt="cv-image"
           style={{
-            width: node.width ? `${node.width}px` : "auto",
-            height: node.height ? `${node.height}px` : "auto",
-            borderRadius: node.borderRadius ? `${node.borderRadius}px` : undefined,
+            width: node.width ? `${node.width * scale}px` : "auto",
+            height: node.height ? `${node.height * scale}px` : "auto",
+            borderRadius: node.borderRadius ? `${node.borderRadius * scale}px` : undefined,
             objectFit: "cover",
-            ...toCssStyle(node.styles),
+            ...toCssStyle(node.styles, scale),
           }}
         />
       );

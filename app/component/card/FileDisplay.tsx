@@ -421,6 +421,7 @@ export default function Page(props: any) {
             } as CVData}
             languange={languange}
             image={image}
+            step={step}
           />
         ) : (
           <ResumeSkeleton />

@@ -46,13 +46,16 @@ export async function POST(req: NextRequest) {
       const userId = reqBody.user_id;
 
       // 1. Check current usage
-      const { data: existingSub, error: subError } = await supabase
+      const { data: subData, error: subError } = await supabase
         .from("SubscriptionData")
         .select("*")
         .eq("user_id", userId)
-        .maybeSingle();
+        .order("created_at", { ascending: false })
+        .limit(1);
 
       if (subError) throw new Error(`[SubscriptionData] fetch error: ${subError.message}`);
+
+      const existingSub = subData && subData.length > 0 ? subData[0] : null;
 
       const planId = existingSub?.plan_id || 1;
       const usedCv = existingSub?.cv_limit || 0;
@@ -65,8 +68,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           {
             status: false,
-            error: "CV limit reached",
-            message: `Your current plan (Plan ${planId}) allows only ${maxCv} CVs. Please upgrade to create more.`,
+            error: "Pembuatan CVmu sudah mencapai batas",
+            message: `akunmu merupakan user dengan (Plan ${planId}) hanya boleh membuat ${maxCv} CV. silahkan upgrade untuk membuat lebih banyak CV`,
           },
           { status: 403 }
         );
