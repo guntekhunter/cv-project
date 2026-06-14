@@ -170,9 +170,9 @@ export function renderPdfNode(node: RenderNode): PdfContent {
       content = {};
   }
 
-  if (node.styles) {
-    content = wrapInPdfTable(node.styles, content);
-  }
+ if ("styles" in node && node.styles) {
+  content = wrapInPdfTable(node.styles, content);
+}
 
   return content;
 }
