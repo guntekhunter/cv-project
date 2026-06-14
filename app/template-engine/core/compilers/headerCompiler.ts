@@ -30,7 +30,7 @@ export const headerNameCompiler = (
       },
       {
         type: "text",
-        text: biodata?.job_title ? biodata.job_title.toUpperCase() : "SOFTWARE ENGINEER",
+        text: biodata?.job_title ? biodata.job_title.toUpperCase() : "",
         styles: {
           bold: true,
           fontSize: titleSize,

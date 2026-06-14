@@ -48,8 +48,9 @@ export async function POST(req: NextRequest) {
   const cvId = cvData.id;
 
   // 1. Strip `id` and insert personal data
+  const { position, job_title, ...cleanPersonalData } = PersonalData || {};
   const personalDataWithId = {
-    ...stripId(PersonalData),
+    ...stripId(cleanPersonalData),
     cv_id: cvId,
   };
 
@@ -60,6 +61,13 @@ export async function POST(req: NextRequest) {
     .select()
     .single();
   // console.log("👉 Personal insert result:", personal, personalError);
+
+  if (user_id && position !== undefined) {
+    await supabase
+      .from("user")
+      .update({ position })
+      .eq("id", user_id);
+  }
 
   if (personalError || !personal?.id) {
     return NextResponse.json(

@@ -108,10 +108,10 @@ export const generatePdfTextBased4 = async (data: {
                 stack: [
                   // HEADER
                   { text: biodata?.name || "", style: "name" },
-                  {
-                    text: biodata?.job_title || "SOFTWARE ENGINEER",
+                  ...((biodata?.job_title || biodata?.position) ? [{
+                    text: biodata?.job_title || biodata?.position || "",
                     style: "role",
-                  },
+                  }] : []),
 
                   // SUMMARY
                   biodata?.professional_summary && {

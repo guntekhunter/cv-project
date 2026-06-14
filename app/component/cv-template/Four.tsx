@@ -24,12 +24,14 @@ export default function Four(props: any) {
           >
             {props.biodata?.name}
           </h1>
-          <p
-            className={`tracking-[0.3em] uppercase mt-4 font-bold text-gray-600 ${props.step !== 7 ? "text-[.3rem]" : "md:text-[.5rem] text-[.25rem]"
-              }`}
-          >
-            {props.biodata?.job_title || "SOFTWARE ENGINEER"}
-          </p>
+          {(props.biodata?.job_title || props.biodata?.position) && (
+            <p
+              className={`tracking-[0.3em] uppercase mt-4 font-bold text-gray-600 ${props.step !== 7 ? "text-[.3rem]" : "md:text-[.5rem] text-[.25rem]"
+                }`}
+            >
+              {props.biodata?.job_title || props.biodata?.position}
+            </p>
+          )}
         </div>
 
         {/* SUMMARY */}

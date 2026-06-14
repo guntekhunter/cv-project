@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { TemplateConfig, SectionConfig, ElementStyles } from "@/types/template";
 import { CVData } from "@/types/cv-data";
 import TemplateRenderer from "@/app/template-engine/TemplateRenderer";
 import { getTemplates, createTemplate, updateTemplate } from "@/app/fetch/template/fetch";
+import axios from "axios";
+import html2canvas from "html2canvas";
 
 // Mock CV data to show live in preview
 const mockCVData: CVData = {
@@ -12,7 +14,7 @@ const mockCVData: CVData = {
     id: 1,
     cv_id: 999,
     name: "ADITYA NUGRAHA",
-    job_title: "Senior Full Stack Engineer",
+    job_title: "Full Stack Engineer",
     professional_summary: "Dynamic and detail-oriented Software Engineer with over 5 years of experience building scalable web applications and microservices. Proven track record of optimizing application performance and leading engineering teams to deliver robust software solutions.",
     no_hp: "+62 812-3456-7890",
     myemail: "aditya.nugraha@email.com",
@@ -133,6 +135,9 @@ export default function CreateTemplatePage() {
   const [dbTemplates, setDbTemplates] = useState<any[]>([]);
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>("new");
   
+  // Ref for taking screenshot of the template
+  const previewRef = useRef<HTMLDivElement>(null);
+
   // Template Config State
   const [config, setConfig] = useState<TemplateConfig>(initialTemplateConfig);
   const [loading, setLoading] = useState(false);
@@ -251,6 +256,37 @@ export default function CreateTemplatePage() {
     setMessage(null);
 
     try {
+      // 1. Capture template screenshot and upload to Cloudinary
+      let thumbnailUrl = "";
+      if (previewRef.current) {
+        try {
+          // Wait briefly to allow rendering to settle
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          
+          const canvas = await html2canvas(previewRef.current, {
+            useCORS: true,
+            scale: 0.8, // Slightly higher scale for better thumbnail quality
+            logging: false,
+            backgroundColor: "#ffffff",
+          });
+          
+          const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+          if (blob) {
+            const formData = new FormData();
+            formData.append("file", blob, `template_${Date.now()}.png`);
+            formData.append("folderName", "cv_templates");
+            
+            const uploadRes = await axios.post("/api/add/add-image", formData);
+            if (uploadRes?.data?.statusCode === 200 && uploadRes?.data?.res?.secure_url) {
+              thumbnailUrl = uploadRes.data.res.secure_url;
+            }
+          }
+        } catch (screenshotErr) {
+          console.error("Failed to capture template screenshot:", screenshotErr);
+        }
+      }
+
+      // 2. Save or update template configuration with screenshot thumbnail
       if (selectedTemplateId === "new") {
         const payload = {
           name: templateName,
@@ -259,6 +295,7 @@ export default function CreateTemplatePage() {
             id: "custom-" + Math.random().toString(36).substring(2, 9),
             name: templateName,
           },
+          ...(thumbnailUrl && { thumbnail: thumbnailUrl }),
         };
         const res = await createTemplate(payload);
         if (res?.data?.status) {
@@ -277,6 +314,7 @@ export default function CreateTemplatePage() {
             ...config,
             name: templateName,
           },
+          ...(thumbnailUrl && { thumbnail: thumbnailUrl }),
         };
         const res = await updateTemplate(selectedTemplateId, payload);
         if (res?.data?.status) {
@@ -608,6 +646,7 @@ export default function CreateTemplatePage() {
         {/* Right column: Interactive Preview Panel */}
         <section className="flex-1 bg-[#F3F4F6] p-8 flex justify-center items-start overflow-y-auto">
           <div 
+            ref={previewRef}
             className="w-[210mm] min-h-[297mm] bg-white shadow-lg border border-gray-300 rounded p-10 relative outline-none"
             contentEditable={true}
             suppressContentEditableWarning={true}
@@ -615,6 +654,7 @@ export default function CreateTemplatePage() {
             {/* Page header tag */}
             <div 
               contentEditable={false} 
+              data-html2canvas-ignore="true"
               className="absolute top-2 right-2 text-[0.6rem] bg-gray-100 text-gray-400 border border-gray-200 px-1.5 py-0.5 rounded font-mono select-none"
             >
               A4 PREVIEW SHEET (EDITABLE)

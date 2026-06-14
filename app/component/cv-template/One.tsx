@@ -57,6 +57,17 @@ export default function One(props: any) {
           >
             {props.biodata?.name}
           </h1>
+          {(props.biodata?.job_title || props.biodata?.position) && (
+            <p
+              className={`font-bold text-gray-500 uppercase tracking-widest ${
+                props.step !== 7
+                  ? "md:text-[.3rem] text-[.2rem]"
+                  : "md:text-[.6rem] text-[.3rem]"
+              }`}
+            >
+              {props.biodata?.job_title || props.biodata?.position}
+            </p>
+          )}
           <div
             className={`${props.step !== 7 ? "md:text-[.3rem] text-[.2rem]" : "md:text-[.6rem] text-[.3rem]"} `}
           >
