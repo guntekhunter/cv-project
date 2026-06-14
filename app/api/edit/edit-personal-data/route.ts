@@ -3,7 +3,9 @@ import { supabase } from "@/lib/supabase"; // Adjust the path if needed
 
 export async function POST(req: NextRequest) {
   const reqBody = await req.json();
-  const { position, job_title, ...personalUpdatePayload } = reqBody;
+
+  // Strip per-CV fields — these go to Cv table, not PersonalData
+  const { position, job_title, professional_summary, cv_id, ...personalUpdatePayload } = reqBody;
 
   try {
     // Check if the personalData exists
@@ -20,7 +22,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Update the personalData
+    // Update the PersonalData (shared fields only — no professional_summary or position)
     const { data: updated, error: updateError } = await supabase
       .from("PersonalData")
       .update(personalUpdatePayload)
@@ -30,28 +32,17 @@ export async function POST(req: NextRequest) {
 
     if (updateError) throw updateError;
 
-    // Update user position if user_id exists
-    if (existing.cv_id && position !== undefined) {
-      const { data: cvData } = await supabase
-        .from("Cv")
-        .select("user_id")
-        .eq("id", existing.cv_id)
-        .maybeSingle();
+    // Save per-CV fields to Cv table using the cv_id from this PersonalData
+    const effectiveCvId = cv_id || existing.cv_id;
+    if (effectiveCvId) {
+      const cvUpdate: any = {};
+      if (professional_summary !== undefined) cvUpdate.professional_summary = professional_summary;
+      if (position !== undefined) cvUpdate.position = position;
 
-      if (cvData?.user_id) {
-        await supabase
-          .from("user")
-          .update({ position })
-          .eq("id", cvData.user_id);
+      if (Object.keys(cvUpdate).length > 0) {
+        await supabase.from("Cv").update(cvUpdate).eq("id", effectiveCvId);
       }
     }
-
-    // Get all updated personalData
-    const { data: updatedData, error: fetchError } = await supabase
-      .from("PersonalData")
-      .select("*");
-
-    if (fetchError) throw fetchError;
 
     return NextResponse.json({
       status: "Ok",

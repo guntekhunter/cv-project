@@ -105,6 +105,12 @@ export default function Page() {
           return;
         }
         localStorage.setItem("cv_id", res.data.data.id);
+        // If the user already has PersonalData, auto-link it so step 1 auto-fills
+        if (res.data.personal_id) {
+          localStorage.setItem("personal_id", String(res.data.personal_id));
+        } else {
+          localStorage.removeItem("personal_id");
+        }
         //set Subscription ID
         localStorage.setItem(
           "subscription_id",

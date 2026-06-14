@@ -9,8 +9,9 @@ export async function POST(req: NextRequest) {
   try {
     let newCv;
     let subscriptionId;
+    let personalId: number | null = null;
 
-    // ── Helper: insert a row and return it safely (avoids .single() throwing) ──
+    // ── Helper: insert a row and return it safely ──
     const insertAndReturn = async (table: string, payload: object) => {
       const { data, error } = await supabase.from(table).insert([payload]).select();
       if (error) throw new Error(`[${table}] insert error: ${error.message} (code: ${error.code})`);
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
       return data[0];
     };
 
-    // ── Guest (no user_id) ────────────────────────────────────────────────────
+    // ── Guest (no user_id) ──
     if (!reqBody.user_id) {
       const cvData = await insertAndReturn("Cv", {
         type: reqBody.type,
@@ -41,7 +42,7 @@ export async function POST(req: NextRequest) {
       subscriptionId = newSubscription.id;
       newCv = cvData;
 
-    // ── Logged-in user ────────────────────────────────────────────────────────
+    // ── Logged-in user ──
     } else {
       const userId = reqBody.user_id;
 
@@ -96,12 +97,24 @@ export async function POST(req: NextRequest) {
       }
 
       newCv = cvData;
+
+      // 4. Check if user already has PersonalData (auto-link for auto-fill)
+      const { data: existingPersonalData } = await supabase
+        .from("PersonalData")
+        .select("id")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+      if (existingPersonalData) {
+        personalId = existingPersonalData.id;
+      }
     }
 
     return NextResponse.json({
       status: true,
       data: newCv,
       subscription_id: subscriptionId,
+      personal_id: personalId, // null if first-time user, existing id if returning user
     });
 
   } catch (err: any) {

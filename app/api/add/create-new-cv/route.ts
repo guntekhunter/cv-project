@@ -23,14 +23,14 @@ export async function POST(req: NextRequest) {
     job_id,
   } = body;
 
-  // 0. Pastikan CV sudah ada (atau buat baru)
+  // 0. Create new CV row
   const { data: cvData, error: cvError } = await supabase
     .from("Cv")
     .insert([
       {
         user_id,
         job_id,
-        type: 2, // or any fallback
+        type: 2,
         temp_token: null,
         languange,
       },
@@ -47,38 +47,79 @@ export async function POST(req: NextRequest) {
 
   const cvId = cvData.id;
 
-  // 1. Strip `id` and insert personal data
-  const { position, job_title, ...cleanPersonalData } = PersonalData || {};
-  const personalDataWithId = {
-    ...stripId(cleanPersonalData),
-    cv_id: cvId,
+  // 1. Handle PersonalData — upsert by user_id (one per user)
+  const { position, job_title, professional_summary, ...cleanPersonalData } = PersonalData || {};
+
+  const sharedPersonalFields = {
+    address: cleanPersonalData.address,
+    photo: cleanPersonalData.photo,
+    name: cleanPersonalData.name,
+    no_hp: cleanPersonalData.no_hp,
+    myemail: cleanPersonalData.myemail,
   };
 
-  // console.log("🧠 PersonalData input before insert:", PersonalData);
-  const { data: personal, error: personalError } = await supabase
-    .from("PersonalData")
-    .insert(personalDataWithId)
-    .select()
-    .single();
-  // console.log("👉 Personal insert result:", personal, personalError);
+  let personal: any = null;
+  let personalError: any = null;
 
-  if (user_id && position !== undefined) {
-    await supabase
-      .from("user")
-      .update({ position })
-      .eq("id", user_id);
+  if (user_id) {
+    // Check if user already has a PersonalData row
+    const { data: existingByUser } = await supabase
+      .from("PersonalData")
+      .select("*")
+      .eq("user_id", user_id)
+      .maybeSingle();
+
+    if (existingByUser) {
+      // Update existing shared fields, update cv_id to new CV
+      const { data, error } = await supabase
+        .from("PersonalData")
+        .update({ ...sharedPersonalFields, cv_id: cvId })
+        .eq("id", existingByUser.id)
+        .select()
+        .single();
+      personal = data;
+      personalError = error;
+    } else {
+      // Insert new
+      // professional_summary kept as "" for legacy NOT NULL constraint — real value lives on Cv table
+      const { data, error } = await supabase
+        .from("PersonalData")
+        .insert([{ ...sharedPersonalFields, cv_id: cvId, user_id, professional_summary: professional_summary ?? "" }])
+        .select()
+        .single();
+      personal = data;
+      personalError = error;
+    }
+  } else {
+    // Legacy: insert new without user_id
+    // professional_summary kept as "" for legacy NOT NULL constraint — real value lives on Cv table
+    const { data, error } = await supabase
+      .from("PersonalData")
+      .insert([{ ...stripId(sharedPersonalFields), cv_id: cvId, professional_summary: professional_summary ?? "" }])
+      .select()
+      .single();
+    personal = data;
+    personalError = error;
   }
 
   if (personalError || !personal?.id) {
     return NextResponse.json(
-      { error: personalError?.message || "Failed to create personal data" },
+      { error: personalError?.message || "Failed to create/update personal data" },
       { status: 400 }
     );
   }
 
   const personalId = personal.id;
 
-  // 2. Education
+  // 2. Save per-CV fields to Cv table
+  const cvUpdate: any = {};
+  if (professional_summary !== undefined) cvUpdate.professional_summary = professional_summary;
+  if (position !== undefined) cvUpdate.position = position;
+  if (Object.keys(cvUpdate).length > 0) {
+    await supabase.from("Cv").update(cvUpdate).eq("id", cvId);
+  }
+
+  // 3. Education
   if (Education.length) {
     const educationWithId = Education.map(stripId).map((e: any) => ({
       ...e,
@@ -87,7 +128,7 @@ export async function POST(req: NextRequest) {
     await supabase.from("Education").insert(educationWithId);
   }
 
-  // 3. Organisation
+  // 4. Organisation
   if (Organisation.length) {
     const orgWithId = Organisation.map(stripId).map((o: any) => ({
       ...o,
@@ -96,7 +137,7 @@ export async function POST(req: NextRequest) {
     await supabase.from("Organisation").insert(orgWithId);
   }
 
-  // 4. Other
+  // 5. Other
   if (Other.length) {
     const otherWithId = Other.map(stripId).map((o: any) => ({
       ...o,
@@ -105,7 +146,7 @@ export async function POST(req: NextRequest) {
     await supabase.from("Other").insert(otherWithId);
   }
 
-  // 5. Work Experience
+  // 6. Work Experience
   if (WorkExperience.length) {
     const workWithId = WorkExperience.map(stripId).map((w: any) => ({
       ...w,
@@ -113,20 +154,19 @@ export async function POST(req: NextRequest) {
     }));
     await supabase.from("WorkExperience").insert(workWithId);
   }
-  let thePersonalId;
-  // 6. Work Experience
+
+  // 7. Social Media
   if (SocialMedia.length) {
-    const workWithId = SocialMedia.map(stripId).map((w: any) => ({
+    const socialWithId = SocialMedia.map(stripId).map((w: any) => ({
       ...w,
       personal_data_id: personalId,
     }));
-    thePersonalId = workWithId.personal_data_id;
-    const data = await supabase.from("SocialMedia").insert(workWithId);
+    await supabase.from("SocialMedia").insert(socialWithId);
   }
 
   return NextResponse.json({
     success: true,
     cv_id: cvId,
-    personal_id: personal.id, // Return actual ID
+    personal_id: personalId,
   });
 }

@@ -29,67 +29,89 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    // Check if existing personalData with same cv_id
-    const { data: existing, error: findError } = await supabase
-      .from("PersonalData")
-      .select("*")
-      .eq("cv_id", reqBody.cv_id)
-      .single();
+    // Separate per-CV fields (go to Cv table) from shared personal fields
+    const { user_id, professional_summary, position, cv_id, job_title, ...personalFields } = reqBody;
+
+    const sharedFields = {
+      address: personalFields.address,
+      photo: personalFields.photo,
+      name: personalFields.name,
+      no_hp: personalFields.no_hp,
+      myemail: personalFields.myemail,
+    };
 
     let result;
 
-    if (existing) {
-      // Update existing
-      const { data, error } = await supabase
+    if (user_id) {
+      // Look up existing PersonalData by user_id (one per user)
+      const { data: existingByUser } = await supabase
         .from("PersonalData")
-        .update({
-          address: reqBody.address,
-          professional_summary: reqBody.professional_summary,
-          photo: reqBody.photo,
-          name: reqBody.name,
-          no_hp: reqBody.no_hp,
-          myemail: reqBody.myemail,
-        })
-        .eq("id", existing.id)
-        .select()
-        .single();
-
-      if (error) throw error;
-      result = data;
-    } else {
-      // Insert new
-      const { data, error } = await supabase
-        .from("PersonalData")
-        .insert([
-          {
-            address: reqBody.address,
-            professional_summary: reqBody.professional_summary,
-            photo: reqBody.photo,
-            name: reqBody.name,
-            cv_id: reqBody.cv_id,
-            no_hp: reqBody.no_hp,
-            myemail: reqBody.myemail,
-          },
-        ])
-        .select()
-        .single();
-
-      if (error) throw error;
-      result = data;
-    }
-
-    if (reqBody.cv_id && reqBody.position !== undefined) {
-      const { data: cvData } = await supabase
-        .from("Cv")
-        .select("user_id")
-        .eq("id", reqBody.cv_id)
+        .select("*")
+        .eq("user_id", user_id)
         .maybeSingle();
 
-      if (cvData?.user_id) {
-        await supabase
-          .from("user")
-          .update({ position: reqBody.position })
-          .eq("id", cvData.user_id);
+      if (existingByUser) {
+        // Update existing PersonalData shared fields; update cv_id to current CV
+        const { data, error } = await supabase
+          .from("PersonalData")
+          .update({ ...sharedFields, cv_id })
+          .eq("id", existingByUser.id)
+          .select()
+          .single();
+
+        if (error) throw error;
+        result = data;
+      } else {
+        // Insert new PersonalData with user_id
+        // professional_summary kept as "" for legacy NOT NULL constraint — real value lives on Cv table
+        const { data, error } = await supabase
+          .from("PersonalData")
+          .insert([{ ...sharedFields, cv_id, user_id, professional_summary: professional_summary ?? "" }])
+          .select()
+          .single();
+
+        if (error) throw error;
+        result = data;
+      }
+    } else {
+      // Legacy fallback: no user_id — use cv_id lookup
+      const { data: existing } = await supabase
+        .from("PersonalData")
+        .select("*")
+        .eq("cv_id", cv_id)
+        .maybeSingle();
+
+      if (existing) {
+        const { data, error } = await supabase
+          .from("PersonalData")
+          .update(sharedFields)
+          .eq("id", existing.id)
+          .select()
+          .single();
+
+        if (error) throw error;
+        result = data;
+      } else {
+        // professional_summary kept as "" for legacy NOT NULL constraint — real value lives on Cv table
+        const { data, error } = await supabase
+          .from("PersonalData")
+          .insert([{ ...sharedFields, cv_id, professional_summary: professional_summary ?? "" }])
+          .select()
+          .single();
+
+        if (error) throw error;
+        result = data;
+      }
+    }
+
+    // Save per-CV fields (professional_summary, position) to Cv table
+    if (cv_id) {
+      const cvUpdate: any = {};
+      if (professional_summary !== undefined) cvUpdate.professional_summary = professional_summary;
+      if (position !== undefined) cvUpdate.position = position;
+
+      if (Object.keys(cvUpdate).length > 0) {
+        await supabase.from("Cv").update(cvUpdate).eq("id", cv_id);
       }
     }
 

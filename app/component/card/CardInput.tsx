@@ -104,6 +104,7 @@ export default function CardInput({
   const [loadingPrefious, setLoadingPrefious] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [userId, setUserId] = useState(initialPersonalId);
+  const [loggedInUserId, setLoggedInUserId] = useState<number | null>(null);
   const [cvId, setCvId] = useState(initialCvId);
   const [status, setStatus] = useState(false);
   const [required, setRequired] = useState(false);
@@ -182,6 +183,18 @@ export default function CardInput({
     if (typeof window !== "undefined") {
       const storedStep = localStorage.getItem("step");
       if (storedStep) setStep(Number(storedStep));
+
+      // Read the actual logged-in user id (not personal_id)
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        try {
+          const userObj = JSON.parse(storedUser);
+          const id = typeof userObj === "object" ? userObj.id : userObj;
+          setLoggedInUserId(Number(id) || null);
+        } catch (e) {
+          console.error("Invalid user in localStorage:", e);
+        }
+      }
 
       setIsReady(true);
     }
@@ -272,6 +285,7 @@ export default function CardInput({
             editPersonalData({
               ...biodata,
               no_hp: Number(biodata.no_hp),
+              cv_id: cvId, // needed so the API knows which Cv row to update for professional_summary/position
             }).then(() => {
               globalMutate([cvId, userId]);
             });
@@ -284,6 +298,7 @@ export default function CardInput({
               ...biodata,
               cv_id: cvId,
               no_hp: Number(biodata.no_hp),
+              user_id: loggedInUserId, // pass user_id so API can upsert the shared PersonalData row
             });
             setLoading(false);
 
