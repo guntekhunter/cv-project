@@ -189,6 +189,17 @@ export default function Two(props: any) {
           >
             {props.biodata?.name}
           </h1>
+          {(props.biodata?.job_title || props.biodata?.position) && (
+            <p
+              className={`font-bold text-gray-500 uppercase tracking-widest ${
+                props.step !== 7
+                  ? "md:text-[.3rem] text-[.25rem]"
+                  : "md:text-[.6rem] text-[.25rem]"
+              }`}
+            >
+              {props.biodata?.job_title || props.biodata?.position}
+            </p>
+          )}
         </div>
         <div>
           <p

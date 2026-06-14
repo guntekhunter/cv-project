@@ -7,18 +7,19 @@ export async function POST(req: NextRequest) {
     const { user_id } = await req.json();
 
     // 1. Get user subscription data
-    const { data: subscription, error: subError } = await supabase
+    const { data: subData, error: subError } = await supabase
       .from("SubscriptionData")
       .select("*")
       .eq("user_id", user_id)
-      .maybeSingle();
+      .order("created_at", { ascending: false })
+      .limit(1);
 
     if (subError) {
       console.error("Supabase subscription error:", subError);
       return NextResponse.json({ status: false, error: subError.message });
     }
 
-    let currentSubscription = subscription;
+    let currentSubscription = subData && subData.length > 0 ? subData[0] : null;
 
     // If no subscription found → create one with plan = 1
     if (!currentSubscription) {

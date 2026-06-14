@@ -78,6 +78,21 @@ export async function POST(req: NextRequest) {
       result = data;
     }
 
+    if (reqBody.cv_id && reqBody.position !== undefined) {
+      const { data: cvData } = await supabase
+        .from("Cv")
+        .select("user_id")
+        .eq("id", reqBody.cv_id)
+        .maybeSingle();
+
+      if (cvData?.user_id) {
+        await supabase
+          .from("user")
+          .update({ position: reqBody.position })
+          .eq("id", cvData.user_id);
+      }
+    }
+
     return NextResponse.json({ status: true, data: result });
   } catch (err: any) {
     console.error("Database error:", err);

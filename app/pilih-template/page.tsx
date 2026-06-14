@@ -7,12 +7,15 @@ import Image from "next/image";
 import { editCv } from "../fetch/edit/fetch";
 import UseCv from "../component/modal/UseCv";
 
+import { getTemplates } from "../fetch/template/fetch";
+
 type CvType = {
-  type: number | null;
+  type: string | number | null;
 };
+
 export default function Page() {
   const [enabled, setEnabled] = useState(false);
-  const [selected, setSelected] = useState();
+  const [selected, setSelected] = useState<string | number | undefined>();
   const [languange, setLanguange] = useState("indonesia");
   const [loading, setLoading] = useState(false);
   const [cv, setCv] = useState<CvType>({
@@ -22,6 +25,22 @@ export default function Page() {
   const [isSelect, setIsSelect] = useState(true);
   const [isNew, setIsNew] = useState(true);
   const [isLanguange, setIsLanguange] = useState(false);
+  const [dbTemplates, setDbTemplates] = useState<any[]>([]);
+
+  // Fetch db templates
+  useEffect(() => {
+    const fetchDb = async () => {
+      try {
+        const res = await getTemplates();
+        if (res?.data?.templates) {
+          setDbTemplates(res.data.templates);
+        }
+      } catch (err) {
+        console.error("Failed to load templates", err);
+      }
+    };
+    fetchDb();
+  }, []);
 
   useEffect(() => {
     const storedToken = localStorage.getItem("token");
@@ -56,30 +75,47 @@ export default function Page() {
     setLoading(true);
     const idCv = localStorage.getItem("cv_new_id");
     try {
+      // Custom templates (UUID strings) can't be stored in the integer type column.
+      // We use sentinel value 99 in the DB and store the real UUID in localStorage.
+      const isCustomTemplate = typeof cv.type === "string" && cv.type.length > 5;
+      const dbType = isCustomTemplate ? 99 : cv.type;
+
+      if (isCustomTemplate) {
+        localStorage.setItem("custom_template_id", cv.type as string);
+      } else {
+        localStorage.removeItem("custom_template_id");
+      }
+
       if (!idCv) {
         const data = {
-          type: cv.type,
+          type: dbType,
           user_id: userId,
           languange,
         };
 
         const res = await addCv(data);
-        localStorage.setItem("cv_id", res?.data.data.id);
+        if (res?.status === 403) {
+          alert(res.data?.message || "Batas pembuatan CV telah tercapai. Silakan upgrade plan Anda.");
+          setLoading(false);
+          return;
+        }
+        if (!res?.data?.data?.id) {
+          console.error("Failed to create CV", res);
+          setLoading(false);
+          return;
+        }
+        localStorage.setItem("cv_id", res.data.data.id);
         //set Subscription ID
         localStorage.setItem(
           "subscription_id",
           res?.data?.subscription_id || ""
         );
-        if (res?.data.data.cv_id !== null) {
-          router.push("/buat-cv");
-        } else {
-          console.log("loading");
-        }
+        router.push("/buat-cv");
       } else {
         const intId = parseInt(idCv);
         const data = {
           cv_id: intId,
-          type: cv.type,
+          type: dbType,
           languange: languange,
         };
 
@@ -120,6 +156,23 @@ export default function Page() {
     setIsNew(isHidden);
   }, []);
 
+  const legacyTemplates = [
+    { id: 0, name: "Template One", thumbnail: "/template/1.jpg", isCustom: false },
+    { id: 1, name: "Template Two", thumbnail: "/template/2.jpg", isCustom: false },
+    { id: 2, name: "Template Three", thumbnail: "/template/3.jpg", isCustom: false },
+    { id: 3, name: "Template Four", thumbnail: "/template/4.jpg", isCustom: false },
+  ];
+
+  const allTemplates = [
+    ...legacyTemplates,
+    ...dbTemplates.map((t) => ({
+      id: t.id,
+      name: t.name,
+      thumbnail: t.thumbnail || "/template/4.jpg",
+      isCustom: true,
+    })),
+  ];
+
   return (
     <div className="relative w-full min-h-screen pt-[2rem] md:pt-[1rem]">
       {/* Gradient background */}
@@ -140,7 +193,7 @@ export default function Page() {
         <div className="w-[80%] space-y-[2rem]">
           <div className="w-full flex justify-center">
             <div className="text-center md:w-[50%] w-full space-y-[1rem]">
-              <h1 className="md:text-[3rem] text-[2rem] font-bold">
+              <h1 className="md:text-[3rem] text-[2rem] font-bold text-black">
                 Pilih Template
               </h1>
               <p className="md:text-[.8rem] text-[.6rem] text-[#43214E] opacity-60 w-full">
@@ -170,21 +223,30 @@ export default function Page() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-[2rem]">
-            {[0, 1, 2, 3].map((_, i) => (
+            {allTemplates.map((tmpl) => (
               <button
-                onClick={() => select(i)}
-                key={i}
-                className={`rounded-[6px] border border-[#a1a1a123] shadow-md p-[1.5rem] ${selected === i ? "bg-green-200" : "bg-white"
-                  }`}
+                onClick={() => select(tmpl.id)}
+                key={tmpl.id}
+                className={`rounded-[6px] border border-[#a1a1a123] shadow-md p-[1.5rem] flex flex-col justify-between ${
+                  selected === tmpl.id ? "bg-green-200 border-green-500 ring-2 ring-green-400" : "bg-white"
+                }`}
               >
-                <div className="w-full">
+                <div className="w-full flex-1 flex items-center justify-center">
                   <Image
-                    src={`/template/${i + 1}.jpg`}
-                    alt=""
+                    src={tmpl.thumbnail}
+                    alt={tmpl.name}
                     width={500}
                     height={500}
-                    className="w-full h-full"
+                    className="w-full h-auto object-cover rounded"
                   />
+                </div>
+                <div className="mt-3 text-center w-full">
+                  <p className="text-[0.8rem] font-bold text-gray-800">{tmpl.name}</p>
+                  {tmpl.isCustom && (
+                    <span className="inline-block mt-1 px-2 py-0.5 text-[0.65rem] font-semibold bg-indigo-50 border border-indigo-100 text-indigo-700 rounded">
+                      Custom Template
+                    </span>
+                  )}
                 </div>
               </button>
             ))}

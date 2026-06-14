@@ -42,6 +42,27 @@ export async function POST(req: NextRequest) {
       .eq("id", id);
     if (deleteError) throw deleteError;
 
+    // Decrement cv_limit in SubscriptionData to free up a slot
+    try {
+      const { data: subData } = await supabase
+        .from("SubscriptionData")
+        .select("id, cv_limit")
+        .eq("user_id", user_id)
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+      if (subData && subData.length > 0) {
+        const currentSub = subData[0];
+        const newLimit = Math.max(0, (currentSub.cv_limit || 0) - 1);
+        await supabase
+          .from("SubscriptionData")
+          .update({ cv_limit: newLimit })
+          .eq("id", currentSub.id);
+      }
+    } catch (subErr) {
+      console.error("Failed to decrement subscription cv_limit:", subErr);
+    }
+
     const limit = 5;
 
     // ✅ Count after deletion

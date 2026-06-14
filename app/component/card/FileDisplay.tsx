@@ -18,6 +18,12 @@ import { normalizeImage } from "../../function/imagePreprocessing";
 import { useCvData } from "@/hook/useCvData";
 import html2canvas from "html2canvas";
 import { updatePreviewImage } from "@/app/fetch/edit/fetch";
+// ─── New JSON-Driven Template Engine ──────────────────────────────────────
+import TemplateRenderer from "@/app/template-engine/TemplateRenderer";
+import { generatePdfFromConfig } from "@/app/template-engine/PDFRenderer";
+import { getTemplateById } from "@/app/fetch/template/fetch";
+import { TemplateConfig } from "@/types/template";
+import { CVData } from "@/types/cv-data";
 
 export default function Page(props: any) {
   const step = props.step;
@@ -27,7 +33,7 @@ export default function Page(props: any) {
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [token, setToken] = useState<string | null>(null);
-  const [type, setType] = useState(0 || null);
+  const [type, setType] = useState<string | number | null>(null);
   const [languange, setLanguange] = useState("");
   const params = useParams(); // from `next/navigation`
   const userId = params.id;
@@ -68,6 +74,31 @@ export default function Page(props: any) {
   let educations = cvData?.educations || [];
   let organisations = cvData?.organisations || [];
   const image = biodata?.photo || null;
+
+  // Dynamic template config state (for new engine)
+  const [dynamicTemplateConfig, setDynamicTemplateConfig] = useState<TemplateConfig | null>(null);
+
+  // Fetch dynamic template config when type is a UUID string OR sentinel 99
+  useEffect(() => {
+    if (!type) return;
+    // Sentinel value 99 = custom dynamic template; UUID is stored in localStorage
+    const isCustomSentinel = type === 99 || type === "99";
+    const isUuidType = typeof type === "string" && type.includes("-");
+
+    if (isCustomSentinel || isUuidType) {
+      const templateId = isCustomSentinel
+        ? (typeof window !== "undefined" ? localStorage.getItem("custom_template_id") : null)
+        : (type as string);
+
+      if (!templateId) return;
+
+      getTemplateById(templateId).then((res) => {
+        if (res?.data?.template?.config) {
+          setDynamicTemplateConfig(res.data.template.config as TemplateConfig);
+        }
+      });
+    }
+  }, [type]);
 
   // --- Realtime Draft Merging ---
   // If draft data exists, we overlay/append it for preview
@@ -242,6 +273,21 @@ export default function Page(props: any) {
         organisations,
         languange: props.languange,
       });
+    } else if (dynamicTemplateConfig) {
+      await generatePdfFromConfig({
+        config: dynamicTemplateConfig,
+        data: {
+          biodata,
+          socialMedias: socialMedia,
+          others: skills,
+          jobs,
+          educationHistory: educations,
+          organisations,
+        } as CVData,
+        languange,
+        image: base64Image || null,
+        fileName: `${biodata?.name || "cv"}.pdf`,
+      });
     }
 
     localStorage.setItem("create_cv", "true");
@@ -318,13 +364,15 @@ export default function Page(props: any) {
       <LoginModal step={step} isOpen={openModal} setOpenModal={setOpenModal} />
 
       <div
-        className="w-full md:mx-[1rem] md:my-[1rem] bg-white space-y-[1rem]"
+        className="w-full md:mx-[1rem] md:my-[1rem] bg-white space-y-[1rem] outline-none"
         style={{
           minHeight: "100vh",
           height: "auto",
           overflow: "visible",
         }}
         ref={pdfRef}
+        contentEditable={true}
+        suppressContentEditableWarning={true}
       >
         {isLoading && !biodata ? (
           <ResumeSkeleton />
@@ -375,6 +423,22 @@ export default function Page(props: any) {
             educations={educations}
             organisations={organisations}
             languange={languange}
+          />
+        ) : dynamicTemplateConfig ? (
+          // ─── New JSON-Driven Template Engine ──────────────────────────
+          <TemplateRenderer
+            config={dynamicTemplateConfig}
+            data={{
+              biodata,
+              socialMedias: socialMedia,
+              others: skills,
+              jobs,
+              educationHistory: educations,
+              organisations,
+            } as CVData}
+            languange={languange}
+            image={image}
+            step={step}
           />
         ) : (
           <ResumeSkeleton />

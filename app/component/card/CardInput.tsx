@@ -32,6 +32,7 @@ type BiodataType = {
   myemail: string;
   no_hp: number;
   id?: number;
+  position?: string;
 };
 
 type Organisation = {
@@ -119,6 +120,7 @@ export default function CardInput({
     myemail: "",
     no_hp: 0,
     id: 0,
+    position: "",
   });
   const [filteredBiodata, setFilteredBiodata] = useState<any>({});
 
@@ -200,6 +202,7 @@ export default function CardInput({
         ...cvData.biodata,
         id: cvData.biodata.id,
         cv_id: cvData.biodata.cv_id,
+        position: cvData.biodata.position || "",
       }));
     }
   }, [cvData]);
@@ -249,6 +252,8 @@ export default function CardInput({
             if (key === "photo" && type === 2) return false;
             // allow id to be undefined or 0
             if (key === "id") return false;
+            // position is optional
+            if (key === "position") return false;
             return value === "";
           })
           .map(([key]) => key);

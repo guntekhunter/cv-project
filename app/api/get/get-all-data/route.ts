@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     if (cvError) throw cvError;
 
     // Fetch personal data
-    const { data: biodata, error: biodataError } = await supabase
+    const { data: dbBiodata, error: biodataError } = await supabase
       .from("PersonalData")
       .select("*")
       .eq("cv_id", cv_id)
@@ -25,6 +25,34 @@ export async function POST(req: NextRequest) {
       .maybeSingle();
 
     if (biodataError) throw biodataError;
+
+    let userPosition = null;
+    if (cvData?.user_id) {
+      const { data: userData } = await supabase
+        .from("user")
+        .select("position")
+        .eq("id", cvData.user_id)
+        .maybeSingle();
+      if (userData?.position) {
+        userPosition = userData.position;
+      }
+    }
+
+    const biodata = dbBiodata ? {
+      ...dbBiodata,
+      job_title: userPosition || null,
+      position: userPosition || null,
+    } : (userPosition ? {
+      job_title: userPosition,
+      position: userPosition,
+      name: "",
+      myemail: "",
+      no_hp: "",
+      address: "",
+      professional_summary: "",
+      photo: null,
+      cv_id: cv_id,
+    } : null);
 
     // Fetch organisations
     const { data: organisations, error: orgError } = await supabase

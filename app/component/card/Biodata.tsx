@@ -26,6 +26,7 @@ type BiodataType = {
   cv_id: number;
   myemail: string;
   no_hp: number;
+  position?: string;
 };
 
 type FilteredBiodataType = {
@@ -38,6 +39,7 @@ type FilteredBiodataType = {
   myemail: string;
   no_hp: number;
   cv_id: number;
+  position?: string;
 };
 
 type BiodataProps = {
@@ -271,6 +273,15 @@ export default function Biodata({
           <Required
             required="masukkan nama dulu"
             className={`${filtered.name === undefined ? "hidden" : ""}`}
+          />
+        </div>
+        <div className="space-y-[.5rem]">
+          <Label name="Posisi" />
+          <InputField
+            placeHolder="Posisi yang dituju ..."
+            name="position"
+            value={biodata.position ?? ""}
+            onChange={handleChange}
           />
         </div>
         <div className="space-y-[.5rem]">
