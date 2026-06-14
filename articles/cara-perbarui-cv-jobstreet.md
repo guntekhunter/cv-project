@@ -87,7 +87,7 @@ Desain CV yang terlalu jadul sering membuat informasi terlihat berantakan dan su
 
 Ada data di profil JobStreet yang berbeda dengan isi CV.
 
-Hal ini bisa membuat recruiter ragu terhadap informasi yang kamu berikan.
+Hal ini bisa membuat recruiter ragu terhadap informasi yang kamu berikan. Ingat, konsistensi data bukan cuma penting di JobStreet — profil LinkedIn kamu juga harus sinkron. Kalau belum tahu caranya, pelajari [cara update CV di LinkedIn](https://buatcv.id/cara-update-cv-di-linkedin) biar semua platform kamu tampak profesional dan terpercaya.
 
 ### Sulit Mengedit CV Lama
 
@@ -160,6 +160,7 @@ Jadi ketika ingin update CV di JobStreet, kamu tidak perlu repot membuat desain 
 ## Baca Juga
 
 - [Cara Update Resume di JobStreet agar Lebih Mudah Dilirik Recruiter](https://buatcv.id/cara-update-resume-di-jobstreet)
+- [Cara Update CV di LinkedIn Biar Profil Lebih Profesional](https://buatcv.id/cara-update-cv-di-linkedin)
 
 ## Kesimpulan
 

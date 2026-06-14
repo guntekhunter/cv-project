@@ -109,4 +109,4 @@ Memahami **cara update CV** dengan benar bisa meningkatkan peluang dipanggil int
 
 Kalau kamu sedang aktif mencari kerja, mulai biasakan menyesuaikan CV berdasarkan posisi yang dilamar. Perubahan kecil bisa memberi perbedaan besar pada hasil lamaranmu.
 
-Setelah CV siap, pastikan juga kamu melakukan [ceklist sebelum kirim CV ke HRD](https://www.buatcv.id/articles/ceklist-sebelum-kirim-cv-ke-hrd) agar tidak ada hal kecil yang terlewat sebelum apply.
+Setelah CV siap, pastikan juga kamu melakukan [ceklist sebelum kirim CV ke HRD](https://www.buatcv.id/articles/ceklist-sebelum-kirim-cv-ke-hrd) agar tidak ada hal kecil yang terlewat sebelum apply. Jangan lupa, selain memperbarui CV, pastikan profil LinkedIn kamu juga sinkron — pelajari [cara update CV di LinkedIn](https://buatcv.id/cara-update-cv-di-linkedin) agar recruiter yang datang dari dua arah bisa melihat data yang konsisten dan profesional.

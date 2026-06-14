@@ -66,3 +66,5 @@ Baca juga: [Belum Dapat Kerja? Coba Ubah Cara Nulis Ringkasan Dirimu di CV!](htt
 Ingat, melamar kerja bukan soal hoki — tapi soal strategi dan konsistensi.  
 Gunakan pendekatan berbasis data, ukur hasilnya, dan terus evaluasi.  
 Karena kalau kamu tahu datanya, kamu tahu jalannya. 💪
+
+Dan jangan lupa — strategi melamar kerja yang solid juga butuh profil digital yang kuat. Salah satunya dengan memastikan LinkedIn kamu selalu diperbarui. Pelajari [cara update CV di LinkedIn](https://buatcv.id/cara-update-cv-di-linkedin) agar recruiter bisa menemukan kamu lebih mudah.

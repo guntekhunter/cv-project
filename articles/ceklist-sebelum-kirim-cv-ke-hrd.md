@@ -141,6 +141,8 @@ Sebelum kirim CV, cek ulang:
 - Link portofolio bisa dibuka
 - LinkedIn masih update
 
+Soal LinkedIn yang "masih update" ini penting banget. Banyak recruiter cross-check profil LinkedIn sebelum menghubungi kandidat. Kalau belum sempat, cek panduan lengkap [cara update CV di LinkedIn](https://buatcv.id/cara-update-cv-di-linkedin) agar profilmu terlihat konsisten dan profesional.
+
 Karena percuma CV bagus kalau HRD tidak bisa menghubungi kamu.
 
 ---
