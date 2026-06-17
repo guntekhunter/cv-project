@@ -14,6 +14,8 @@ Masalahnya, masih banyak pencari kerja yang sudah memperbarui CV mereka tetapi l
 
 Kalau kamu sedang mencari pekerjaan, magang, atau ingin pindah karier, memahami **cara update CV di LinkedIn** adalah langkah sederhana yang bisa memberikan dampak besar terhadap peluangmu mendapatkan panggilan interview.
 
+Baca juga: [LinkedIn vs JobStreet: Mana yang Lebih Efektif Cari Kerja di 2026?](https://www.buatcv.id/linkedin-vs-jobstreet)
+
 ## Kenapa CV di LinkedIn Perlu Diupdate Secara Berkala?
 
 LinkedIn bukan hanya media sosial profesional. Platform ini juga berfungsi sebagai database kandidat yang digunakan oleh recruiter untuk mencari talenta.

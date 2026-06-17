@@ -21,6 +21,8 @@ Banyak recruiter menggunakan fitur pencarian kandidat untuk menemukan pelamar ya
 - Memudahkan recruiter memahami perkembangan kariermu.
 - Meningkatkan kemungkinan mendapatkan undangan interview.
 
+Baca juga: [LinkedIn vs JobStreet: Mana yang Lebih Efektif Cari Kerja di 2026?](https://www.buatcv.id/linkedin-vs-jobstreet)
+
 ## Cara Update Resume di JobStreet dengan Mudah
 
 ### 1. Login ke Akun JobStreet

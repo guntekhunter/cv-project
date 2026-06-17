@@ -15,6 +15,8 @@ Masih banyak pencari kerja yang mengira satu-satunya cara memperbarui CV adalah 
 
 Kalau kamu sedang mencari informasi tentang **cara update CV di JobStreet**, artikel ini akan membahas langkah-langkahnya secara lengkap sekaligus tips agar CV yang kamu upload lebih menarik perhatian recruiter.
 
+Baca juga: [LinkedIn vs JobStreet: Mana yang Lebih Efektif Cari Kerja di 2026?](https://www.buatcv.id/linkedin-vs-jobstreet)
+
 ## Apakah Bisa Update CV di JobStreet Tanpa Buat Akun Baru?
 
 Jawabannya, tentu bisa.
