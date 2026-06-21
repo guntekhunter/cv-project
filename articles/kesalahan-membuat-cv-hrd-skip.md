@@ -155,7 +155,7 @@ baca juga: [Cara Update CV di JobStreet Tanpa Harus Buat Akun Baru](https://buat
 
 Sering kali bukan kurangnya pengalaman yang bikin gagal interview, tapi [**kesalahan membuat CV**](https://www.buatcv.id/kesalahan-membuat-cv) yang terlihat sepele.
 
-Mulai dari desain terlalu ramai, skill di CV pakai persentase, CV terlalu panjang, salah menampilkan IPK di CV, hingga tidak memahami cara buat CV yang benar.
+Mulai dari desain terlalu ramai, skill di CV pakai persentase, CV terlalu panjang, salah menampilkan IPK di CV, melakukan [kesalahan update CV di LinkedIn](https://buatcv.id/kesalahan-update-cv-di-linkedin-yang-bikin-recruiter-skip-profil-kamu), hingga tidak memahami cara buat CV yang benar.
 
 Perbaiki hal-hal kecil ini, peluangmu dipanggil HR akan jauh lebih besar.
 

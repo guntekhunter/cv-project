@@ -117,7 +117,7 @@ Kalau belum tahu bedanya, kamu bisa baca: [Perbedaan CV dan Resume, Mana yang Le
 - Tidak mencantumkan kata kunci sesuai lowongan.
 - Menulis dengan paragraf panjang tanpa bullet point.
 
-Kalau CV kamu masih ada yang seperti ini, sebaiknya segera revisi. Pastikan juga kamu update dengan [format riwayat hidup yang masih disukai HRD](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026) supaya nggak ketinggalan zaman.
+Kalau CV kamu masih ada yang seperti ini, sebaiknya segera revisi. Pastikan juga kamu tidak melakukan [kesalahan update CV di LinkedIn](https://buatcv.id/kesalahan-update-cv-di-linkedin-yang-bikin-recruiter-skip-profil-kamu) supaya sinkron dengan profil lamaran kerjamu. Selain itu, pastikan kamu update dengan [format riwayat hidup yang masih disukai HRD](https://buatcv.id/format-riwayat-hidup-yang-masih-disukai-hrd-2026) supaya nggak ketinggalan zaman.
 
 ---
 

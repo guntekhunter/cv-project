@@ -167,7 +167,7 @@ Kamu juga bisa menentukan:
 
 ## Kesalahan Saat Update CV di LinkedIn
 
-Banyak pencari kerja melakukan kesalahan berikut:
+Selain karena profil kosong, ada beberapa [kesalahan update CV di LinkedIn](https://buatcv.id/kesalahan-update-cv-di-linkedin-yang-bikin-recruiter-skip-profil-kamu) yang bikin recruiter akhirnya skip profilmu. Banyak pencari kerja melakukan kesalahan berikut:
 
 ### Foto Profil Tidak Profesional
 
