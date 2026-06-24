@@ -26,7 +26,7 @@ Akibatnya, muncul perbedaan informasi antara LinkedIn dan CV, misalnya:
 
 Ketika recruiter menemukan ketidaksesuaian data, mereka bisa mempertanyakan ketelitian kandidat.
 
-**Tips:** Setiap kali ada pencapaian, pengalaman kerja, proyek, atau sertifikasi baru, lakukan update CV dan LinkedIn secara bersamaan. Kamu bisa menerapkan [tips membuat CV profesional](https://buatcv.id/cara-update-cv-di-linkedin) agar perubahan informasinya tetap tertata rapi.
+**Tips:** Setiap kali ada pencapaian, pengalaman kerja, proyek, atau sertifikasi baru, lakukan update CV dan LinkedIn secara bersamaan. Kamu bisa menerapkan [tips membuat CV profesional](https://buatcv.id/cara-update-cv-di-linkedin) agar perubahan informasinya tetap tertata rapi, serta pelajari [kapan update CV](https://buatcv.id/kapan-update-cv) sebaiknya dilakukan agar kamu tidak melewatkan momentum penting.
 
 ## 2. Menggunakan Satu CV untuk Semua Lowongan
 

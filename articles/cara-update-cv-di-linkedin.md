@@ -216,7 +216,7 @@ Idealnya setiap kali kamu memiliki pencapaian baru, seperti:
 - Mendapat sertifikasi.
 - Menambah skill baru.
 
-Minimal lakukan pengecekan profil setiap 1 sampai 3 bulan sekali.
+Minimal lakukan pengecekan profil setiap 1 sampai 3 bulan sekali. Biar tidak bingung kapan waktu terbaik memperbarui file CV utama kamu, pelajari panduan tentang [kapan update CV](https://buatcv.id/kapan-update-cv) yang tepat agar selalu siap menangkap peluang baru.
 
 ## LinkedIn dan CV Harus Saling Mendukung
 

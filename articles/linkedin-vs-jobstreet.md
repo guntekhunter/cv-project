@@ -202,5 +202,5 @@ Untuk pencari kerja di tahun 2026, strategi terbaik adalah menggunakan keduanya 
 
 Dengan kombinasi keduanya, peluang mendapatkan pekerjaan akan jauh lebih besar dibanding hanya mengandalkan satu platform.
 
-Yang tidak kalah penting, pastikan kamu memiliki CV yang profesional dan mudah dibaca recruiter. CV yang baik akan membantu profilmu lebih menonjol, baik saat melamar melalui JobStreet maupun ketika recruiter menemukanmu di LinkedIn.
+Yang tidak kalah penting, pastikan kamu memiliki CV yang profesional dan mudah dibaca recruiter. CV yang baik akan membantu profilmu lebih menonjol, baik saat melamar melalui JobStreet maupun ketika recruiter menemukanmu di LinkedIn. Oleh karena itu, penting juga untuk tahu [kapan update CV](https://buatcv.id/kapan-update-cv) yang tepat agar informasimu di berbagai platform selalu up-to-date dan relevan.
 
