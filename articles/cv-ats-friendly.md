@@ -135,7 +135,7 @@ baca juga: [Cara Update CV di JobStreet Tanpa Harus Buat Akun Baru](https://buat
 
 ## Penutup: Yuk, Buat CV ATS Friendly Sekarang
 
-Membuat **CV ATS friendly** sebenarnya nggak sulit. Kuncinya ada di format sederhana, kata kunci yang tepat, dan struktur yang rapi.
+Membuat **CV ATS friendly** sebenarnya nggak sulit. Kuncinya ada di format sederhana, kata kunci yang tepat, dan struktur yang rapi. Jangan lupa juga untuk secara berkala mengenali [tanda CV kamu sudah harus diupdate](https://buatcv.id/update-cv-tanda-cv-harus-diupdate) supaya peluangmu lolos screening sistem semakin besar.
 
 Kalau kamu masih bingung atau nggak mau repot, kamu bisa coba tools dari **[buatcv.id](https://www.buatcv.id/)**. Dengan sekali klik, CV kamu sudah otomatis dibuat sesuai standar ATS, rapi, dan siap dilirik HRD.
 

@@ -105,7 +105,7 @@ Padahal dengan sedikit penyesuaian:
 - ATS lebih mudah membaca kecocokan
 - HRD lebih cepat memahami kemampuanmu
 
-Memahami **cara update CV** dengan benar bisa meningkatkan peluang dipanggil interview tanpa harus repot membuat CV baru terus-menerus. Selain itu, pastikan kamu juga paham [kapan update CV](https://buatcv.id/kapan-update-cv) harus segera dieksekusi agar kamu tidak melewatkan momentum emas.
+Memahami **cara update CV** dengan benar bisa meningkatkan peluang dipanggil interview tanpa harus repot membuat CV baru terus-menerus. Selain itu, pastikan kamu juga paham [kapan update CV](https://buatcv.id/kapan-update-cv) harus segera dieksekusi agar kamu tidak melewatkan momentum emas. Kamu juga perlu peka terhadap beberapa [tanda CV sudah harus diupdate](https://buatcv.id/update-cv-tanda-cv-harus-diupdate) agar profilmu tetap terlihat fresh dan meyakinkan di mata recruiter.
 
 Kalau kamu sedang aktif mencari kerja, mulai biasakan menyesuaikan CV berdasarkan posisi yang dilamar. Perubahan kecil bisa memberi perbedaan besar pada hasil lamaranmu.
 
