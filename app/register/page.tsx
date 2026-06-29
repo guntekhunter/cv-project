@@ -12,6 +12,7 @@ import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { Session } from "@supabase/supabase-js";
 import Cookies from "js-cookie";
 import Image from "next/image";
+import PrivacyPolicyModal from "../component/modal/PrivacyPolicyModal";
 
 export default function Page() {
   const [data, setData] = useState({
@@ -24,6 +25,7 @@ export default function Page() {
   const [error, setError] = useState(""); // for password mismatch
   const [errorEmail, setErrorEmail] = useState("");
   const [session, setSession] = useState<Session | null>(null);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(true);
   const route = useRouter();
 
   useEffect(() => {
@@ -188,6 +190,9 @@ export default function Page() {
 
   return (
     <div className="w-screen h-screen flex items-center justify-center">
+      {showPrivacyModal && (
+        <PrivacyPolicyModal onAccept={() => setShowPrivacyModal(false)} />
+      )}
       <div className="bg-white md:w-[30%] w-[90%] rounded-[10px] p-[3rem] border-color-[#F6F6F6] border-[1px] text-[#777777] space-y-[1rem]">
         <h1 className="font-bold text-[1rem]">Buat Akun</h1>
         {/* //create login google */}
