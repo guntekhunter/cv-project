@@ -23,7 +23,8 @@ export default function SideBar() {
     const storedToken = localStorage.getItem("token");
     if (storedToken && tokenCookies) setToken(storedToken);
 
-    const storedUserType = localStorage.getItem("userType") || getCookie("userType");
+    const storedUserType =
+      localStorage.getItem("userType") || getCookie("userType");
     if (storedUserType) setUserType(storedUserType);
   }, [pathname]);
 
@@ -35,11 +36,12 @@ export default function SideBar() {
 
       try {
         const parsed = JSON.parse(storedUser);
-        const userId = typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
-        
+        const userId =
+          typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
+
         if (userId) {
           const numericId = Number(userId);
-          
+
           // 1. Fetch Subscription
           const resSub = await getSubscription({ user_id: numericId });
           setUser(resSub);
@@ -48,8 +50,9 @@ export default function SideBar() {
           const resUser = await getUser(numericId);
           if (resUser?.data?.user) {
             const dbUserType = resUser.data.user.type || "user";
-            const currentCachedType = localStorage.getItem("userType") || getCookie("userType");
-            
+            const currentCachedType =
+              localStorage.getItem("userType") || getCookie("userType");
+
             if (dbUserType !== currentCachedType) {
               setUserType(dbUserType);
               localStorage.setItem("userType", dbUserType);
@@ -87,10 +90,11 @@ export default function SideBar() {
   // ✅ Reusable link class function
   const linkClass = (href: string) =>
     `flex items-center gap-2 text-[.8rem] font-medium rounded-md py-[.3rem] px-[1rem] cursor-pointer transition-colors duration-200
-     ${pathname === href
-      ? "bg-gray-300 text-gray-900 shadow-sm"
-      : "text-accent hover:bg-gray-100 hover:text-gray-900"
-    }`;
+     ${
+       pathname === href
+         ? "bg-gray-300 text-gray-900 shadow-sm"
+         : "text-accent hover:bg-gray-100 hover:text-gray-900"
+     }`;
 
   return (
     <>

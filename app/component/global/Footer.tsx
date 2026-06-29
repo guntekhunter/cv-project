@@ -93,6 +93,12 @@ export default function Footer() {
               tanya disini
             </Link>
           </div>
+          <Link
+            href={"/privacy-policy"}
+            className="text-[.8rem] hover:text-secondary duration-300 ease-out"
+          >
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </div>

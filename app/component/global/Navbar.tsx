@@ -30,10 +30,11 @@ export default function Navbar() {
       const res = await getUser(id);
       if (res?.data?.user) {
         setUserEmail(res.data.user.email);
-        
+
         const dbUserType = res.data.user.type || "user";
-        const currentCachedType = localStorage.getItem("userType") || getCookie("userType");
-        
+        const currentCachedType =
+          localStorage.getItem("userType") || getCookie("userType");
+
         if (dbUserType !== currentCachedType) {
           localStorage.setItem("userType", dbUserType);
           Cookies.set("userType", dbUserType, { path: "/", expires: 1 });
@@ -57,8 +58,10 @@ export default function Navbar() {
     if (storedUser) {
       try {
         const parsed = JSON.parse(storedUser);
-        const id = typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
-        const email = typeof parsed === "object" && parsed !== null ? parsed.email : null;
+        const id =
+          typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
+        const email =
+          typeof parsed === "object" && parsed !== null ? parsed.email : null;
 
         if (id) {
           const numericId = Number(id);
@@ -110,7 +113,6 @@ export default function Navbar() {
   };
 
   const shouldHideNavbar = pathname === "/login" || pathname === "/register";
-
   const login = (buttonId: string) => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
@@ -150,8 +152,9 @@ export default function Navbar() {
 
       try {
         const parsed = JSON.parse(storedUser);
-        const userId = typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
-        
+        const userId =
+          typeof parsed === "object" && parsed !== null ? parsed.id : parsed;
+
         if (userId) {
           const res = await getSubscription({ user_id: Number(userId) });
           setUser(res);
@@ -167,10 +170,11 @@ export default function Navbar() {
   return shouldHideNavbar ? null : (
     <>
       <div
-        className={`w-full md:justify-center justify-between flex ${isSticky
-          ? `fixed top-0 z-50 px-[1rem] py-[1rem]`
-          : `absolute z-[100] px-[2rem] ${token && tokeni ? "bg-white py-[1rem] border-b border-b-[#d4d4d4]" : "py-[1.9rem]"}`
-          }`}
+        className={`w-full md:justify-center justify-between flex ${
+          isSticky
+            ? `fixed top-0 z-50 px-[1rem] py-[1rem]`
+            : `absolute z-[100] px-[2rem] ${token && tokeni ? "bg-white py-[1rem] border-b border-b-[#d4d4d4]" : "py-[1.9rem]"}`
+        }`}
       >
         <div
           className={`w-full flex items-center justify-between relative ${isSticky ? "backdrop-blur-lg bg-white/50 transition-all duration-300 py-[1rem] px-[2rem] rounded-full border-[.5px]" : ""}`}
@@ -193,10 +197,11 @@ export default function Navbar() {
           <div className="ml-[15rem] space-x-[1.5rem] text-black hidden md:flex">
             {token && tokeni && (
               <div
-                className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/dashboard"
-                  ? "underline decoration-secondary decoration-2 underline-offset-4"
-                  : ""
-                  }`}
+                className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
+                  pathname === "/dashboard"
+                    ? "underline decoration-secondary decoration-2 underline-offset-4"
+                    : ""
+                }`}
                 onClick={() => {
                   localStorage.removeItem("step");
                   route.push("/dashboard");
@@ -206,20 +211,22 @@ export default function Navbar() {
               </div>
             )}
             <div
-              className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/blog"
-                ? "underline decoration-secondary decoration-2 underline-offset-4"
-                : ""
-                }`}
+              className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
+                pathname === "/blog"
+                  ? "underline decoration-secondary decoration-2 underline-offset-4"
+                  : ""
+              }`}
               onClick={() => route.push("/blog")}
             >
               Blog
             </div>
             {!token && !tokeni && (
               <div
-                className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/skor-cv"
-                  ? "underline decoration-secondary decoration-2 underline-offset-4"
-                  : ""
-                  }`}
+                className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
+                  pathname === "/skor-cv"
+                    ? "underline decoration-secondary decoration-2 underline-offset-4"
+                    : ""
+                }`}
                 onClick={() => route.push("/skor-cv")}
               >
                 Skor CV
@@ -233,10 +240,11 @@ export default function Navbar() {
               <>
                 {token && tokeni && (
                   <div
-                    className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${pathname === "/dashboard"
-                      ? "underline decoration-secondary decoration-2 underline-offset-4"
-                      : ""
-                      }`}
+                    className={`text-[.7rem] hidden md:flex cursor-pointer hover:text-secondary ${
+                      pathname === "/dashboard"
+                        ? "underline decoration-secondary decoration-2 underline-offset-4"
+                        : ""
+                    }`}
                     onClick={() => route.push("/dashboard")}
                   >
                     Dashboard
@@ -303,10 +311,11 @@ export default function Navbar() {
               <>
                 {token && tokeni && (
                   <div
-                    className={`text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/dashboard"
-                      ? "underline decoration-secondary decoration-2 underline-offset-4"
-                      : ""
-                      }`}
+                    className={`text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                      pathname === "/dashboard"
+                        ? "underline decoration-secondary decoration-2 underline-offset-4"
+                        : ""
+                    }`}
                     onClick={() => {
                       setIsOpen(false);
                       route.push("/dashboard");
@@ -317,10 +326,11 @@ export default function Navbar() {
                 )}
 
                 <div
-                  className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/blog"
-                    ? "underline decoration-secondary decoration-2 underline-offset-4"
-                    : ""
-                    }`}
+                  className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                    pathname === "/blog"
+                      ? "underline decoration-secondary decoration-2 underline-offset-4"
+                      : ""
+                  }`}
                   onClick={() => {
                     setIsOpen(false);
                     route.push("/blog");
@@ -330,10 +340,11 @@ export default function Navbar() {
                 </div>
 
                 <div
-                  className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/skor-cv"
-                    ? "underline decoration-secondary decoration-2 underline-offset-4"
-                    : ""
-                    }`}
+                  className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                    pathname === "/skor-cv"
+                      ? "underline decoration-secondary decoration-2 underline-offset-4"
+                      : ""
+                  }`}
                   onClick={() => {
                     setIsOpen(false);
                     route.push("/skor-cv");
@@ -343,10 +354,11 @@ export default function Navbar() {
                 </div>
                 {user?.data?.data?.plan_id === 3 && (
                   <div
-                    className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${pathname === "/monitor-loker"
-                      ? "underline decoration-secondary decoration-2 underline-offset-4"
-                      : ""
-                      }`}
+                    className={`pb-[.1rem] text-[.8rem] flex cursor-pointer hover:text-secondary ${
+                      pathname === "/monitor-loker"
+                        ? "underline decoration-secondary decoration-2 underline-offset-4"
+                        : ""
+                    }`}
                     onClick={() => {
                       setIsOpen(false);
                       route.push("/monitor-loker");
