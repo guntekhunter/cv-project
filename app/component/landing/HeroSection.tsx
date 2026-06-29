@@ -114,7 +114,7 @@ export default function HeroSection() {
                                     data-aos="fade-up"
                                     data-aos-delay="200"
                                 >
-                                    <h1 className="tracking-tighter font-sans md:text-[3.5rem] text-[30px] font-normal leading-[1.3] text-accent text-xl md:leading-[1.2] md:w-full w-[80%] text-center md:pt-[2rem]">
+                                    <h1 className="tracking-tighter font-sans md:text-[3.5rem] text-[2rem] font-normal leading-[1.3] text-accent md:leading-[1.2] md:w-full w-[80%] text-center md:pt-[2rem]">
                                         Buat CV Profesional Gratis
                                         <br />
                                         dalam 5 Menit
@@ -125,7 +125,7 @@ export default function HeroSection() {
                                     data-aos="fade-up"
                                     data-aos-delay="400"
                                 >
-                                    <p className="md:text-[.8rem] text-[.6rem] py-[.5rem] px-[1rem] text-accent text-center w-[70%]">
+                                    <p className="md:text-[.8rem] text-[.9rem] py-[.5rem] px-[1rem] text-accent text-center w-[95%]">
                                         Tanpa ribet, tanpa biaya, dan langsung siap kirim ke
                                         perusahaan impianmu.
                                     </p>
