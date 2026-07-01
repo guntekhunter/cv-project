@@ -63,7 +63,7 @@ Baca juga: [Kesalahan Umum dalam Cara Menulis Skill di CV](https://www.buatcv.id
 
 ## Gunakan Format CV yang Tepat
 
-Kalau kamu sedang transisi karier, hindari CV yang terlalu kronologis karena bisa menonjolkan pengalaman yang kurang relevan. Coba gunakan **Hybrid CV** — kombinasi fungsional dan kronologis.
+Kalau kamu sedang transisi karier, hindari CV yang terlalu kronologis karena bisa menonjolkan pengalaman yang kurang relevan. Ingat, ada [cara update CV career switch tanpa buat dari nol](https://buatcv.id/cara-update-cv-career-switch-tanpa-buat-dari-nol) yang bisa kamu terapkan agar proses revisi lebih efisien. Coba gunakan **Hybrid CV** — kombinasi fungsional dan kronologis.
 
 Format ini membantu kamu menonjolkan kemampuan dan pencapaian di bagian atas, baru pengalaman kerja di bawah.
 

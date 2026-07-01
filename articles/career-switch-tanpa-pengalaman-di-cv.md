@@ -109,7 +109,7 @@ Tapi jangan cuma tulis judulnya — tambahkan juga:
 
 ### 5. [Pengalaman Lama yang Sudah Disesuaikan](https://www.buatcv.id/cara-menulis-pengalaman-kerja-yang-tidak-relevan-di-cv)
 
-Kamu tetap perlu mencantumkan pengalaman kerja sebelumnya.
+Kamu tetap perlu mencantumkan pengalaman kerja sebelumnya. Faktanya, kamu bisa menerapkan [cara update CV](https://buatcv.id/cara-update-cv-career-switch-tanpa-buat-dari-nol) dengan hanya mengubah beberapa bagian agar lebih sesuai dengan profesi baru yang diincar.
 
 Bedanya:
 - Fokus ke bagian yang relevan  

@@ -107,7 +107,7 @@ Menampilkan IPK tanpa strategi juga termasuk [**kesalahan membuat CV**](https://
 
 ## 5. Tidak [Menyesuaikan CV dengan Posisi yang Dilamar](https://www.buatcv.id/format-cv-ats-cara-menyesuaikan-dengan-deskripsi-lowongan)
 
-Mengirim satu CV untuk semua lowongan adalah kesalahan fatal.
+Mengirim satu CV untuk semua lowongan adalah kesalahan fatal, apalagi jika kamu berencana untuk pindah jalur karier. Pastikan kamu mengetahui [cara update CV untuk career switch](https://buatcv.id/cara-update-cv-career-switch-tanpa-buat-dari-nol) agar pengalaman lamamu tetap punya nilai jual.
 
 Setiap posisi membutuhkan fokus berbeda.
 
