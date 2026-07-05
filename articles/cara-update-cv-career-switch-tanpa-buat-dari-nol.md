@@ -26,7 +26,7 @@ Di artikel ini, kamu akan belajar bagian mana saja yang perlu diperbarui, mana y
 
 Salah satu [kesalahan CV yang bikin HRD ilfeel](https://buatcv.id/kesalahan-membuat-cv-hrd-skip) saat melakukan **career switch** adalah menganggap pengalaman lama sudah tidak berguna.
 
-Padahal recruiter tidak hanya mencari kandidat yang pernah memiliki jabatan yang sama.
+Padahal recruiter tidak hanya mencari kandidat yang pernah memiliki jabatan yang sama. Selain itu, mengetahui alasan [kenapa recruiter lebih menyukai CV yang selalu update](https://buatcv.id/kenapa-recruiter-lebih-suka-cv-update) akan membantumu menonjolkan potensi terbaik tanpa membuang informasi berharga.
 
 Mereka juga melihat **transferable skills**, yaitu kemampuan yang tetap relevan meskipun kamu berpindah bidang pekerjaan.
 

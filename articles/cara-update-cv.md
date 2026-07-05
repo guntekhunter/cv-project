@@ -19,7 +19,7 @@ Buat satu CV lengkap yang berisi semua pengalaman kerja, keahlian, dan pencapaia
 
 ## 2. Ubah bagian yang penting saja
 
-Setiap kali melamar kerja, cukup sesuaikan beberapa bagian:
+Setiap kali melamar kerja, cukup sesuaikan beberapa bagian. Hal ini penting karena [recruiter lebih menyukai kandidat dengan CV update](https://buatcv.id/kenapa-recruiter-lebih-suka-cv-update) untuk memastikan kecocokan dengan posisi yang dicari:
 
 - **Profil singkat:** tulis ulang sedikit supaya sesuai dengan posisi yang kamu lamar.
 - **Pengalaman kerja:** pilih pengalaman yang paling relevan dengan deskripsi pekerjaan.

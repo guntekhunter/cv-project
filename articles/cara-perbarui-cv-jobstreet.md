@@ -64,7 +64,7 @@ Sekarang CV terbaru kamu sudah aktif dan siap digunakan untuk melamar pekerjaan.
 
 Banyak pencari kerja hanya membuat CV satu kali lalu menggunakannya selama bertahun-tahun.
 
-Padahal recruiter lebih tertarik pada CV yang relevan dan mencerminkan kemampuan terbaru kandidat.
+Padahal ada banyak alasan [kenapa recruiter lebih menyukai kandidat dengan CV update](https://buatcv.id/kenapa-recruiter-lebih-suka-cv-update), salah satunya karena profil yang relevan jauh lebih menarik dan mencerminkan kemampuan terbaru kandidat.
 
 Kamu sebaiknya melakukan update CV jika:
 
