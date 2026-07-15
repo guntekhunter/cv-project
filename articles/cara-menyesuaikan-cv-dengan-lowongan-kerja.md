@@ -93,6 +93,8 @@ Nggak perlu bikin dari nol, cukup:
 - Urutkan ulang pengalaman
 - Sesuaikan skill
 
+Kalau kamu melamar lewat JobStreet atau LinkedIn, pastikan format CV kamu sudah ATS friendly. Lihat [contoh CV ATS untuk JobStreet dan LinkedIn](https://buatcv.id/contoh-cv-ats-jobstreet-linkedin) biar tahu persis format mana yang paling aman dipakai.
+
 Ketahui lebih lanjut [kenapa CV yang sama bisa lolos di satu lowongan tapi gagal di lainnya](https://www.buatcv.id/alasan-cv-tidak-lolos-di-setiap-lowongan) agar kamu paham pentingnya menyesuaikan CV setiap kali melamar.
 
 ---

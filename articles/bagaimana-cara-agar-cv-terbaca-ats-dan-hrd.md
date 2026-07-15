@@ -112,7 +112,7 @@ Biar lebih paham tentang ATS, kamu juga bisa cek panduan resmi dari [Jobscan ten
 4. Tulis dengan **natural**, bukan sekadar daftar kata.
 5. Selalu sesuaikan CV untuk setiap lowongan.
 
-Dengan strategi ini, peluang CV kamu lolos screening ATS dan dibaca HRD akan jauh lebih besar.
+Dengan strategi ini, peluang CV kamu lolos screening ATS dan dibaca HRD akan jauh lebih besar. Biar nggak bingung mulai dari mana, kamu juga bisa lihat langsung [contoh CV ATS friendly untuk JobStreet dan LinkedIn](https://buatcv.id/contoh-cv-ats-jobstreet-linkedin) yang strukturnya sudah sesuai standar.
 
 ---
 

@@ -166,7 +166,7 @@ Pastikan CV:
 * Menggunakan kata kunci yang relevan.
 * Tidak terlalu banyak elemen desain yang mengganggu.
 
-Jika belum memiliki CV ATS Friendly, kamu bisa membuatnya dengan mudah menggunakan template profesional di BuatCV.id.
+Kalau belum tahu format seperti apa yang paling disukai sistem, kamu bisa cek [contoh CV ATS untuk JobStreet dan LinkedIn](https://buatcv.id/contoh-cv-ats-jobstreet-linkedin) lengkap dengan struktur dan tips kesalahannya.
 
 ### 2. Sesuaikan CV dengan Lowongan
 
