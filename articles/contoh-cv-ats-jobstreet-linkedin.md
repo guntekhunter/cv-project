@@ -63,7 +63,7 @@ Meskipun LinkedIn lebih fokus pada profil profesional, sebagian besar recruiter 
 
 Karena itu, sebaiknya kamu memiliki **CV ATS LinkedIn** yang formatnya sederhana, profesional, dan mudah dibaca.
 
-Bahkan isi profil LinkedIn sebaiknya selaras dengan isi CV agar recruiter tidak menemukan informasi yang berbeda.
+Bahkan isi profil LinkedIn sebaiknya selaras dengan isi CV agar recruiter tidak menemukan informasi yang berbeda. Salah satu bagian yang paling sering dilewatkan adalah bagian ringkasan—padahal ini yang pertama dilihat recruiter. Kalau kamu belum punya contohnya, cek dulu [contoh ringkasan profil LinkedIn yang terlihat profesional](https://buatcv.id/contoh-ringkasan-profil-linkedin-profesional) biar profilmu makin kuat.
 
 ---
 
@@ -305,6 +305,8 @@ Dengan begitu, kamu bisa lebih fokus menyesuaikan isi CV dengan posisi yang dila
 ## Baca Juga
 
 [LinkedIn vs JobStreet: Mana yang Lebih Efektif Cari Kerja di 2026?](https://buatcv.id/linkedin-vs-jobstreet)
+
+[Contoh Ringkasan Profil LinkedIn yang Terlihat Profesional](https://buatcv.id/contoh-ringkasan-profil-linkedin-profesional)
 
 ---
 

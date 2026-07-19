@@ -70,7 +70,7 @@ Ceritakan secara singkat:
 - Pengalaman atau pencapaian utama.
 - Tujuan karier yang sedang kamu kejar.
 
-Gunakan bahasa yang profesional tetapi tetap mudah dibaca.
+Gunakan bahasa yang profesional tetapi tetap mudah dibaca. Kalau kamu bingung harus nulis apa, lihat dulu beberapa [contoh ringkasan profil LinkedIn yang terlihat profesional](https://buatcv.id/contoh-ringkasan-profil-linkedin-profesional) sebagai inspirasi sebelum mulai menulis.
 
 ### 4. Tambahkan Pengalaman Kerja Terbaru
 
