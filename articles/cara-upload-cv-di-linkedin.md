@@ -3,11 +3,11 @@ title: Cara Upload CV ke LinkedIn dan JobStreet dengan Benar
 date: 22-07-2026
 category: tips
 id: tips
-image: https://res.cloudinary.com/unm/image/upload/v1769349070/artikel-buat-cv/Group_204_1_whzdvx.webp
+image: https://res.cloudinary.com/unm/image/upload/v1784728228/artikel-buat-cv/Group_280_11zon_z48zee.webp
 metadata: Bingung cara upload CV di LinkedIn dan JobStreet? Ikuti panduan lengkap ini agar CV kamu mudah ditemukan recruiter dan siap digunakan untuk melamar kerja.
 ---
 
-![Cara Upload CV ke LinkedIn dan JobStreet dengan Benar](https://res.cloudinary.com/unm/image/upload/v1769349070/artikel-buat-cv/Group_204_1_whzdvx.webp)
+![Cara Upload CV ke LinkedIn dan JobStreet dengan Benar](https://res.cloudinary.com/unm/image/upload/v1784728228/artikel-buat-cv/Group_280_11zon_z48zee.webp)
 
 Sudah capek bikin CV yang rapi, tapi masih bingung cara upload CV di LinkedIn atau JobStreet?
 
