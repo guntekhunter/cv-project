@@ -24,7 +24,7 @@ Kabar baiknya, kamu tidak harus punya pengalaman kerja bertahun-tahun
 untuk membuat ringkasan yang menarik. Bahkan fresh graduate pun bisa
 membuat **profil LinkedIn menarik** selama tahu apa yang perlu ditulis.
 
-Oh iya, profil LinkedIn yang kuat juga harus didukung CV yang nggak kalah bagusnya. Buat kamu yang lagi nyiapin keduanya, baca dulu [cara update CV di LinkedIn](https://buatcv.id/cara-update-cv-di-linkedin) biar profilmu makin konsisten di mata recruiter.
+Oh iya, profil LinkedIn yang kuat juga harus didukung CV yang nggak kalah bagusnya. Buat kamu yang lagi nyiapin keduanya, baca dulu [cara upload CV di LinkedIn](https://www.buatcv.id/cara-upload-cv-di-linkedin) dan [cara update CV di LinkedIn](https://buatcv.id/cara-update-cv-di-linkedin) biar profilmu makin konsisten di mata recruiter.
 
 ## Apa Itu Ringkasan Profil LinkedIn?
 

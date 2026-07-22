@@ -40,7 +40,7 @@ Makanya sekarang banyak recruiter menyarankan menggunakan **CV ATS Friendly**.
 
 # Kenapa CV ATS Penting untuk JobStreet?
 
-JobStreet memang menyediakan profil kandidat, tetapi mayoritas recruiter tetap melihat CV yang kamu upload.
+JobStreet memang menyediakan profil kandidat, tetapi mayoritas recruiter tetap melihat CV yang kamu upload. Pastikan kamu mengetahui [cara upload CV di LinkedIn](https://www.buatcv.id/cara-upload-cv-di-linkedin) maupun JobStreet dengan benar.
 
 Kalau CV tersebut ATS Friendly, recruiter akan lebih mudah menemukan informasi penting seperti:
 

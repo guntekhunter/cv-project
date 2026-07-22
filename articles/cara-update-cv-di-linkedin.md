@@ -112,7 +112,7 @@ Jangan asal menambahkan puluhan skill yang tidak berhubungan dengan target karie
 
 ### 6. Upload CV Terbaru
 
-Inilah bagian yang paling sering dicari ketika orang mengetik **cara update CV di LinkedIn** di Google.
+Inilah bagian yang paling sering dicari ketika orang mengetik **cara update CV di LinkedIn** di Google. (Untuk panduan awalannya, cek [cara upload CV di LinkedIn](https://www.buatcv.id/cara-upload-cv-di-linkedin)).
 
 Caranya:
 
