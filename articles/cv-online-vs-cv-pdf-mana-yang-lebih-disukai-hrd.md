@@ -102,7 +102,7 @@ Nggak ada risiko layout berantakan karena device atau browser.
 
 ### 2. Lebih Formal & Umum Digunakan
 Banyak perusahaan masih minta:
-> “Kirim CV dalam bentuk PDF”
+> “[Kirim CV dalam bentuk PDF](https://www.buatcv.id/cv-pdf-atau-doc-jobstreet-linkedin)”
 
 Terutama untuk:
 - perusahaan corporate  

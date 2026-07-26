@@ -17,7 +17,7 @@ Baca juga: [Pentingnya Pengalaman Organisasi di CV dan Cara Menuliskannya](https
 
 ## 1. Gunakan Format yang Rapi dan Mudah Dibaca
 
-CV yang berantakan akan membuat HRD kesulitan membaca. Gunakan struktur yang jelas, heading, bullet points, dan jarak antar paragraf yang cukup. Pilih font profesional dan ukuran yang mudah dibaca. Ini berlaku untuk semua **template CV**.
+CV yang berantakan akan membuat HRD kesulitan membaca. Gunakan struktur yang jelas, heading, bullet points, dan jarak antar paragraf yang cukup. Pilih font profesional dan ukuran yang mudah dibaca. Ini berlaku untuk semua [**template CV**](https://www.buatcv.id/cv-pdf-atau-doc-jobstreet-linkedin).
 
 ---
 

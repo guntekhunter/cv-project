@@ -11,7 +11,7 @@ metadata: Panduan lengkap bagaimana cara agar CV terbaca ATS dan HRD dengan stra
 
 Bayangkan kamu sudah menghabiskan waktu berjam-jam membuat CV terbaikmu. Desain rapi, isi jelas, pengalaman kerja lengkap. Tapi… ketika dikirim ke HRD, file tidak bisa dibuka dengan baik atau malah berantakan. Penyebabnya sederhana: **kesalahan memilih format CV antara PDF atau Word**.
 
-Banyak pelamar kerja tidak sadar, pemilihan format file bisa memengaruhi kesan pertama. Nah, mari kita bahas kapan sebaiknya menggunakan **CV PDF Word** agar lebih tepat sasaran.
+Banyak pelamar kerja tidak sadar, pemilihan format file bisa memengaruhi kesan pertama. Nah, mari kita bahas kapan sebaiknya menggunakan [**CV PDF Word**](https://www.buatcv.id/cv-pdf-atau-doc-jobstreet-linkedin) agar lebih tepat sasaran.
 
 Baca juga: [Cara Menulis CV ATS Friendly agar Lolos Screening Otomatis HRD](https://www.buatcv.id/cv-ats-friendly)
 
