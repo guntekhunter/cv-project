@@ -134,4 +134,4 @@ Cukup isi data, pilih template, dan sesuaikan CV kamu sesuai lowongan yang dilam
 
 Siapa tahu, panggilan interview berikutnya datang dari CV yang lebih “klik” dengan HRD
 
-Semangat cari kerja!
+Semangat [mencari kerja](https://www.buatcv.id/cara-mencari-kerja-yang-efektif)!

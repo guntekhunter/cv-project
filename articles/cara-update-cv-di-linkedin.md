@@ -233,6 +233,7 @@ Karena itu, setiap kali memperbarui CV, biasakan juga memperbarui profil LinkedI
 ## Baca Juga
 
 - [Cara Update CV di JobStreet Tanpa Harus Buat Akun Baru](https://buatcv.id/cara-perbarui-cv-jobstreet)
+- [Cara Mencari Kerja yang Efektif di 2026: Panduan Lengkap agar Cepat Dipanggil HRD](https://www.buatcv.id/cara-mencari-kerja-yang-efektif)
 
 ## Penutup
 
