@@ -9,7 +9,7 @@ metadata: Pelajari cara menyesuaikan CV dengan lowongan kerja yang dilamar agar 
 ![Ilustrasi Cara Menyesuaikan CV dengan Lowongan Kerja yang Dilamar](https://res.cloudinary.com/unm/image/upload/v1768753488/artikel-buat-cv/Group_202_zy5rya.webp)
 
 
-Pernah ngerasa sudah kirim banyak CV tapi jarang dipanggil? Bisa jadi masalahnya bukan di kemampuan kamu, tapi **CV kamu belum disesuaikan dengan lowongan kerja yang dilamar**.
+Pernah ngerasa sudah kirim banyak CV tapi [jarang dipanggil?](https://www.buatcv.id/kenapa-sulit-dapat-kerja) Bisa jadi masalahnya bukan di kemampuan kamu, tapi **CV kamu belum disesuaikan dengan lowongan kerja yang dilamar**.
 
 Banyak pencari kerja—terutama fresh graduate dan Gen Z—masih pakai **satu CV untuk semua lowongan**. Padahal, HRD itu menilai CV hanya dalam hitungan detik. Kalau isinya tidak relevan, besar kemungkinan langsung di-skip.
 

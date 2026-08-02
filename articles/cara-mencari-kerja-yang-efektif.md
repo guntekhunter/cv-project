@@ -21,7 +21,7 @@ Pada artikel ini, BuatCV.id akan membahas cara mencari kerja yang efektif agar p
 
 ## Kenapa Banyak Orang Sulit Mendapat Panggilan Kerja?
 
-Banyak pencari kerja merasa sudah melamar ke puluhan bahkan ratusan perusahaan, tetapi tidak pernah mendapat panggilan.
+Banyak pencari kerja merasa sudah [melamar ke puluhan bahkan ratusan perusahaan, tetapi tidak pernah mendapat panggilan](https://www.buatcv.id/kenapa-sulit-dapat-kerja).
 
 Masalahnya sering kali bukan karena lowongan sedikit, melainkan karena strategi yang digunakan kurang tepat.
 
