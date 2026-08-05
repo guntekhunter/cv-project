@@ -225,7 +225,7 @@ Kalau dirangkum, penyebabnya biasanya adalah:
 - Terlambat melamar.
 - Tidak pernah mengevaluasi proses melamar kerja.
 
-Mengirim lebih banyak lamaran memang bisa meningkatkan peluang, tetapi kualitas lamaran tetap jauh lebih penting daripada jumlahnya.
+[Mengirim lebih banyak lamaran](https://www.buatcv.id/berapa-banyak-lamaran-kerja-ideal-per-hari) memang bisa meningkatkan peluang, tetapi kualitas lamaran tetap jauh lebih penting daripada jumlahnya.
 
 Daripada mengirim 100 lamaran yang sama persis, lebih baik kirim 20 lamaran yang sudah disesuaikan dengan posisi yang kamu incar.
 

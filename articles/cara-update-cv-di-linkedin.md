@@ -224,7 +224,7 @@ Kesalahan yang sering terjadi adalah menganggap LinkedIn dan CV sebagai dua hal 
 
 Padahal keduanya harus saling melengkapi.
 
-CV berfungsi untuk menjelaskan pengalaman secara lebih detail saat melamar pekerjaan.
+CV berfungsi untuk menjelaskan pengalaman secara lebih detail saat [melamar pekerjaan](https://www.buatcv.id/berapa-banyak-lamaran-kerja-ideal-per-hari).
 
 Sementara LinkedIn berfungsi sebagai identitas profesional yang bisa ditemukan recruiter kapan saja.
 
