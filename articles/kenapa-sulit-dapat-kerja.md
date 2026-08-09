@@ -223,7 +223,7 @@ Kalau dirangkum, penyebabnya biasanya adalah:
 - Pengalaman kerja kurang menjual.
 - Skill belum sesuai kebutuhan perusahaan.
 - Terlambat melamar.
-- Tidak pernah mengevaluasi proses melamar kerja.
+- Tidak pernah [mengevaluasi proses melamar kerja](https://www.buatcv.id/cara-membuat-spreadsheet-tracking-lamaran-kerja).
 
 [Mengirim lebih banyak lamaran](https://www.buatcv.id/berapa-banyak-lamaran-kerja-ideal-per-hari) memang bisa meningkatkan peluang, tetapi kualitas lamaran tetap jauh lebih penting daripada jumlahnya.
 

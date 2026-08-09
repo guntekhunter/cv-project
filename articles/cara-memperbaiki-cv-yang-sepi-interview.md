@@ -23,7 +23,7 @@ Jujur aja, banyak pelamar kerja melakukan kesalahan yang sama.
 
 > Kirim satu CV ke banyak perusahaan tanpa penyesuaian.
 
-Sekilas memang terlihat efisien. Kamu bisa kirim banyak lamaran dalam waktu cepat. Tapi di balik itu, ada masalah besar:
+Sekilas memang terlihat efisien. Kamu bisa [kirim banyak lamaran](https://www.buatcv.id/cara-membuat-spreadsheet-tracking-lamaran-kerja) dalam waktu cepat. Tapi di balik itu, ada masalah besar:
 
 - Setiap perusahaan punya kebutuhan berbeda  
 - Setiap posisi butuh skill yang berbeda  

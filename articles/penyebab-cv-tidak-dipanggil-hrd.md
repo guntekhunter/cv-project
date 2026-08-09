@@ -9,7 +9,7 @@ metadata: Penyebab CV tidak dipanggil HRD, tips agar CV lolos screening ATS, car
 ![CV Sudah Bagus Tapi Tetap Sepi Panggilan? Mungkin Ini Masalahnya](https://res.cloudinary.com/unm/image/upload/v1773243650/artikel-buat-cv/Group_223_11zon_oab4qu.webp)
 
 
-Banyak pencari kerja merasa CV mereka sudah bagus. Desain rapi, pengalaman kerja sudah ditulis, bahkan sudah mencoba berbagai template menarik. Tapi anehnya, lamaran kerja tetap sepi panggilan interview.
+Banyak pencari kerja merasa CV mereka sudah bagus. Desain rapi, pengalaman kerja sudah ditulis, bahkan sudah mencoba berbagai template menarik. Tapi anehnya, [lamaran kerja tetap sepi panggilan interview](https://www.buatcv.id/cara-membuat-spreadsheet-tracking-lamaran-kerja).
 
 Kalau kamu mengalami hal yang sama, kemungkinan ada beberapa **kesalahan dalam membuat CV** yang sering tidak disadari. Hal-hal kecil ini bisa membuat CV kamu tidak dilirik HRD, bahkan tidak pernah sampai dibaca manusia karena gagal melewati sistem seleksi.
 
