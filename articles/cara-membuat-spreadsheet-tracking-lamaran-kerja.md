@@ -3,11 +3,11 @@ title: "Cara Membuat Spreadsheet untuk Tracking Lamaran Kerja"
 date: 09-08-2026
 category: tips
 id: tips
-image: https://res.cloudinary.com/unm/image/upload/v1763304445/artikel-buat-cv/Group_171_ui0yiz.webp
+image: https://res.cloudinary.com/unm/image/upload/v1786287031/artikel-buat-cv/Group_288_1__11zon_uq4qpt.webp
 metadata: Buat CV online gratis dengan mudah di BuatCV.id. Pilih template profesional, edit cepat, dan unduh PDF siap pakai untuk lamaran kerja Anda.
 ---
 
-![Cara Membuat Spreadsheet untuk Tracking Lamaran Kerja](https://res.cloudinary.com/unm/image/upload/v1763304445/artikel-buat-cv/Group_171_ui0yiz.webp)
+![Cara Membuat Spreadsheet untuk Tracking Lamaran Kerja](https://res.cloudinary.com/unm/image/upload/v1786287031/artikel-buat-cv/Group_288_1__11zon_uq4qpt.webp)
 
 Melamar kerja bukan cuma soal seberapa banyak CV yang kamu kirim.
 
