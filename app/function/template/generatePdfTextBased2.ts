@@ -111,6 +111,36 @@ export const generatePdfTextBased2 = (data: {
                   ],
                 })),
 
+                // Email
+                ...(biodata?.myemail
+                  ? [
+                    {
+                      text: [
+                        { text: "Email", bold: true },
+                        { text: " : ", bold: true },
+                        { text: biodata.myemail, style: "medium" },
+                      ],
+                      fontSize: 8,
+                      margin: [0, 2, 0, 2],
+                    },
+                  ]
+                  : []),
+
+                // Phone
+                ...(biodata?.no_hp
+                  ? [
+                    {
+                      text: [
+                        { text: languange === "indonesia" ? "No HP" : "Phone", bold: true },
+                        { text: " : ", bold: true },
+                        { text: String(biodata.no_hp), style: "medium" },
+                      ],
+                      fontSize: 8,
+                      margin: [0, 2, 0, 2],
+                    },
+                  ]
+                  : []),
+
                 ...(groupedSkills?.length
                   ? [
                     {
