@@ -17,7 +17,7 @@ Banyak pelamar langsung buru-buru apply tanpa benar-benar melakukan **ceklist se
 
 Sebelum itu, pastikan kamu juga sudah tahu [tanda-tanda CV yang kurang menjual di mata HRD](https://www.buatcv.id/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd) agar tidak ada bagian penting yang terlewat.
 
-Nah, supaya CV kamu lebih siap dan punya peluang lebih besar dilirik recruiter, coba cek dulu 7 hal penting berikut ini.
+Nah, supaya CV kamu lebih siap dan punya peluang lebih besar dilirik recruiter, coba cek dulu 7 hal penting berikut ini. Dan kalau sudah kirim tapi belum ada kabar, pelajari juga [cara follow up HRD setelah melamar kerja](https://www.buatcv.id/cara-follow-up-hrd-setelah-melamar-kerja) agar tetap profesional.
 
 ---
 

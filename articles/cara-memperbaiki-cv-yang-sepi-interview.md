@@ -64,7 +64,7 @@ Karena:
 - Pengalaman yang relevan bisa beda tergantung posisi  
 
 Kalau kamu pukul rata satu CV ke semua perusahaan, kamu justru:
-- Membuang waktu menunggu panggilan  
+- Membuang waktu menunggu panggilan tanpa tahu [cara follow up HRD yang tepat](https://www.buatcv.id/cara-follow-up-hrd-setelah-melamar-kerja)
 - Cepat kirim, tapi juga cepat ditolak  
 
 CV yang terlalu general tanpa spesifikasi skill dan pengalaman sesuai kebutuhan perusahaan biasanya **langsung gugur di tahap awal**.

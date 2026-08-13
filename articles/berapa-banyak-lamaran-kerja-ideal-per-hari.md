@@ -159,6 +159,7 @@ Akibatnya:
 - Melamar dua kali ke perusahaan yang sama.
 - Bingung saat dipanggil interview.
 - Tidak ingat job description yang pernah dibaca.
+- Tidak tahu kapan harus [follow up HRD setelah melamar kerja](https://www.buatcv.id/cara-follow-up-hrd-setelah-melamar-kerja).
 
 Buatlah spreadsheet sederhana yang berisi:
 
