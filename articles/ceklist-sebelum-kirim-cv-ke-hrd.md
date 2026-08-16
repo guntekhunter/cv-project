@@ -13,7 +13,7 @@ Sudah capek revisi CV berkali-kali tapi masih belum dipanggil interview?
 
 Bisa jadi masalahnya bukan di pengalaman kerja kamu, tapi di detail kecil yang sering dianggap sepele sebelum kirim CV ke HRD.
 
-Banyak pelamar langsung buru-buru apply tanpa benar-benar melakukan **ceklist sebelum kirim CV ke HRD**. Padahal, HRD sering menilai kandidat hanya dalam hitungan detik. Kalau CV terlihat kurang rapi, terlalu random, atau susah dibaca, peluangmu bisa langsung lewat begitu saja.
+Banyak pelamar langsung buru-buru apply tanpa benar-benar melakukan **ceklist sebelum kirim CV ke HRD**. Selain isi CV, [waktu mengirim CV](https://www.buatcv.id/waktu-terbaik-mengirim-cv) juga bisa memengaruhi peluang lamaranmu dibaca recruiter. Padahal, HRD sering menilai kandidat hanya dalam hitungan detik. Kalau CV terlihat kurang rapi, terlalu random, atau susah dibaca, peluangmu bisa langsung lewat begitu saja.
 
 Sebelum itu, pastikan kamu juga sudah tahu [tanda-tanda CV yang kurang menjual di mata HRD](https://www.buatcv.id/articles/tanda-tanda-cv-kurang-menjual-di-mata-hrd) agar tidak ada bagian penting yang terlewat.
 

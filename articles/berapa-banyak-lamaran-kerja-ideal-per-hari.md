@@ -35,7 +35,7 @@ Angka ini memungkinkan Anda untuk:
 
 Daripada mengirim 100 lamaran yang sama persis, lebih baik mengirim 7 lamaran yang benar-benar sesuai dengan kebutuhan perusahaan.
 
-Inilah yang sering dilakukan oleh kandidat yang akhirnya lebih cepat mendapatkan panggilan interview.
+Inilah yang sering dilakukan oleh kandidat yang akhirnya lebih cepat mendapatkan panggilan interview. Selain jumlah, [waktu terbaik mengirim CV](https://www.buatcv.id/waktu-terbaik-mengirim-cv) juga bisa memengaruhi apakah lamaran kamu masuk di saat recruiter sedang aktif mengecek inbox.
 
 ---
 

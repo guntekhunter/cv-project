@@ -308,7 +308,7 @@ Ya. Saat ini sebagian besar perusahaan membuka proses rekrutmen secara online, m
 
 ### Kapan waktu terbaik untuk melamar pekerjaan?
 
-Segera setelah lowongan dipublikasikan dan Anda sudah menyesuaikan CV dengan persyaratan posisi. Melamar lebih awal dapat meningkatkan peluang CV Anda ditinjau sebelum jumlah pelamar semakin banyak.
+Segera setelah lowongan dipublikasikan dan Anda sudah menyesuaikan CV dengan persyaratan posisi. Melamar lebih awal dapat meningkatkan peluang CV Anda ditinjau sebelum jumlah pelamar semakin banyak. Pelajari lebih lanjut tentang [waktu terbaik mengirim CV](https://www.buatcv.id/waktu-terbaik-mengirim-cv) agar lamaran Anda masuk di saat yang tepat.
 
 ### Apakah fresh graduate bisa bersaing dengan kandidat berpengalaman?
 
