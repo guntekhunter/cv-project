@@ -8,6 +8,7 @@ import { GeistMono } from "geist/font/mono";
 import Footer from "./component/global/Footer";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import SideBar from "./component/global/SideBar";
+import Script from "next/script";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -64,6 +65,14 @@ export default function RootLayout({
 
         {/* Google Analytics */}
         <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS || ""} />
+
+        {/* google adsens */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6428415696823215"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
