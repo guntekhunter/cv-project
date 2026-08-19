@@ -218,3 +218,5 @@ Yang paling penting bukan cuma **kapan kamu mengirim CV**, tetapi **apa yang ada
 CV yang relevan, rapi, mudah dibaca, dan sesuai dengan posisi yang dilamar tetap menjadi senjata utama untuk mendapatkan panggilan interview.
 
 Dan kalau CV-mu masih terasa kurang meyakinkan, sekarang saatnya mulai memperbaikinya sebelum mengirim lamaran berikutnya.
+
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)

@@ -135,3 +135,5 @@ Cukup isi data, pilih template, dan sesuaikan CV kamu sesuai lowongan yang dilam
 Siapa tahu, panggilan interview berikutnya datang dari CV yang lebih “klik” dengan HRD
 
 Semangat [mencari kerja](https://www.buatcv.id/cara-mencari-kerja-yang-efektif)!
+
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)

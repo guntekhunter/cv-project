@@ -129,3 +129,5 @@ Sekarang kamu sudah tahu **bagaimana cara agar CV terbaca ATS dan HRD** dengan s
 Biar nggak repot pilih keyword satu-satu, kamu bisa gunakan tools di [buatcv.id](https://www.buatcv.id) yang sudah dibantu AI untuk menyusun CV dengan kata kunci sesuai pekerjaan. Praktis, cepat, dan peluang dilirik HRD jadi lebih besar.
 
 ---
+
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)

@@ -548,3 +548,5 @@ Lihat berapa banyak lamaran yang menghasilkan respons, posisi mana yang paling s
 Karena mencari kerja bukan cuma tentang **melamar lebih banyak**.
 
 Tetapi tentang **melamar dengan lebih baik.**
+
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)

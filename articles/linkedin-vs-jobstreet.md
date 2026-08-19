@@ -204,3 +204,4 @@ Dengan kombinasi keduanya, peluang mendapatkan pekerjaan akan jauh lebih besar d
 
 Yang tidak kalah penting, pastikan kamu memiliki CV yang profesional dan mudah dibaca recruiter. CV yang baik akan membantu profilmu lebih menonjol, baik saat melamar melalui JobStreet maupun ketika recruiter menemukanmu di LinkedIn. Kamu juga harus memastikan profil online kamu aktif agar tidak mengalami kejadian [CV JobStreet sudah bagus tapi profil masih sepi](https://buatcv.id/cv-jobstreet-sudah-bagus-tapi-profil-masih-sepi). Oleh karena itu, penting juga untuk tahu [kapan update CV](https://buatcv.id/kapan-update-cv) yang tepat agar informasimu di berbagai platform selalu up-to-date dan relevan.
 
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)

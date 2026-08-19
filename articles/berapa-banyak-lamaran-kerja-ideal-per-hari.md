@@ -220,3 +220,5 @@ Fokuslah pada kualitas, bukan sekadar kuantitas. Luangkan waktu untuk menyesuaik
 Dengan strategi yang lebih terukur, peluang mendapatkan panggilan interview akan jauh lebih besar dibanding hanya mengirim puluhan lamaran secara asal.
 
 Ingat, tujuan Anda bukan menjadi orang yang paling banyak mengirim lamaran, tetapi menjadi kandidat yang paling relevan di mata recruiter.
+
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)

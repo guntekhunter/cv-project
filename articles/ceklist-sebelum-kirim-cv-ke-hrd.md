@@ -179,3 +179,5 @@ Dengan melakukan **ceklist sebelum kirim CV ke HRD**, peluang CV kamu untuk lolo
 Kalau kamu masih bingung mulai dari mana, kamu juga bisa melihat berbagai **[contoh CV lamaran kerja](https://www.buatcv.id/articles/contoh-cv-berbagai-bidang)** dan template yang lebih modern agar proses membuat CV jadi lebih gampang.
 
 Di [buatcv.id](https://www.buatcv.id), kamu bisa menemukan template CV yang lebih simpel, ATS friendly, dan tetap cocok untuk kebutuhan fresh graduate maupun profesional muda Gen Z yang ingin tampil lebih profesional tanpa terlihat kaku.
+
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)

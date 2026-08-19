@@ -395,3 +395,5 @@ Tetap profesional, jangan terlalu sering menunggu satu perusahaan, dan terus buk
 Karena dalam mencari kerja, **satu penolakan bukan berarti perjalananmu selesai. Bisa jadi pekerjaan yang paling cocok justru ada di lamaran berikutnya.**
 
 **Cari kerja dengan lebih siap bersama buatcv.id.**
+
+Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)
