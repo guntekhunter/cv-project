@@ -17,6 +17,8 @@ export function useCvs(user_id: number | null, page: number) {
     {
       keepPreviousData: true,
       revalidateOnFocus: false,
+      revalidateIfStale: false,
+      dedupingInterval: 5000,
     }
   );
 

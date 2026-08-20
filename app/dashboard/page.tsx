@@ -6,8 +6,7 @@ import { useCvs } from "@/hook/useCvs";
 import { deleteCv } from "../fetch/delete/fetch";
 import dynamic from "next/dynamic";
 import ModalSubscriptionUpgrade from "../component/modal/ModalSubscriptionUpgrade";
-import CvList from "../component/card/CvList";
-import CvTable from "../component/card/CvTable";
+import CvCard from "../component/card/CvCard";
 
 const AddCv = dynamic(() => import("../component/modal/AddCvModal"), {
   ssr: false,
@@ -16,6 +15,25 @@ const CreateCv = dynamic(() => import("../component/modal/CreateCv"), {
   ssr: false,
 });
 
+// Skeleton card used while loading
+function SkeletonCard() {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm flex flex-col overflow-hidden">
+      <div className="w-full h-48 bg-gray-100 animate-pulse" />
+      <div className="p-4 flex flex-col gap-3">
+        <div className="h-4 bg-gray-100 animate-pulse rounded w-3/4" />
+        <div className="h-3 bg-gray-100 animate-pulse rounded w-1/2" />
+        <div className="flex gap-2 pt-2 border-t border-gray-100">
+          <div className="flex-1 h-8 bg-gray-100 animate-pulse rounded-lg" />
+          <div className="flex-1 h-8 bg-gray-100 animate-pulse rounded-lg" />
+          <div className="w-9 h-8 bg-gray-100 animate-pulse rounded-lg" />
+          <div className="w-9 h-8 bg-gray-100 animate-pulse rounded-lg" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Page() {
   const [token, setToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<number | null>(null);
@@ -23,7 +41,6 @@ export default function Page() {
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] = useState(false);
-  // Remove modalIsOpenNew as we move it to per-item actions
 
   const [page, setPage] = useState(1);
   const route = useRouter();
@@ -38,8 +55,7 @@ export default function Page() {
     if (storedUser) {
       try {
         const userObj = JSON.parse(storedUser);
-        // Handle both simple ID or object with ID
-        const id = typeof userObj === 'object' ? userObj.id : userObj;
+        const id = typeof userObj === "object" ? userObj.id : userObj;
         setUserId(Number(id) || null);
       } catch (e) {
         console.error("Invalid user data in localStorage:", e);
@@ -60,13 +76,12 @@ export default function Page() {
     if (personalId) {
       localStorage.setItem("personal_id", String(personalId));
     } else {
-      localStorage.removeItem("personal_id"); // Clear if not found so it re-fetches
+      localStorage.removeItem("personal_id");
     }
     route.push("/buat-cv");
   };
 
   const handleDownload = (id: number) => {
-    // Navigate for preview/download
     route.push(`/preview/${id}`);
   };
 
@@ -75,16 +90,8 @@ export default function Page() {
 
     setLoadingIdAction(id);
     try {
-      const payload = {
-        id,
-        user_id: userId,
-        page,
-      };
-
-      // Optimistic update could go here, but deletion is critical so we wait
+      const payload = { id, user_id: userId, page };
       await deleteCv(payload);
-
-      // Re-fetch data using SWR mutate
       await mutate();
     } catch (error) {
       console.error(error);
@@ -95,7 +102,6 @@ export default function Page() {
   };
 
   const handleRename = (id: number, newName: string) => {
-    // Optimistic cache update for renaming
     mutate(
       (currentData: any) => {
         if (!currentData) return;
@@ -103,10 +109,10 @@ export default function Page() {
           ...currentData,
           cv: currentData.cv.map((item: any) =>
             item.id === id ? { ...item, cv_name: newName } : item
-          )
+          ),
         };
       },
-      false // Do not revalidate immediately (optional)
+      false
     );
   };
 
@@ -116,15 +122,15 @@ export default function Page() {
       const { getSubscriptionLimit } = await import("@/app/fetch/get/fetch");
       const subRes = await getSubscriptionLimit({ user_id: userId });
 
-      // Plan 3 = unlimited, never block
-      const isUnlimited = Number(subRes?.data?.subscription?.plan_id) === 3 || Number(subRes?.data?.plan?.id) === 3;
+      const isUnlimited =
+        Number(subRes?.data?.subscription?.plan_id) === 3 ||
+        Number(subRes?.data?.plan?.id) === 3;
       if (!isUnlimited && subRes?.data?.limits?.cv_limit?.needUpgrade) {
         setModalSubscriptionUpgrade(true);
         setLoadingIdAction(null);
         return;
       }
 
-      // Logic adapted from CreateCv.tsx
       const social = item.PersonalData?.SocialMedia ?? [];
       const cleanedSocialMedia = social.map(
         ({ personal_data_id, ...rest }: any) => rest
@@ -153,7 +159,7 @@ export default function Page() {
 
       localStorage.setItem("cv_new_id", newCvId);
       localStorage.setItem("personal_id", newPersonalId);
-      localStorage.setItem("cv_id", newCvId); // Set cv_id too just in case
+      localStorage.setItem("cv_id", newCvId);
 
       route.push("/pilih-template");
     } catch (error) {
@@ -182,74 +188,81 @@ export default function Page() {
       {/* Main Content Area */}
       <div className="w-full max-w-7xl px-4 md:px-6 py-24 md:py-28 flex flex-col">
 
-        {/* Header Actions */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
           <h2 className="text-xl font-bold text-gray-800">Dashboard CV</h2>
 
-          <div className="flex gap-3 w-full md:w-auto">
-            <button
-              onClick={() => setModalIsOpen(true)}
-              className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-secondary text-accent rounded-lg hover:bg-secondary/90 transition-all shadow-sm ring-1 ring-accent/20"
-            >
-              <img src="/icons/plus.png" alt="" className="w-3.5 h-3.5" />
-              <span className="text-sm font-semibold">Buat CV Baru</span>
-            </button>
-          </div>
+          <button
+            onClick={() => setModalIsOpen(true)}
+            className="flex items-center justify-center gap-2 px-6 py-2.5 bg-secondary text-accent rounded-lg hover:bg-secondary/90 transition-all shadow-sm ring-1 ring-accent/20"
+          >
+            <img src="/icons/plus.png" alt="" className="w-3.5 h-3.5" />
+            <span className="text-sm font-semibold">Buat CV Baru</span>
+          </button>
         </div>
 
-        {/* Content */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:p-6 flex-1">
-
-          {/* Mobile View */}
-          <div className="md:hidden">
-            <CvList
-              data={cvs}
-              isLoading={isLoading}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-              onDownload={handleDownload}
-              onRename={handleRename}
-              onDuplicate={handleDuplicate}
-              loadingIdAction={loadingIdAction}
-            />
-          </div>
-
-          {/* Desktop View */}
-          <div className="hidden md:block">
-            <CvTable
-              data={cvs}
-              isLoading={isLoading}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-              onDownload={handleDownload}
-              onRename={handleRename}
-              onDuplicate={handleDuplicate}
-              loadingIdAction={loadingIdAction}
-            />
-          </div>
+        {/* Card Grid */}
+        <div className="flex-1">
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[...Array(6)].map((_, i) => <SkeletonCard key={i} />)}
+            </div>
+          ) : cvs.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-20 text-gray-400 bg-white rounded-2xl border border-gray-200">
+              <svg className="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <p className="text-sm font-medium text-gray-500">Belum ada CV yang dibuat.</p>
+              <button
+                onClick={() => setModalIsOpen(true)}
+                className="mt-4 px-5 py-2 bg-secondary text-accent rounded-lg text-sm font-semibold hover:bg-secondary/90 transition-colors"
+              >
+                Buat CV Pertama
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {cvs.map((item: any) => (
+                <CvCard
+                  key={item.id}
+                  item={item}
+                  loadingIdAction={loadingIdAction}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                  onDownload={handleDownload}
+                  onRename={handleRename}
+                  onDuplicate={handleDuplicate}
+                />
+              ))}
+            </div>
+          )}
 
           {/* Pagination */}
-          <div className="mt-8 flex justify-center items-center gap-4">
-            <button
-              className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-30 disabled:hover:bg-white transition-colors"
-              onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-              disabled={page === 1}
-            >
-              <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
-            <span className="text-xs font-medium text-gray-600">
-              Halaman {page} dari {totalPages}
-            </span>
-            <button
-              className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-30 disabled:hover:bg-white transition-colors"
-              onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-              disabled={page === totalPages}
-            >
-              <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path></svg>
-            </button>
-          </div>
+          {!isLoading && cvs.length > 0 && (
+            <div className="mt-8 flex justify-center items-center gap-2">
+              <button
+                className="px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-30 disabled:hover:bg-white transition-colors text-gray-600 font-medium"
+                onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                disabled={page === 1}
+              >
+                Previous
+              </button>
 
+              <span className="px-4 py-2 text-sm font-semibold text-accent border border-accent/30 rounded-lg bg-secondary/10">
+                Page {page} of {totalPages}
+              </span>
+
+              <button
+                className="px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-30 disabled:hover:bg-white transition-colors text-gray-600 font-medium"
+                onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+                disabled={page === totalPages}
+              >
+                Next
+              </button>
+            </div>
+          )}
         </div>
+
       </div>
     </div>
   );
