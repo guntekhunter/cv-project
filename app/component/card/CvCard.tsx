@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { Pencil, Download, Copy, Trash2, Loader2 } from "lucide-react";
 
 const EditableCvId = dynamic(
     () => import("../input/EditableCvId"),
@@ -83,7 +84,7 @@ export default function CvCard({
                         disabled={isLoading}
                         className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
-                        <img src="/icons/edit.png" alt="" className="w-3.5 h-3.5 opacity-60" />
+                        <Pencil className="w-3.5 h-3.5" />
                         Edit
                     </button>
 
@@ -93,7 +94,7 @@ export default function CvCard({
                         disabled={isLoading}
                         className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
-                        <img src="/icons/download.png" alt="" className="w-3.5 h-3.5 opacity-60" />
+                        <Download className="w-3.5 h-3.5" />
                         Download
                     </button>
 
@@ -105,12 +106,9 @@ export default function CvCard({
                         className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
                         {isLoading ? (
-                            <svg className="w-3.5 h-3.5 animate-spin text-accent" fill="none" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                            </svg>
+                            <Loader2 className="w-3.5 h-3.5 animate-spin text-accent" />
                         ) : (
-                            <img src="/icons/plus.png" alt="Duplikat" className="w-3.5 h-3.5 opacity-60" />
+                            <Copy className="w-3.5 h-3.5" />
                         )}
                     </button>
 
@@ -121,7 +119,7 @@ export default function CvCard({
                         title="Hapus"
                         className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-red-100 text-red-500 hover:bg-red-50 transition-colors disabled:opacity-50"
                     >
-                        <img src="/icons/delete.png" alt="Hapus" className="w-3.5 h-3.5 opacity-70" />
+                        <Trash2 className="w-3.5 h-3.5" />
                     </button>
                 </div>
             </div>

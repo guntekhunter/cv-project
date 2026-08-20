@@ -2,16 +2,23 @@
 
 import { getSubscription, getUser } from "@/app/fetch/get/fetch";
 import getCookie from "@/app/function/GetCookies";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
+import {
+  LayoutDashboard,
+  Gauge,
+  FileText,
+  Monitor,
+  Plus,
+  ShoppingBag,
+} from "lucide-react";
 
 export default function SideBar() {
   const [tokeni, setTokeni] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
-  const [user, setUser] = useState<any>(null); // more specific type than []
+  const [user, setUser] = useState<any>(null);
   const [userType, setUserType] = useState<string | null>(null);
   const pathname = usePathname();
 
@@ -102,58 +109,38 @@ export default function SideBar() {
         <aside className="hidden md:flex w-[20%] bg-white px-[.8rem] min-h-screen py-[6rem] border-r">
           <nav className="space-y-[.8rem]">
             <Link href="/dashboard" className={linkClass("/dashboard")}>
-              <Image
-                src="/icons/home.png"
-                alt="Dashboard"
-                width={16}
-                height={16}
-              />
+              <LayoutDashboard className="w-4 h-4 flex-shrink-0" />
               Dashboard
             </Link>
 
             <Link href="/skor-cv" className={linkClass("/skor-cv")}>
-              <Image
-                src="/icons/speedometer.png"
-                alt="Skor CV"
-                width={16}
-                height={16}
-              />
+              <Gauge className="w-4 h-4 flex-shrink-0" />
               Skor CV
             </Link>
 
             <Link href="/blog" className={linkClass("/blog")}>
-              <Image src="/icons/paper.png" alt="Blog" width={16} height={16} />
+              <FileText className="w-4 h-4 flex-shrink-0" />
               Blog
             </Link>
+
             <Link href="/pembayaran" className={linkClass("/pembayaran")}>
-              <Image src="/bag.png" alt="Pembayaran" width={16} height={16} />
+              <ShoppingBag className="w-4 h-4 flex-shrink-0" />
               Pembayaran
             </Link>
+
             {user?.data?.data?.plan_id === 3 && (
-              <Link
-                href="/monitor-loker"
-                className={linkClass("/monitor-loker")}
-              >
-                <Image
-                  src="/icons/monitor.png"
-                  alt="Blog"
-                  width={16}
-                  height={16}
-                />
+              <Link href="/monitor-loker" className={linkClass("/monitor-loker")}>
+                <Monitor className="w-4 h-4 flex-shrink-0" />
                 Monitor Loker
               </Link>
             )}
+
             {userType === "admin" && (
               <Link
                 href="/admin/create-template"
                 className={linkClass("/admin/create-template")}
               >
-                <Image
-                  src="/icons/plus.png"
-                  alt="Create Template"
-                  width={16}
-                  height={16}
-                />
+                <Plus className="w-4 h-4 flex-shrink-0" />
                 Create Template
               </Link>
             )}

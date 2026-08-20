@@ -16,6 +16,7 @@ import { generatePdfTextBased3 } from "@/app/function/template/generatePdfTextBa
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FileText } from "lucide-react";
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -586,13 +587,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
             <div className="grid grid-cols-2 gap-[1rem]">
               <div className="p-[.5rem] border-gray-300 border rounded-md space-y-[.5rem]">
                 <div className="bg-[#F5FAF2] rounded-md flex items-center justify-center py-[1rem]">
-                  <Image
-                    src="/icons/pdf.png"
-                    alt="pdf"
-                    width={500}
-                    height={500}
-                    className="w-[3rem]"
-                  />
+                  <FileText className="w-12 h-12 text-green-400" />
                 </div>
                 <p className="text-[.6rem]">CV</p>
                 <div className="grid grid-cols-2 gap-[.5rem]">
@@ -613,13 +608,7 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
               </div>
               {/* <div className="p-[.5rem] border-gray-300 border rounded-md space-y-[.5rem]">
                 <div className="bg-[#F5FAF2] rounded-md flex items-center justify-center py-[1rem]">
-                  <Image
-                    src="/icons/pdf.png"
-                    alt="pdf"
-                    width={500}
-                    height={500}
-                    className="w-[3rem]"
-                  />
+                  <FileText className="w-12 h-12 text-green-400" />
                 </div>
                 <p className="text-[.6rem]">Surat Lamaran</p>
                 <div className="grid grid-cols-2 gap-[.5rem]">

@@ -4,9 +4,9 @@ import { useEffect, useState, useRef } from "react";
 import { getAplications } from "../fetch/get/fetch";
 import { useRouter } from "next/navigation";
 import MainButton from "../component/buttons/MainButton";
-import Image from "next/image";
 import { editAplications } from "../fetch/edit/fetch";
 import ArticleSkeleton from "../component/loading/ArticleSceleton";
+import { Plus } from "lucide-react";
 
 // ─── Status helpers ───────────────────────────────────────────────────────────
 const STATUS_OPTIONS = ["dikirim", "interview", "ditolak", "digosting"];
@@ -179,7 +179,7 @@ export default function Page() {
             className="flex items-center gap-2 px-5 py-2 ring-1 ring-accent rounded-lg bg-secondary text-accent text-sm font-semibold hover:bg-secondary/80 transition-colors"
             onClick={createNewAplication}
           >
-            <Image src="/icons/plus.png" alt="" width={12} height={12} className="w-3 h-3" />
+            <Plus className="w-3 h-3" />
             <span>Tambah Loker</span>
           </MainButton>
         </div>

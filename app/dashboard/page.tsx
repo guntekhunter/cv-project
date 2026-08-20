@@ -7,6 +7,7 @@ import { deleteCv } from "../fetch/delete/fetch";
 import dynamic from "next/dynamic";
 import ModalSubscriptionUpgrade from "../component/modal/ModalSubscriptionUpgrade";
 import CvCard from "../component/card/CvCard";
+import { Plus } from "lucide-react";
 
 const AddCv = dynamic(() => import("../component/modal/AddCvModal"), {
   ssr: false,
@@ -196,7 +197,7 @@ export default function Page() {
             onClick={() => setModalIsOpen(true)}
             className="flex items-center justify-center gap-2 px-6 py-2.5 bg-secondary text-accent rounded-lg hover:bg-secondary/90 transition-all shadow-sm ring-1 ring-accent/20"
           >
-            <img src="/icons/plus.png" alt="" className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5" />
             <span className="text-sm font-semibold">Buat CV Baru</span>
           </button>
         </div>
