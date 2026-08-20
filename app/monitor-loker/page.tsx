@@ -1,93 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { getAplications } from "../fetch/get/fetch";
 import { useRouter } from "next/navigation";
 import MainButton from "../component/buttons/MainButton";
 import Image from "next/image";
 import { editAplications } from "../fetch/edit/fetch";
-import EditableDateJobs from "../component/input/EditableDateJobs";
-import LoadingSkeleton from "../component/loading/LoadingSkeleton";
-import LoadingSingle from "../component/loading/LoadingSingle";
 import ArticleSkeleton from "../component/loading/ArticleSceleton";
 
+// ─── Status helpers ───────────────────────────────────────────────────────────
+const STATUS_OPTIONS = ["dikirim", "interview", "ditolak", "digosting"];
+
+const statusColor: Record<string, string> = {
+  dikirim: "bg-blue-200 text-blue-800",
+  interview: "bg-yellow-200 text-yellow-800",
+  ditolak: "bg-red-200 text-red-800",
+  digosting: "bg-gray-200 text-gray-600",
+};
+
+const statusDot: Record<string, string> = {
+  dikirim: "bg-blue-500",
+  interview: "bg-yellow-400",
+  ditolak: "bg-red-500",
+  digosting: "bg-gray-400",
+};
+
+function getStatusClass(status: string) {
+  return statusColor[status] ?? "bg-secondary text-accent";
+}
+
+// ─── Calendar helpers ─────────────────────────────────────────────────────────
+const MONTH_NAMES = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+
+function daysInMonth(year: number, month: number) {
+  return new Date(year, month + 1, 0).getDate();
+}
+
+function firstDayOfMonth(year: number, month: number) {
+  return new Date(year, month, 1).getDay(); // 0=Sun
+}
+
+// ─── Main Page ────────────────────────────────────────────────────────────────
 export default function Page() {
   const [lokers, setLokers] = useState<any[]>([]);
-  const [message, setMessage] = useState("");
-  const [isMobile, setIsMobile] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadingData, setLoadingData] = useState(false);
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [loadingIdAction, setLoadingIdAction] = useState<number | null>(null);
+  const [openStatusId, setOpenStatusId] = useState<number | null>(null);
+
+  // Calendar state
+  const today = new Date();
+  const [calMonth, setCalMonth] = useState(today.getMonth());
+  const [calYear, setCalYear] = useState(today.getFullYear());
+
+  // Tooltip state
+  const [hoveredDay, setHoveredDay] = useState<number | null>(null);
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+  const tooltipRef = useRef<HTMLDivElement>(null);
 
   const route = useRouter();
 
-  const createNewAplication = () => {
-    setLoading(true); // start loading
-    // simulate async action
-    setTimeout(() => {
-      setLoading(false); // stop loading
-      route.push("/create-new-job"); // navigate
-    }, 1000); // 1 second delay, replace with real async
-  };
-
-  const handleUpdateStatus = async (id: number, status: string) => {
-    try {
-      console.log(id, status);
-      const payload = {
-        id,
-        status,
-      };
-      const res = await editAplications(payload);
-      setLokers(res?.data.applications);
-      setLoadingIdAction(id); // show loading for this row
-    } catch (error) {
-      console.error("Error updating status:", error);
-      // optionally show toast or error message
-    } finally {
-      setLoadingIdAction(null); // stop loading
-      setOpenIndex(null); // close dropdown
-    }
-  };
-
-  const handleFieldSave = async (updated: any) => {
-    console.log(updated, "nimi");
-    let { interview_date, id } = updated;
-
-    try {
-      const payload = {
-        id,
-        interview_date,
-      };
-      const res = await editAplications(payload);
-      setLokers(res?.data.applications);
-      // await editJob(updated);
-    } catch (err) {
-      console.error("Failed to save:", err);
-    }
-  };
-
-  useEffect(() => {
-    // Detect screen size
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
+  // ── Fetch ──────────────────────────────────────────────────────────────────
   useEffect(() => {
     const fetch = async () => {
       try {
         setLoadingData(true);
         const storedUser = localStorage.getItem("user");
-        if (!storedUser) {
-          setMessage("User not logged in");
-          return;
-        }
+        if (!storedUser) return;
         const userId = parseInt(storedUser, 10);
         const res = await getAplications(userId);
         setLokers(res?.data.data || []);
-        console.log(res, "ini renya");
       } catch (error) {
         console.log(error);
       } finally {
@@ -97,250 +82,361 @@ export default function Page() {
     fetch();
   }, []);
 
+  // Close status dropdown on outside click
+  useEffect(() => {
+    const handler = () => setOpenStatusId(null);
+    document.addEventListener("click", handler);
+    return () => document.removeEventListener("click", handler);
+  }, []);
+
+  // ── Handlers ───────────────────────────────────────────────────────────────
+  const createNewAplication = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      route.push("/create-new-job");
+    }, 1000);
+  };
+
+  const handleUpdateStatus = async (id: number, status: string) => {
+    setLoadingIdAction(id);
+    try {
+      const res = await editAplications({ id, status });
+      setLokers(res?.data.applications ?? lokers);
+    } catch (error) {
+      console.error("Error updating status:", error);
+    } finally {
+      setLoadingIdAction(null);
+      setOpenStatusId(null);
+    }
+  };
+
+  // ── Calendar computation ───────────────────────────────────────────────────
+  // Map: day-of-month → list of lokers active on that day (lamaran OR interview)
+  const dayMap = new Map<number, any[]>();
+
+  lokers.forEach((item) => {
+    const dates: Date[] = [];
+
+    if (item.created_at) {
+      const d = new Date(item.created_at);
+      if (d.getFullYear() === calYear && d.getMonth() === calMonth) {
+        dates.push(d);
+      }
+    }
+    if (item.interview_date) {
+      const d = new Date(item.interview_date);
+      if (d.getFullYear() === calYear && d.getMonth() === calMonth) {
+        dates.push(d);
+      }
+    }
+
+    dates.forEach((d) => {
+      const day = d.getDate();
+      if (!dayMap.has(day)) dayMap.set(day, []);
+      // avoid duplicates per item
+      const arr = dayMap.get(day)!;
+      if (!arr.find((x: any) => x.id === item.id)) arr.push(item);
+    });
+  });
+
+  const totalDays = daysInMonth(calYear, calMonth);
+  const startOffset = firstDayOfMonth(calYear, calMonth); // 0=Sun
+
+  // Build grid cells: leading empty + day cells
+  const cells: (number | null)[] = [
+    ...Array(startOffset).fill(null),
+    ...Array.from({ length: totalDays }, (_, i) => i + 1),
+  ];
+
+  // Pad to complete last row
+  while (cells.length % 7 !== 0) cells.push(null);
+
+  // ── Month navigation ───────────────────────────────────────────────────────
+  const prevMonth = () => {
+    if (calMonth === 0) { setCalMonth(11); setCalYear(y => y - 1); }
+    else setCalMonth(m => m - 1);
+    setHoveredDay(null);
+  };
+  const nextMonth = () => {
+    if (calMonth === 11) { setCalMonth(0); setCalYear(y => y + 1); }
+    else setCalMonth(m => m + 1);
+    setHoveredDay(null);
+  };
+
+  const hoveredItems = hoveredDay !== null ? (dayMap.get(hoveredDay) ?? []) : [];
+
+  // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="w-full flex flex-col items-center pb-5 bg-white md:py-[6rem] py-[4rem] text-black">
-      <div className="w-full rounded-lg p-6 space-y-[1rem]">
-        <h1 className="font-medium text-[.9rem] mb-4">Monitor Loker</h1>
-        <div className="w-full">
-          <div className="text-[.6rem] flex w-full space-x-[1rem] mb-4">
-            <MainButton
-              loading={loading}
-              className="flex-1 flex items-center justify-center gap-[.5rem] px-2 py-1 ring-1 ring-accent rounded bg-secondary text-accent"
-              onClick={createNewAplication}
+    <div className="w-full flex flex-col items-center pb-10 bg-gray-50 md:py-[6rem] py-[4rem] text-black">
+      <div className="w-full max-w-5xl px-4 md:px-6 space-y-6">
+
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <h1 className="text-xl font-bold text-gray-800">Monitor Loker</h1>
+          <MainButton
+            loading={loading}
+            className="flex items-center gap-2 px-5 py-2 ring-1 ring-accent rounded-lg bg-secondary text-accent text-sm font-semibold hover:bg-secondary/80 transition-colors"
+            onClick={createNewAplication}
+          >
+            <Image src="/icons/plus.png" alt="" width={12} height={12} className="w-3 h-3" />
+            <span>Tambah Loker</span>
+          </MainButton>
+        </div>
+
+        {loadingData && <ArticleSkeleton />}
+
+        {/* ── Calendar Checker ── */}
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+
+          {/* Month/Year Navigator */}
+          <div className="flex items-center justify-between mb-5">
+            <button
+              onClick={prevMonth}
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors"
             >
-              <Image
-                src="/icons/plus.png"
-                alt=""
-                width={16} // set explicit width
-                height={16} // set explicit height
-                className="w-[.4rem] h-[.4rem]"
-              />
-              <span>Tambah Loker</span>
-            </MainButton>
+              <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <div className="flex items-center gap-3">
+              {/* Month selector */}
+              <select
+                value={calMonth}
+                onChange={(e) => { setCalMonth(Number(e.target.value)); setHoveredDay(null); }}
+                className="text-sm font-semibold text-gray-800 border border-gray-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-accent/30 bg-white"
+              >
+                {MONTH_NAMES.map((m, i) => (
+                  <option key={i} value={i}>{m}</option>
+                ))}
+              </select>
+
+              {/* Year selector */}
+              <select
+                value={calYear}
+                onChange={(e) => { setCalYear(Number(e.target.value)); setHoveredDay(null); }}
+                className="text-sm font-semibold text-gray-800 border border-gray-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-accent/30 bg-white"
+              >
+                {Array.from({ length: 6 }, (_, i) => today.getFullYear() - 2 + i).map((y) => (
+                  <option key={y} value={y}>{y}</option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              onClick={nextMonth}
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors"
+            >
+              <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
 
-          {loadingData && <ArticleSkeleton />}
+          {/* Day-of-week header */}
+          <div className="grid grid-cols-7 mb-1">
+            {["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((d) => (
+              <div key={d} className="text-center text-[10px] font-semibold text-gray-400 py-1">{d}</div>
+            ))}
+          </div>
 
-          {lokers?.length > 0 ? (
-            isMobile ? (
-              // Mobile view: cards
-              lokers.map((item: any, index: number) => (
+          {/* Calendar Grid */}
+          <div className="grid grid-cols-7 gap-1.5 relative">
+            {cells.map((day, idx) => {
+              if (day === null) return <div key={`empty-${idx}`} />;
+
+              const items = dayMap.get(day) ?? [];
+              const hasLoker = items.length > 0;
+              const isToday =
+                day === today.getDate() &&
+                calMonth === today.getMonth() &&
+                calYear === today.getFullYear();
+              const isHovered = hoveredDay === day;
+
+              return (
                 <div
-                  key={item.id || index}
-                  onClick={() => route.push(`/monitor-loker/detail/${item.id}`)}
-                  className="p-[1rem] border border-gray-300 rounded-[.8rem] mb-3 space-y-[1rem]"
+                  key={day}
+                  className="relative"
+                  onMouseEnter={(e) => {
+                    if (!hasLoker) return;
+                    setHoveredDay(day);
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    setTooltipPos({ x: rect.left + rect.width / 2, y: rect.bottom + 8 });
+                  }}
+                  onMouseLeave={() => setHoveredDay(null)}
                 >
-                  <div className="space-y-[.7rem]">
-                    <div className="flex items-center justify-between w-full">
-                      {/* Left section: Job title & company */}
-                      <div className="font-medium flex flex-col justify-center">
-                        <p className="text-[1rem] leading-tight">
-                          {item.job.company || "Tanpa Nama"}
-                        </p>
-                        <p className="text-[.6rem] text-gray-600">
-                          {item.job?.title || "Tanpa Judul"}
-                        </p>
-                      </div>
+                  <div
+                    className={`
+                      aspect-square flex flex-col items-center justify-center rounded-xl text-xs font-semibold cursor-default select-none transition-all duration-150
+                      ${hasLoker
+                        ? "bg-green-100 text-green-800 hover:bg-green-200 hover:scale-105 cursor-pointer shadow-sm"
+                        : isToday
+                          ? "bg-accent/10 text-accent border border-accent/30"
+                          : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                      }
+                      ${isHovered && hasLoker ? "ring-2 ring-green-400 bg-green-200 scale-105" : ""}
+                    `}
+                  >
+                    <span>{day}</span>
+                    {hasLoker && (
+                      <span className="text-[8px] font-bold text-green-600 leading-none mt-0.5">
+                        {items.length}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-                      {/* Right section: Status button */}
-                      <div className="relative flex items-center">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setOpenIndex(openIndex === index ? null : index);
-                          }}
-                          className={`px-6 py-1 ring-1 ring-accent rounded text-accent text-[.7rem] ${item.status === "dikirim"
-                            ? "bg-blue-200"
-                            : item.status === "interview"
-                              ? "bg-yellow-200"
-                              : item.status === "ditolak"
-                                ? "bg-red-200"
-                                : item.status === "digosting"
-                                  ? "bg-gray-200"
-                                  : "bg-secondary"
-                            }`}
-                        >
-                          {loadingIdAction === item.id
-                            ? "Memuat..."
-                            : item.status || "Pilih Status"}
-                        </button>
+          {/* Legend */}
+          <div className="flex items-center gap-4 mt-4 pt-3 border-t border-gray-100">
+            <div className="flex items-center gap-1.5 text-xs text-gray-500">
+              <div className="w-3 h-3 rounded bg-green-200" />
+              Ada lamaran
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-gray-500">
+              <div className="w-3 h-3 rounded bg-accent/10 border border-accent/30" />
+              Hari ini
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-gray-500">
+              <div className="w-3 h-3 rounded bg-gray-100" />
+              Tidak ada
+            </div>
+          </div>
+        </div>
 
-                        {openIndex === index && (
-                          <div className="absolute right-0 top-full mt-1 w-[10rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
-                            <div className="py-1 flex flex-col">
-                              {[
-                                "dikirim",
-                                "interview",
-                                "ditolak",
-                                "digosting",
-                              ].map((statusOption) => (
-                                <button
-                                  key={statusOption}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleUpdateStatus(item.id, statusOption);
-                                    setLoadingIdAction(item.id);
-                                    setOpenIndex(null);
-                                  }}
-                                  className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${statusOption === "Ditolak"
-                                    ? "text-red-600"
-                                    : "text-gray-700"
-                                    }`}
-                                >
-                                  {statusOption}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        )}
+        {/* ── Hover Tooltip ── */}
+        {hoveredDay !== null && hoveredItems.length > 0 && (
+          <div
+            ref={tooltipRef}
+            className="fixed z-50 pointer-events-none"
+            style={{ left: tooltipPos.x, top: tooltipPos.y, transform: "translateX(-50%)" }}
+          >
+            <div className="bg-white rounded-xl shadow-2xl border border-gray-200 w-72 overflow-hidden">
+              <div className="bg-gray-50 px-4 py-2 border-b border-gray-100">
+                <p className="text-xs font-bold text-gray-700">
+                  {hoveredDay} {MONTH_NAMES[calMonth]} {calYear} — {hoveredItems.length} lamaran
+                </p>
+              </div>
+              <div className="divide-y divide-gray-100 max-h-64 overflow-y-auto">
+                {hoveredItems.map((item: any) => (
+                  <div key={item.id} className="px-4 py-3 space-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-semibold text-gray-800 leading-tight">{item.job?.company || "—"}</p>
+                        <p className="text-[11px] text-gray-500">{item.job?.title || "—"}</p>
                       </div>
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${getStatusClass(item.status)}`}>
+                        {item.status || "—"}
+                      </span>
                     </div>
-
-                    {/* Divider line */}
-                    <hr />
-
-                    <div className="space-y-[.5rem]">
-                      <div className="text-[.6rem] text-gray-500 flex justify-between">
-                        <p>Tanggal Daftar: </p>
-                        <p>
-                          {item.created_at
-                            ? new Date(item.created_at).toLocaleDateString(
-                              "id-ID"
-                            )
-                            : "-"}
-                        </p>
+                    <div className="text-[10px] text-gray-400 space-y-0.5 pt-1">
+                      <div className="flex justify-between">
+                        <span>Tanggal Lamaran</span>
+                        <span className="text-gray-600 font-medium">
+                          {item.created_at ? new Date(item.created_at).toLocaleDateString("id-ID") : "—"}
+                        </span>
                       </div>
-                      <div className="flex text-[.7rem] items-center justify-between">
-                        <p className="text-[.6rem] text-gray-500 h-full">
-                          Tanggal Interview:
-                        </p>
-                        <div className="flex items-center text-gray-500 text-[.6rem]">
-                          <EditableDateJobs
-                            value={item.interview_date}
-                            fieldKey="interview_date"
-                            itemId={item.id}
-                            cvId={item.cv_id}
-                            onSave={handleFieldSave}
-                          />
-                        </div>
+                      <div className="flex justify-between">
+                        <span>Tanggal Interview</span>
+                        <span className="text-gray-600 font-medium">
+                          {item.interview_date ? new Date(item.interview_date).toLocaleDateString("id-ID") : "—"}
+                        </span>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))
-            ) : (
-              // Desktop view: table
-              <div
-                className="w-full overflow-x-auto border border-gray-100 rounded-xl"
-              >
-                <table className="min-w-full divide-y divide-gray-100 text-[.65rem]">
-                  <thead>
-                    <tr>
-                      <th className="px-3 py-2 text-left font-medium">
-                        Company
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium">
-                        Job Title
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium">
-                        Tanggal Lamaran
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium">
-                        Tanggal Interview
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium">
-                        Status
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {lokers.map((item: any, index: number) => (
-                      <tr
-                        key={item.id || index}
-                        className="hover:bg-gray-50 relative"
-                        onClick={() =>
-                          route.push(`/monitor-loker/detail/${item.id}`)
-                        }
-                      >
-                        <td className="px-3 py-2">
-                          {item.job?.company || "Tanpa Nama"}
-                        </td>
-                        <td className="px-3 py-2">
-                          {item.job?.title || "Tanpa Judul"}
-                        </td>
-                        <td className="px-3 py-2 text-gray-500">
-                          {item.created_at
-                            ? new Date(item.created_at).toLocaleDateString(
-                              "id-ID"
-                            )
-                            : "-"}
-                        </td>
-                        <td className={`px-3 py-2 text-gray-500 `}>
-                          <EditableDateJobs
-                            value={item.interview_date || ""}
-                            fieldKey="interview_date"
-                            itemId={item.id}
-                            cvId={item.cv_id}
-                            onSave={handleFieldSave}
-                          />
-                        </td>
-                        <td className="px-3 py-2 font-semibold text-gray-600 relative">
+                ))}
+              </div>
+            </div>
+            {/* Arrow pointing up */}
+            <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-l border-t border-gray-200 rotate-45" />
+          </div>
+        )}
+
+        {/* ── Loker List Table ── */}
+        {!loadingData && lokers.length > 0 && (
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <div className="px-5 py-4 border-b border-gray-100">
+              <h2 className="text-sm font-bold text-gray-800">Semua Lamaran</h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-100 text-xs">
+                <thead className="bg-gray-50">
+                  <tr>
+                    {["Company", "Job Title", "Tanggal Lamaran", "Tanggal Interview", "Status"].map((h) => (
+                      <th key={h} className="px-4 py-3 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 bg-white">
+                  {lokers.map((item: any) => (
+                    <tr
+                      key={item.id}
+                      className="hover:bg-gray-50 transition-colors cursor-pointer"
+                      onClick={() => route.push(`/monitor-loker/detail/${item.id}`)}
+                    >
+                      <td className="px-4 py-3 font-medium text-gray-800">{item.job?.company || "—"}</td>
+                      <td className="px-4 py-3 text-gray-600">{item.job?.title || "—"}</td>
+                      <td className="px-4 py-3 text-gray-500">
+                        {item.created_at ? new Date(item.created_at).toLocaleDateString("id-ID") : "—"}
+                      </td>
+                      <td className="px-4 py-3 text-gray-500">
+                        {item.interview_date ? new Date(item.interview_date).toLocaleDateString("id-ID") : "—"}
+                      </td>
+                      <td className="px-4 py-3 relative" onClick={(e) => e.stopPropagation()}>
+                        <div className="relative inline-block">
                           <button
                             onClick={(e) => {
-                              e.stopPropagation(); // ✅ prevent <tr> onClick
-                              setOpenIndex(openIndex === index ? null : index);
+                              e.stopPropagation();
+                              setOpenStatusId(openStatusId === item.id ? null : item.id);
                             }}
-                            className={`px-2 py-1 ring-1 ring-accent rounded text-accent w-full
-    ${item.status === "dikirim" ? "bg-blue-200" : ""}
-    ${item.status === "interview" ? "bg-yellow-200" : ""}
-    ${item.status === "ditolak" ? "bg-red-200" : ""}
-    ${item.status === "digosting" ? "bg-gray-200" : ""}
-  `}
+                            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold transition-colors ${getStatusClass(item.status)}`}
                           >
-                            {loadingIdAction === item.id
-                              ? "Memuat..."
-                              : item.status || "Pilih Status"}
+                            <span className={`w-1.5 h-1.5 rounded-full ${statusDot[item.status] ?? "bg-gray-400"}`} />
+                            {loadingIdAction === item.id ? "Memuat..." : item.status || "Pilih Status"}
+                            <svg className={`w-2.5 h-2.5 transition-transform ${openStatusId === item.id ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                            </svg>
                           </button>
 
-                          {openIndex === index && (
-                            <div className="absolute w-[10rem] top-[2.5rem] text-[.7rem] bg-white rounded-md shadow-lg ring-1 ring-accent ring-opacity-5 z-20">
-                              <div className="py-1 flex flex-col">
-                                {[
-                                  "dikirim",
-                                  "interview",
-                                  "ditolak",
-                                  "digosting",
-                                ].map((statusOption) => (
-                                  <button
-                                    key={statusOption}
-                                    onClick={(e) => {
-                                      e.stopPropagation(); // ✅ prevent <tr> onClick
-                                      handleUpdateStatus(item.id, statusOption);
-                                      setLoadingIdAction(item.id);
-                                      setOpenIndex(null);
-                                    }}
-                                    className={`flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 ${statusOption === "Ditolak"
-                                      ? "text-red-600"
-                                      : "text-gray-700"
-                                      }`}
-                                  >
-                                    {statusOption}
-                                  </button>
-                                ))}
-                              </div>
+                          {openStatusId === item.id && (
+                            <div className="absolute left-0 top-full mt-1 w-36 bg-white rounded-xl shadow-xl ring-1 ring-black/5 z-30 overflow-hidden">
+                              {STATUS_OPTIONS.map((opt) => (
+                                <button
+                                  key={opt}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleUpdateStatus(item.id, opt);
+                                  }}
+                                  className="flex items-center gap-2 w-full text-left px-3 py-2 text-xs hover:bg-gray-50 text-gray-700 transition-colors"
+                                >
+                                  <span className={`w-2 h-2 rounded-full ${statusDot[opt] ?? "bg-gray-400"}`} />
+                                  {opt}
+                                </button>
+                              ))}
                             </div>
                           )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )
-          ) : (
-            <div className="text-center text-gray-500">Belum ada Lamaran</div>
-          )}
-        </div>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {!loadingData && lokers.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-16 text-gray-400 bg-white rounded-2xl border border-gray-200">
+            <svg className="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <p className="text-sm font-medium text-gray-500">Belum ada lamaran tercatat.</p>
+          </div>
+        )}
+
       </div>
     </div>
   );
