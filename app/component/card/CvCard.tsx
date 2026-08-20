@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { Pencil, Download, Copy, Trash2, Loader2 } from "lucide-react";
+import { Pencil, Download, Copy, Trash2, Loader2, Briefcase } from "lucide-react";
 
 const EditableCvId = dynamic(
     () => import("../input/EditableCvId"),
@@ -20,6 +20,7 @@ interface CvCardProps {
     onDownload: (id: number) => void;
     onRename: (id: number, newName: string) => void;
     onDuplicate: (item: any) => void;
+    onAddLoker: (item: any) => void;
 }
 
 export default function CvCard({
@@ -30,6 +31,7 @@ export default function CvCard({
     onDownload,
     onRename,
     onDuplicate,
+    onAddLoker,
 }: CvCardProps) {
     const isLoading = loadingIdAction === item.id;
 
@@ -96,6 +98,16 @@ export default function CvCard({
                     >
                         <Download className="w-3.5 h-3.5" />
                         Download
+                    </button>
+
+                    {/* Add Loker */}
+                    <button
+                        onClick={() => onAddLoker(item)}
+                        disabled={isLoading}
+                        title="Jadikan Loker"
+                        className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50"
+                    >
+                        <Briefcase className="w-3.5 h-3.5" />
                     </button>
 
                     {/* Duplicate */}

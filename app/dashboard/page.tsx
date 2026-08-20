@@ -12,6 +12,9 @@ import { Plus } from "lucide-react";
 const AddCv = dynamic(() => import("../component/modal/AddCvModal"), {
   ssr: false,
 });
+const AddLokerModal = dynamic(() => import("../component/modal/AddLokerModal"), {
+  ssr: false,
+});
 const CreateCv = dynamic(() => import("../component/modal/CreateCv"), {
   ssr: false,
 });
@@ -42,6 +45,7 @@ export default function Page() {
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [modalSubscriptionUpgrade, setModalSubscriptionUpgrade] = useState(false);
+  const [addLokerData, setAddLokerData] = useState<any>(null);
 
   const [page, setPage] = useState(1);
   const route = useRouter();
@@ -171,9 +175,20 @@ export default function Page() {
     }
   };
 
+  const handleAddLoker = (item: any) => {
+    setAddLokerData(item);
+  };
+
   return (
     <div className="w-full flex flex-col items-center min-h-screen bg-gray-50">
       {/* Modals */}
+      {addLokerData && userId && (
+        <AddLokerModal
+          onClose={() => setAddLokerData(null)}
+          cvData={addLokerData}
+          userId={userId}
+        />
+      )}
       {modalIsOpen && userId && (
         <AddCv
           onClose={() => setModalIsOpen(false)}
@@ -233,6 +248,7 @@ export default function Page() {
                   onDownload={handleDownload}
                   onRename={handleRename}
                   onDuplicate={handleDuplicate}
+                  onAddLoker={handleAddLoker}
                 />
               ))}
             </div>

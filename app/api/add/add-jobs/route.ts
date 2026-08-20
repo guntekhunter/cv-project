@@ -31,15 +31,15 @@ export async function POST(req: NextRequest) {
     if (jobError) throw jobError;
 
     // 2. Insert into Applications (default status = submitted)
+    const applicationPayload: any = {
+      user_id,
+      job_id: job.id,
+      status: "dikirim",
+    };
+
     const { data: application, error: appError } = await supabase
       .from("Aplications")
-      .insert([
-        {
-          user_id,
-          job_id: job.id,
-          status: "dikirim",
-        },
-      ])
+      .insert([applicationPayload])
       .select()
       .single();
 

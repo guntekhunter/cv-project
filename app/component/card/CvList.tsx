@@ -10,6 +10,7 @@ interface CvListProps {
     onDownload: (id: number) => void;
     onRename: (id: number, newName: string) => void;
     onDuplicate: (item: any) => void;
+    onAddLoker: (item: any) => void;
     loadingIdAction: number | null;
 }
 
@@ -39,6 +40,7 @@ export default function CvList({
     onDownload,
     onRename,
     onDuplicate,
+    onAddLoker,
     loadingIdAction,
 }: CvListProps) {
     if (isLoading) {
@@ -72,6 +74,7 @@ export default function CvList({
                     onDownload={onDownload}
                     onRename={onRename}
                     onDuplicate={onDuplicate}
+                    onAddLoker={onAddLoker}
                 />
             ))}
         </div>
