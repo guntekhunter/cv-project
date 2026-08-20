@@ -53,6 +53,13 @@ export default function RootLayout({
         />
         {/* google adsens */}
         <meta name="google-adsense-account" content="ca-pub-6428415696823215" />
+        <Script
+          id="google-adsense"
+          async
+          strategy="beforeInteractive"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6428415696823215"
+          crossOrigin="anonymous"
+        />
       </head>
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-[#FBFBFB] font-sans relative selection:bg-[#6EE7B7] selection:text-white`}
