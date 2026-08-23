@@ -131,3 +131,5 @@ Biar nggak repot pilih keyword satu-satu, kamu bisa gunakan tools di [buatcv.id]
 ---
 
 Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)
+
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)

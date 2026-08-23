@@ -397,3 +397,5 @@ Karena dalam mencari kerja, **satu penolakan bukan berarti perjalananmu selesai.
 **Cari kerja dengan lebih siap bersama buatcv.id.**
 
 Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)
+
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)

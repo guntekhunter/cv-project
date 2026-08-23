@@ -220,3 +220,5 @@ CV yang relevan, rapi, mudah dibaca, dan sesuai dengan posisi yang dilamar tetap
 Dan kalau CV-mu masih terasa kurang meyakinkan, sekarang saatnya mulai memperbaikinya sebelum mengirim lamaran berikutnya.
 
 Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)
+
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)

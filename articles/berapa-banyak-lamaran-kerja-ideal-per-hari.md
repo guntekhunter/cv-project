@@ -222,3 +222,5 @@ Dengan strategi yang lebih terukur, peluang mendapatkan panggilan interview akan
 Ingat, tujuan Anda bukan menjadi orang yang paling banyak mengirim lamaran, tetapi menjadi kandidat yang paling relevan di mata recruiter.
 
 Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)
+
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)

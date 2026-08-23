@@ -137,3 +137,5 @@ Siapa tahu, panggilan interview berikutnya datang dari CV yang lebih “klik” 
 Semangat [mencari kerja](https://www.buatcv.id/cara-mencari-kerja-yang-efektif)!
 
 Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)
+
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)

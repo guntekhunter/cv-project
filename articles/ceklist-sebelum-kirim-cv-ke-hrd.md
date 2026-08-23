@@ -181,3 +181,5 @@ Kalau kamu masih bingung mulai dari mana, kamu juga bisa melihat berbagai **[con
 Di [buatcv.id](https://www.buatcv.id), kamu bisa menemukan template CV yang lebih simpel, ATS friendly, dan tetap cocok untuk kebutuhan fresh graduate maupun profesional muda Gen Z yang ingin tampil lebih profesional tanpa terlihat kaku.
 
 Baca juga: [Hari Apa HRD Paling Sering Membuka Lamaran?](https://www.buatcv.id/hari-hrd-paling-sering-membuka-lamaran)
+
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)

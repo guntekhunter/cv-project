@@ -312,6 +312,8 @@ Buat CV yang rapi, sesuaikan dengan setiap lowongan, lalu kirim begitu kesempata
 
 Baca juga: [Kapan Waktu Terbaik Mengirim CV?](https://www.buatcv.id/waktu-terbaik-mengirim-cv)
 
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)
+
 ---
 
 ## FAQ

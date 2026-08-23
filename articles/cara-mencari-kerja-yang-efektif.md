@@ -313,3 +313,5 @@ Segera setelah lowongan dipublikasikan dan Anda sudah menyesuaikan CV dengan per
 ### Apakah fresh graduate bisa bersaing dengan kandidat berpengalaman?
 
 Bisa. Fresh graduate dapat meningkatkan daya saing melalui CV yang rapi, pengalaman organisasi, proyek, magang, sertifikasi, serta portofolio yang menunjukkan kemampuan nyata.
+
+Baca juga: [Apakah Melamar Pekerjaan Malam Hari Berpengaruh?](https://www.buatcv.id/melamar-pekerjaan-malam-hari)
