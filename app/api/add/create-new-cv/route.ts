@@ -23,20 +23,58 @@ export async function POST(req: NextRequest) {
     job_id,
   } = body;
 
+  let actualJobId = job_id;
+  if (job_id) {
+    try {
+      const { data: appData, error: appError } = await supabase
+        .from("Aplications")
+        .select("job_id")
+        .eq("id", job_id)
+        .maybeSingle();
+
+      if (!appError && appData && appData.job_id) {
+        actualJobId = appData.job_id;
+      }
+    } catch (err) {
+      // Ignore error, it might be a UUID vs bigint mismatch
+      console.log("Could not look up Aplications.id:", err);
+    }
+  }
+
   // 0. Create new CV row
-  const { data: cvData, error: cvError } = await supabase
+  let { data: cvData, error: cvError } = await supabase
     .from("Cv")
     .insert([
       {
         user_id,
-        job_id,
-        type: 2,
+        job_id: actualJobId,
+        type: body.type ?? 2,
         temp_token: null,
         languange,
       },
     ])
     .select()
     .single();
+
+  if (cvError && cvError.message.includes("violates foreign key constraint")) {
+    console.log("FK violation on actualJobId, falling back to application ID");
+    const fallback = await supabase
+      .from("Cv")
+      .insert([
+        {
+          user_id,
+          job_id: job_id, // Original ID from frontend
+          type: body.type ?? 2,
+          temp_token: null,
+          languange,
+        },
+      ])
+      .select()
+      .single();
+    
+    cvData = fallback.data;
+    cvError = fallback.error;
+  }
 
   if (cvError || !cvData?.id) {
     return NextResponse.json(
@@ -120,8 +158,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 3. Education
-  if (Education.length) {
-    const educationWithId = Education.map(stripId).map((e: any) => ({
+  const safeEducation = Array.isArray(Education) ? Education : [];
+  if (safeEducation.length) {
+    const educationWithId = safeEducation.map(stripId).map((e: any) => ({
       ...e,
       cv_id: cvId,
     }));
@@ -129,8 +168,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 4. Organisation
-  if (Organisation.length) {
-    const orgWithId = Organisation.map(stripId).map((o: any) => ({
+  const safeOrganisation = Array.isArray(Organisation) ? Organisation : [];
+  if (safeOrganisation.length) {
+    const orgWithId = safeOrganisation.map(stripId).map((o: any) => ({
       ...o,
       cv_id: cvId,
     }));
@@ -138,8 +178,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 5. Other
-  if (Other.length) {
-    const otherWithId = Other.map(stripId).map((o: any) => ({
+  const safeOther = Array.isArray(Other) ? Other : [];
+  if (safeOther.length) {
+    const otherWithId = safeOther.map(stripId).map((o: any) => ({
       ...o,
       cv_id: cvId,
     }));
@@ -147,8 +188,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 6. Work Experience
-  if (WorkExperience.length) {
-    const workWithId = WorkExperience.map(stripId).map((w: any) => ({
+  const safeWorkExperience = Array.isArray(WorkExperience) ? WorkExperience : [];
+  if (safeWorkExperience.length) {
+    const workWithId = safeWorkExperience.map(stripId).map((w: any) => ({
       ...w,
       cv_id: cvId,
     }));
@@ -156,8 +198,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 7. Social Media
-  if (SocialMedia.length) {
-    const socialWithId = SocialMedia.map(stripId).map((w: any) => ({
+  const safeSocialMedia = Array.isArray(SocialMedia) ? SocialMedia : [];
+  if (safeSocialMedia.length) {
+    const socialWithId = safeSocialMedia.map(stripId).map((w: any) => ({
       ...w,
       personal_data_id: personalId,
     }));

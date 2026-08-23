@@ -2,13 +2,13 @@
 import useSWR from "swr";
 import { postFetcher } from "@/lib/fetcher";
 
-export function useCvs(user_id: number | null, page: number) {
+export function useCvs(user_id: number | null, page: number, limit: number = 5) {
   const shouldFetch = typeof user_id === "number";
 
   const payload = {
     user_id,
     page,
-    limit: 5,
+    limit,
   };
 
   const { data, error, isLoading, mutate } = useSWR(

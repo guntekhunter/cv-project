@@ -17,6 +17,15 @@ import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FileText } from "lucide-react";
+import One from "@/app/component/cv-template/One";
+import Two from "@/app/component/cv-template/Two";
+import Three from "@/app/component/cv-template/Three";
+import dynamic from "next/dynamic";
+import { useCvs } from "@/hook/useCvs";
+
+const AssignCvModal = dynamic(() => import("@/app/component/modal/AssignCvModal"), {
+  ssr: false,
+});
 
 export default function Page(props: any) {
   const [biodata, setBiodata] = useState<any>(null);
@@ -47,101 +56,107 @@ export default function Page(props: any) {
   const [enabled, setEnabled] = useState(false);
   const [isLanguange, setIsLanguange] = useState(false);
   const [loadingDownload, setLoadingDownload] = useState(false);
+  const [openAssignCv, setOpenAssignCv] = useState(false);
+  const [debugInfo, setDebugInfo] = useState<any>(null);
   const param = useParams();
+
+  const { cvs } = useCvs(userId, 1);
 
   const route = useRouter();
 
-  useEffect(() => {
-    let isMounted = true; // prevent state updates after unmount
+  const fetchData = async () => {
+    try {
+      const aplication_id = Array.isArray(param.id) ? param.id[0] : param.id;
+      if (!aplication_id) return;
 
-    const fetchData = async () => {
-      try {
-        const aplication_id = param.id;
-        if (!aplication_id) return;
+      const res = await getAplicationCv({ aplication_id });
+      const apiData = res?.data;
+      setDebugInfo({ aplication_id, apiData, timestamp: new Date().toISOString() });
+      console.log("[fetchData] getAplicationCv response:", apiData);
 
-        const res = await getAplicationCv({ aplication_id });
-        if (!res?.data?.status || !isMounted) return;
-
-        const data = res.data;
-        const cv = data.cv ?? {};
-        const biodata = data.biodata ?? {};
-        const others = data.others ?? [];
-        const languange = cv.languange ?? "indonesia";
-
-        // 🧩 Group skills more efficiently
-        const grouped: Record<string, Record<string, string[]>> = Object.create(
-          null
-        );
-
-        for (const { name, type, year } of others) {
-          const safeYear = year && year !== "undefined" ? year : "";
-          if (!grouped[safeYear]) grouped[safeYear] = {};
-          if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
-          grouped[safeYear][type].push(name);
-        }
-
-        const typeLabels: Record<string, string> = {
-          hard_skils:
-            languange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
-          soft_skils:
-            languange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
-          certificate: languange === "inggris" ? "Certificate" : "Sertifikat",
-          hoby: languange === "inggris" ? "Hobby" : "Hobi",
-        };
-
-        // 🔹 Single pass to generate both text and UI outputs
-        const sortedYears = Object.keys(grouped).sort();
-        const output: string[] = [];
-        const outputUi: { title: string; items: string }[] = [];
-
-        for (const yearKey of sortedYears) {
-          const types = grouped[yearKey];
-          const year =
-            yearKey && yearKey !== "undefined" && yearKey !== "null"
-              ? yearKey
-              : "";
-
-          for (const [type, names] of Object.entries(types)) {
-            const label = typeLabels[type.toLowerCase()] || type;
-            const yearText = year ? ` (${year})` : "";
-            const nameList = Array.isArray(names)
-              ? names.join(", ")
-              : String(names);
-
-            output.push(`${label}${yearText}: ${nameList}`);
-            outputUi.push({
-              title: `${label}${yearText}`,
-              items: nameList,
-            });
-          }
-        }
-
-        // ⚡️ Batch all state updates at once to reduce re-renders
-        if (!isMounted) return;
-        setIsCv(data.status);
-        setCvId(cv.id ?? 0);
-        setType(cv.type ?? 0);
-        setImage(biodata.photo ?? "");
-        setBiodata(biodata);
-        setSocialMedia(data.socialMedias ?? []);
-        setSkills(others);
-        setJobs(data.jobs ?? []);
-        setEducation(data.educations ?? []);
-        setOrganisations(data.organisations ?? []);
-        setLaguange(languange);
-        setGroupedSkills(output);
-        setGroupedSkillsUi(outputUi);
-      } catch (error) {
-        console.error("Error fetching CV data:", error);
+      if (!apiData?.status) {
+        console.warn("[fetchData] no CV found for aplication_id:", aplication_id, "error:", apiData?.error);
+        return;
       }
-    };
 
+      if (!res) return;
+
+      const data = res.data;
+      const cv = data.cv ?? {};
+      const biodata = data.biodata ?? {};
+      const others = data.others ?? [];
+      const languange = cv.languange ?? "indonesia";
+
+      // 🧩 Group skills more efficiently
+      const grouped: Record<string, Record<string, string[]>> = Object.create(
+        null
+      );
+
+      for (const { name, type, year } of others) {
+        const safeYear = year && year !== "undefined" ? year : "";
+        if (!grouped[safeYear]) grouped[safeYear] = {};
+        if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
+        grouped[safeYear][type].push(name);
+      }
+
+      const typeLabels: Record<string, string> = {
+        hard_skils: languange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
+        soft_skils: languange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
+        certificate: languange === "inggris" ? "Certificate" : "Sertifikat",
+        hoby: languange === "inggris" ? "Hobby" : "Hobi",
+      };
+
+      // 🔹 Single pass to generate both text and UI outputs
+      const sortedYears = Object.keys(grouped).sort();
+      const output: string[] = [];
+      const outputUi: { title: string; items: string }[] = [];
+
+      for (const yearKey of sortedYears) {
+        const types = grouped[yearKey];
+        const year =
+          yearKey && yearKey !== "undefined" && yearKey !== "null"
+            ? yearKey
+            : "";
+
+        for (const [type, names] of Object.entries(types)) {
+          const label = typeLabels[type.toLowerCase()] || type;
+          const yearText = year ? ` (${year})` : "";
+          const nameList = Array.isArray(names)
+            ? names.join(", ")
+            : String(names);
+
+          output.push(`${label}${yearText}: ${nameList}`);
+          outputUi.push({
+            title: `${label}${yearText}`,
+            items: nameList,
+          });
+        }
+      }
+
+      // ⚡️ Batch all state updates at once to reduce re-renders
+      setIsCv(data.status);
+      setCvId(cv.id ?? 0);
+      setType(cv.type ?? 0);
+      setImage(biodata.photo ?? "");
+      setBiodata(biodata);
+      setSocialMedia(data.socialMedias ?? []);
+      setSkills(others);
+      setJobs(data.jobs ?? []);
+      setEducation(data.educations ?? []);
+      setOrganisations(data.organisations ?? []);
+      setLaguange(languange);
+      setGroupedSkills(output);
+      setGroupedSkillsUi(outputUi);
+    } catch (error) {
+      console.error("Error fetching CV data:", error);
+    }
+  };
+
+
+  useEffect(() => {
     fetchData();
-
-    return () => {
-      isMounted = false; // cleanup for async safety
-    };
   }, [param.id]);
+
 
   useEffect(() => {
     const fetch = async () => {
@@ -584,47 +599,90 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
             </div>
           </div>
           {isCv && (
-            <div className="grid grid-cols-2 gap-[1rem]">
-              <div className="p-[.5rem] border-gray-300 border rounded-md space-y-[.5rem]">
-                <div className="bg-[#F5FAF2] rounded-md flex items-center justify-center py-[1rem]">
-                  <FileText className="w-12 h-12 text-green-400" />
-                </div>
-                <p className="text-[.6rem]">CV</p>
-                <div className="grid grid-cols-2 gap-[.5rem]">
-                  <MainButton
-                    loading={loadingDownload}
-                    className="py-1 rounded-md bg-secondary border-accent border-[1px] px-[.4rem]"
-                    onClick={handleDownloadPDF}
-                  >
-                    Download
-                  </MainButton>
-                  <MainButton
-                    className="py-1 rounded-md bg-[#FFE331] border-accent border-[1px] px-[.4rem]"
-                    onClick={() => handleEdit(cvId)}
-                  >
-                    Edit
-                  </MainButton>
+            <div className="flex flex-col gap-[1rem] w-full">
+              <div className="grid grid-cols-2 gap-[1rem]">
+                <div className="p-[.5rem] border-gray-300 border rounded-md space-y-[.5rem]">
+                  <div className="bg-[#F5FAF2] rounded-md flex items-center justify-center py-[1rem]">
+                    <FileText className="w-12 h-12 text-green-400" />
+                  </div>
+                  <p className="text-[.6rem]">CV</p>
+                  <div className="grid grid-cols-2 gap-[.5rem]">
+                    <MainButton
+                      loading={loadingDownload}
+                      className="py-1 rounded-md bg-secondary border-accent border-[1px] px-[.4rem]"
+                      onClick={handleDownloadPDF}
+                    >
+                      Download
+                    </MainButton>
+                    <MainButton
+                      className="py-1 rounded-md bg-[#FFE331] border-accent border-[1px] px-[.4rem]"
+                      onClick={() => handleEdit(cvId)}
+                    >
+                      Edit
+                    </MainButton>
+                  </div>
                 </div>
               </div>
-              {/* <div className="p-[.5rem] border-gray-300 border rounded-md space-y-[.5rem]">
-                <div className="bg-[#F5FAF2] rounded-md flex items-center justify-center py-[1rem]">
-                  <FileText className="w-12 h-12 text-green-400" />
+              
+              <div className="w-full flex flex-col items-center justify-center py-[2rem] bg-gray-50 rounded-lg overflow-x-auto border border-gray-200">
+                <div
+                  className="w-[330px] md:w-[794px] bg-white shadow-lg"
+                  style={{
+                    transform: "scale(0.8)",
+                    transformOrigin: "top center",
+                    marginBottom: "-20%"
+                  }}
+                >
+                  {type === 0 ? (
+                    <One
+                      biodata={biodata}
+                      step={7}
+                      image={image}
+                      socialMedia={socialMedia}
+                      groupedSkills={groupedSkillsUi}
+                      jobs={jobs}
+                      educations={educations}
+                      organisations={organisations}
+                      languange={languange}
+                    />
+                  ) : type === 1 ? (
+                    <Two
+                      biodata={biodata}
+                      step={7}
+                      image={image}
+                      socialMedia={socialMedia}
+                      groupedSkills={groupedSkillsUi}
+                      jobs={jobs}
+                      educations={educations}
+                      organisations={organisations}
+                      languange={languange}
+                    />
+                  ) : (
+                    <Three
+                      biodata={biodata}
+                      step={7}
+                      image={image}
+                      socialMedia={socialMedia}
+                      groupedSkills={groupedSkillsUi}
+                      jobs={jobs}
+                      educations={educations}
+                      organisations={organisations}
+                      languange={languange}
+                    />
+                  )}
                 </div>
-                <p className="text-[.6rem]">Surat Lamaran</p>
-                <div className="grid grid-cols-2 gap-[.5rem]">
-                  <MainButton className="py-1 rounded-md bg-secondary border-accent border-[1px] px-[.4rem]">
-                    Download
-                  </MainButton>
-                  <MainButton className="py-1 rounded-md bg-[#FFE331] border-accent border-[1px] px-[.4rem]">
-                    Edit
-                  </MainButton>
-                </div>
-              </div> */}
+              </div>
             </div>
           )}
 
           {!isCv && (
             <div className="flex space-x-[1rem]">
+              <MainButton
+                className="py-1 rounded-md bg-secondary border-accent border-[1px] px-[1rem]"
+                onClick={() => setOpenAssignCv(true)}
+              >
+                Pilih CV
+              </MainButton>
               <MainButton
                 className="py-1 rounded-md bg-secondary border-accent border-[1px]"
                 onClick={generateCV}
@@ -635,6 +693,78 @@ ${s.length ? s.map((x: any, i: any) => `${i + 1}. ${x.name}: ${x.link_or_number}
           )}
         </div>
       </div>
+      {openAssignCv && (
+        <AssignCvModal
+          userId={userId}
+          jobId={Array.isArray(param.id) ? param.id[0] : param.id}
+          onClose={() => setOpenAssignCv(false)}
+          onSuccess={(cvItem: any) => {
+            setOpenAssignCv(false);
+
+            if (!cvItem) {
+              // Fallback: re-fetch from API
+              fetchData();
+              return;
+            }
+
+            // Directly update page state from the selected CV item
+            // so the CV preview shows immediately without another API call
+            const personalData = Array.isArray(cvItem.PersonalData)
+              ? cvItem.PersonalData[0]
+              : cvItem.PersonalData;
+
+            const social = personalData?.SocialMedia ?? [];
+            const others = cvItem.Other ?? [];
+            const lang = cvItem.languange || "indonesia";
+
+            // Build grouped skills for the CV template
+            const grouped: Record<string, Record<string, string[]>> = {};
+            for (const { name, type, year } of others) {
+              const safeYear = year && year !== "undefined" ? year : "";
+              if (!grouped[safeYear]) grouped[safeYear] = {};
+              if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
+              grouped[safeYear][type].push(name);
+            }
+
+            const typeLabels: Record<string, string> = {
+              hard_skils: lang === "inggris" ? "Hard Skills" : "Keahlian Teknis",
+              soft_skils: lang === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
+              certificate: lang === "inggris" ? "Certificate" : "Sertifikat",
+              hoby: lang === "inggris" ? "Hobby" : "Hobi",
+            };
+
+            const output: string[] = [];
+            const outputUi: { title: string; items: string }[] = [];
+            for (const yearKey of Object.keys(grouped).sort()) {
+              const yearText =
+                yearKey && yearKey !== "undefined" && yearKey !== "null"
+                  ? ` (${yearKey})`
+                  : "";
+              for (const [type, names] of Object.entries(grouped[yearKey])) {
+                const label = typeLabels[type.toLowerCase()] || type;
+                const nameList = (names as string[]).join(", ");
+                output.push(`${label}${yearText}: ${nameList}`);
+                outputUi.push({ title: `${label}${yearText}`, items: nameList });
+              }
+            }
+
+            // Update all CV-related state at once
+            setIsCv(true);
+            setCvId(cvItem.id);
+            setType(cvItem.type ?? 0);
+            setImage(personalData?.photo ?? "");
+            setBiodata(personalData);
+            setSocialMedia(social);
+            setSkills(others);
+            setJobs(cvItem.WorkExperience ?? []);
+            setEducation(cvItem.Education ?? []);
+            setOrganisations(cvItem.Organisation ?? []);
+            setLaguange(lang);
+            setGroupedSkills(output);
+            setGroupedSkillsUi(outputUi);
+          }}
+        />
+      )}
     </div>
   );
 }

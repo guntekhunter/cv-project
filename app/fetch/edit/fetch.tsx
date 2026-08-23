@@ -123,3 +123,13 @@ export const updatePreviewImage = async (data: FormData) => {
     console.log(error);
   }
 };
+
+export const assignCvToJob = async (cv_id: number, job_id: string | number) => {
+  try {
+    const res = await axios.post("/api/edit/assign-cv-to-job", { cv_id, job_id });
+    return res;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};

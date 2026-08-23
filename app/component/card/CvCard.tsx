@@ -14,13 +14,14 @@ const EditableCvId = dynamic(
 
 interface CvCardProps {
     item: any;
-    loadingIdAction: number | null;
-    onEdit: (id: number) => void;
-    onDelete: (id: number) => void;
-    onDownload: (id: number) => void;
-    onRename: (id: number, newName: string) => void;
-    onDuplicate: (item: any) => void;
-    onAddLoker: (item: any) => void;
+    loadingIdAction?: number | null;
+    onEdit?: (id: number) => void;
+    onDelete?: (id: number) => void;
+    onDownload?: (id: number) => void;
+    onRename?: (id: number, newName: string) => void;
+    onDuplicate?: (item: any) => void;
+    onAddLoker?: (item: any) => void;
+    onSelect?: (id: number) => void;
 }
 
 export default function CvCard({
@@ -32,6 +33,7 @@ export default function CvCard({
     onRename,
     onDuplicate,
     onAddLoker,
+    onSelect,
 }: CvCardProps) {
     const isLoading = loadingIdAction === item.id;
 
@@ -62,12 +64,16 @@ export default function CvCard({
                 {/* Title & Date */}
                 <div>
                     <div className="font-semibold text-sm text-gray-900 mb-0.5">
-                        <EditableCvId
-                            initialId={item.cv_name}
-                            cvRowId={item.id}
-                            idCv={String(item.id)}
-                            onSuccess={(newId) => onRename(item.id, newId)}
-                        />
+                        {onSelect ? (
+                            <span>{item.cv_name || "Tanpa Nama"}</span>
+                        ) : (
+                            <EditableCvId
+                                initialId={item.cv_name}
+                                cvRowId={item.id}
+                                idCv={String(item.id)}
+                                onSuccess={(newId) => onRename && onRename(item.id, newId)}
+                            />
+                        )}
                     </div>
                     <p className="text-xs text-gray-400">
                         {new Date(item.createdAt).toLocaleDateString("id-ID", {
@@ -80,59 +86,81 @@ export default function CvCard({
 
                 {/* Action Buttons */}
                 <div className="mt-auto flex gap-2 pt-2 border-t border-gray-100">
-                    {/* Edit */}
-                    <button
-                        onClick={() => onEdit(item.id)}
-                        disabled={isLoading}
-                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
-                    >
-                        <Pencil className="w-3.5 h-3.5" />
-                        Edit
-                    </button>
+                    {onSelect ? (
+                        <button
+                            onClick={() => onSelect(item.id)}
+                            disabled={isLoading}
+                            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-secondary text-accent hover:bg-secondary/90 transition-colors disabled:opacity-50"
+                        >
+                            {isLoading ? "Memproses..." : "Pilih CV Ini"}
+                        </button>
+                    ) : (
+                        <>
+                            {/* Edit */}
+                            {onEdit && (
+                                <button
+                                    onClick={() => onEdit(item.id)}
+                                    disabled={isLoading}
+                                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                                >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                    Edit
+                                </button>
+                            )}
 
-                    {/* Download */}
-                    <button
-                        onClick={() => onDownload(item.id)}
-                        disabled={isLoading}
-                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
-                    >
-                        <Download className="w-3.5 h-3.5" />
-                        Download
-                    </button>
+                            {/* Download */}
+                            {onDownload && (
+                                <button
+                                    onClick={() => onDownload(item.id)}
+                                    disabled={isLoading}
+                                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                                >
+                                    <Download className="w-3.5 h-3.5" />
+                                    Download
+                                </button>
+                            )}
 
-                    {/* Add Loker */}
-                    <button
-                        onClick={() => onAddLoker(item)}
-                        disabled={isLoading}
-                        title="Jadikan Loker"
-                        className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50"
-                    >
-                        <Briefcase className="w-3.5 h-3.5" />
-                    </button>
+                            {/* Add Loker */}
+                            {onAddLoker && (
+                                <button
+                                    onClick={() => onAddLoker(item)}
+                                    disabled={isLoading}
+                                    title="Jadikan Loker"
+                                    className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors disabled:opacity-50"
+                                >
+                                    <Briefcase className="w-3.5 h-3.5" />
+                                </button>
+                            )}
 
-                    {/* Duplicate */}
-                    <button
-                        onClick={() => onDuplicate(item)}
-                        disabled={isLoading}
-                        title="Duplikat"
-                        className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
-                    >
-                        {isLoading ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-accent" />
-                        ) : (
-                            <Copy className="w-3.5 h-3.5" />
-                        )}
-                    </button>
+                            {/* Duplicate */}
+                            {onDuplicate && (
+                                <button
+                                    onClick={() => onDuplicate(item)}
+                                    disabled={isLoading}
+                                    title="Duplikat"
+                                    className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                                >
+                                    {isLoading ? (
+                                        <Loader2 className="w-3.5 h-3.5 animate-spin text-accent" />
+                                    ) : (
+                                        <Copy className="w-3.5 h-3.5" />
+                                    )}
+                                </button>
+                            )}
 
-                    {/* Delete */}
-                    <button
-                        onClick={() => onDelete(item.id)}
-                        disabled={isLoading}
-                        title="Hapus"
-                        className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-red-100 text-red-500 hover:bg-red-50 transition-colors disabled:opacity-50"
-                    >
-                        <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                            {/* Delete */}
+                            {onDelete && (
+                                <button
+                                    onClick={() => onDelete(item.id)}
+                                    disabled={isLoading}
+                                    title="Hapus"
+                                    className="flex items-center justify-center px-2.5 py-2 text-xs font-semibold rounded-lg border border-red-100 text-red-500 hover:bg-red-50 transition-colors disabled:opacity-50"
+                                >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                            )}
+                        </>
+                    )}
                 </div>
             </div>
         </div>

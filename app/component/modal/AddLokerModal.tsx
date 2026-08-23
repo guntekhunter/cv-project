@@ -61,8 +61,38 @@ export default function AddLokerModal({ onClose, cvData, userId }: AddLokerModal
         cv_id: cvData.id,
       };
 
-      await addAplication(data);
-      setMessage("Loker berhasil ditambahkan!");
+      const response = await addAplication(data);
+      const newApplicationId = response?.data?.id;
+
+      if (newApplicationId) {
+        // Duplicate the CV and link it to the newly created application (job_id)
+        const { addNewCv } = await import("@/app/fetch/add/fetch");
+        
+        const personalData = Array.isArray(cvData.PersonalData) ? cvData.PersonalData[0] : cvData.PersonalData;
+        
+        const social = personalData?.SocialMedia ?? [];
+        const cleanedSocialMedia = social.map(
+          ({ personal_data_id, ...rest }: any) => rest
+        );
+  
+        const { SocialMedia, cv_id, id: personalId, ...personal } = personalData ?? {};
+  
+        const duplicatePayload = {
+          user_id: userId,
+          PersonalData: personal,
+          Education: cvData.Education || [],
+          Organisation: cvData.Organisation || [],
+          Other: cvData.Other || [],
+          WorkExperience: cvData.WorkExperience || [],
+          SocialMedia: cleanedSocialMedia,
+          job_id: newApplicationId,
+          languange: cvData.languange || "indonesia",
+        };
+  
+        await addNewCv(duplicatePayload);
+      }
+
+      setMessage("Loker & CV berhasil ditambahkan!");
       
       setTimeout(() => {
         onClose();
