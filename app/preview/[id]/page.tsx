@@ -253,7 +253,7 @@ export default function Page(props: any) {
           generatePdfTextBased({
             biodata: { ...biodata, photo: base64Image },
             socialMedia,
-            groupedSkills,
+            groupedSkills: groupedSkillsUi,
             jobs,
             educations,
             organisations,
@@ -263,7 +263,7 @@ export default function Page(props: any) {
           generatePdfTextBased2({
             biodata: { ...biodata, photo: base64Image },
             socialMedia,
-            groupedSkills,
+            groupedSkills: groupedSkillsUi,
             jobs,
             educations,
             organisations,
@@ -277,7 +277,7 @@ export default function Page(props: any) {
         generatePdfTextBased3({
           biodata: { ...biodata },
           socialMedia,
-          groupedSkills,
+          groupedSkills: groupedSkillsUi,
           jobs,
           educations,
           organisations,
@@ -289,7 +289,7 @@ export default function Page(props: any) {
         await generatePdfTextBased4({
           biodata: { ...biodata },
           socialMedia,
-          groupedSkills,
+          groupedSkills: groupedSkillsUi,
           jobs,
           educations,
           organisations,
