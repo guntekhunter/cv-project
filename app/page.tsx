@@ -4,6 +4,7 @@ import { getCategorisedArticles } from "@/lib/article";
 import HeroSection from "./component/landing/HeroSection";
 import FAQSection from "./component/landing/FAQSection";
 import ArticleSection from "./component/landing/ArticleSection";
+import HomeNavbar from "./component/landing/HomeNavbar";
 import type { Metadata } from "next";
 
 export const revalidate = 3600; // revalidate every hour
@@ -62,6 +63,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen relative p-[1rem]">
+      {/* ── Navbar ─────────────────────────────────────────────────────────── */}
+      <HomeNavbar />
+
       {/* section one */}
       <HeroSection />
 

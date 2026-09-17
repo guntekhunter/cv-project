@@ -135,24 +135,33 @@ export default function Page(props: any) {
               year,
             }: {
               name: string;
-              type: string;
+              type: string | null | undefined;
               year?: string;
             }) => {
+              if (!name) return; // skip invalid entries
               const safeYear = year && year !== "undefined" ? year : ""; // ✅ normalize year
+              const safeType = (type ?? "").toString().toLowerCase() || "other"; // ✅ guard null/undefined type
               if (!grouped[safeYear]) grouped[safeYear] = {};
-              if (!grouped[safeYear][type]) grouped[safeYear][type] = [];
-              grouped[safeYear][type].push(name);
+              if (!grouped[safeYear][safeType]) grouped[safeYear][safeType] = [];
+              grouped[safeYear][safeType].push(name);
             }
           );
 
           const typeLabels: Record<string, string> = {
+            // Legacy DB typo versions
             hard_skils:
               theLanguange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
             soft_skils:
               theLanguange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
+            // Corrected spellings
+            hard_skills:
+              theLanguange === "inggris" ? "Hard Skills" : "Keahlian Teknis",
+            soft_skills:
+              theLanguange === "inggris" ? "Soft Skills" : "Keahlian Nonteknis",
             certificate:
               theLanguange === "inggris" ? "Certificate" : "Sertifikat",
             hoby: theLanguange === "inggris" ? "Hobby" : "Hobi",
+            other: theLanguange === "inggris" ? "Other" : "Lainnya",
           };
 
           // 🔹 Generate groupedSkills (text format)

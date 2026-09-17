@@ -158,7 +158,7 @@ export default function Page(props: any) {
         if (!name) return; // skip invalid entries
 
         const safeProfider = (profider ?? "").trim();
-        const safeType = (type ?? "").toString().toLowerCase();
+        const safeType = (type ?? "").toString().toLowerCase() || "other"; // ✅ guard null/undefined type
 
         // Draft check
         const safeYear = year.toString();
@@ -172,10 +172,15 @@ export default function Page(props: any) {
     );
 
     const typeLabels: Record<string, string> = {
+      // Legacy DB typo versions
       hard_skils: languange === "indonesia" ? "Keahlian Teknis" : "Hard Skills",
       soft_skils: languange === "indonesia" ? "Keahlian Nonteknis" : "Soft Skills",
+      // Corrected spellings
+      hard_skills: languange === "indonesia" ? "Keahlian Teknis" : "Hard Skills",
+      soft_skills: languange === "indonesia" ? "Keahlian Nonteknis" : "Soft Skills",
       certificate: languange === "indonesia" ? "Sertifikat" : "Certificate",
       hoby: languange === "indonesia" ? "Hobi" : "Hobby",
+      other: languange === "indonesia" ? "Lainnya" : "Other",
     };
 
     const outputUi: { title: string; items: string }[] = [];
@@ -186,7 +191,7 @@ export default function Page(props: any) {
         const types = profiders[profider];
         Object.entries(types).forEach(([type, names]) => {
           const safeType = (type ?? "").toString().toLowerCase();
-          const label = typeLabels[safeType] || type || "Unknown";
+          const label = typeLabels[safeType] || safeType || "Other"; // ✅ never "undefined"
           const profiderLabel = profider ? ` ${languange === "indonesia" ? "dari" : "from"} ${profider}` : "";
           const profiderYear = year !== "Now" ? `(${year})` : "";
 
