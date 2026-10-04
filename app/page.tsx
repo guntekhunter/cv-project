@@ -33,10 +33,13 @@ export default function Home() {
   const allArticles = getCategorisedArticles();
 
   // Trim articles to top 3 per category to minimize payload size
-  const articles = Object.keys(allArticles).reduce((acc, category) => {
-    acc[category] = allArticles[category].slice(0, 3);
-    return acc;
-  }, {} as Record<string, typeof allArticles[string]>);
+  const articles = Object.keys(allArticles).reduce(
+    (acc, category) => {
+      acc[category] = allArticles[category].slice(0, 3);
+      return acc;
+    },
+    {} as Record<string, (typeof allArticles)[string]>,
+  );
 
   const faqData = [
     {
@@ -62,7 +65,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen relative p-[1rem]">
+    <div className="min-h-screen relative px-[1rem]">
       {/* ── Navbar ─────────────────────────────────────────────────────────── */}
       <HomeNavbar />
 
@@ -319,10 +322,10 @@ export default function Home() {
           <div className="w-full justify-center flex">
             <Button
               className="font-medium px-[5rem] py-[.6rem] bg-secondary"
-            // Interactive part: This button will need client-side logic if we want to handle loading/navigation here.
-            // For simplicity, let's keep it basic or move to a client component if needed.
-            // Actually, children buttons in Server Components can still have onClick if they are Client Components themselves.
-            // Button is a Client Component, so this is fine.
+              // Interactive part: This button will need client-side logic if we want to handle loading/navigation here.
+              // For simplicity, let's keep it basic or move to a client component if needed.
+              // Actually, children buttons in Server Components can still have onClick if they are Client Components themselves.
+              // Button is a Client Component, so this is fine.
             >
               Coba Dulu
             </Button>

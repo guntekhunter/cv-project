@@ -23,27 +23,7 @@ export default function HomeNavbar() {
   return (
     <div className="w-full py-3 px-3 border-b border-b-[#E5E5E5] md:px-8">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
-        {/* Plain img for SVG logo — avoids Next/Image JS overhead */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo.svg"
-          alt="Rapi Studio"
-          width={200}
-          height={60}
-          className="w-[40%] md:w-[160px] h-auto"
-          fetchPriority="high"
-        />
-
-        {/* Login button — only on / and /home */}
-        {showLoginButton && (
-          <Button
-            className="bg-secondary w-auto px-[1.5rem] py-[.45rem] text-[.75rem] font-medium rounded-[8px]"
-            onClick={handleLogin}
-            loading={loading}
-          >
-            Masuk
-          </Button>
-        )}
+        {/* Removed Rapi Studio logo and large Masuk button */}
       </div>
     </div>
   );
