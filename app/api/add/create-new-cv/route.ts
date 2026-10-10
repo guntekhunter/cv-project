@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     address: cleanPersonalData.address ?? "",
     photo: cleanPersonalData.photo ?? "",
     name: cleanPersonalData.name ?? "",
-    no_hp: cleanPersonalData.no_hp ?? "",
+    no_hp: cleanPersonalData.no_hp || 0,
     myemail: cleanPersonalData.myemail ?? "",
   };
 
