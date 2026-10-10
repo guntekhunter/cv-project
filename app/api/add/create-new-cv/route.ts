@@ -89,11 +89,11 @@ export async function POST(req: NextRequest) {
   const { position, job_title, professional_summary, ...cleanPersonalData } = PersonalData || {};
 
   const sharedPersonalFields = {
-    address: cleanPersonalData.address,
-    photo: cleanPersonalData.photo,
-    name: cleanPersonalData.name,
-    no_hp: cleanPersonalData.no_hp,
-    myemail: cleanPersonalData.myemail,
+    address: cleanPersonalData.address ?? "",
+    photo: cleanPersonalData.photo ?? "",
+    name: cleanPersonalData.name ?? "",
+    no_hp: cleanPersonalData.no_hp ?? "",
+    myemail: cleanPersonalData.myemail ?? "",
   };
 
   let personal: any = null;
