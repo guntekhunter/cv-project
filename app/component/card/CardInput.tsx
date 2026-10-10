@@ -281,14 +281,15 @@ export default function CardInput({
 
         try {
           if (biodata.id && biodata.id !== 0) {
-            // Optimistic update for existing biodata
-            editPersonalData({
+            // Wait for update for existing biodata
+            setLoading(true);
+            await editPersonalData({
               ...biodata,
               no_hp: Number(biodata.no_hp),
               cv_id: cvId, // needed so the API knows which Cv row to update for professional_summary/position
-            }).then(() => {
-              globalMutate([cvId, userId]);
             });
+            globalMutate([cvId, userId]);
+            setLoading(false);
             setStep((prev) => prev + 1);
             setStatus(true);
           } else {
@@ -325,25 +326,14 @@ export default function CardInput({
           socialMedia.name !== "" || socialMedia.link_or_number !== "";
 
         if (hasInputs) {
-          addSocialMedia(socialMedia, userId).then((res) => {
-            if (res?.data?.socialMedia || res?.data?.data) {
-              globalMutate([cvId, userId]);
-              setStatus(true);
-            }
-          });
+          setLoading(true);
+          const res = await addSocialMedia(socialMedia, userId);
+          if (res?.data?.socialMedia || res?.data?.data) {
+            globalMutate([cvId, userId]);
+            setStatus(true);
+          }
+          setLoading(false);
           setSocialMedia((prev) => ({ ...prev, name: "", link_or_number: "" })); // reset immediately
-          // Note: Current logic didn't move step? 
-          // "Next" implies moving next if it was a "Save and Continue" action.
-          // IF user entered data, we assuming they want to save it. 
-          // The previous code did NOT setStep if hasInputs. It just saved.
-          // This creates a UI where users are "stuck" adding items.
-          // I will CHANGE this to Save AND Move Next if it's the "Next" button.
-          // NOTE: User might want to add multiple. 
-          // But usually "Next" -> "Next Step". "Add" -> "Add Item".
-          // The UI has "Selanjutnya" (Next) button.
-          // If the user wants to add ANOTHER, they should have an "Add" button inside the component.
-          // Assuming "Selanjutnya" means "I'm done with this section".
-          // So I will move step.
           setStep((prev) => prev + 1);
         } else {
           // Check if we have existing items (from SWR data)
@@ -353,9 +343,6 @@ export default function CardInput({
             setStatus(true);
             setRequired(false);
           } else {
-            // If empty and no existing items, required?
-            // Actually maybe Social Media should be optional? 
-            // Logic says: if existing >=1, proceed. Else required.
             setRequired(true);
           }
         }
@@ -367,10 +354,11 @@ export default function CardInput({
         // Job
         const hasInputs = job.company_name !== "";
         if (hasInputs) {
-          addJob({ ...job, cv_id: cvId }).then(() => {
-            globalMutate([cvId, userId]);
-            setStatus(true);
-          });
+          setLoading(true);
+          await addJob({ ...job, cv_id: cvId });
+          globalMutate([cvId, userId]);
+          setStatus(true);
+          setLoading(false);
           setJob((prev) => ({
             ...prev,
             company_name: "",
@@ -397,10 +385,11 @@ export default function CardInput({
         // Education
         const hasInputs = education.school_name !== "";
         if (hasInputs) {
-          addEducation(education).then(() => {
-            globalMutate([cvId, userId]);
-            setStatus(true);
-          });
+          setLoading(true);
+          await addEducation(education);
+          globalMutate([cvId, userId]);
+          setStatus(true);
+          setLoading(false);
           setEducation((prev) => ({ ...prev, school_name: "", major: "" }));
           setStep((prev) => prev + 1);
         } else {
@@ -417,20 +406,18 @@ export default function CardInput({
         // Organisation
         const hasInputs = organisation.organisation_name !== "";
         if (hasInputs) {
-          addOrganisation(organisation).then(() => {
-            globalMutate([cvId, userId]);
-            setStatus(true);
-          });
+          setLoading(true);
+          await addOrganisation(organisation);
+          globalMutate([cvId, userId]);
+          setStatus(true);
+          setLoading(false);
           setOrganisation((prev) => ({
             ...prev,
             organisation_name: "",
             responsibility: "",
           }));
-          // Organisation wasn't moving next in original code?
-          // Original: "setStep((prev) => prev + 1); // Allow skip/proceed" was in the ELSE block.
-          // In IF block, it just saved.
-          // I will force move next.
           setStep((prev) => prev + 1);
+
         } else {
           setStep((prev) => prev + 1);
           setStatus(true);

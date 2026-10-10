@@ -136,12 +136,13 @@ export default function Page() {
         return;
       }
 
-      const social = item.PersonalData?.SocialMedia ?? [];
+      const personalDataObj = Array.isArray(item.PersonalData) ? item.PersonalData[0] : item.PersonalData;
+      const social = personalDataObj?.SocialMedia ?? [];
       const cleanedSocialMedia = social.map(
         ({ personal_data_id, ...rest }: any) => rest
       );
 
-      const { SocialMedia, cv_id, id: personalId, ...personal } = item.PersonalData ?? {};
+      const { SocialMedia, cv_id, id: personalId, ...personal } = personalDataObj ?? {};
 
       const payload = {
         user_id: userId,

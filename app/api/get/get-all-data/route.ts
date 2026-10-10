@@ -7,31 +7,47 @@ export async function POST(req: NextRequest) {
     const cv_id = parseInt(reqBody.cv_id);
     const personal_data_id = parseInt(reqBody.user_id);
 
-    // Fetch cv data (includes professional_summary and position per-CV)
-    const { data: cvData, error: cvError } = await supabase
-      .from("Cv")
-      .select("*")
-      .eq("id", cv_id)
-      .maybeSingle();
+    // Start independent queries in parallel
+    const cvPromise = supabase.from("Cv").select("*").eq("id", cv_id).maybeSingle();
+    const biodataPromise = supabase.from("PersonalData").select("*").eq("cv_id", cv_id).limit(1).maybeSingle();
+    const orgsPromise = supabase.from("Organisation").select("*").eq("cv_id", cv_id).order("order_index", { ascending: true });
+    const jobsPromise = supabase.from("WorkExperience").select("*").eq("cv_id", cv_id).order("order_index", { ascending: true });
+    const edusPromise = supabase.from("Education").select("*").eq("cv_id", cv_id).order("order_index", { ascending: true });
+    const othersPromise = supabase.from("Other").select("*").eq("cv_id", cv_id);
+    
+    // If we have personal_data_id, we can fetch social media immediately
+    let socialMediasPromise: any = null;
+    if (personal_data_id) {
+      socialMediasPromise = supabase.from("SocialMedia").select("*").eq("personal_data_id", personal_data_id).order("order_index", { ascending: true });
+    }
+
+    const [
+      { data: cvData, error: cvError },
+      { data: biodataByCv, error: biodataError },
+      { data: organisations, error: orgError },
+      { data: jobs, error: jobError },
+      { data: educations, error: eduError },
+      { data: others, error: otherError },
+    ] = await Promise.all([
+      cvPromise,
+      biodataPromise,
+      orgsPromise,
+      jobsPromise,
+      edusPromise,
+      othersPromise,
+    ]);
 
     if (cvError) throw cvError;
-
-    // Fetch PersonalData — try by cv_id first, then fall back to user_id
-    let dbBiodata = null;
-
-    const { data: biodataByCv, error: biodataError } = await supabase
-      .from("PersonalData")
-      .select("*")
-      .eq("cv_id", cv_id)
-      .limit(1)
-      .maybeSingle();
-
     if (biodataError) throw biodataError;
+    if (orgError) throw orgError;
+    if (jobError) throw jobError;
+    if (eduError) throw eduError;
+    if (otherError) throw otherError;
 
+    let dbBiodata = null;
     if (biodataByCv) {
       dbBiodata = biodataByCv;
     } else if (cvData?.user_id) {
-      // Auto-fill: user already has PersonalData from a previous CV
       const { data: biodataByUser } = await supabase
         .from("PersonalData")
         .select("*")
@@ -43,21 +59,37 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // professional_summary and position come from the Cv table (per-CV)
+    // Now fetch social media if we didn't before and have a valid ID
+    let socialMedias = [];
+    if (socialMediasPromise) {
+       const { data: smData, error: smError } = await socialMediasPromise;
+       if (smError) throw smError;
+       socialMedias = smData || [];
+    } else {
+       const effectivePersonalId = dbBiodata?.id;
+       if (effectivePersonalId) {
+         const { data: smData, error: smError } = await supabase
+           .from("SocialMedia")
+           .select("*")
+           .eq("personal_data_id", effectivePersonalId)
+           .order("order_index", { ascending: true });
+         if (smError) throw smError;
+         socialMedias = smData || [];
+       }
+    }
+
     const professional_summary = cvData?.professional_summary ?? null;
     const position = cvData?.position ?? null;
 
     const biodata = dbBiodata
       ? {
           ...dbBiodata,
-          // Override with per-CV values from Cv table
           professional_summary,
           position,
           job_title: position,
         }
       : cvData?.user_id
       ? {
-          // Skeleton for a new CV — personal fields empty, per-CV fields from Cv table
           name: "",
           myemail: "",
           no_hp: "",
@@ -69,51 +101,6 @@ export async function POST(req: NextRequest) {
           job_title: position,
         }
       : null;
-
-    // Fetch organisations
-    const { data: organisations, error: orgError } = await supabase
-      .from("Organisation")
-      .select("*")
-      .eq("cv_id", cv_id)
-      .order("order_index", { ascending: true });
-
-    if (orgError) throw orgError;
-
-    // Fetch jobs
-    const { data: jobs, error: jobError } = await supabase
-      .from("WorkExperience")
-      .select("*")
-      .eq("cv_id", cv_id)
-      .order("order_index", { ascending: true });
-
-    if (jobError) throw jobError;
-
-    // Fetch educations
-    const { data: educations, error: eduError } = await supabase
-      .from("Education")
-      .select("*")
-      .eq("cv_id", cv_id)
-      .order("order_index", { ascending: true });
-
-    if (eduError) throw eduError;
-
-    // Fetch social medias — prefer explicit personal_data_id, fall back to dbBiodata.id
-    const effectivePersonalId = personal_data_id || dbBiodata?.id;
-    const { data: socialMedias, error: smError } = await supabase
-      .from("SocialMedia")
-      .select("*")
-      .eq("personal_data_id", effectivePersonalId)
-      .order("order_index", { ascending: true });
-
-    if (smError) throw smError;
-
-    // Fetch others
-    const { data: others, error: otherError } = await supabase
-      .from("Other")
-      .select("*")
-      .eq("cv_id", cv_id);
-
-    if (otherError) throw otherError;
 
     return NextResponse.json({
       status: true,
