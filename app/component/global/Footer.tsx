@@ -66,9 +66,7 @@ export default function Footer() {
           </h4>
           <div className="block">
             <Link
-              href={
-                "https://portfolio-git-main-guntekhunters-projects.vercel.app/"
-              }
+              href={"https://www.portfolio-agung.site/"}
               className="text-[.8rem] hover:text-secondary duration-300 ease-out"
               target="_blank"
               rel="noopener noreferrer"
