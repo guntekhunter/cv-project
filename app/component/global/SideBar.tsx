@@ -13,6 +13,7 @@ import {
   Monitor,
   Plus,
   ShoppingBag,
+  Dock,
 } from "lucide-react";
 
 export default function SideBar() {
@@ -80,12 +81,14 @@ export default function SideBar() {
     "/dashboard",
     "/skor-cv",
     "/admin",
+    "/loker",
     "/admin/create-template",
     "/monitor-loker",
     "/create-new-job",
     "/monitor-loker/detail",
     "/pembayaran",
     "/price",
+    "/add-jobs",
   ];
 
   const shouldShow =
@@ -112,6 +115,16 @@ export default function SideBar() {
               <LayoutDashboard className="w-4 h-4 flex-shrink-0" />
               Dashboard
             </Link>
+            <Link href="/loker" className={linkClass("/loker")}>
+              <Dock className="w-4 h-4 flex-shrink-0" />
+              Loker
+            </Link>
+            {userType === "admin" && (
+              <Link href="/add-jobs" className={linkClass("/add-jobs")}>
+                <Dock className="w-4 h-4 flex-shrink-0" />
+                Add Jobs
+              </Link>
+            )}
 
             <Link href="/skor-cv" className={linkClass("/skor-cv")}>
               <Gauge className="w-4 h-4 flex-shrink-0" />
@@ -129,7 +142,10 @@ export default function SideBar() {
             </Link>
 
             {user?.data?.data?.plan_id === 3 && (
-              <Link href="/monitor-loker" className={linkClass("/monitor-loker")}>
+              <Link
+                href="/monitor-loker"
+                className={linkClass("/monitor-loker")}
+              >
                 <Monitor className="w-4 h-4 flex-shrink-0" />
                 Monitor Loker
               </Link>
