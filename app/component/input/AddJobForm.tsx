@@ -6,6 +6,7 @@ import InputField from "./InputField";
 import TextArea from "./TextArea";
 import Label from "./Label";
 import Button from "../buttons/Button";
+import BulletsTextArea from "./BulletsTextArea";
 
 type AddJobFormProps = {
   onSuccess?: () => void;
@@ -22,6 +23,7 @@ const initialForm = {
   application_url: "",
   expires_at: "",
   description: "",
+  condition: "",
 };
 
 export default function AddJobForm({ onSuccess }: AddJobFormProps) {
@@ -238,10 +240,23 @@ export default function AddJobForm({ onSuccess }: AddJobFormProps) {
             optional
             className="mb-1.5 block text-sm font-medium text-gray-700"
           />
-          <TextArea
+          <BulletsTextArea
             name="description"
             placeHolder="Tuliskan deskripsi pekerjaan, kualifikasi, dan tanggung jawab..."
             value={form.description}
+            onChange={handleFieldChange}
+          />
+        </div>
+        <div className="md:col-span-2">
+          <Label
+            name="Persyaratan Pekerjaan"
+            optional
+            className="mb-1.5 block text-sm font-medium text-gray-700"
+          />
+          <BulletsTextArea
+            name="condition"
+            placeHolder="Tuliskan persyaratan pekerjaan..."
+            value={form.condition}
             onChange={handleFieldChange}
           />
         </div>
