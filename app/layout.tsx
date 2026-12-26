@@ -9,6 +9,7 @@ import Footer from "./component/global/Footer";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import SideBar from "./component/global/SideBar";
 import Script from "next/script";
+import InstallAppButton from "./component/buttons/InstallAppButton";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -71,6 +72,7 @@ export default function RootLayout({
           {children}
         </div>
         <Footer />
+        <InstallAppButton />
 
         {/* Google Analytics */}
         <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS || ""} />
