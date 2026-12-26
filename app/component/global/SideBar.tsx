@@ -109,7 +109,7 @@ export default function SideBar() {
   return (
     <>
       {(token || tokeni) && (
-        <aside className="hidden md:flex w-[20%] bg-white px-[.8rem] min-h-screen py-[6rem] border-r">
+        <aside className="hidden md:flex w-[20%] bg-white px-[.8rem] min-h-screen py-[6rem] border-r text-black">
           <nav className="space-y-[.8rem]">
             <Link href="/dashboard" className={linkClass("/dashboard")}>
               <LayoutDashboard className="w-4 h-4 flex-shrink-0" />
