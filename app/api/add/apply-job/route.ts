@@ -14,14 +14,17 @@ export async function POST(req: NextRequest) {
 
     // Check if the user has already applied to this job
     const { data: existing, error: existingError } = await supabase
-      .from("userJobAplications")
+      .from("userJobApplications")
       .select("id")
       .eq("userId", userId)
       .eq("jobId", jobId)
       .maybeSingle();
 
     if (existingError) {
-      console.error("Supabase error checking existing application:", existingError);
+      console.error(
+        "Supabase error checking existing application:",
+        existingError,
+      );
       return NextResponse.json(
         { status: false, error: existingError.message },
         { status: 500 },
@@ -39,7 +42,7 @@ export async function POST(req: NextRequest) {
     const now = new Date().toISOString();
 
     const { data, error } = await supabase
-      .from("userJobAplications")
+      .from("userJobApplications")
       .insert([
         {
           userId,

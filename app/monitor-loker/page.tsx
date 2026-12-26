@@ -60,6 +60,8 @@ export default function Page() {
   const [hoveredDay, setHoveredDay] = useState<number | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 10;
 
   const route = useRouter();
 
@@ -165,6 +167,17 @@ export default function Page() {
   };
 
   const hoveredItems = hoveredDay !== null ? (dayMap.get(hoveredDay) ?? []) : [];
+
+  const sortedLokers = [...lokers].sort((a: any, b: any) => {
+    const dateA = a.created_at ? new Date(a.created_at).getTime() : 0;
+    const dateB = b.created_at ? new Date(b.created_at).getTime() : 0;
+    return dateB - dateA;
+  });
+  const totalPages = Math.max(1, Math.ceil(sortedLokers.length / PAGE_SIZE));
+  const paginatedLokers = sortedLokers.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
@@ -371,7 +384,7 @@ export default function Page() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 bg-white">
-                  {lokers.map((item: any) => (
+                  {paginatedLokers.map((item: any) => (
                     <tr
                       key={item.id}
                       className="hover:bg-gray-50 transition-colors cursor-pointer"
@@ -425,6 +438,34 @@ export default function Page() {
                 </tbody>
               </table>
             </div>
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between border-t border-gray-100 px-5 py-3 text-xs text-gray-600">
+                <span>
+                  Halaman {currentPage} dari {totalPages} ({sortedLokers.length}{" "}
+                  lamaran)
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    disabled={currentPage === 1}
+                    className="rounded-lg border border-gray-200 px-3 py-1.5 font-medium hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Sebelumnya
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCurrentPage((p) => Math.min(totalPages, p + 1))
+                    }
+                    disabled={currentPage === totalPages}
+                    className="rounded-lg border border-gray-200 px-3 py-1.5 font-medium hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Berikutnya
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
 

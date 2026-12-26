@@ -5,6 +5,7 @@ export type Job = {
   company: string | null;
   location: string | null;
   description: string | null;
+  condition?: string | null;
   employment_type: string | null;
   salary_min: number | null;
   salary_max: number | null;

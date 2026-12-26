@@ -13,6 +13,7 @@ export async function GET() {
           company,
           location,
           description,
+          condition,
           employment_type,
           salary_min,
           salary_max,

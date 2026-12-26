@@ -21,6 +21,7 @@ export async function POST(req: NextRequest) {
       company,
       location,
       description,
+      condition,
       employment_type,
       salary_min,
       salary_max,
@@ -48,6 +49,7 @@ export async function POST(req: NextRequest) {
           company: company ? String(company).trim() : null,
           location: location ? String(location).trim() : null,
           description: description ? String(description).trim() : null,
+          condition: condition ? String(condition).trim() : null,
           employment_type: employment_type ? String(employment_type).trim() : null,
           salary_min:
             salary_min !== "" && salary_min !== null && salary_min !== undefined

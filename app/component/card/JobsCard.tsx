@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   BriefcaseBusiness,
   MapPin,
@@ -23,10 +24,16 @@ type JobCardProps = {
 };
 
 export default function JobCard({ job, onDelete, deleting }: JobCardProps) {
+  const router = useRouter();
   const publishedDate = formatPublishedDate(job.published_at);
   const [applying, setApplying] = useState(false);
 
-  const handleApply = async () => {
+  const handleCardClick = () => {
+    router.push(`/loker/${job.id}`);
+  };
+
+  const handleApply = async (e: React.MouseEvent) => {
+    e.stopPropagation();
     const storedUser = localStorage.getItem("user");
     const userId = storedUser ? parseInt(storedUser, 10) : null;
 
@@ -55,7 +62,10 @@ export default function JobCard({ job, onDelete, deleting }: JobCardProps) {
   };
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md">
+    <article
+      onClick={handleCardClick}
+      className="group flex cursor-pointer flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md"
+    >
       <div className="flex items-start gap-3">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-accent">
           <Building2 className="h-5 w-5" />
@@ -100,7 +110,7 @@ export default function JobCard({ job, onDelete, deleting }: JobCardProps) {
       <div className="mt-5 flex items-center gap-2">
         <button
           type="button"
-          onClick={handleApply}
+          onClick={handleCardClick}
           disabled={applying}
           className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:opacity-90 disabled:opacity-60"
         >
@@ -111,7 +121,10 @@ export default function JobCard({ job, onDelete, deleting }: JobCardProps) {
         {onDelete && (
           <button
             type="button"
-            onClick={() => onDelete(job.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(job.id);
+            }}
             disabled={deleting}
             aria-label="Hapus lowongan"
             className="flex items-center justify-center rounded-xl border border-red-200 bg-red-50 p-3 text-red-600 transition-colors hover:bg-red-100 disabled:opacity-60"
